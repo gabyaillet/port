@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obtura Studio · Création de sites web à Nantes</title>
+<meta name="description" content="Obtura Studio : deux étudiants à Nantes qui créent et entretiennent des sites web pour les entreprises.">
+<meta name="theme-color" content="#e8e7e4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="./style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- Préchargeur : des colonnes montent en escalier, le compteur va jusqu'à 100 -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-cols"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="loader-in">
+    <svg class="loader-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/></svg>
+    <p class="loader-name">Obtura <em>Studio</em></p>
+    <p class="loader-num"><span id="loader-num">0</span>%</p>
+  </div>
+</div>
+
+<!-- Curseur -->
+<div class="cur" id="cur" aria-hidden="true"><span class="cur-dot"></span><span class="cur-ring"><b id="cur-label"></b></span></div>
+<canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <a class="brand" href="#accueil" data-magnet><span class="brand-ring"></span>Obtura Studio</a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#services" class="roll"><span data-t="Services">Services</span></a>
+    <a href="#projets" class="roll"><span data-t="Projets">Projets</span></a>
+    <a href="#equipe" class="roll"><span data-t="Équipe">Équipe</span></a>
+    <a href="#contact" class="roll"><span data-t="Contact">Contact</span></a>
+  </nav>
+  <a class="btn-shine" href="#contact" data-magnet data-cursor="Écrire">Parlons-en<span class="btn-shine-dot"></span></a>
+</header>
+
+<main>
+  <!-- 1. Accueil -->
+  <section class="hero" id="accueil">
+    <canvas class="hero-gl" id="hero-gl" aria-hidden="true"></canvas>
+    <div class="hero-grain" aria-hidden="true"></div>
+    <div class="hero-in" id="hero-in">
+      <p class="kicker hero-kick"><span class="pulse"></span>Studio web · Nantes · 2026</p>
+      <h1 class="hero-title" aria-label="On crée des sites web qui marquent.">
+        <span class="line"><span class="split">On crée des</span></span>
+        <span class="line"><span class="rotator" id="rotator"><span class="rot-word on">sites web</span><span class="rot-word">vitrines</span><span class="rot-word">boutiques</span><span class="rot-word">expériences</span></span></span>
+        <span class="line"><span class="split">qui</span> <em class="serif shiny">marquent.</em></span>
+      </h1>
+      <p class="hero-sub decrypt" data-text="Création et maintenance de sites web pour les entreprises.">Création et maintenance de sites web pour les entreprises.</p>
+      <div class="hero-cta">
+        <a class="btn-liquid" href="#projets" data-magnet data-cursor="Voir"><span>Voir nos projets</span></a>
+        <a class="btn-ghost" href="#contact" data-magnet><span>Nous contacter</span><i>→</i></a>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#manifeste" aria-label="Défiler"><span></span></a>
+  </section>
+
+  <!-- 2. Bandeau qui défile (penche avec la vitesse) -->
+  <section class="marquee" aria-label="Ce qu'on fait">
+    <div class="mq-row" data-dir="1"><div class="mq-track">
+      <span>Création</span><i>✦</i><span class="serif">Design</span><i>✦</i><span>Développement</span><i>✦</i><span class="serif">Maintenance</span><i>✦</i><span>Sites web</span><i>✦</i><span class="serif">Nantes</span><i>✦</i>
+    </div></div>
+    <div class="mq-row mq-alt" data-dir="-1"><div class="mq-track">
+      <span>Obtura Studio</span><i>●</i><span>Obtura Web</span><i>●</i><span>Gabriel &amp; Arthur</span><i>●</i><span>Obtura Studio</span><i>●</i><span>Obtura Web</span><i>●</i><span>Gabriel &amp; Arthur</span><i>●</i>
+    </div></div>
+  </section>
+
+  <!-- 3. Manifeste : les mots s'allument au défilement -->
+  <section class="manifeste" id="manifeste">
+    <p class="kicker">Qui on est</p>
+    <p class="reveal-words" id="manif">Deux étudiants à Nantes, <span class="grad serif">un seul studio.</span> On crée et on entretient des sites web pour les entreprises, et on fait tout à deux : le design, le développement et le lien avec vous.</p>
+  </section>
+
+  <!-- 4. Services : grille bento, bordure lumineuse qui suit la souris -->
+  <section class="services" id="services">
+    <div class="sec-head">
+      <p class="kicker">Services</p>
+      <h2 class="h2 split-words">Tout votre site, <em class="serif">de A à Z.</em></h2>
+    </div>
+    <div class="bento">
+      <article class="card glow tilt b1">
+        <div class="card-anim anim-build" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="card-n">01</p><h3>Création</h3>
+        <p>On imagine et on construit votre site, de la première maquette à la mise en ligne.</p>
+      </article>
+      <article class="card glow tilt b2">
+        <div class="card-anim anim-design" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="card-n">02</p><h3>Design</h3>
+        <p>Une identité qui vous ressemble : couleurs, typographie, mise en page et animations.</p>
+      </article>
+      <article class="card glow tilt b3">
+        <div class="card-anim anim-code" aria-hidden="true"><code>&lt;site&gt;</code><span class="caret"></span></div>
+        <p class="card-n">03</p><h3>Développement</h3>
+        <p>Un code propre, rapide et lisible sur téléphone comme sur ordinateur.</p>
+      </article>
+      <article class="card glow tilt b4">
+        <div class="card-anim anim-care" aria-hidden="true"><svg viewBox="0 0 120 40"><path d="M0 20 H30 L38 6 L48 34 L56 14 L62 20 H120"/></svg></div>
+        <p class="card-n">04</p><h3>Maintenance</h3>
+        <p>On garde votre site à jour et en bonne santé, longtemps après sa mise en ligne.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Projets : défilement horizontal épinglé -->
+  <section class="works" id="projets">
+    <div class="works-pin">
+      <div class="works-head">
+        <p class="kicker">Projets</p>
+        <h2 class="h2">Ce qu'on a <em class="serif">déjà fait.</em></h2>
+        <p class="works-count"><span id="w-cur">01</span> / 05</p>
+      </div>
+      <div class="works-track" id="works-track">
+        <a class="work" href="../magasin/index.html" data-cursor="Voir">
+          <div class="work-img"><img src="../magasin/img/boutique-obtura.jpg" alt="La façade de la boutique Obtura en 3D, avec son enseigne" loading="lazy"></div>
+          <div class="work-cap"><h3>La boutique Obtura</h3><span>Intro 3D · 2026</span></div>
+        </a>
+        <a class="work" href="https://gabyaillet.github.io/port/vitrine/" data-cursor="Voir">
+          <div class="work-img"><img src="../magasin/img/ville-2cv.jpg" alt="La place d'une petite ville en 3D, avec une 2CV devant les lettres BIENVENUE" loading="lazy"></div>
+          <div class="work-cap"><h3>La ville en 2CV</h3><span>3D · Gabriel</span></div>
+        </a>
+        <a class="work" href="https://gabyaillet.github.io/port/projets.html" data-cursor="Voir">
+          <div class="work-img"><img src="../magasin/img/boutique-vins.jpg" alt="Maquette du site Le Cellier : trois bouteilles stylisées et le nom en grand" loading="lazy"></div>
+          <div class="work-cap"><h3>Boutique de vins</h3><span>Site web · Projet d'IUT</span></div>
+        </a>
+        <a class="work" href="https://gabyaillet.github.io/port/projets.html" data-cursor="Voir">
+          <div class="work-img"><img src="../magasin/img/particules.jpg" alt="Un nuage de particules blanches sur fond noir" loading="lazy"></div>
+          <div class="work-cap"><h3>Générateur de particules</h3><span>Programmation · Projet d'IUT</span></div>
+        </a>
+        <div class="work work-soon">
+          <div class="work-img"><div class="soon-orb"></div><p class="soon-t serif">Le vôtre ?</p></div>
+          <div class="work-cap"><h3>À venir</h3><span>Nos premiers clients</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Chiffres -->
+  <section class="stats" aria-label="En chiffres">
+    <div class="stat"><p class="stat-n"><span class="count" data-to="2">0</span></p><p>cofondateurs</p></div>
+    <div class="stat"><p class="stat-n"><span class="count" data-to="4">0</span></p><p>projets en vitrine</p></div>
+    <div class="stat"><p class="stat-n"><span class="count" data-to="2026" data-from="2000">2000</span></p><p>année de création</p></div>
+    <div class="stat"><p class="stat-n"><span class="count" data-to="1">0</span></p><p>studio, à Nantes</p></div>
+  </section>
+
+  <!-- 7. Équipe : cartes holographiques -->
+  <section class="team" id="equipe">
+    <div class="sec-head">
+      <p class="kicker">Équipe</p>
+      <h2 class="h2 split-words">Deux têtes, <em class="serif">un studio.</em></h2>
+    </div>
+    <div class="team-grid">
+      <article class="holo tilt" style="--h1:#2f45ff; --h2:#7a3cff; --h3:#22c1ff">
+        <div class="holo-shine" aria-hidden="true"></div>
+        <p class="kicker light">01 · Cofondateur</p>
+        <h3 class="holo-name">Gabriel <em class="serif">Aillet</em></h3>
+        <dl class="facts">
+          <div><dt>Formation</dt><dd>BUT informatique intégré à Polytech Nantes</dd></div>
+          <div><dt>Chez Obtura</dt><dd>Design, développement, démarchage et relation client. A imaginé l'intro 3D de la boutique.</dd></div>
+          <div><dt>Outils</dt><dd><ul class="tags"><li>HTML / CSS</li><li>JavaScript</li><li>PHP / SQL</li><li>Photoshop</li><li>Illustrator</li></ul></dd></div>
+        </dl>
+        <a class="holo-link" href="https://gabyaillet.github.io/port/" data-cursor="Voir">Son portfolio →</a>
+      </article>
+      <article class="holo tilt" style="--h1:#ff4f8b; --h2:#ff8a3d; --h3:#7a3cff">
+        <div class="holo-shine" aria-hidden="true"></div>
+        <p class="kicker light">02 · Cofondateur</p>
+        <h3 class="holo-name">Arthur <em class="serif">Goubill</em></h3>
+        <dl class="facts">
+          <div><dt>Formation</dt><dd class="todo">À compléter</dd></div>
+          <div><dt>Chez Obtura</dt><dd>Design, développement, démarchage et relation client.</dd></div>
+          <div><dt>Outils</dt><dd class="todo">À compléter</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- 8. Contact -->
+  <section class="contact" id="contact">
+    <div class="contact-bg" aria-hidden="true"></div>
+    <p class="kicker light">Contact</p>
+    <h2 class="contact-title prox" id="prox">Parlons de votre projet.</h2>
+    <a class="btn-big" href="mailto:contact@obturastudio.fr" data-magnet data-cursor="Écrire"><span>contact@obturastudio.fr</span></a>
+    <dl class="contact-dl">
+      <div><dt>Instagram et TikTok</dt><dd>Obtura Web</dd></div>
+      <div><dt>Où</dt><dd>Nantes</dd></div>
+      <div><dt>Qui</dt><dd>Gabriel Aillet et Arthur Goubill</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-big" id="foot-big" aria-label="Obtura">OBTURA</p>
+  <div class="foot-row">
+    <span>© 2026 Obtura Studio</span>
+    <a href="#accueil" class="roll"><span data-t="Retour en haut ↑">Retour en haut ↑</span></a>
+    <a href="../magasin/index.html" class="roll"><span data-t="Revoir l'intro 3D">Revoir l'intro 3D</span></a>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+</svg>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="./main.js" defer></script>
+</body>
+</html>
