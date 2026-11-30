@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gabriel Aillet · Portfolio</title>
 <meta name="description" content="Gabriel Aillet, étudiant en BUT informatique à Polytech Nantes et cofondateur d'Obtura Studio.">
-<meta name="theme-color" content="#b7baaf">
+<meta name="theme-color" content="#d9d4ca">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&display=swap">
 <style>
-  :root { --bg: #b7baaf; --sc: .7; --ink: #1c1b18; --mid: #4f514c; --glass: rgba(246,247,244,.58); --ease: cubic-bezier(.2,.8,.2,1); --pad: clamp(18px, 3.2vw, 44px); --pos: 52% 50%; }
+  :root { --bg: #d9d4ca; --ink: #1c1b18; --mid: #4f514c; --glass: rgba(246,247,244,.58); --ease: cubic-bezier(.2,.8,.2,1); --pad: clamp(18px, 3.2vw, 44px); --pos: 52% 50%; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: radial-gradient(ellipse 70% 85% at 52% 72%, #d2d5ce, #c2c5bb 55%, var(--bg)); color: var(--ink); font: 15px/1.45 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font: 15px/1.45 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; } button { font: inherit; color: inherit; cursor: pointer; }
   /* ordre des couches : vidéo (fond) → grand nom → personnage découpé (la tête passe devant le nom) → interface */
-  #vid, #cut { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); transform-origin: 52% 100%; transition: transform 1.4s cubic-bezier(.65,0,.2,1); }
-  /* après le zoom de la vidéo, le personnage rapetisse en restant posé en bas ; les bords de la vidéo se fondent dans le fond */
-  .done #vid, .done #cut { transform: scale(var(--sc)); }
-  .done #vid { -webkit-mask-image: radial-gradient(ellipse 58% 92% at 52% 100%, #000 40%, transparent 98%); mask-image: radial-gradient(ellipse 58% 92% at 52% 100%, #000 40%, transparent 98%); }
-  #cut { z-index: 2; opacity: 0; pointer-events: none; }
-  .done #cut { opacity: 1; }
-  .name { position: fixed; z-index: 1; left: 0; right: 0; top: clamp(70px, 9vh, 110px); margin: 0; text-align: center; font: 400 clamp(84px, 15.5vw, 300px)/.86 'Anton', Impact, sans-serif; letter-spacing: -.005em; text-transform: uppercase; white-space: nowrap; color: var(--ink); }
+  #cam { position: fixed; inset: 0; -webkit-mask-image: linear-gradient(transparent, #000 5%); mask-image: linear-gradient(transparent, #000 5%); transform-origin: 0 0; transition: transform 1.5s cubic-bezier(.65,0,.2,1); }
+  #vid, #still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #still { opacity: 0; }   /* dernière image en 4K, accentuée : nette même zoomée */
+
+
+
+  .name { position: fixed; z-index: 3; left: 0; right: 0; top: clamp(70px, 9vh, 110px); margin: 0; text-align: center; font: 400 clamp(72px, 11.5vw, 230px)/.86 'Anton', Impact, sans-serif; letter-spacing: -.005em; text-transform: uppercase; white-space: nowrap; color: var(--ink); }
   .name .ln { display: inline-block; overflow: hidden; vertical-align: top; padding: .02em .03em 0; }
   .name i { display: inline-block; font-style: normal; transform: translateY(105%); transition: transform 1.1s var(--ease); transition-delay: calc(var(--k) * 35ms); }
   .done .name i { transform: none; }
@@ -58,9 +58,8 @@
   .panel aside { color: #a8a397; opacity: 0; transition: opacity .6s .6s; } .open .panel aside { opacity: 1; }
   .panel aside p { margin: 0 0 14px; } .panel aside b { color: #f1eee6; font-weight: 500; }
   @media (max-width: 760px) {
-    :root { --sc: 1; }
     .clock { display: none; } .top { grid-template-columns: 1fr auto; }
-    .name { top: auto; bottom: 150px; z-index: 3; font-size: 21vw; line-height: .86; white-space: normal; color: #f3f1ea; text-shadow: 0 4px 24px rgba(20,30,45,.35); } .name .ln { display: block; }
+    .name { top: 82px; font-size: 19vw; line-height: .86; white-space: normal; } .name .ln { display: block; }
     .bio { display: none; }
     .foot { flex-direction: column; align-items: stretch; bottom: 16px; } .tools { justify-content: center; } .tools span:nth-child(n+4) { display: none; } .mail { justify-content: center; }
     .replay { bottom: auto; top: 30px; left: auto; right: 130px; transform: none; color: var(--mid); text-shadow: none; } .done .replay { transform: none !important; }
@@ -70,9 +69,8 @@
 </style>
 </head>
 <body>
-<video id="vid" poster="./marche-debut.jpg" muted playsinline preload="auto" aria-hidden="true"><source src="./marche.mp4" type="video/mp4"><source src="./marche.webm" type="video/webm"></video>
+<div id="cam"><video id="vid" poster="./marche-debut.jpg" muted playsinline preload="auto" aria-hidden="true"><source src="./marche.mp4" type="video/mp4"><source src="./marche.webm" type="video/webm"></video><picture><source srcset="./fin.webp" type="image/webp"><img id="still" src="./fin.jpg" alt="Gabriel en personnage 3D, qui fait coucou" width="3840" height="2160" decoding="async"></picture></div>
 <h1 class="name" aria-label="Gabriel Aillet"><span class="ln" aria-hidden="true">Gabriel</span> <span class="ln" aria-hidden="true">Aillet</span></h1>
-<img id="cut" src="./perso-decoupe.webp" alt="Gabriel en personnage 3D, qui fait coucou" width="1280" height="720">
 
 <div class="ui">
   <header class="top">
@@ -104,13 +102,16 @@
 (() => {
   const root = document.documentElement, vid = document.getElementById('vid'), hello = document.getElementById('hello');
   let k = 0; document.querySelectorAll('.name .ln').forEach(s => { s.innerHTML = [...s.textContent].map(c => `<i style="--k:${k++}">${c}</i>`).join(''); });
-  // position de la main sur la dernière image (1280 x 720), pour la bulle « Salut ! »
-  function place() { const W = innerWidth, H = innerHeight, s = Math.max(W / 1280, H / 720), ox = (W - 1280 * s) * .52, oy = (H - 720 * s) / 2, k = +getComputedStyle(root).getPropertyValue('--sc');
-    const hx = W * .52 + (ox + 210 * s - W * .52) * k, hy = H + (oy + 330 * s - H) * k;
-    hello.style.left = Math.max(12, hx - 110) + 'px'; hello.style.top = Math.max(70, hy) + 'px'; }
-  function end() { place(); root.classList.add('done'); }
-  function play() { root.classList.remove('done', 'open'); vid.currentTime = 0; vid.play().catch(end); }
-  vid.addEventListener('ended', end); vid.addEventListener('error', end, true); addEventListener('resize', place);
+  // dernière image de la vidéo 4K (repère 2560 x 1440) : tête centrée en x 1281, de 385 à 670 en y ; main levée vers (1075, 590)
+  const cam = document.getElementById('cam'), still = document.getElementById('still'), V = { w: 2560, h: 1440, cx: 1281, top: 385, hh: 285, hand: [1075, 590] };
+  function frame() { const W = innerWidth, H = innerHeight, s = Math.max(W / V.w, H / V.h), ox = (W - V.w * s) / 2, oy = (H - V.h * s) / 2, portrait = W < H;
+    const z = (portrait ? .23 : .3) * H / (V.hh * s), hx = ox + V.cx * s, hy = oy + (V.top + V.hh / 2) * s, tx = W / 2, ty = H * (portrait ? .56 : .58);
+    return { z, x: tx - hx * z, y: ty - hy * z, s, ox, oy }; }
+  function end() { const f = frame(); still.style.opacity = 1; cam.style.transform = `translate(${f.x.toFixed(1)}px,${f.y.toFixed(1)}px) scale(${f.z.toFixed(4)})`;
+    const hx = f.x + (f.ox + V.hand[0] * f.s) * f.z, hy = f.y + (f.oy + V.hand[1] * f.s) * f.z; hello.style.left = Math.max(12, hx - 120) + 'px'; hello.style.top = Math.max(70, hy - 70) + 'px';
+    root.classList.add('done'); }
+  function play() { root.classList.remove('done', 'open'); still.style.opacity = 0; cam.style.transition = 'none'; cam.style.transform = 'none'; void cam.offsetWidth; cam.style.transition = ''; vid.currentTime = 0; vid.play().catch(end); }
+  vid.addEventListener('ended', end); vid.addEventListener('error', end, true); addEventListener('resize', () => { if (root.classList.contains('done')) { cam.style.transition = 'none'; end(); requestAnimationFrame(() => cam.style.transition = ''); } });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.addEventListener('loadeddata', () => { vid.currentTime = vid.duration - .05; end(); }, { once: true }); } else play();
   document.getElementById('replay').addEventListener('click', play);
   const tick = () => { document.getElementById('time').textContent = new Date().toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' }); }; tick(); setInterval(tick, 10000);
