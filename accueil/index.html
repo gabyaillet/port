@@ -4,70 +4,126 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gabriel Aillet · Portfolio</title>
-<meta name="description" content="Portfolio de Gabriel Aillet.">
+<meta name="description" content="Gabriel Aillet, étudiant en BUT informatique à Polytech Nantes et cofondateur d'Obtura Studio.">
+<meta name="theme-color" content="#d9d5c9">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap">
 <style>
-  :root { --bg: #f2ece5; --ink: #1d1b19; --blue: #6d8fb3; --ease: cubic-bezier(.2,.8,.2,1); }
+  :root { --bg: #d9d5c9; --ink: #1c1b18; --mid: #5c5850; --blue: #5d80a8; --glass: rgba(246,244,238,.58); --ease: cubic-bezier(.2,.8,.2,1); --pad: clamp(18px, 3.2vw, 44px); }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font: 16px/1.4 'Inter Tight', system-ui, sans-serif; }
-  .stage { position: fixed; inset: 0; }
-  #vid, #final { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform, opacity; user-select: none; }
-  #vid { transform-origin: 50% 36%; transition: transform 1s cubic-bezier(.6,0,.2,1), opacity .6s ease .45s; }
-  #final { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
-  body { background: #bdbeae; } .done body, .done { background: var(--bg); }
-  .done #final { opacity: 1; transition-delay: .45s; } .done #vid { opacity: 0; }
-  /* le nom */
-  .name { position: absolute; top: 50%; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 clamp(16px, 5vw, 80px); transform: translateY(-50%); pointer-events: none; }
-  .name span { display: block; overflow: hidden; font: italic 400 clamp(54px, 11vw, 190px)/1 'Instrument Serif', serif; letter-spacing: -.02em; padding-bottom: .08em; }
-  .name i { display: inline-block; font-style: inherit; transform: translateY(110%); transition: transform 1.1s var(--ease); transition-delay: calc(var(--k) * 40ms + .2s); }
-  .done .name i { transform: none; }
-  .tag { position: absolute; left: 50%; bottom: 28px; transform: translate(-50%, 10px); margin: 0; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; opacity: 0; transition: opacity .8s .9s, transform .8s var(--ease) .9s; }
-  .done .tag { opacity: .7; transform: translate(-50%, 0); }
-  /* le menu */
-  .menu { position: fixed; top: 22px; right: 22px; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 20px; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg); font: 500 15px 'Inter Tight', sans-serif; cursor: pointer;
-    opacity: 0; transform: translateY(-12px); transition: opacity .6s .5s, transform .6s var(--ease) .5s, background .3s; }
-  .done .menu { opacity: 1; transform: none; }
-  .menu:hover { background: #3a3430; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font: 15px/1.45 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  /* la vidéo sert aussi de fond : elle s'arrête sur sa dernière image, puis la caméra zoome sur le buste */
+  #vid { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 0 0; transition: transform 1.5s cubic-bezier(.65,0,.2,1); }
+  .ui > * { opacity: 0; transition: opacity .9s var(--ease), transform 1s var(--ease); }
+  .done .ui > * { opacity: 1; transform: none !important; }
+
+  /* en-tête */
+  .top { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 18px var(--pad); transform: translateY(-14px); transition-delay: .5s !important; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; }
+  .logo b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #f3f1ea; font: italic 400 19px 'Instrument Serif', serif; }
+  .clock { font-size: 13px; color: var(--mid); font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
+  .clock i { width: 7px; height: 7px; border-radius: 50%; background: #4f9a5f; box-shadow: 0 0 0 0 rgba(79,154,95,.5); animation: live 2s infinite; }
+  @keyframes live { 70% { box-shadow: 0 0 0 7px rgba(79,154,95,0); } }
+  .menu { justify-self: end; display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 16px 0 20px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; background: var(--glass); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); font-weight: 500; box-shadow: 0 8px 24px -14px rgba(0,0,0,.35); transition: background .3s; }
+  .menu:hover { background: rgba(246,244,238,.85); }
   .menu b { position: relative; width: 18px; height: 10px; }
-  .menu b::before, .menu b::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor; transition: transform .4s var(--ease), top .4s var(--ease); }
+  .menu b::before, .menu b::after { content: ''; position: absolute; left: 0; right: 0; height: 1.8px; border-radius: 2px; background: currentColor; transition: transform .45s var(--ease), top .45s var(--ease); }
   .menu b::before { top: 0; } .menu b::after { top: 8px; }
   .open .menu b::before { top: 4px; transform: rotate(45deg); } .open .menu b::after { top: 4px; transform: rotate(-45deg); }
-  .panel { position: fixed; inset: 0; z-index: 4; background: var(--ink); color: var(--bg); display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(20px, 7vw, 120px); clip-path: circle(0 at calc(100% - 70px) 46px); transition: clip-path .8s var(--ease); }
-  .open .panel { clip-path: circle(150% at calc(100% - 70px) 46px); }
-  .panel p { margin: 0; font: italic 400 clamp(44px, 8vw, 110px)/1.05 'Instrument Serif', serif; opacity: .35; }
-  .panel small { margin-top: 18px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
-  .replay { position: fixed; left: 22px; top: 26px; z-index: 5; border: 0; background: none; color: var(--ink); font: 500 13px 'Inter Tight', sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; opacity: 0; transition: opacity .6s .7s; }
-  .done .replay { opacity: .6; } .replay:hover { opacity: 1; }
-  @media (max-width: 700px) { .name { top: auto; bottom: 64px; transform: none; flex-direction: column; align-items: center; color: var(--bg); text-shadow: 0 2px 18px rgba(20,30,45,.45); } .name span { font-size: 17vw; line-height: .95; } .tag { color: var(--bg); } }
-  @media (prefers-reduced-motion: reduce) { .name i, .menu, .tag, #final { transition: none !important; } }
+
+  /* le nom, de part et d'autre du buste */
+  .side { position: fixed; top: 50%; width: min(26vw, 400px); transform: translateY(calc(-50% + 30px)); }
+  .side.l { left: var(--pad); transition-delay: .15s !important; } .side.r { right: var(--pad); text-align: right; transition-delay: .3s !important; }
+  .side h1, .side .h1 { margin: 0; font-weight: 600; font-size: clamp(52px, 7.2vw, 128px); line-height: .9; letter-spacing: -.055em; }
+  .side .h1 { font: italic 400 clamp(58px, 8vw, 142px)/.9 'Instrument Serif', serif; letter-spacing: -.02em; }
+  .side p { margin: 18px 0 0; color: var(--mid); font-size: 16px; max-width: 30ch; }
+  .side.r p { margin-left: auto; }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mid); }
+  .kicker::before { content: ''; width: 22px; height: 1px; background: currentColor; }
+
+  /* bulle près de la main */
+  .hello { position: fixed; padding: 9px 15px; border-radius: 18px 18px 4px 18px; background: #fff; font-weight: 600; box-shadow: 0 10px 30px -12px rgba(0,0,0,.35); transform: scale(.6) translateY(10px); transform-origin: 100% 100%; transition: opacity .5s .9s, transform .7s cubic-bezier(.3,1.6,.5,1) .9s !important; }
+
+  /* bas de page */
+  .foot { position: fixed; left: var(--pad); right: var(--pad); bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; transform: translateY(14px); transition-delay: .6s !important; }
+  .tools { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tools span { padding: 7px 12px; border-radius: 999px; background: var(--glass); border: 1px solid rgba(255,255,255,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 13px; }
+  .mail { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 999px; background: var(--ink); color: #f3f1ea; font-weight: 500; white-space: nowrap; transition: transform .3s var(--ease), background .3s; }
+  .mail:hover { transform: translateY(-2px); background: #000; }
+  .mail i { font-style: normal; transition: transform .3s var(--ease); } .mail:hover i { transform: translate(2px, -2px); }
+  .replay { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); border: 0; background: none; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mid); }
+  .done .replay { transform: translateX(-50%) !important; opacity: .8; } .replay:hover { opacity: 1; color: var(--ink); }
+
+  /* menu plein écran */
+  .panel { position: fixed; inset: 0; z-index: 4; display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; gap: 40px; padding: 110px var(--pad) 40px; background: var(--ink); color: #f1eee6; clip-path: circle(0 at calc(100% - 70px) 41px); transition: clip-path .9s var(--ease); }
+  .open .panel { clip-path: circle(160% at calc(100% - 70px) 41px); }
+  .panel nav a { display: flex; align-items: baseline; gap: 18px; font-weight: 600; font-size: clamp(42px, 7vw, 104px); line-height: 1.02; letter-spacing: -.05em; opacity: 0; transform: translateY(40px); transition: opacity .5s, transform .8s var(--ease), color .2s; }
+  .panel nav a small { font: 500 12px 'Inter Tight', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #8d897f; transform: translateY(-2.2em); }
+  .panel nav a:hover { color: var(--blue); }
+  .open .panel nav a { opacity: 1; transform: none; transition-delay: calc(.3s + var(--i) * .06s); }
+  .panel aside { color: #a8a397; font-size: 15px; opacity: 0; transition: opacity .6s .6s; } .open .panel aside { opacity: 1; }
+  .panel aside p { margin: 0 0 14px; } .panel aside b { color: #f1eee6; font-weight: 500; }
+
+  @media (max-width: 760px) {
+    .clock { display: none; } .top { grid-template-columns: 1fr auto; }
+    .side { top: 84px; width: auto; transform: translateY(10px); } .side.r { top: 136px; }
+    .side h1 { font-size: 13vw; } .side .h1 { font-size: 14.5vw; } .side p, .kicker { display: none; }
+    .foot { flex-direction: column; align-items: stretch; bottom: 16px; } .tools { justify-content: center; } .tools span:nth-child(n+4) { display: none; } .mail { justify-content: center; }
+    .replay { bottom: auto; top: 30px; left: auto; right: 128px; transform: none; } .done .replay { transform: none !important; }
+    .panel { grid-template-columns: 1fr; align-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { #vid, .ui > *, .panel, .panel nav a { transition: none !important; } }
 </style>
 </head>
 <body>
-<main class="stage" id="stage" aria-label="Arrivée de Gabriel">
-  <video id="vid" poster="./marche-debut.jpg" muted playsinline preload="auto" aria-hidden="true"><source src="./marche.mp4" type="video/mp4"><source src="./marche.webm" type="video/webm"></video>
+<video id="vid" poster="./marche-debut.jpg" muted playsinline preload="auto" aria-hidden="true"><source src="./marche.mp4" type="video/mp4"><source src="./marche.webm" type="video/webm"></video>
 
-  <img id="final" src="./perso.jpg" alt="Gabriel, en personnage 3D, sourit les mains dans les poches" width="1854" height="1038">
-  <h1 class="name" aria-label="Gabriel Aillet"><span aria-hidden="true">Gabriel</span><span aria-hidden="true">Aillet</span></h1>
-  <p class="tag">Portfolio · 2026</p>
-</main>
-<button class="replay" id="replay" type="button">Rejouer</button>
-<button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="panel">Menu <b aria-hidden="true"></b></button>
-<nav class="panel" id="panel" aria-label="Menu"><p>Bientôt.</p><small>Le reste du portfolio arrive</small></nav>
+<div class="ui">
+  <header class="top">
+    <a class="logo" href="./"><b>G</b>Gabriel Aillet</a>
+    <span class="clock"><i></i>Nantes, <span id="time">--:--</span></span>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="panel">Menu <b aria-hidden="true"></b></button>
+  </header>
+  <section class="side l"><span class="kicker">Portfolio 2026</span><h1>Gabriel</h1><p>Étudiant en BUT informatique intégré à Polytech Nantes. Je conçois et je code des sites web.</p></section>
+  <section class="side r" aria-hidden="true"><span class="h1">Aillet</span><p>Cofondateur d'Obtura Studio, studio web à Nantes, avec Arthur Goubill.</p></section>
+  <span class="hello" id="hello">Salut !</span>
+  <footer class="foot">
+    <div class="tools" aria-label="Outils"><span>HTML / CSS</span><span>JavaScript</span><span>PHP / SQL</span><span>Photoshop</span><span>Illustrator</span></div>
+    <a class="mail" href="mailto:contact@obturastudio.fr">contact@obturastudio.fr <i>↗</i></a>
+  </footer>
+  <button class="replay" id="replay" type="button">Rejouer</button>
+</div>
+
+<div class="panel" id="panel" aria-label="Menu">
+  <nav>
+    <a href="https://gabyaillet.github.io/port/" style="--i:0"><small>01</small>Portfolio actuel</a>
+    <a href="../magasin/index.html" style="--i:1"><small>02</small>La boutique 3D</a>
+    <a href="../montagne/" style="--i:2"><small>03</small>Refuge Gaïa</a>
+    <a href="mailto:contact@obturastudio.fr" style="--i:3"><small>04</small>Contact</a>
+  </nav>
+  <aside><p><b>Gabriel Aillet</b><br>BUT informatique intégré à Polytech Nantes</p><p><b>Obtura Studio</b><br>Création et maintenance de sites web</p><p>Instagram et TikTok : Obtura Web</p></aside>
+</div>
+
 <script>
 (() => {
-  const root = document.documentElement, vid = document.getElementById('vid'), fin = document.getElementById('final');
-  document.querySelectorAll('.name span').forEach((s, w) => { s.innerHTML = [...s.textContent].map((c, i) => `<i style="--k:${i + w * 7}">${c}</i>`).join(''); });
-  // fin de la vidéo : on zoome pour que la tête tombe exactement là où elle est sur la 2e image, puis fondu
-  // tête dans la vidéo : centre (964, 390), hauteur 229 sur 1920 x 1080 ; sur l'image : centre (922, 442), hauteur 315 sur 1854 x 1038
-  function zoom() { const W = innerWidth, H = innerHeight, sv = Math.max(W / 1920, H / 1080), s9 = Math.max(W / 1854, H / 1038);
-    const vx = W / 2 + (964 - 960) * sv, vy = (H - 1080 * sv) / 2 + 390 * sv, fx = W / 2 + (922 - 927) * s9, fy = (H - 1038 * s9) / 2 + 442 * s9, z = (315 * s9) / (229 * sv);
-    vid.style.transformOrigin = `${vx}px ${vy}px`; vid.style.transform = `translate(${(fx - vx).toFixed(1)}px,${(fy - vy).toFixed(1)}px) scale(${z.toFixed(3)})`; }
-  function end() { zoom(); root.classList.add('done'); }
+  const root = document.documentElement, vid = document.getElementById('vid'), hello = document.getElementById('hello');
+  // dernière image de la vidéo (2560 x 1440) : tête de 1142 à 1421 en x, de 367 à 672 en y ; main levée à gauche de la tête
+  const V = { w: 2560, h: 1440, cx: 1281, top: 385, hh: 285, hand: [1075, 590] };
+  function frame() { const W = innerWidth, H = innerHeight, s = Math.max(W / V.w, H / V.h), ox = (W - V.w * s) / 2, oy = (H - V.h * s) / 2;
+    const portrait = W < H, want = (portrait ? .3 : .42) * H, z = want / (V.hh * s);          // le buste : la tête prend environ 30 % de la hauteur
+    const hx = ox + V.cx * s, hy = oy + (V.top + V.hh / 2) * s, tx = W / 2, ty = H * (portrait ? .48 : .4);
+    return { z, x: tx - hx * z, y: ty - hy * z, s, ox, oy }; }
+  function end() { const f = frame(); vid.style.transform = `translate(${f.x.toFixed(1)}px,${f.y.toFixed(1)}px) scale(${f.z.toFixed(4)})`;
+    const hx = f.x + (f.ox + V.hand[0] * f.s) * f.z, hy = f.y + (f.oy + V.hand[1] * f.s) * f.z; hello.style.left = Math.max(12, hx - 120) + 'px'; hello.style.top = Math.max(70, hy - 70) + 'px';
+    root.classList.add('done'); }
   function play() { root.classList.remove('done', 'open'); vid.style.transition = 'none'; vid.style.transform = 'none'; void vid.offsetWidth; vid.style.transition = ''; vid.currentTime = 0; vid.play().catch(end); }
   vid.addEventListener('ended', end); vid.addEventListener('error', end, true);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) end(); else { fin.decode().catch(() => {}); play(); }
+  addEventListener('resize', () => { if (root.classList.contains('done')) { vid.style.transition = 'none'; end(); requestAnimationFrame(() => vid.style.transition = ''); } });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.addEventListener('loadeddata', () => { vid.currentTime = vid.duration - .05; end(); }, { once: true }); } else play();
   document.getElementById('replay').addEventListener('click', play);
+  const tick = () => { document.getElementById('time').textContent = new Date().toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' }); }; tick(); setInterval(tick, 10000);
   const mb = document.getElementById('menu'); mb.addEventListener('click', () => { const o = root.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
   addEventListener('keydown', e => { if (e.key === 'Escape') { root.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); } });
 })();
