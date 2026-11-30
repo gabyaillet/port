@@ -14,7 +14,8 @@
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font: 15px/1.45 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; } button { font: inherit; color: inherit; cursor: pointer; }
   /* ordre des couches : vidéo (fond) → grand nom → personnage découpé (la tête passe devant le nom) → interface */
-  #cam { position: fixed; inset: 0; -webkit-mask-image: linear-gradient(transparent, #000 5%); mask-image: linear-gradient(transparent, #000 5%); transform-origin: 0 0; transition: transform 1.5s cubic-bezier(.65,0,.2,1); }
+  /* vidéo un peu plus petite (personnage réduit), bords fondus dans le fond de la page */
+  #cam { position: fixed; inset: 0; transform: scale(.8); transform-origin: 50% 62%; -webkit-mask-image: radial-gradient(ellipse 48% 55% at 50% 52%, #000 50%, transparent 100%); mask-image: radial-gradient(ellipse 48% 55% at 50% 52%, #000 50%, transparent 100%); }
   #vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #cam { transition: opacity .8s ease .2s; } .done #cam { opacity: 0; }
   #buste { position: fixed; z-index: 2; left: 50%; bottom: 0; height: min(66vh, 92vw * 1214 / 1282); width: auto; transform: translate(-50%, 6%) scale(.96); transform-origin: 50% 100%; opacity: 0; transition: opacity .8s ease .2s, transform 1.4s cubic-bezier(.2,.8,.2,1) .2s; pointer-events: none; }
