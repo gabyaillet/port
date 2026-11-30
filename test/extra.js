@@ -56,7 +56,9 @@
   contact.addEventListener('pointerleave', () => { lx = ly = null; });
 
   /* ---------- Grille lumineuse ---------- */
-  const gg = $('#gg-in'), small = matchMedia('(max-width: 760px)').matches, cols = small ? 5 : 7, n = cols * 3, mid = cols + Math.floor(cols / 2);
+  const gg = $('#gg-in'), ggGlow = Object.assign(document.createElement('div'), { className: 'gg-glow' });
+  gg.appendChild(ggGlow);
+  const small = matchMedia('(max-width: 760px)').matches, cols = small ? 5 : 7, n = cols * 3, mid = cols + Math.floor(cols / 2);
   for (let i = 0; i < n; i++) { const t = document.createElement('i'); if (i === mid) t.className = 'logo'; gg.appendChild(t); }
   let gx = 50, gy = 50, tgx = 50, tgy = 50, ggIn = false, ggVis = false, teamVis = false;
   new IntersectionObserver(es => { ggVis = es[0].isIntersecting; }).observe(gg);
@@ -111,7 +113,7 @@
       // grille lumineuse : la lumière suit la souris, sinon elle se promène
       if (ggVis) { if (!ggIn) { tgx = 50 + Math.sin(now / 1700) * 30; tgy = 50 + Math.cos(now / 1300) * 25; }
       gx = lerp(gx, tgx, 1 - Math.pow(.02, dt)); gy = lerp(gy, tgy, 1 - Math.pow(.02, dt));
-      gg.style.setProperty('--gx', gx.toFixed(1) + '%'); gg.style.setProperty('--gy', gy.toFixed(1) + '%'); }
+      ggGlow.style.transform = `translate(${(gx / 100 * gg.clientWidth).toFixed(1)}px,${(gy / 100 * gg.clientHeight).toFixed(1)}px) translate(-50%,-50%)`; }
     } else {
       tunT.style.setProperty('--o', 1);
     }

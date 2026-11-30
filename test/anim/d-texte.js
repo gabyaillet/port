@@ -13,7 +13,9 @@
     const p = h('p', '', 'Deux étudiants à Nantes, un seul studio. On crée et on entretient des sites web pour les entreprises, et on fait tout à deux : le design, le développement et le lien avec vous.', w);
     p.style.cssText = 'font-weight:600;font-size:clamp(26px,3.4vw,40px);line-height:1.1;letter-spacing:-.04em;margin:0';
     const ws = A.words(p); h('p', 'hint', 'Défilez dans la carte', el);
-    return () => { const r = el.getBoundingClientRect(); ws.forEach(s => { const q = s.getBoundingClientRect(); const k = clamp((r.top + r.height * .75 - q.top) / (r.height * .35)); s.style.opacity = (.15 + .85 * k).toFixed(2); }); }; };
+    let tops = null, last = -1; const measure = () => { const r = el.getBoundingClientRect(); tops = ws.map(s => s.getBoundingClientRect().top - r.top + el.scrollTop); };
+    return () => { if (!tops) measure(); if (el.scrollTop === last) return; last = el.scrollTop; const H = el.clientHeight;
+      ws.forEach((s, i) => { const k = clamp((H * .75 - (tops[i] - last)) / (H * .35)); s.style.opacity = (.15 + .85 * k).toFixed(2); }); }; };
 
   // 3. Machine à écrire
   D.typewriter = el => { const p = h('p', 'big', '', el); p.style.fontSize = 'clamp(30px,4.4vw,56px)'; const c = h('span', '', '', p); const k = h('span', '', '|', p); k.style.cssText = 'color:var(--brand);animation:blink 1s steps(1) infinite';

@@ -9,7 +9,9 @@
     const pr = gl.createProgram(); gl.attachShader(pr, mk(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, 'precision highp float;uniform vec2 R;uniform float T;uniform vec2 M;' + frag)); gl.linkProgram(pr); gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     const uR = gl.getUniformLocation(pr, 'R'), uT = gl.getUniformLocation(pr, 'T'), uM = gl.getUniformLocation(pr, 'M'); const ptr = A.ptr(el); let mx = .5, my = .5;
-    return t => { fit(cv, el, .6); gl.viewport(0, 0, cv.width, cv.height); mx = lerp(mx, ptr.in ? ptr.nx : .5, .06); my = lerp(my, ptr.in ? 1 - ptr.ny : .5, .06); gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, t); gl.uniform2f(uM, mx, my); gl.drawArrays(gl.TRIANGLES, 0, 3); }; };
+    let odd = false;
+    return t => { odd = !odd; if (odd) return;   // fond lent : une image sur deux suffit, l'œil ne voit pas la différence
+      fit(cv, el, .6); gl.viewport(0, 0, cv.width, cv.height); mx = lerp(mx, ptr.in ? ptr.nx : .5, .06); my = lerp(my, ptr.in ? 1 - ptr.ny : .5, .06); gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, t); gl.uniform2f(uM, mx, my); gl.drawArrays(gl.TRIANGLES, 0, 3); }; };
   const NOISE = 'vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}float n2(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(dot(h2(i),f),dot(h2(i+vec2(1,0)),f-vec2(1,0)),u.x),mix(dot(h2(i+vec2(0,1)),f-vec2(0,1)),dot(h2(i+vec2(1,1)),f-vec2(1,1)),u.x),u.y);}float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n2(p);p*=2.;a*=.5;}return v;}';
 
   // 1. Matière colorée qui coule (comme les cartes de lusion)
@@ -26,9 +28,10 @@
     return (dt, t) => bs.forEach((b, i) => b.style.transform = `translate(${Math.sin(t * .5 + i * 2) * 60}px,${Math.cos(t * .4 + i) * 50}px) scale(${1 + Math.sin(t * .3 + i) * .2})`); };
 
   // 4. Grille de dalles et lumière qui passe entre (glow grid)
-  D.glowgrid = el => { el.classList.add('dark'); const g = h('div', '', null, el); g.style.cssText = 'position:absolute;inset:8px;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);gap:6px;padding:6px;border-radius:14px;background:radial-gradient(40% 60% at var(--x,50%) var(--y,50%),#9aa6ff,#2f45ff 35%,rgba(47,69,255,.1) 70%,#1f1e1b)';
-    for (let i = 0; i < 18; i++) { const t = h('i', '', null, g); t.style.cssText = 'border-radius:10px;background:#1b1a18;transition:transform .4s'; if (i === 8) t.style.cssText += ';display:grid;place-items:center;background:#121110'; }
-    const ptr = A.ptr(el); let x = 50, y = 50; return (dt, t) => { x = lerp(x, ptr.in ? ptr.nx * 100 : 50 + Math.sin(t * .6) * 30, .06); y = lerp(y, ptr.in ? ptr.ny * 100 : 50 + Math.cos(t * .8) * 25, .06); g.style.setProperty('--x', x + '%'); g.style.setProperty('--y', y + '%'); }; };
+  D.glowgrid = el => { el.classList.add('dark'); const g = h('div', '', null, el); g.style.cssText = 'position:absolute;inset:8px;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);gap:6px;padding:6px;border-radius:14px;overflow:hidden;background:#1f1e1b';
+    const glow = h('i', '', null, g); glow.style.cssText = 'position:absolute;left:0;top:0;width:80%;height:120%;border-radius:50%;background:radial-gradient(closest-side,#9aa6ff,#2f45ff 45%,rgba(47,69,255,.12) 80%,transparent);will-change:transform;pointer-events:none';
+    for (let i = 0; i < 18; i++) { const t = h('i', '', null, g); t.style.cssText = 'position:relative;z-index:1;border-radius:10px;background:#1b1a18;transition:transform .4s'; if (i === 8) t.style.cssText += ';display:grid;place-items:center;background:#121110'; }
+    const ptr = A.ptr(el); let x = 50, y = 50; return (dt, t) => { x = lerp(x, ptr.in ? ptr.nx * 100 : 50 + Math.sin(t * .6) * 30, .06); y = lerp(y, ptr.in ? ptr.ny * 100 : 50 + Math.cos(t * .8) * 25, .06); glow.style.transform = `translate(${(x / 100 * g.clientWidth).toFixed(1)}px,${(y / 100 * g.clientHeight).toFixed(1)}px) translate(-50%,-50%)`; }; };
 
   // 5. Rayons de lumière
   D.rays = el => { el.classList.add('dark'); const r = shader(el, 'void main(){vec2 uv=gl_FragCoord.xy/R;vec2 o=vec2(.5+sin(T*.3)*.08,1.15);vec2 d=uv-o;float a=atan(d.x,-d.y);float l=0.;for(int i=0;i<6;i++){float fi=float(i);l+=pow(max(0.,sin(a*(9.+fi*3.)+T*(.2+fi*.07)+fi)),8.)*.25;}float fall=smoothstep(1.4,.1,length(d));vec3 c=vec3(.12,.118,.106)+vec3(.95,.92,.85)*l*fall*.8+vec3(.18,.27,1.)*fall*.12;c+=vec3(.9,.88,.8)*smoothstep(.25,0.,length(uv-vec2(.5,.06)))*.25;gl_FragColor=vec4(c,1.);}');
@@ -42,14 +45,16 @@
 
   // 7. Ombres de feuillage sur le mur (comme la page « qui sommes-nous »)
   D.leaves = el => { el.style.background = '#e8e7e4'; const cv = canvas(el), c = cv.getContext('2d'); const L = Array.from({ length: 40 }, () => ({ x: rnd(0, 1), y: rnd(0, 1), r: rnd(20, 60), a: rnd(0, 6.28), s: rnd(.5, 1.5) }));
-    return (dt, t) => { fit(cv, el, .5); const W = cv.width, H = cv.height; c.clearRect(0, 0, W, H); c.filter = 'blur(8px)'; c.fillStyle = 'rgba(80,76,68,.22)';
-      L.forEach(l => { const x = l.x * W + Math.sin(t * l.s + l.a) * 12, y = l.y * H + Math.cos(t * l.s * .8 + l.a) * 8; c.beginPath(); c.ellipse(x, y, l.r * .5, l.r * .22, l.a + Math.sin(t * .7 + l.a) * .3, 0, 6.28); c.fill(); }); c.filter = 'none'; }; };
+    const sp = document.createElement('canvas'); sp.width = 140; sp.height = 80; const sx = sp.getContext('2d'); sx.filter = 'blur(8px)'; sx.fillStyle = 'rgba(80,76,68,.22)'; sx.beginPath(); sx.ellipse(70, 40, 50, 22, 0, 0, 6.28); sx.fill();
+    return (dt, t) => { fit(cv, el, .5); const W = cv.width, H = cv.height; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
+      L.forEach(l => { const x = l.x * W + Math.sin(t * l.s + l.a) * 12, y = l.y * H + Math.cos(t * l.s * .8 + l.a) * 8, k = l.r / 100, a = l.a + Math.sin(t * .7 + l.a) * .3;
+        c.setTransform(Math.cos(a) * k, Math.sin(a) * k, -Math.sin(a) * k, Math.cos(a) * k, x, y); c.drawImage(sp, -70, -40); }); c.setTransform(1, 0, 0, 1, 0, 0); }; };
 
   // 8. Lignes en vagues
   D.waves = el => { el.classList.add('dark'); const cv = canvas(el), c = cv.getContext('2d'); const ptr = A.ptr(el);
     return (dt, t) => { const d = fit(cv, el), W = cv.width, H = cv.height; c.clearRect(0, 0, W, H); c.lineWidth = 1.2 * d;
       for (let i = 0; i < 26; i++) { c.strokeStyle = i === 13 ? '#2f45ff' : `rgba(243,242,239,${.15 + i / 60})`; c.beginPath();
-        for (let x = 0; x <= W; x += 8 * d) { const k = ptr.in ? Math.exp(-Math.pow((x / W - ptr.nx) * 4, 2)) * 40 * d : 0; const y = H * .2 + i * H * .025 + Math.sin(x / W * 6 + t + i * .3) * 20 * d + Math.sin(x / W * 13 - t * 1.3) * 6 * d - k; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); } }; };
+        for (let x = 0; x <= W + 12 * d; x += 12 * d) { const k = ptr.in ? Math.exp(-Math.pow((x / W - ptr.nx) * 4, 2)) * 40 * d : 0; const y = H * .2 + i * H * .025 + Math.sin(x / W * 6 + t + i * .3) * 20 * d + Math.sin(x / W * 13 - t * 1.3) * 6 * d - k; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); } }; };
 
   // 9. Image tramée (dithering)
   D.dither = el => { const cv = canvas(el), c = cv.getContext('2d'); const im = A.img(A.imgs[0]); const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; const ptr = A.ptr(el);

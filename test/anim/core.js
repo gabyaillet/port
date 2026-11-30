@@ -62,15 +62,20 @@
         if (r && r.replay) { const b = A.h('button', 'replay', 'Rejouer', st); b.type = 'button'; b.addEventListener('click', e2 => { e2.stopPropagation(); r.replay(); }); }
         if (!fn) A.h('p', 'hint', 'Démo introuvable : ' + st.dataset.demo, st);
       }
-      const r = made.get(st);
+    }), { rootMargin: '200px 0px' });
+    // deuxième observateur, sans marge : seule une démo réellement à l'écran tourne et anime son CSS
+    const onScreen = new IntersectionObserver(es => es.forEach(e => {
+      const st = e.target, r = made.get(st);
       if (r && r.tick) { if (e.isIntersecting) active.add(r); else active.delete(r); }
       if (r && r.visible) r.visible(e.isIntersecting);
       st.classList.toggle('live', e.isIntersecting);   // hors de l'écran, ses animations CSS se mettent en pause
-    }), { rootMargin: '120px 0px' });
-    document.querySelectorAll('.stage[data-demo]').forEach(s => io.observe(s));
-    let last = performance.now();
-    (function loop(now) { const dt = Math.min(.05, (now - last) / 1000); last = now;
-      if (!document.hidden) active.forEach(r => { try { r.tick(dt, now / 1000); } catch (err) { console.error(err); active.delete(r); } });
+    }), { rootMargin: '0px' });
+    document.querySelectorAll('.stage[data-demo]').forEach(s => { io.observe(s); onScreen.observe(s); });
+    let last = performance.now(), avg = .016, frame = 0, half = false;
+    (function loop(now) { const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now;
+      // si les images prennent trop de temps, on ne fait tourner les démos qu'une image sur deux
+      avg += (raw - avg) * .05; frame++; half = half ? avg > .015 : avg > .022;
+      if (!document.hidden && (!half || frame % 2 === 0)) { const step = half ? Math.min(.1, dt * 2) : dt; active.forEach(r => { try { r.tick(step, now / 1000); } catch (err) { console.error(err); active.delete(r); } }); }
       requestAnimationFrame(loop); })(last);
   });
 })();

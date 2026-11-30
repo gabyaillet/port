@@ -85,8 +85,9 @@
 
   // 12. Grille de flèches qui regardent la souris
   D.arrows = el => { const g = h('div', '', null, el); g.style.cssText = 'display:grid;grid-template-columns:repeat(10,1fr);gap:14px'; const ar = Array.from({ length: 60 }, () => { const a = h('i', '', '→', g); a.style.cssText = 'font-style:normal;font-size:20px;color:#8f8b82;display:block;transition:color .2s'; return a; }); const ptr = A.ptr(el);
-    return (dt, t) => { const r = el.getBoundingClientRect(); const tx = ptr.in ? ptr.x : el.clientWidth / 2 + Math.cos(t) * 200, ty = ptr.in ? ptr.y : el.clientHeight / 2 + Math.sin(t * 1.3) * 100;
-      ar.forEach(a => { const q = a.getBoundingClientRect(), x = q.left - r.left + q.width / 2, y = q.top - r.top + q.height / 2, d = Math.hypot(tx - x, ty - y); a.style.transform = `rotate(${Math.atan2(ty - y, tx - x)}rad) scale(${1 + clamp(1 - d / 160)})`; a.style.color = d < 120 ? '#2f45ff' : '#8f8b82'; }); }; };
+    let pos = null, pw = 0; const measure = () => { const r = el.getBoundingClientRect(); pos = ar.map(a => { const q = a.getBoundingClientRect(); return [q.left - r.left + q.width / 2, q.top - r.top + q.height / 2]; }); pw = el.clientWidth; };
+    return (dt, t) => { if (!pos || el.clientWidth !== pw) measure(); const tx = ptr.in ? ptr.x : el.clientWidth / 2 + Math.cos(t) * 200, ty = ptr.in ? ptr.y : el.clientHeight / 2 + Math.sin(t * 1.3) * 100;
+      ar.forEach((a, i) => { const [x, y] = pos[i], d = Math.hypot(tx - x, ty - y); a.style.transform = `rotate(${Math.atan2(ty - y, tx - x)}rad) scale(${1 + clamp(1 - d / 160)})`; a.style.color = d < 120 ? '#2f45ff' : '#8f8b82'; }); }; };
 
   // 13. Image qui ondule comme de l'eau (WebGL avec texture)
   D.liquidimg = el => { const cv = h('canvas', '', null, el); cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'; const gl = cv.getContext('webgl'); if (!gl) return;

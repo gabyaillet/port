@@ -73,6 +73,8 @@
 
   /* ---------- Démarrage, une fois le chargement fini ---------- */
   const hero = $('.hero');
+  new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting))).observe(hero);
+  new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting))).observe($('#foot'));
   function start() {
     hero.classList.add('in');
     if (window.fluidSplat && !calm()) { const W = innerWidth, H = innerHeight;   // une vague d'encre pour dire bonjour
