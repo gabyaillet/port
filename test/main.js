@@ -98,7 +98,7 @@
 
   /* Lettres du titre : plus grasses près de la souris */
   const heroChars = $$('.hero-title .ch'); let mx = -1e4, my = -1e4;
-  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  let pMoved = false; addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; pMoved = true; }, { passive: true });
 
   /* Curseurs fantômes : Gabriel et Arthur se baladent sur l'accueil */
   const ghostsEl = $('#ghosts'), ghosts = $$('.ghost').map((el, i) => ({ el, x: 0, y: 0, tx: 0, ty: 0, t: 0, next: 1200 + i * 900, i }));
@@ -193,13 +193,15 @@
   const method = $('#methode'), mTrack = $('#m-track'), mProg = $('#m-prog'), mSteps = $$('.m-step');
   const navLinks = $$('.pill a[href^="#"]'), secs = navLinks.map(a => $(a.getAttribute('href')));
   band.innerHTML += band.innerHTML;
-  let lastY = scrollY, vel = 0, bx = 0, last = performance.now(), zState = -1, mState = -1;
+  let lastY = scrollY, vel = 0, bx = 0, last = performance.now(), zState = -1, mState = -1, frameN = 0, teamVis = false;
+  new IntersectionObserver(es => { teamVis = es[0].isIntersecting; }).observe($('#equipe'));
   function frame(now) {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     const y = scrollY, H = innerHeight, dy = y - lastY; lastY = y; vel = lerp(vel, dy, .12);
     if (Math.abs(dy) > 4) bar.classList.toggle('hide', dy > 0 && y > H);
     // lien actif du menu
-    let act = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < H * .4) act = i; }); navLinks.forEach((a, i) => a.classList.toggle('on', i === act && act > 0));
+    frameN++; if (frameN % 8 === 0) { let act = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < H * .4) act = i; }); navLinks.forEach((a, i) => a.classList.toggle('on', i === act && act > 0)); }
+    const moved = pMoved; pMoved = false;
 
     if (!calm()) {
       // bandeau
@@ -214,7 +216,7 @@
           const x = Math.sin(rad) * R, yy = -Math.cos(rad) * ry - y * .25, vis = Math.cos(rad);
           im.style.transform = `translate3d(${x.toFixed(1)}px, ${yy.toFixed(1)}px, 0) rotate(${(Math.sin(rad) * 28).toFixed(1)}deg) scale(${(.75 + vis * .25).toFixed(3)})`;
           im.style.opacity = clamp(vis * 1.6 + .2).toFixed(2); im.style.zIndex = vis > 0 ? 0 : -1; });
-        if (fine) heroChars.forEach(c => { const r = c.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - mx, r.top + r.height / 2 - my);
+        if (fine && moved) heroChars.forEach(c => { const r = c.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - mx, r.top + r.height / 2 - my);
           const w = Math.round(lerp(900, 700, clamp(d / 220))); if (c._w !== w) { c._w = w; c.style.fontWeight = w; } });
         if (hero.classList.contains('in')) {
           if (!ghostsEl.classList.contains('on')) { const W = hero.clientWidth, Hh = hero.clientHeight; ghosts.forEach((g, i) => { g.x = g.tx = i ? W * .85 : W * .1; g.y = g.ty = Hh * (i ? .8 : .3); }); ghostsEl.classList.add('on'); }
@@ -236,7 +238,7 @@
       }
 
       // yeux
-      if (fine) eyes.forEach(e => { const r = e.getBoundingClientRect(), a = Math.atan2(my - r.top - r.height / 2, mx - r.left - r.width / 2), d = clamp(Math.hypot(my - r.top, mx - r.left) / 300) * 6;
+      if (fine && moved && teamVis) eyes.forEach(e => { const r = e.getBoundingClientRect(), a = Math.atan2(my - r.top - r.height / 2, mx - r.left - r.width / 2), d = clamp(Math.hypot(my - r.top, mx - r.left) / 300) * 6;
         e.style.setProperty('--ex', (Math.cos(a) * d).toFixed(1) + 'px'); e.style.setProperty('--ey', (Math.sin(a) * d).toFixed(1) + 'px'); });
     } else {
       // mode calme : tout est posé, sans mouvement

@@ -1,0 +1,90 @@
+/* Catalogue d'animations Obtura : style commun à toutes les pages.
+   Couleurs en 60-30-10 comme le site : blanc cassé, ses nuances, bleu Obtura. */
+:root {
+  --bg: #e8e7e4; --t1: #f3f2ef; --t2: #dcdad5; --t3: #c9c6bf; --t4: #8f8b82; --t5: #57544d; --ink: #1f1e1b; --ink2: #2a2925;
+  --brand: #2f45ff; --ease: cubic-bezier(.2, .75, .2, 1); --ease-in: cubic-bezier(.7, 0, .3, 1);
+  --sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif; --serif: 'Instrument Serif', Georgia, serif; --mono: 'JetBrains Mono', ui-monospace, monospace; --cond: 'Anton', Impact, sans-serif;
+  --pad: clamp(14px, 3vw, 40px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; }
+.brand { color: var(--brand); }
+
+/* ---------- En-tête du catalogue ---------- */
+.cat-top { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 10px; padding: 10px var(--pad); background: rgba(232,231,228,.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--t2); }
+.cat-brand { display: flex; align-items: center; gap: 8px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; margin-right: 6px; }
+.cat-brand i { width: 16px; height: 16px; border-radius: 50%; border: 3.5px solid var(--brand); }
+.cat-nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+.cat-nav::-webkit-scrollbar { display: none; }
+.cat-nav a { flex: none; padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--t5); background: transparent; transition: background .2s, color .2s; }
+.cat-nav a:hover { background: var(--t2); color: var(--ink); }
+.cat-nav a.on { background: var(--ink); color: #fff; }
+.cat-tools { display: flex; gap: 6px; }
+.cat-tools button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.cat-tools button.on { background: var(--brand); }
+.eqi { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.eqi i { width: 2px; height: 35%; background: currentColor; }
+.on .eqi i { animation: eqa 1s ease-in-out infinite; } .eqi i:nth-child(2) { animation-delay: -.3s !important; } .eqi i:nth-child(3) { animation-delay: -.6s !important; }
+@keyframes eqa { 50% { height: 100%; } }
+
+/* ---------- Tête de page ---------- */
+.cat-head { padding: clamp(50px, 9vw, 110px) var(--pad) 40px; display: grid; gap: 18px; }
+.cat-head .k { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--t5); }
+.cat-head h1 { margin: 0; font-weight: 700; font-size: clamp(48px, 9vw, 150px); line-height: .88; letter-spacing: -.065em; }
+.cat-head p { margin: 0; max-width: 56ch; color: var(--t5); font-size: 18px; }
+
+/* ---------- Une démo ---------- */
+.demos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); gap: 14px; padding: 0 var(--pad) 120px; }
+.demo { position: relative; display: flex; flex-direction: column; border-radius: 22px; background: var(--t2); overflow: hidden; }
+.demo.wide { grid-column: 1 / -1; }
+.demo-h { display: flex; align-items: baseline; gap: 12px; padding: 16px 18px 12px; flex-wrap: wrap; }
+.demo-n { font: 500 12px var(--mono); color: var(--brand); }
+.demo-h h2 { margin: 0; font-weight: 600; font-size: 20px; letter-spacing: -.03em; }
+.demo-src { margin-left: auto; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--t4); }
+.demo-d { margin: -6px 18px 12px; font-size: 14px; color: var(--t5); }
+.stage { position: relative; height: 340px; margin: 0 8px 8px; border-radius: 16px; background: var(--t1); overflow: hidden; display: grid; place-items: center; isolation: isolate; }
+.stage.dark { background: var(--ink); color: var(--t1); }
+.stage.tall { height: 460px; }
+.stage.scroll { overflow-y: auto; display: block; overscroll-behavior: contain; }
+.stage.scroll::-webkit-scrollbar { width: 6px; } .stage.scroll::-webkit-scrollbar-thumb { background: var(--t3); border-radius: 3px; }
+.hint { position: absolute; left: 12px; bottom: 10px; z-index: 5; font: 500 10px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--t4); pointer-events: none; }
+.dark .hint { color: var(--t5); }
+.replay { position: absolute; right: 10px; bottom: 10px; z-index: 6; padding: 6px 10px; border-radius: 20px; border: 0; background: var(--ink); color: #fff; font: 500 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+.dark .replay { background: var(--t1); color: var(--ink); }
+
+/* ---------- Sommaire ---------- */
+.toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; padding: 0 var(--pad) 120px; }
+.toc a { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 230px; padding: 22px; border-radius: 22px; background: var(--t2); overflow: hidden; transition: transform .5s var(--ease), background .3s; }
+.toc a:hover { transform: translateY(-5px); background: var(--t1); }
+.toc a b { font-weight: 600; font-size: 34px; letter-spacing: -.05em; line-height: 1; }
+.toc a span { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--t5); }
+.toc a em { position: absolute; right: 20px; top: 18px; font: 400 64px/1 var(--cond); color: var(--t3); font-style: normal; transition: color .3s; }
+.toc a:hover em { color: var(--brand); }
+.toc a.main { background: var(--ink); color: #fff; }
+.toc a.main span { color: var(--t4); }
+
+.cat-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 30px var(--pad) 40px; border-top: 1px solid var(--t2); font-size: 14px; color: var(--t5); }
+.cat-foot a:hover { color: var(--brand); }
+
+/* ---------- Petits éléments réutilisés par les démos ---------- */
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 999px; border: 0; background: var(--brand); color: #fff; font-weight: 500; font-size: 16px; cursor: pointer; position: relative; overflow: hidden; isolation: isolate; }
+.btn.ink { background: var(--ink); }
+.btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.big { font-weight: 700; font-size: clamp(38px, 6vw, 76px); line-height: .92; letter-spacing: -.06em; text-align: center; margin: 0; }
+.pic { width: 100%; height: 100%; object-fit: cover; }
+.ch { display: inline-block; }
+.wd { display: inline-block; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .stage { height: 300px; } .stage.tall { height: 400px; }
+  .demo-src { margin-left: 0; width: 100%; }
+}
+.calm *, .calm *::before, .calm *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+.fluid { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; mix-blend-mode: multiply; }
+.calm .fluid { display: none; }

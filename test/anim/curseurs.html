@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Curseurs · Animations Obtura</title>
+<meta name="description" content="Ce qui suit la souris (ou le doigt).">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%232f45ff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@200..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./anim.css?v=1">
+</head>
+<body>
+<canvas class="fluid" id="fluid" aria-hidden="true"></canvas>
+<header class="cat-top">
+  <a class="cat-brand" href="./index.html"><i></i>Animations</a>
+  <nav class="cat-nav" aria-label="Familles d'animations"><a href="../index.html">← Le site</a><a href="./texte.html">Texte</a><a href="./curseurs.html" class="on">Curseurs</a><a href="./boutons.html">Boutons</a><a href="./cartes.html">Cartes</a><a href="./galeries.html">Galeries</a><a href="./defilement.html">Défilement</a><a href="./fonds.html">Fonds</a><a href="./chargements.html">Chargements</a><a href="./menus.html">Menus</a><a href="./survols.html">Survols</a><a href="./sons.html">Sons</a></nav>
+  <div class="cat-tools"><button id="c-sound" type="button" title="Son"><span class="eqi"><i></i><i></i><i></i></span></button><button id="c-motion" type="button" title="Animations" class="on">●</button></div>
+</header>
+<main>
+<section class="cat-head"><p class="k">Catalogue · 12 animations</p><h1>Curseurs<span class="brand">.</span></h1><p>Ce qui suit la souris (ou le doigt).</p></section>
+<div class="demos">
+  <article class="demo" id="fluid"><div class="demo-h"><span class="demo-n">017</span><h2>Encre fluide</h2><span class="demo-src">Vu sur : Inspira UI (Fluid Cursor)</span></div><p class="demo-d">Une vraie simulation de fluide en WebGL sur toute la page.</p><div class="stage " data-demo="fluid"></div></article>
+  <article class="demo" id="follow"><div class="demo-h"><span class="demo-n">018</span><h2>Rond qui suit et parle</h2><span class="demo-src">Vu sur : lusion, horizonx</span></div><p class="demo-d">Un rond bleu suit avec retard et affiche un mot sur les images.</p><div class="stage " data-demo="follow"></div></article>
+  <article class="demo" id="imgtrail"><div class="demo-h"><span class="demo-n">019</span><h2>Traînée d&#x27;images</h2><span class="demo-src">Vu sur : horizonx (Trail Velocity)</span></div><p class="demo-d">Des images apparaissent derrière la souris, selon la vitesse.</p><div class="stage " data-demo="imgtrail"></div></article>
+  <article class="demo" id="springtrail"><div class="demo-h"><span class="demo-n">020</span><h2>Chaîne à ressort</h2><span class="demo-src">Vu sur : React Bits</span></div><p class="demo-d">Une file de points suit la souris comme un serpent.</p><div class="stage dark" data-demo="springtrail"></div></article>
+  <article class="demo" id="sparks"><div class="demo-h"><span class="demo-n">021</span><h2>Étincelles</h2><span class="demo-src">Vu sur : horizonx (Pointer Particles)</span></div><p class="demo-d">Des particules jaillissent ; un clic les fait exploser.</p><div class="stage dark" data-demo="sparks"></div></article>
+  <article class="demo" id="ghosts"><div class="demo-h"><span class="demo-n">022</span><h2>Curseurs de l&#x27;équipe</h2><span class="demo-src">Vu sur : posts.design</span></div><p class="demo-d">Les curseurs de Gabriel et Arthur se promènent sur la page.</p><div class="stage " data-demo="ghosts"></div></article>
+  <article class="demo" id="spotlight"><div class="demo-h"><span class="demo-n">023</span><h2>Lampe torche</h2><span class="demo-src">Vu sur : Aceternity, Uiverse</span></div><p class="demo-d">La souris éclaire une image dans le noir.</p><div class="stage dark" data-demo="spotlight"></div></article>
+  <article class="demo" id="dotgrid"><div class="demo-h"><span class="demo-n">024</span><h2>Grille de points</h2><span class="demo-src">Vu sur : horizonx (Cursor Grid)</span></div><p class="demo-d">Les points s&#x27;écartent et s&#x27;allument autour du curseur.</p><div class="stage " data-demo="dotgrid"></div></article>
+  <article class="demo" id="eyes"><div class="demo-h"><span class="demo-n">025</span><h2>Yeux qui suivent</h2><span class="demo-src">Vu sur : bencho (Eye tracker)</span></div><p class="demo-d">Deux yeux regardent la souris et clignent.</p><div class="stage " data-demo="eyes"></div></article>
+  <article class="demo" id="rope"><div class="demo-h"><span class="demo-n">026</span><h2>Ligne élastique</h2><span class="demo-src">Vu sur : Inspira UI (Sleek Line)</span></div><p class="demo-d">Une ligne souple suit le curseur.</p><div class="stage " data-demo="rope"></div></article>
+  <article class="demo" id="blend"><div class="demo-h"><span class="demo-n">027</span><h2>Curseur qui inverse les couleurs</h2><span class="demo-src">Vu sur : Skiper UI</span></div><p class="demo-d">Un grand rond inverse ce qu&#x27;il survole.</p><div class="stage " data-demo="blend"></div></article>
+  <article class="demo" id="glowfollow"><div class="demo-h"><span class="demo-n">028</span><h2>Halo de lumière</h2><span class="demo-src">Vu sur : motionsites</span></div><p class="demo-d">Une lueur bleue suit la souris derrière le texte.</p><div class="stage dark" data-demo="glowfollow"></div></article>
+</div>
+</main>
+<footer class="cat-foot"><span>Catalogue Obtura Studio · 137 animations · visuels recréés, code écrit pour Obtura</span><a href="./index.html">Sommaire</a><a href="../index.html">Retour au site test</a></footer>
+<script src="../sound.js?v=1" defer></script>
+<script src="./core.js?v=1" defer></script>
+<script src="../fluid.js?v=1" defer></script>
+<script src="./d-curseurs.js?v=1" defer></script>
+</body>
+</html>

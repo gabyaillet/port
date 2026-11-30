@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Texte · Animations Obtura</title>
+<meta name="description" content="Titres, mots et lettres qui bougent.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%232f45ff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@200..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./anim.css?v=1">
+</head>
+<body>
+<header class="cat-top">
+  <a class="cat-brand" href="./index.html"><i></i>Animations</a>
+  <nav class="cat-nav" aria-label="Familles d'animations"><a href="../index.html">← Le site</a><a href="./texte.html" class="on">Texte</a><a href="./curseurs.html">Curseurs</a><a href="./boutons.html">Boutons</a><a href="./cartes.html">Cartes</a><a href="./galeries.html">Galeries</a><a href="./defilement.html">Défilement</a><a href="./fonds.html">Fonds</a><a href="./chargements.html">Chargements</a><a href="./menus.html">Menus</a><a href="./survols.html">Survols</a><a href="./sons.html">Sons</a></nav>
+  <div class="cat-tools"><button id="c-sound" type="button" title="Son"><span class="eqi"><i></i><i></i><i></i></span></button><button id="c-motion" type="button" title="Animations" class="on">●</button></div>
+</header>
+<main>
+<section class="cat-head"><p class="k">Catalogue · 16 animations</p><h1>Texte<span class="brand">.</span></h1><p>Titres, mots et lettres qui bougent.</p></section>
+<div class="demos">
+  <article class="demo" id="rise"><div class="demo-h"><span class="demo-n">001</span><h2>Lettres qui montent</h2><span class="demo-src">Vu sur : lusion, synchronized</span></div><p class="demo-d">Chaque lettre sort d&#x27;un masque, une à une.</p><div class="stage " data-demo="rise"></div></article>
+  <article class="demo" id="scrubwords"><div class="demo-h"><span class="demo-n">002</span><h2>Mots qui s&#x27;allument au défilement</h2><span class="demo-src">Vu sur : lusion</span></div><p class="demo-d">Le texte passe du gris au noir au fil de la lecture.</p><div class="stage " data-demo="scrubwords"></div></article>
+  <article class="demo" id="typewriter"><div class="demo-h"><span class="demo-n">003</span><h2>Machine à écrire</h2><span class="demo-src">Vu sur : React Bits</span></div><p class="demo-d">Le texte s&#x27;écrit, s&#x27;efface et change.</p><div class="stage " data-demo="typewriter"></div></article>
+  <article class="demo" id="scramble"><div class="demo-h"><span class="demo-n">004</span><h2>Texte brouillé qui se décode</h2><span class="demo-src">Vu sur : React Bits, Uiverse</span></div><p class="demo-d">Les signes au hasard se fixent un par un. Survolez pour rejouer.</p><div class="stage dark" data-demo="scramble"></div></article>
+  <article class="demo" id="weight"><div class="demo-h"><span class="demo-n">005</span><h2>Graisse qui suit la souris</h2><span class="demo-src">Vu sur : site Obtura (accueil)</span></div><p class="demo-d">Les lettres proches du curseur deviennent plus grasses.</p><div class="stage " data-demo="weight"></div></article>
+  <article class="demo" id="shiny"><div class="demo-h"><span class="demo-n">006</span><h2>Reflet sur le texte</h2><span class="demo-src">Vu sur : React Bits (shiny text)</span></div><p class="demo-d">Une lumière traverse le mot en boucle.</p><div class="stage " data-demo="shiny"></div></article>
+  <article class="demo" id="rotator"><div class="demo-h"><span class="demo-n">007</span><h2>Mot qui change</h2><span class="demo-src">Vu sur : Skiper UI</span></div><p class="demo-d">Le dernier mot tourne vers le haut.</p><div class="stage " data-demo="rotator"></div></article>
+  <article class="demo" id="slot"><div class="demo-h"><span class="demo-n">008</span><h2>Image dans la ligne</h2><span class="demo-src">Vu sur : horizonx (Type Reveal)</span></div><p class="demo-d">Une fente s&#x27;ouvre au milieu du titre et montre une image.</p><div class="stage " data-demo="slot"></div></article>
+  <article class="demo" id="ring"><div class="demo-h"><span class="demo-n">009</span><h2>Anneau de texte</h2><span class="demo-src">Vu sur : horizonx (Text Ring)</span></div><p class="demo-d">Une phrase tourne en cercle, plus vite sous la souris.</p><div class="stage " data-demo="ring"></div></article>
+  <article class="demo" id="fall"><div class="demo-h"><span class="demo-n">010</span><h2>Lettres qui tombent</h2><span class="demo-src">Vu sur : page « qui sommes-nous »</span></div><p class="demo-d">Cliquez : les lettres de « bienvenue » tombent et rebondissent.</p><div class="stage " data-demo="fall"></div></article>
+  <article class="demo" id="blurin"><div class="demo-h"><span class="demo-n">011</span><h2>Flou vers net</h2><span class="demo-src">Vu sur : motionsites</span></div><p class="demo-d">Les mots arrivent flous puis deviennent nets.</p><div class="stage " data-demo="blurin"></div></article>
+  <article class="demo" id="odometer"><div class="demo-h"><span class="demo-n">012</span><h2>Chiffres qui roulent</h2><span class="demo-src">Vu sur : Legacy LinQ</span></div><p class="demo-d">Un compteur où chaque chiffre défile comme une roue.</p><div class="stage " data-demo="odometer"></div></article>
+  <article class="demo" id="kinetic"><div class="demo-h"><span class="demo-n">013</span><h2>Lignes de texte en mouvement</h2><span class="demo-src">Vu sur : horizonx (Kinetic Scroll Logo)</span></div><p class="demo-d">Des lignes défilent en sens alternés.</p><div class="stage " data-demo="kinetic"></div></article>
+  <article class="demo" id="repel"><div class="demo-h"><span class="demo-n">014</span><h2>Lettres qui fuient la souris</h2><span class="demo-src">Vu sur : Vengeance UI</span></div><p class="demo-d">Approchez : les lettres s&#x27;écartent puis reviennent.</p><div class="stage " data-demo="repel"></div></article>
+  <article class="demo" id="glitch"><div class="demo-h"><span class="demo-n">015</span><h2>Glitch</h2><span class="demo-src">Vu sur : Uiverse</span></div><p class="demo-d">Le mot se décale et se coupe par à-coups.</p><div class="stage " data-demo="glitch"></div></article>
+  <article class="demo" id="fillhover"><div class="demo-h"><span class="demo-n">016</span><h2>Remplissage au survol</h2><span class="demo-src">Vu sur : Watermelon UI</span></div><p class="demo-d">La couleur glisse dans le mot survolé.</p><div class="stage " data-demo="fillhover"></div></article>
+</div>
+</main>
+<footer class="cat-foot"><span>Catalogue Obtura Studio · 137 animations · visuels recréés, code écrit pour Obtura</span><a href="./index.html">Sommaire</a><a href="../index.html">Retour au site test</a></footer>
+<script src="../sound.js?v=1" defer></script>
+<script src="./core.js?v=1" defer></script>
+<script src="./d-texte.js?v=1" defer></script>
+</body>
+</html>

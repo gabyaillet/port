@@ -93,7 +93,7 @@
     run(P.vort, vel.w_, u => { setTx(u); gl.uniform1i(u.v, vel.r.bind(0)); gl.uniform1i(u.c, crl.bind(1)); gl.uniform1f(u.k, 22); gl.uniform1f(u.dt, dt); }); vel.swap();
     run(P.div, divg, u => { setTx(u); gl.uniform1i(u.v, vel.r.bind(0)); });
     run(P.clear, prs.w_, u => { setTx(u); gl.uniform1i(u.t, prs.r.bind(0)); gl.uniform1f(u.k, 0.8); }); prs.swap();
-    for (let i = 0; i < 16; i++) { run(P.pres, prs.w_, u => { setTx(u); gl.uniform1i(u.p, prs.r.bind(0)); gl.uniform1i(u.d, divg.bind(1)); }); prs.swap(); }
+    for (let i = 0; i < 10; i++) { run(P.pres, prs.w_, u => { setTx(u); gl.uniform1i(u.p, prs.r.bind(0)); gl.uniform1i(u.d, divg.bind(1)); }); prs.swap(); }
     run(P.grad, vel.w_, u => { setTx(u); gl.uniform1i(u.p, prs.r.bind(0)); gl.uniform1i(u.v, vel.r.bind(1)); }); vel.swap();
     run(P.adv, vel.w_, u => { setTx(u); gl.uniform1i(u.v, vel.r.bind(0)); gl.uniform1i(u.s, vel.r.bind(0)); gl.uniform1f(u.dt, dt); gl.uniform1f(u.dis, 0.6); }); vel.swap();
     run(P.adv, dye.w_, u => { setTx(u); gl.uniform1i(u.v, vel.r.bind(0)); gl.uniform1i(u.s, dye.r.bind(1)); gl.uniform1f(u.dt, dt); gl.uniform1f(u.dis, 1.4); }); dye.swap();

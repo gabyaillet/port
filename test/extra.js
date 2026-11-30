@@ -58,7 +58,9 @@
   /* ---------- Grille lumineuse ---------- */
   const gg = $('#gg-in'), small = matchMedia('(max-width: 760px)').matches, cols = small ? 5 : 7, n = cols * 3, mid = cols + Math.floor(cols / 2);
   for (let i = 0; i < n; i++) { const t = document.createElement('i'); if (i === mid) t.className = 'logo'; gg.appendChild(t); }
-  let gx = 50, gy = 50, tgx = 50, tgy = 50, ggIn = false;
+  let gx = 50, gy = 50, tgx = 50, tgy = 50, ggIn = false, ggVis = false, teamVis = false;
+  new IntersectionObserver(es => { ggVis = es[0].isIntersecting; }).observe(gg);
+  new IntersectionObserver(es => { teamVis = es[0].isIntersecting; }).observe($('#equipe'));
   gg.addEventListener('pointermove', e => { const r = gg.getBoundingClientRect(); tgx = (e.clientX - r.left) / r.width * 100; tgy = (e.clientY - r.top) / r.height * 100; ggIn = true; });
   gg.addEventListener('pointerleave', () => { ggIn = false; });
   gg.querySelectorAll('i').forEach((t, i) => t.addEventListener('pointerenter', () => S.tick(.6 + (i % cols) * .08)));
@@ -103,13 +105,13 @@
       }
 
       // cordons : la vitesse de défilement fait balancer les cartes
-      hangs.forEach((h, i) => { h.v += (-h.a * 9 - h.v * 2.6) * dt + vel * .00025 * (i ? -1 : 1);
+      if (teamVis) hangs.forEach((h, i) => { h.v += (-h.a * 9 - h.v * 2.6) * dt + vel * .00025 * (i ? -1 : 1);
         h.a += h.v * dt * 60 * .016; h.a = clamp(h.a, -.35, .35); h.el.style.transform = `rotate(${(h.a * 57.3).toFixed(2)}deg)`; });
 
       // grille lumineuse : la lumière suit la souris, sinon elle se promène
-      if (!ggIn) { tgx = 50 + Math.sin(now / 1700) * 30; tgy = 50 + Math.cos(now / 1300) * 25; }
+      if (ggVis) { if (!ggIn) { tgx = 50 + Math.sin(now / 1700) * 30; tgy = 50 + Math.cos(now / 1300) * 25; }
       gx = lerp(gx, tgx, 1 - Math.pow(.02, dt)); gy = lerp(gy, tgy, 1 - Math.pow(.02, dt));
-      gg.style.setProperty('--gx', gx.toFixed(1) + '%'); gg.style.setProperty('--gy', gy.toFixed(1) + '%');
+      gg.style.setProperty('--gx', gx.toFixed(1) + '%'); gg.style.setProperty('--gy', gy.toFixed(1) + '%'); }
     } else {
       tunT.style.setProperty('--o', 1);
     }
