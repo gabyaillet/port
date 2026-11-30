@@ -15,8 +15,10 @@
   a { color: inherit; text-decoration: none; } button { font: inherit; color: inherit; cursor: pointer; }
   /* ordre des couches : vidéo (fond) → grand nom → personnage découpé (la tête passe devant le nom) → interface */
   #cam { position: fixed; inset: 0; -webkit-mask-image: linear-gradient(transparent, #000 5%); mask-image: linear-gradient(transparent, #000 5%); transform-origin: 0 0; transition: transform 1.5s cubic-bezier(.65,0,.2,1); }
-  #vid, #still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  #still { opacity: 0; }   /* dernière image en 4K, accentuée : nette même zoomée */
+  #vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #cam { transition: opacity .8s ease .2s; } .done #cam { opacity: 0; }
+  #buste { position: fixed; z-index: 2; left: 50%; bottom: 0; height: min(66vh, 92vw * 1214 / 1282); width: auto; transform: translate(-50%, 6%) scale(.96); transform-origin: 50% 100%; opacity: 0; transition: opacity .8s ease .2s, transform 1.4s cubic-bezier(.2,.8,.2,1) .2s; pointer-events: none; }
+  .done #buste { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
 
 
@@ -61,7 +63,7 @@
     .clock { display: none; } .top { grid-template-columns: 1fr auto; }
     .name { top: 82px; font-size: 19vw; line-height: .86; white-space: normal; } .name .ln { display: block; }
     .bio { display: none; }
-    .foot { flex-direction: column; align-items: stretch; bottom: 16px; } .tools { justify-content: center; } .tools span:nth-child(n+4) { display: none; } .mail { justify-content: center; }
+    .foot { flex-direction: row; justify-content: center; bottom: 16px; } .tools { display: none; } .mail { padding: 10px 16px; font-size: 14px; }
     .replay { bottom: auto; top: 30px; left: auto; right: 130px; transform: none; color: var(--mid); text-shadow: none; } .done .replay { transform: none !important; }
     .panel { grid-template-columns: 1fr; align-content: center; }
   }
@@ -69,7 +71,8 @@
 </style>
 </head>
 <body>
-<div id="cam"><video id="vid" poster="./marche-debut.jpg" muted playsinline preload="auto" aria-hidden="true"><source src="./marche.mp4" type="video/mp4"><source src="./marche.webm" type="video/webm"></video><picture><source srcset="./fin.webp" type="image/webp"><img id="still" src="./fin.jpg" alt="Gabriel en personnage 3D, qui fait coucou" width="3840" height="2160" decoding="async"></picture></div>
+<div id="cam"><video id="vid" poster="./marche-debut.jpg" muted playsinline preload="auto" aria-hidden="true"><source src="./marche.mp4" type="video/mp4"><source src="./marche.webm" type="video/webm"></video></div>
+<img id="buste" src="./buste.webp" alt="Gabriel en personnage 3D, qui fait coucou" width="1282" height="1214">
 <h1 class="name" aria-label="Gabriel Aillet"><span class="ln" aria-hidden="true">Gabriel</span> <span class="ln" aria-hidden="true">Aillet</span></h1>
 
 <div class="ui">
@@ -102,16 +105,12 @@
 (() => {
   const root = document.documentElement, vid = document.getElementById('vid'), hello = document.getElementById('hello');
   let k = 0; document.querySelectorAll('.name .ln').forEach(s => { s.innerHTML = [...s.textContent].map(c => `<i style="--k:${k++}">${c}</i>`).join(''); });
-  // dernière image de la vidéo 4K (repère 2560 x 1440) : tête centrée en x 1281, de 385 à 670 en y ; main levée vers (1075, 590)
-  const cam = document.getElementById('cam'), still = document.getElementById('still'), V = { w: 2560, h: 1440, cx: 1281, top: 385, hh: 285, hand: [1075, 590] };
-  function frame() { const W = innerWidth, H = innerHeight, s = Math.max(W / V.w, H / V.h), ox = (W - V.w * s) / 2, oy = (H - V.h * s) / 2, portrait = W < H;
-    const z = (portrait ? .23 : .3) * H / (V.hh * s), hx = ox + V.cx * s, hy = oy + (V.top + V.hh / 2) * s, tx = W / 2, ty = H * (portrait ? .56 : .58);
-    return { z, x: tx - hx * z, y: ty - hy * z, s, ox, oy }; }
-  function end() { const f = frame(); still.style.opacity = 1; cam.style.transform = `translate(${f.x.toFixed(1)}px,${f.y.toFixed(1)}px) scale(${f.z.toFixed(4)})`;
-    const hx = f.x + (f.ox + V.hand[0] * f.s) * f.z, hy = f.y + (f.oy + V.hand[1] * f.s) * f.z; hello.style.left = Math.max(12, hx - 120) + 'px'; hello.style.top = Math.max(70, hy - 70) + 'px';
-    root.classList.add('done'); }
-  function play() { root.classList.remove('done', 'open'); still.style.opacity = 0; cam.style.transition = 'none'; cam.style.transform = 'none'; void cam.offsetWidth; cam.style.transition = ''; vid.currentTime = 0; vid.play().catch(end); }
-  vid.addEventListener('ended', end); vid.addEventListener('error', end, true); addEventListener('resize', () => { if (root.classList.contains('done')) { cam.style.transition = 'none'; end(); requestAnimationFrame(() => cam.style.transition = ''); } });
+  const cam = document.getElementById('cam'), buste = document.getElementById('buste');
+  // main levée sur l'image du buste : vers (230, 470) sur 1282 x 1214
+  function end() { root.classList.add('done'); requestAnimationFrame(() => { const r = buste.getBoundingClientRect(), k = r.height / 1214, x = r.left + 150 * k;
+    hello.style.left = Math.max(12, x - 110) + 'px'; hello.style.top = Math.max(70, r.top + 380 * k) + 'px'; }); }
+  function play() { root.classList.remove('done', 'open'); vid.currentTime = 0; vid.play().catch(end); }
+  vid.addEventListener('ended', end); vid.addEventListener('error', end, true); addEventListener('resize', () => { if (root.classList.contains('done')) end(); });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.addEventListener('loadeddata', () => { vid.currentTime = vid.duration - .05; end(); }, { once: true }); } else play();
   document.getElementById('replay').addEventListener('click', play);
   const tick = () => { document.getElementById('time').textContent = new Date().toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' }); }; tick(); setInterval(tick, 10000);
