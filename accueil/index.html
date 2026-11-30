@@ -15,7 +15,9 @@
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; cursor: pointer; }
   /* la vidéo sert aussi de fond : elle s'arrête sur sa dernière image, puis la caméra zoome sur le buste */
-  #vid { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 0 0; transition: transform 1.5s cubic-bezier(.65,0,.2,1); }
+  #cam { position: fixed; inset: 0; transform-origin: 0 0; transition: transform 1.5s cubic-bezier(.65,0,.2,1); }
+  #vid, #still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #still { opacity: 0; }   /* dernière image en 4K, nette même zoomée */
   .ui > * { opacity: 0; transition: opacity .9s var(--ease), transform 1s var(--ease); }
   .done .ui > * { opacity: 1; transform: none !important; }
 
@@ -74,11 +76,11 @@
     .replay { bottom: auto; top: 30px; left: auto; right: 128px; transform: none; } .done .replay { transform: none !important; }
     .panel { grid-template-columns: 1fr; align-content: center; }
   }
-  @media (prefers-reduced-motion: reduce) { #vid, .ui > *, .panel, .panel nav a { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { #cam, .ui > *, .panel, .panel nav a { transition: none !important; } }
 </style>
 </head>
 <body>
-<video id="vid" poster="./marche-debut.jpg" muted playsinline preload="auto" aria-hidden="true"><source src="./marche.mp4" type="video/mp4"><source src="./marche.webm" type="video/webm"></video>
+<div id="cam"><video id="vid" poster="./marche-debut.jpg" muted playsinline preload="auto" aria-hidden="true"><source src="./marche.mp4" type="video/mp4"><source src="./marche.webm" type="video/webm"></video><picture><source srcset="./fin.webp" type="image/webp"><img id="still" src="./fin.jpg" alt="Gabriel en personnage 3D, qui fait coucou" width="3840" height="2160" decoding="async"></picture></div>
 
 <div class="ui">
   <header class="top">
@@ -108,19 +110,19 @@
 
 <script>
 (() => {
-  const root = document.documentElement, vid = document.getElementById('vid'), hello = document.getElementById('hello');
+  const root = document.documentElement, vid = document.getElementById('vid'), cam = document.getElementById('cam'), still = document.getElementById('still'), hello = document.getElementById('hello');
   // dernière image de la vidéo (2560 x 1440) : tête de 1142 à 1421 en x, de 367 à 672 en y ; main levée à gauche de la tête
   const V = { w: 2560, h: 1440, cx: 1281, top: 385, hh: 285, hand: [1075, 590] };
   function frame() { const W = innerWidth, H = innerHeight, s = Math.max(W / V.w, H / V.h), ox = (W - V.w * s) / 2, oy = (H - V.h * s) / 2;
     const portrait = W < H, want = (portrait ? .3 : .42) * H, z = want / (V.hh * s);          // le buste : la tête prend environ 30 % de la hauteur
     const hx = ox + V.cx * s, hy = oy + (V.top + V.hh / 2) * s, tx = W / 2, ty = H * (portrait ? .48 : .4);
     return { z, x: tx - hx * z, y: ty - hy * z, s, ox, oy }; }
-  function end() { const f = frame(); vid.style.transform = `translate(${f.x.toFixed(1)}px,${f.y.toFixed(1)}px) scale(${f.z.toFixed(4)})`;
+  function end() { const f = frame(); still.style.opacity = 1; cam.style.transform = `translate(${f.x.toFixed(1)}px,${f.y.toFixed(1)}px) scale(${f.z.toFixed(4)})`;
     const hx = f.x + (f.ox + V.hand[0] * f.s) * f.z, hy = f.y + (f.oy + V.hand[1] * f.s) * f.z; hello.style.left = Math.max(12, hx - 120) + 'px'; hello.style.top = Math.max(70, hy - 70) + 'px';
     root.classList.add('done'); }
-  function play() { root.classList.remove('done', 'open'); vid.style.transition = 'none'; vid.style.transform = 'none'; void vid.offsetWidth; vid.style.transition = ''; vid.currentTime = 0; vid.play().catch(end); }
+  function play() { root.classList.remove('done', 'open'); still.style.opacity = 0; cam.style.transition = 'none'; cam.style.transform = 'none'; void cam.offsetWidth; cam.style.transition = ''; vid.currentTime = 0; vid.play().catch(end); }
   vid.addEventListener('ended', end); vid.addEventListener('error', end, true);
-  addEventListener('resize', () => { if (root.classList.contains('done')) { vid.style.transition = 'none'; end(); requestAnimationFrame(() => vid.style.transition = ''); } });
+  addEventListener('resize', () => { if (root.classList.contains('done')) { cam.style.transition = 'none'; end(); requestAnimationFrame(() => cam.style.transition = ''); } });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.addEventListener('loadeddata', () => { vid.currentTime = vid.duration - .05; end(); }, { once: true }); } else play();
   document.getElementById('replay').addEventListener('click', play);
   const tick = () => { document.getElementById('time').textContent = new Date().toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' }); }; tick(); setInterval(tick, 10000);
