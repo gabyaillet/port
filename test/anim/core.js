@@ -4,11 +4,13 @@
    que tant qu'elle est visible : on peut empiler des dizaines d'effets sans ralentir la page. */
 (() => {
   const root = document.documentElement;
-  const IMG = '../../magasin/img/';
+  // chemins calculés depuis ce fichier : ils marchent depuis le catalogue, les pages du site et la page principale
+  const HERE = (document.currentScript && document.currentScript.src) || location.href;
+  const IMG = new URL('../../magasin/img/', HERE).href, CON = new URL('../img/', HERE).href;
   const A = window.A = {
     imgs: ['boutique-obtura', 'ville-2cv', 'boutique-vins', 'particules'].map(n => IMG + n + '.jpg'),
     mats: Array.from({ length: 16 }, (_, i) => IMG + 'matiere/' + String(i + 1).padStart(2, '0') + '.jpg'),
-    concepts: Array.from({ length: 6 }, (_, i) => '../img/concept-' + (i + 1) + '.jpg'),
+    concepts: Array.from({ length: 6 }, (_, i) => CON + 'concept-' + (i + 1) + '.jpg'),
     clamp: (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)),
     lerp: (a, b, t) => a + (b - a) * t,
     rnd: (a, b) => a + Math.random() * (b - a),
@@ -44,8 +46,8 @@
     sync();
     if (sb) sb.addEventListener('click', () => { A.S.set(!A.S.on); A.S.toggle(A.S.on); sync(); });
     if (mb) mb.addEventListener('click', () => { root.classList.toggle('calm'); try { localStorage.setItem('obtura-motion', A.calm() ? 'off' : 'on'); } catch (e) {} sync(); });
-    document.addEventListener('click', e => { if (e.target.closest('a, button') && !e.target.closest('.cat-tools')) A.S.pop(); });
-    document.addEventListener('pointerover', e => { const a = e.target.closest('.cat-nav a, .toc a'); if (a && !a.contains(e.relatedTarget)) A.S.hover(); });
+    if (!document.body.hasAttribute('data-core-nosfx')) document.addEventListener('click', e => { if (e.target.closest('a, button') && !e.target.closest('.cat-tools')) A.S.pop(); });
+    if (!document.body.hasAttribute('data-core-nosfx')) document.addEventListener('pointerover', e => { const a = e.target.closest('.cat-nav a, .toc a'); if (a && !a.contains(e.relatedTarget)) A.S.hover(); });
 
     /* ---------- Création paresseuse des démos ---------- */
     const active = new Set(), made = new WeakMap();

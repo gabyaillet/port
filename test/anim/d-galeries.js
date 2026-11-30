@@ -48,12 +48,12 @@
 
   // 8. Mur en maçonnerie avec filtres (posts.design)
   D.masonry = el => { el.classList.add('scroll'); el.style.padding = '10px'; const bar = h('div', '', null, el); bar.style.cssText = 'display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;position:sticky;top:0;z-index:3';
-    const cats = ['Tout', 'Concepts', 'Projets', 'Matière'], g = h('div', '', null, el); g.style.cssText = 'position:relative';
+    const cats = ['Tout', 'Concepts', 'Projets', 'Matière'], g = h('div', '', null, el); g.style.cssText = 'position:relative;width:100%';
     const items = [...A.concepts.map(s => [s, 'Concepts']), ...A.imgs.map(s => [s, 'Projets']), ...A.mats.slice(0, 8).map(s => [s, 'Matière'])].map(([s, c], i) => { const d = A.img(s, '', g); d.dataset.c = c; d.style.cssText = `position:absolute;left:0;top:0;object-fit:cover;border-radius:10px;transition:transform .7s cubic-bezier(.2,.75,.2,1),opacity .4s;aspect-ratio:${[4 / 3, 1, 3 / 4, 16 / 10][i % 4]}`; return d; });
-    const lay = f => { const W = g.clientWidth, n = 3, cw = (W - 16) / n, hs = [0, 0, 0]; items.forEach(d => { const on = f === 'Tout' || d.dataset.c === f; d.style.width = cw + 'px'; d.style.opacity = on ? 1 : 0; if (!on) return; let c = hs.indexOf(Math.min(...hs)); d.style.transform = `translate(${c * (cw + 8)}px,${hs[c]}px)`; hs[c] += d.offsetHeight + 8; }); g.style.height = Math.max(...hs) + 'px'; };
+    const lay = f => { const W = g.clientWidth || (el.clientWidth - 20), n = 3, cw = (W - 16) / n, hs = [0, 0, 0]; items.forEach(d => { const on = f === 'Tout' || d.dataset.c === f; d.style.width = cw + 'px'; d.style.opacity = on ? 1 : 0; if (!on) return; let c = hs.indexOf(Math.min(...hs)); d.style.transform = `translate(${c * (cw + 8)}px,${hs[c]}px)`; hs[c] += d.offsetHeight + 8; }); g.style.height = Math.max(...hs) + 'px'; };
     cats.forEach((c, i) => { const b = h('button', '', c, bar); b.type = 'button'; b.style.cssText = `padding:7px 14px;border-radius:12px;border:0;cursor:pointer;background:${i ? '#dcdad5' : '#1f1e1b'};color:${i ? '#1f1e1b' : '#fff'}`;
       b.addEventListener('click', () => { [...bar.children].forEach(x => { x.style.background = x === b ? '#1f1e1b' : '#dcdad5'; x.style.color = x === b ? '#fff' : '#1f1e1b'; }); lay(c); A.S.tick(); }); });
-    setTimeout(() => lay('Tout'), 60); items.forEach(d => d.addEventListener('load', () => lay('Tout'))); };
+    setTimeout(() => lay('Tout'), 60); setTimeout(() => lay('Tout'), 600); items.forEach(d => d.addEventListener('load', () => lay('Tout'))); };
 
   // 9. Avant / après
   D.compare = el => { const w = h('div', '', `<img class="pic" src="${A.concepts[0]}" alt=""><div class="wf"></div><input type="range" min="0" max="100" value="50" aria-label="Comparer"><span class="hd"></span>`, el);

@@ -1,0 +1,22 @@
+/* Page principale : la partie « Toutes les animations ». */
+.wall { margin-top: 160px; }
+.wall-head { display: grid; gap: 16px; margin-bottom: 20px; }
+.wall-lede { margin: 0; max-width: 52ch; font-size: 18px; color: var(--t5); }
+.wall-nav { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 74px var(--pad) 10px; background: linear-gradient(var(--bg) 85%, rgba(232,231,228,0)); }
+.wall-nav::-webkit-scrollbar { display: none; }
+.wall-nav a { flex: none; padding: 9px 16px; border-radius: 999px; background: var(--t2); font-size: 15px; transition: background .25s, color .25s; }
+.wall-nav a sup { font: 500 10px var(--mono); color: var(--t4); }
+.wall-nav a:hover { background: var(--t1); }
+.wall-nav a.on { background: var(--ink); color: #fff; }
+.wall-nav a.on sup { color: var(--brand); }
+.wall-ch { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 20px; padding-top: 90px; padding-bottom: 10px; border-bottom: 1px solid var(--t3); scroll-margin-top: 120px; }
+.wall-ch h3 { margin: 0; font-weight: 700; font-size: clamp(56px, 10vw, 170px); line-height: .85; letter-spacing: -.07em; }
+.wall-n { font: 400 clamp(40px, 6vw, 90px)/1 var(--cond); color: var(--t3); }
+.wall-c { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--t5); }
+.wall-c a { color: var(--brand); }
+.wall .blk { scroll-margin-top: 120px; }
+.wall .blk-t h2 { font-size: clamp(32px, 4vw, 60px); }
+.w-src { color: var(--t4); }
+/* les lettres des animations ne sont pas cachées comme celles du titre d'accueil */
+.js .wall .ch { opacity: 1; transform: none; }
+@media (max-width: 760px) { .wall-ch { grid-template-columns: 1fr; gap: 6px; } .wall-nav { padding-top: 66px; } }
