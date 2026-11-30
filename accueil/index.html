@@ -23,6 +23,8 @@
   /* l'image nette se pose exactement sur la dernière image de la vidéo (mêmes yeux), puis apparaît en fondu */
   #buste { position: fixed; z-index: 2; left: 0; top: 0; width: 100px; height: auto; opacity: 0; transition: opacity .7s ease; pointer-events: none; }
   .done #buste { opacity: 1; }
+  /* une fois la photo affichée, la vidéo s'efface : plus de double main derrière */
+  #cam { transition: opacity .6s ease .45s; } .done #cam { opacity: 0; }
 
 
 
