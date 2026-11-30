@@ -14,27 +14,36 @@ function noise(x, y) { const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix
 const fbm = (x, y, o = 5) => { let s = 0, a = .5; for (let i = 0; i < o; i++) { s += a * noise(x, y); x *= 2.03; y *= 2.03; a *= .5; } return s; };
 const ridged = (x, y) => { let s = 0, a = .5, w = 1; for (let i = 0; i < 6; i++) { let n = 1 - Math.abs(noise(x, y)); n *= n * w; w = clamp(n * 1.6); s += n * a; x *= 2.1; y *= 2.1; a *= .5; } return s; };
 
-/* ---------- Le relief : une vallée au milieu, des crêtes enneigées autour ---------- */
-const SIZE = 2600, SEG = LITE ? 220 : 360, CELL = SIZE / SEG;
-const vx = z => 150 * Math.sin(z * .0017) + 50 * Math.sin(z * .0043 + 1);        // fond de vallée
-const REF = { x: vx(-420), z: -420 };                                             // le refuge
-function hRaw(x, z) {
-  const d = Math.abs(x - vx(z)), m = sstep(50, 560, d);
-  let h = 14 * fbm(x * .004, z * .004, 3) + (900 - z) * .035;                     // fond de vallée qui monte doucement
-  const wx = x + 140 * fbm(x * .0018, z * .0018, 3), wz = z + 140 * fbm(x * .0018 + 5, z * .0018, 3);
-  h += m * (140 + 950 * ridged(wx * .001 + 7, wz * .001) * (.55 + .5 * (fbm(x * .0004, z * .0004, 2) + .5))) + m * m * 45 * fbm(x * .02, z * .02, 3);
-  h += sstep(-560, -1200, z) * 650 * (.6 + .4 * ridged(x * .0012, z * .0012));    // mur de montagne derrière le refuge
-  const r = Math.hypot(x - REF.x, z - REF.z);
-  return lerp(h, hRef, 1 - sstep(28, 95, r));                                       // clairière plate autour du refuge
-}
-let hRef = 0; hRef = hRaw(REF.x, REF.z + 200) * 0 + (900 + 420) * .035 + 2;
+/* ---------- Le relief réel : données d'altitude (Terrain Tiles) et image satellite (Sentinel-2 cloudless 2016, EOX) ---------- */
+const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+const [DEMI, SATI] = await Promise.all([load('./relief.png'), load('./satellite.jpg')]);
+const SIZE = 6664, DN = 512, SEG = LITE ? 220 : 380, CELL = SIZE / SEG;
+const dem = (() => { const c = document.createElement('canvas'); c.width = c.height = DN; const x = c.getContext('2d'); x.drawImage(DEMI, 0, 0);
+  const d = x.getImageData(0, 0, DN, DN).data, a = new Float32Array(DN * DN); let mn = 1e9; for (let i = 0; i < DN * DN; i++) { a[i] = d[i * 4] * 256 + d[i * 4 + 1]; mn = Math.min(mn, a[i]); } for (let i = 0; i < DN * DN; i++) a[i] -= mn; return a; })();
+function DH(x, z) { const gx = clamp((x / SIZE + .5) * DN - .5, 0, DN - 1.001), gz = clamp((z / SIZE + .5) * DN - .5, 0, DN - 1.001), i = gx | 0, j = gz | 0, fx = gx - i, fz = gz - j;
+  return lerp(lerp(dem[j * DN + i], dem[j * DN + i + 1], fx), lerp(dem[(j + 1) * DN + i], dem[(j + 1) * DN + i + 1], fx), fz); }
+// on cherche un replat en fond de vallée, avec 700 m de pente douce au sud pour le sentier
+const REF = (() => { let best = null, bc = 1e9;
+  for (let x = -2000; x <= 2000; x += 40) for (let z = -2600; z <= 1400; z += 40) { const h0 = DH(x, z); let mx = 0, sum = 0;
+    for (let k = 0; k < 14; k++) { const a = DH(x, z + k * 50), b = DH(x, z + k * 50 + 50); mx = Math.max(mx, Math.abs(b - a)); sum += Math.abs(b - a); }
+    const sl = Math.abs(DH(x + 20, z) - DH(x - 20, z)) + Math.abs(DH(x, z + 20) - DH(x, z - 20)), side = Math.abs(DH(x + 25, z + 300) - DH(x - 25, z + 300));
+    const c = mx * 1.5 + sum * .25 + sl * 3 + side * 1.5 + Math.max(0, h0 - 650) * .2; if (c < bc) { bc = c; best = { x, z }; } }
+  return best; })();
+const vx = z => REF.x + 18 * Math.sin((z - REF.z) * .006);                         // le sentier, vers le sud
+const hRef = DH(REF.x, REF.z);
 const N1 = SEG + 1, grid = new Float32Array(N1 * N1);
-for (let j = 0; j < N1; j++) for (let i = 0; i < N1; i++) grid[j * N1 + i] = hRaw(-SIZE / 2 + i * CELL, -SIZE / 2 + j * CELL);
+for (let j = 0; j < N1; j++) for (let i = 0; i < N1; i++) { const x = -SIZE / 2 + i * CELL, z = -SIZE / 2 + j * CELL; grid[j * N1 + i] = lerp(DH(x, z), hRef, 1 - sstep(30, 110, Math.hypot(x - REF.x, z - REF.z))); }
 function H(x, z) {   // hauteur du maillage (exactement le sol qu'on voit)
   const gx = clamp((x + SIZE / 2) / CELL, 0, SEG - 1e-3), gz = clamp((z + SIZE / 2) / CELL, 0, SEG - 1e-3), i = Math.floor(gx), j = Math.floor(gz), fx = gx - i, fz = gz - j;
   const a = grid[j * N1 + i], b = grid[j * N1 + i + 1], c = grid[(j + 1) * N1 + i], d = grid[(j + 1) * N1 + i + 1];
   return fx + fz < 1 ? a + (b - a) * fx + (c - a) * fz : d + (c - d) * (1 - fx) + (b - d) * (1 - fz);
 }
+// image satellite : on y peint la clairière du refuge, et on s'en sert pour savoir où pousse la forêt
+const SN = SATI.width, satC = document.createElement('canvas'); satC.width = satC.height = SN; const satX = satC.getContext('2d'); satX.drawImage(SATI, 0, 0);
+{ const px = (REF.x / SIZE + .5) * SN, pz = (REF.z / SIZE + .5) * SN, r = 110 / SIZE * SN, g = satX.createRadialGradient(px, pz, 0, px, pz, r);
+  g.addColorStop(0, 'rgba(88,112,52,.85)'); g.addColorStop(1, 'rgba(88,112,52,0)'); satX.fillStyle = g; satX.fillRect(px - r, pz - r, 2 * r, 2 * r); }
+const satD = satX.getImageData(0, 0, SN, SN).data;
+const isForest = (x, z) => { const i = (((z / SIZE + .5) * SN | 0) * SN + ((x / SIZE + .5) * SN | 0)) * 4, r = satD[i], g = satD[i + 1], b = satD[i + 2]; return g >= r && g >= b && r + g + b < 200; };
 
 /* ---------- Rendu ---------- */
 const renderer = new THREE.WebGLRenderer({ antialias: !LITE, powerPreference: 'high-performance' });
@@ -42,13 +51,13 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, LITE ? 1.25 : 1.5)); renderer.
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
 document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene(), SKY = new THREE.Color(0xb4bcbe);
-scene.background = SKY; scene.fog = new THREE.FogExp2(SKY, .0008);
-{ const g = new THREE.SphereGeometry(3000, 24, 12), c = [], top = new THREE.Color(0x7f8c94), hor = new THREE.Color(0xc4cacb);
-  for (let i = 0; i < g.attributes.position.count; i++) { const y = g.attributes.position.getY(i) / 3000; const k = new THREE.Color().copy(hor).lerp(top, clamp(y * 2.2)); c.push(k.r, k.g, k.b); }
+scene.background = SKY; scene.fog = new THREE.FogExp2(SKY, .00028);
+{ const g = new THREE.SphereGeometry(9000, 24, 12), c = [], top = new THREE.Color(0x7f8c94), hor = new THREE.Color(0xc4cacb);
+  for (let i = 0; i < g.attributes.position.count; i++) { const y = g.attributes.position.getY(i) / 9000; const k = new THREE.Color().copy(hor).lerp(top, clamp(y * 2.2)); c.push(k.r, k.g, k.b); }
   g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }))); }
-const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, .1, 6500);
+const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, .2, 14000);
 scene.add(new THREE.HemisphereLight(0xd6dde0, 0x39402e, 1.35));
-const sun = new THREE.DirectionalLight(0xfff4e6, 2.4); sun.position.set(-900, 650, 300); scene.add(sun);
+const sun = new THREE.DirectionalLight(0xfff4e6, 1.6); sun.position.set(-900, 650, 300); scene.add(sun);
 
 /* ---------- Textures dessinées en code ---------- */
 function tex(w, h, draw, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); } return t; }
@@ -58,33 +67,17 @@ const planks = (base, dir = 'h') => tex(512, 512, (c, w, h) => { const n = 10; f
   c.fillStyle = 'rgba(0,0,0,.35)'; dir === 'h' ? c.fillRect(0, i * h / n, w, 3) : c.fillRect(i * w / n, 0, 3, h);
   for (let k = 0; k < 40; k++) { c.fillStyle = `rgba(0,0,0,${Math.random() * .08})`; dir === 'h' ? c.fillRect(Math.random() * w, i * h / n + Math.random() * h / n, 40 + Math.random() * 120, 1.5) : c.fillRect(i * w / n + Math.random() * w / n, Math.random() * h, 1.5, 40 + Math.random() * 120); } } });
 
-/* ---------- Le sol ---------- */
+/* ---------- Le sol : relief réel habillé de l'image satellite ---------- */
 {
   const g = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG); g.rotateX(-Math.PI / 2);
-  const p = g.attributes.position; for (let k = 0; k < p.count; k++) p.setY(k, grid[k]);
-  g.computeVertexNormals(); const nrm = g.attributes.normal, col = new Float32Array(p.count * 3), c = new THREE.Color();
-  const SD = new THREE.Vector3(-900, 650, 300).normalize(), G = (i, j) => grid[clamp(j, 0, SEG) * N1 + clamp(i, 0, SEG)];
-  for (let k = 0; k < p.count; k++) {
-    const x = p.getX(k), y = p.getY(k), z = p.getZ(k), ny = nrm.getY(k), n = fbm(x * .02, z * .02, 3), n2 = fbm(x * .003, z * .003, 2), n3 = fbm(x * .08, z * .08, 2);
-    const i = k % N1, j = (k / N1) | 0, con = (G(i - 3, j) + G(i + 3, j) + G(i, j - 3) + G(i, j + 3)) / 4 - y;      // creux (>0) ou bosse (<0)
-    let lit = 1; for (let t = 8; t < 1600; t *= 1.2) { const d = (y + SD.y * t - H(x + SD.x * t, z + SD.z * t)) / (t * .06); if (d < lit) lit = d; if (lit <= 0) { lit = 0; break; } }   // ombre portée par les montagnes
-    lit = clamp(lit);
-    c.setRGB(.1 + .05 * n + .035 * n3, .17 + .06 * n + .05 * n2 + .04 * n3, .06 + .025 * n);                   // herbe
-    c.lerp(new THREE.Color(.06, .1, .045), clamp(fbm(x * .006, z * .006, 3) + .45) * sstep(430, 380, y) * .7);  // sous-bois sombre
-    const cl = Math.hypot(x - REF.x, z - REF.z); if (cl < 95) c.lerp(new THREE.Color(.25, .37, .13), .65 * sstep(95, 40, cl));   // prairie de la clairière
-    if (Math.abs(x - vx(z)) < 30 && z > REF.z) c.lerp(new THREE.Color(.23, .35, .12), .55);                     // prairie le long du sentier
-    const rock = sstep(.86, .66, ny) + sstep(330, 460, y + n * 60), strata = .5 + .5 * Math.sin(y * .11 + n * 4);
-    c.lerp(new THREE.Color(.22 + .09 * strata + .05 * n, .21 + .08 * strata + .04 * n, .2 + .07 * strata + .04 * n), clamp(rock));
-    c.lerp(new THREE.Color(.88, .9, .93), clamp(sstep(470, 560, y + n * 90) * sstep(.28, .55, ny) + sstep(520, 620, y) * sstep(0, 8, con)));   // neige, aussi dans les couloirs
-    c.multiplyScalar((.45 + .55 * lit) * clamp(1 - con * .012, .5, 1.12));
-    col.set([c.r, c.g, c.b], k * 3);
-  }
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  scene.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, map: grain, bumpMap: grain, bumpScale: 1.6 })));
+  const p = g.attributes.position; for (let k = 0; k < p.count; k++) p.setY(k, grid[k]); g.computeVertexNormals();
+  const sat = new THREE.CanvasTexture(satC); sat.colorSpace = THREE.SRGBColorSpace; sat.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const bump = grain.clone(); bump.repeat.set(SIZE / 4, SIZE / 4); bump.needsUpdate = true;
+  scene.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: sat, bumpMap: bump, bumpScale: 1.2, color: new THREE.Color(1.7, 1.62, 1.5) })));
 }
 
 /* ---------- Le sentier ---------- */
-const trailPts = []; for (let z = 900; z >= REF.z + 5; z -= 12) trailPts.push(new THREE.Vector3(vx(z) + 6 * Math.sin(z * .03), 0, z));
+const trailPts = []; for (let z = REF.z + 720; z >= REF.z + 5; z -= 12) trailPts.push(new THREE.Vector3(vx(z) + 6 * Math.sin(z * .03), 0, z));
 trailPts.push(new THREE.Vector3(REF.x, 0, REF.z + 3.4));
 const trail = new THREE.CatmullRomCurve3(trailPts);
 {
@@ -112,11 +105,11 @@ const distToTrail = (x, z) => Math.abs(x - vx(z)) - 6;
   const mF = new THREE.InstancedMesh(foliage, new THREE.MeshLambertMaterial({ map: fir, alphaTest: .5, side: THREE.DoubleSide }), N);
   const o = new THREE.Object3D(), c = new THREE.Color(); let k = 0, tries = 0;
   while (k < N && tries++ < N * 30) {
-    const x = (Math.random() - .5) * SIZE * .9, z = (Math.random() - .5) * SIZE * .9, y = H(x, z);
+    const x = REF.x + (Math.random() - .5) * 2600, z = REF.z - 600 + Math.random() * 2600, y = H(x, z);
     const dens = fbm(x * .006, z * .006, 3) + .25;                                    // forêts en massifs, pas uniformes
-    if (y > 440 || dens < -.12 || Math.hypot(x - REF.x, z - REF.z) < 70 || (z > REF.z - 60 && Math.abs(x - vx(z)) < 26 + 10 * fbm(z * .01, 1, 2))) continue;
+    if (y > 780 || !isForest(x, z) || Math.hypot(x - REF.x, z - REF.z) < 70 || (z > REF.z - 60 && Math.abs(x - vx(z)) < 26 + 10 * fbm(z * .01, 1, 2))) continue;
     const s = 1 - (H(x + 4, z) - y) ** 2 / 30 - (H(x, z + 4) - y) ** 2 / 30; if (s < .4) continue;   // pas sur les pentes trop raides
-    const ht = (10 + Math.random() * 16) * (1 - sstep(330, 440, y) * .5), wd = ht * (.4 + Math.random() * .12);
+    const ht = (12 + Math.random() * 18) * (1 - sstep(600, 780, y) * .5), wd = ht * (.4 + Math.random() * .12);
     o.position.set(x, y - .4, z); o.rotation.set(0, Math.random() * 6, 0); o.scale.set(wd, ht, wd); o.updateMatrix(); mF.setMatrixAt(k, o.matrix);
     const v = .75 + Math.random() * .5; c.setRGB(v, v * (.95 + Math.random() * .1), v); mF.setColorAt(k, c); k++;
   }
@@ -125,7 +118,7 @@ const distToTrail = (x, z) => Math.abs(x - vx(z)) - 6;
 
 /* ---------- Touffes d'herbe et rochers ---------- */
 {
-  const gt = tex(64, 64, (c, w, h) => { for (let i = 0; i < 46; i++) { c.strokeStyle = `hsl(${76 + Math.random() * 24},${30 + Math.random() * 18}%,${38 + Math.random() * 20}%)`; c.lineWidth = 1.6; const x = 6 + Math.random() * (w - 12);
+  const gt = tex(64, 64, (c, w, h) => { for (let i = 0; i < 46; i++) { c.strokeStyle = `hsl(${78 + Math.random() * 22},${24 + Math.random() * 14}%,${32 + Math.random() * 14}%)`; c.lineWidth = 1.6; const x = 6 + Math.random() * (w - 12);
     c.beginPath(); c.moveTo(x, h); c.quadraticCurveTo(x + (Math.random() - .5) * 10, h * .55, x + (Math.random() - .5) * 20, h * (.05 + Math.random() * .45)); c.stroke(); } });
   const q = new THREE.PlaneGeometry(1, 1); q.translate(0, .5, 0); const q2 = q.clone(); q2.rotateY(Math.PI / 2);
   const gg = new THREE.BufferGeometry(), cat = a => [...q.attributes[a].array, ...q2.attributes[a].array];
@@ -148,11 +141,11 @@ const mist = [];
 {
   const t = tex(128, 128, (c, w) => { const g = c.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, w, w); });
   const m = new THREE.SpriteMaterial({ map: t, transparent: true, opacity: .16, depthWrite: false, fog: true });
-  for (let i = 0; i < (LITE ? 34 : 64); i++) { const s = new THREE.Sprite(m); const z = -1150 + Math.random() * 1600, side = Math.random() < .5 ? -1 : 1, x = vx(z) + side * (70 + Math.random() * 420); s.position.set(x, H(x, z) + 8 + Math.random() * 70, z); s.scale.setScalar(140 + Math.random() * 180); scene.add(s); mist.push(s); }
+  for (let i = 0; i < (LITE ? 34 : 64); i++) { const s = new THREE.Sprite(m); const z = REF.z - 900 + Math.random() * 2600, side = Math.random() < .5 ? -1 : 1, x = vx(z) + side * (70 + Math.random() * 420); s.position.set(x, H(x, z) + 8 + Math.random() * 70, z); s.scale.setScalar(140 + Math.random() * 180); scene.add(s); mist.push(s); }
 }
 
 /* ---------- Le panneau de randonnée ---------- */
-const SIGN_Z = -190, signX = vx(SIGN_Z) + 3.2, SIGN = new THREE.Vector3(signX, H(signX, SIGN_Z), SIGN_Z);
+const SIGN_Z = REF.z + 300, signX = vx(SIGN_Z) + 3.2, SIGN = new THREE.Vector3(signX, H(signX, SIGN_Z), SIGN_Z);
 {
   const g = new THREE.Group(); g.position.copy(SIGN);
   const wood = new THREE.MeshStandardMaterial({ color: 0x8a6a45, roughness: .9 });
@@ -253,11 +246,11 @@ const IN = {};
 }
 
 /* ---------- Le trajet du drone ---------- */
-const at = (z, up, dx = 0) => { const x = vx(z) + dx; return new THREE.Vector3(x, H(x, z) + up, z); };
+const at = (z, up, dx = 0) => { const x = vx(z) + dx; return new THREE.Vector3(x, Math.max(H(x, z), H(x, z + 20), H(x, z - 20), H(x + 8, z), H(x - 8, z)) + up, z); };
 const DOOR = new THREE.Vector3(REF.x, FY + 1.6, REF.z + D / 2), INSIDE = new THREE.Vector3(REF.x - .3, FY + 1.62, REF.z + 2.1);
 const path = new THREE.CatmullRomCurve3([
-  at(420, 140, -30), at(250, 46, -10), at(110, 11), at(20, 3.4),
-  at(SIGN_Z + 40, 2.2, -.8), at(SIGN_Z, 2, -1.4), at(SIGN_Z - 40, 2.6), at(-320, 3.4),
+  at(REF.z + 1900, 520, -260), at(REF.z + 1300, 230, -90), at(REF.z + 900, 50, -20), at(REF.z + 700, 4),
+  at(SIGN_Z + 40, 2.2, -.8), at(SIGN_Z, 2, -1.4), at(SIGN_Z - 40, 2.6), at(REF.z + 100, 3.4),
   new THREE.Vector3(REF.x, FY + 1.8, REF.z + 22), new THREE.Vector3(REF.x, FY + 1.65, REF.z + 9), DOOR, INSIDE], false, 'centripetal');
 const L = path.getLength(), ROOM_LOOK = new THREE.Vector3(REF.x + .2, FY + 1.05, REF.z - 2.6);
 let s = 0, done = false, inside = false, introT = 0, t0 = performance.now();
