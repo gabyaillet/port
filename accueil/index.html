@@ -17,14 +17,9 @@
   /* vidéo un peu plus petite (personnage réduit), bords fondus dans le fond de la page */
   /* vidéo réduite, posée en bas ; ses bords gauche, droit et haut se fondent dans le fond */
   #cam { position: fixed; inset: 0; transform: scale(.72); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
-  #vid { -webkit-mask-image: linear-gradient(transparent, #000 13%); mask-image: linear-gradient(transparent, #000 13%); }
+  #vid { -webkit-mask-image: linear-gradient(transparent, #000 4%); mask-image: linear-gradient(transparent, #000 4%); }
   #vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-  /* l'image nette se pose exactement sur la dernière image de la vidéo (mêmes yeux), puis apparaît en fondu */
-  #buste { position: fixed; z-index: 2; left: 0; top: 0; width: 100px; height: auto; opacity: 0; transition: opacity .7s ease; pointer-events: none; }
-  .done #buste { opacity: 1; }
-  /* une fois la photo affichée, la vidéo s'efface : plus de double main derrière */
-  #cam { transition: opacity .6s ease .45s; } .done #cam { opacity: 0; }
 
 
 
@@ -78,7 +73,6 @@
 </head>
 <body>
 <div id="cam"><video id="vid" poster="./arrivee-debut.jpg" muted playsinline preload="auto" aria-hidden="true"><source src="./arrivee.mp4" type="video/mp4"><source src="./arrivee.webm" type="video/webm"></video></div>
-<img id="buste" src="./buste-v2.webp" alt="Gabriel en personnage 3D, qui fait coucou" width="1282" height="1214">
 <h1 class="name" aria-label="Gabriel Aillet"><span class="ln" aria-hidden="true">Gabriel</span> <span class="ln" aria-hidden="true">Aillet</span></h1>
 
 <div class="ui">
@@ -111,14 +105,13 @@
 (() => {
   const root = document.documentElement, vid = document.getElementById('vid'), hello = document.getElementById('hello');
   let k = 0; document.querySelectorAll('.name .ln').forEach(s => { s.innerHTML = [...s.textContent].map(c => `<i style="--k:${k++}">${c}</i>`).join(''); });
-  const cam = document.getElementById('cam'), buste = document.getElementById('buste');
-  // yeux : dernière image de la vidéo (1920 x 1080) et image du buste (1282 x 1214)
+  const cam = document.getElementById('cam');
+  // repères sur la dernière image de la vidéo (1920 x 1080) pour placer la bulle « Salut ! »
   const VE = { x: 991, y: 370, d: 146 }, BE = { x: 657, y: 392, d: 160 }; let SC = .72;
   function fit() { SC = innerWidth < innerHeight ? .5 : .72; cam.style.transform = `scale(${SC})`; const W = innerWidth, H = innerHeight, s = Math.max(W / 1920, H / 1080) * SC, ox = W / 2 - 960 * s, oy = H - (H / 2 + 540 * Math.max(W / 1920, H / 1080)) * SC - 0;
     const top = H - H * SC + (H - 1080 * Math.max(W / 1920, H / 1080)) / 2 * SC;   // haut de la vidéo affichée
     const ex = ox + VE.x * s, ey = top + VE.y * s, k = VE.d * s / BE.d;
-    buste.style.width = 1282 * k + 'px'; buste.style.left = ex - BE.x * k + 'px'; buste.style.top = ey - BE.y * k + 'px';
-    hello.style.left = Math.max(12, ex - BE.x * k + 150 * k - 110) + 'px'; hello.style.top = Math.max(70, ey - BE.y * k + 380 * k) + 'px'; }
+        hello.style.left = Math.max(12, ex - BE.x * k + 150 * k - 110) + 'px'; hello.style.top = Math.max(70, ey - BE.y * k + 380 * k) + 'px'; }
   function end() { fit(); root.classList.add('done'); }
   function play() { root.classList.remove('done', 'open'); vid.currentTime = 0; vid.play().catch(end); }
   vid.addEventListener('ended', end); vid.addEventListener('error', end, true); addEventListener('resize', fit); fit();
