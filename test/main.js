@@ -13,8 +13,10 @@
     let i = 0;
     (function walk(n) { [...n.childNodes].forEach(c => {
       if (c.nodeType === 3) { const f = document.createDocumentFragment();
-        [...c.textContent].forEach(ch => { if (ch === ' ') { f.appendChild(document.createTextNode(' ')); return; }
-          const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; s.style.setProperty('--d', (base + i++ * step).toFixed(3) + 's'); f.appendChild(s); });
+        c.textContent.split(/(\s+)/).forEach(wd => { if (!wd) return; if (/^\s+$/.test(wd)) { f.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'wd';   // un mot ne se coupe jamais entre deux lettres
+          [...wd].forEach(ch => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; s.style.setProperty('--d', (base + i++ * step).toFixed(3) + 's'); w.appendChild(s); });
+          f.appendChild(w); });
         c.replaceWith(f); }
       else if (c.nodeType === 1) walk(c); }); })(el);
   }
@@ -42,7 +44,7 @@
 
   // petits sons partout : survol des liens et boutons, clic
   document.addEventListener('pointerover', e => { const a = e.target.closest('a, button, .chip'); if (a && !a.contains(e.relatedTarget)) S.hover(); });
-  document.addEventListener('click', e => { const a = e.target.closest('[data-snd="pop"], .pill a'); if (a) S.pop(); });
+  document.addEventListener('click', e => { const a = e.target.closest('a, button, .chip'); if (a && !a.closest('.ld-choice') && a.id !== 'sound-btn' && a.id !== 'motion-btn') S.pop(); });
 
   /* ---------- Chargement : compteur qui roule et traverse l'écran ---------- */
   const loader = $('#loader'), odos = $$('#ld-num .odo i'), num = $('#ld-num'), pct = $('#ld-pct');
@@ -177,7 +179,7 @@
   /* ---------- Pied de page : vignettes éparpillées ---------- */
   const scatter = $('#scatter'), foot = $('#foot');
   for (let i = 0; i < 16; i++) {
-    const im = new Image(); im.src = srcs[i % srcs.length]; im.alt = ''; im.loading = 'lazy';
+    const im = new Image(); im.src = srcs[i % srcs.length]; im.alt = ''; 
     const side = i % 2 ? 1 : -1, x = side < 0 ? 2 + Math.random() * 22 : 76 + Math.random() * 20, y = 4 + (i >> 1) * 8 + Math.random() * 4;
     im.style.left = x + '%'; im.style.top = y + '%';
     im.style.setProperty('--rot', ((Math.random() - .5) * 26).toFixed(1) + 'deg'); im.style.setProperty('--x0', (side * -120) + 'px'); im.style.setProperty('--d', (i * 0.05).toFixed(2) + 's');
@@ -246,14 +248,15 @@
     if (wr.top < H && wr.bottom > 0) {
       const wp = clamp(-wr.top / (wr.height - H));
       if (!dragging) { dragV *= Math.pow(.05, dt); dragOff += dragV; }
-      const target = -wp * (N - 1) * STEP + dragOff;
+      const tt = wp * (N - 1), fl = Math.floor(tt), fr = tt - fl, sn = fl + fr * fr * (3 - 2 * fr);   // petit arrêt sur chaque projet
+        const target = clamp(-sn * STEP + dragOff, -(N - 1) * STEP, 0); dragOff = target + sn * STEP;
       ringA = lerp(ringA, target, 1 - Math.pow(.002, dt));
       const R = cards[0].offsetWidth * .5 / Math.sin(STEP * Math.PI / 360) * 1.08;
       cards.forEach((c, i) => { const a = i * STEP + ringA, rad = a * Math.PI / 180;
         if (Math.abs(a) > 52) { c.style.visibility = 'hidden'; return; } c.style.visibility = ''; c.style.opacity = clamp((52 - Math.abs(a)) / 12).toFixed(2);
         c.style.transform = `translate3d(${(Math.sin(rad) * R).toFixed(1)}px, 0, ${(R * (1 - Math.cos(rad)) * .7).toFixed(1)}px) rotateY(${(-a).toFixed(2)}deg)`; });
       const idx = clamp(Math.round(-ringA / STEP), 0, N - 1);
-      if (idx !== lastIdx) { lastIdx = idx; idxEl.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0'); S.tick(1.2); }
+      if (idx !== lastIdx) { lastIdx = idx; cards.forEach((c, i) => c.classList.toggle('center', i === idx)); idxEl.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0'); S.tick(1.2); }
     }
 
     // méthode : défilement horizontal

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@200..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="./style.css?v=4">
+<link rel="stylesheet" href="./style.css?v=9">
 <script>
   (function () { var d = document.documentElement; d.classList.add('js', 'loading');
     var pref = null; try { pref = localStorage.getItem('obtura-motion'); } catch (e) {}
@@ -65,9 +65,22 @@
   </nav>
   <div class="bar-tools">
     <button class="tool" id="sound-btn" type="button" aria-pressed="false" title="Activer le son"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sr">Son</span></button>
+    <button class="tool tool-menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="curtain"><span class="burger" aria-hidden="true"><i></i><i></i></span><span class="sr">Menu</span></button>
     <button class="tool" id="motion-btn" type="button" aria-pressed="true" title="Couper les animations"><span class="m-dot" aria-hidden="true"></span><span class="sr">Animations</span></button>
   </div>
 </header>
+
+<div class="curtain" id="curtain" aria-hidden="true">
+  <nav class="cur-nav" aria-label="Menu">
+    <a href="#projets" data-img="../magasin/img/boutique-vins.jpg"><span>01</span>Projets</a>
+    <a href="#services" data-img="../magasin/img/matiere/04.jpg"><span>02</span>Services</a>
+    <a href="#methode" data-img="../magasin/img/matiere/08.jpg"><span>03</span>Méthode</a>
+    <a href="#equipe" data-img="../magasin/img/matiere/12.jpg"><span>04</span>Équipe</a>
+    <a href="#contact" data-img="../magasin/img/matiere/16.jpg"><span>05</span>Contact</a>
+  </nav>
+  <div class="cur-img" id="cur-img"><img src="../magasin/img/boutique-obtura.jpg" alt=""></div>
+  <div class="cur-foot"><span>contact@obturastudio.fr</span><span>Instagram et TikTok : Obtura Web</span><a href="../magasin/index.html">Revoir l'intro 3D</a></div>
+</div>
 
 <main id="contenu">
   <!-- Accueil : typo géante répartie sur la largeur -->
@@ -77,10 +90,15 @@
       <div class="ghost g2"><svg viewBox="0 0 16 16"><path d="M2 1.5l11.5 6-5 1.4-2.3 4.8z"/></svg><span>Arthur</span></div>
     </div>
     <div class="arch" id="arch" aria-hidden="true"></div>
+    <div class="tring" id="tring" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+        <text><textPath href="#circ" textLength="488">Obtura Studio · Sites web · Nantes · Obtura Studio · Sites web · Nantes · </textPath></text></svg>
+      <span class="tring-c"></span>
+    </div>
     <p class="hero-k"><span class="dot" aria-hidden="true"></span>Studio web à Nantes</p>
     <h1 class="hero-title" id="hero-title" aria-label="Des sites web qui donnent envie de vous appeler.">
       <span class="ht-l l1" aria-hidden="true">Des sites web</span>
-      <span class="ht-l l2" aria-hidden="true"><em class="serif">qui donnent</em> envie</span>
+      <span class="ht-l l2" aria-hidden="true"><em class="serif">qui donnent</em> <span class="slot"><img src="../magasin/img/boutique-obtura.jpg" alt="" width="1280" height="800"></span> envie</span>
       <span class="ht-l l3" aria-hidden="true">de vous appeler<b class="brand-dot">.</b></span>
     </h1>
     <div class="hero-foot">
@@ -112,13 +130,19 @@
       <div class="sec-top">
         <p class="label">(01) Projets</p>
         <h2 class="sec-title split" id="t-works">Ce qu'on a <em class="serif">déjà fait.</em></h2>
-        <p class="works-hint" aria-hidden="true">Glissez ou défilez <span id="works-idx">01 / 05</span></p>
+        <p class="works-hint" aria-hidden="true">Glissez ou défilez <span id="works-idx">01 / 11</span></p>
       </div>
-      <div class="ring" id="ring">
+      <div class="wheel3d" id="ring">
         <a class="rc" href="../magasin/index.html"><span class="rc-img"><img src="../magasin/img/boutique-obtura.jpg" alt="La façade de la boutique Obtura en 3D" width="1280" height="800"></span><span class="rc-cap"><b>La boutique Obtura</b><span>Intro 3D · 2026</span></span></a>
-        <a class="rc" href="https://gabyaillet.github.io/port/vitrine/"><span class="rc-img"><img src="../magasin/img/ville-2cv.jpg" alt="Une petite ville en 3D avec une 2CV" width="1280" height="800" loading="lazy"></span><span class="rc-cap"><b>La ville en 2CV</b><span>3D · Gabriel</span></span></a>
-        <a class="rc" href="https://gabyaillet.github.io/port/projets.html"><span class="rc-img"><img src="../magasin/img/boutique-vins.jpg" alt="Maquette du site de vins Le Cellier" width="1280" height="800" loading="lazy"></span><span class="rc-cap"><b>Boutique de vins</b><span>Site web · Projet d'IUT</span></span></a>
-        <a class="rc" href="https://gabyaillet.github.io/port/projets.html"><span class="rc-img"><img src="../magasin/img/particules.jpg" alt="Un nuage de particules blanches sur fond noir" width="1280" height="800" loading="lazy"></span><span class="rc-cap"><b>Générateur de particules</b><span>Programmation · Projet d'IUT</span></span></a>
+        <a class="rc" href="https://gabyaillet.github.io/port/vitrine/"><span class="rc-img"><img src="../magasin/img/ville-2cv.jpg" alt="Une petite ville en 3D avec une 2CV" width="1280" height="800"></span><span class="rc-cap"><b>La ville en 2CV</b><span>3D · Gabriel</span></span></a>
+        <a class="rc" href="https://gabyaillet.github.io/port/projets.html"><span class="rc-img"><img src="../magasin/img/boutique-vins.jpg" alt="Maquette du site de vins Le Cellier" width="1280" height="800"></span><span class="rc-cap"><b>Boutique de vins</b><span>Site web · Projet d'IUT</span></span></a>
+        <a class="rc" href="https://gabyaillet.github.io/port/projets.html"><span class="rc-img"><img src="../magasin/img/particules.jpg" alt="Un nuage de particules blanches sur fond noir" width="1280" height="800"></span><span class="rc-cap"><b>Générateur de particules</b><span>Programmation · Projet d'IUT</span></span></a>
+        <a class="rc rc-concept" href="./img/concept-1.jpg"><span class="rc-img"><img src="./img/concept-1.jpg" alt="Maquette du site Maison Brioche, projet fictif" width="1280" height="800"><span class="rc-badge">Concept</span></span><span class="rc-cap"><b>Maison Brioche</b><span>Boulangerie · Projet fictif</span></span></a>
+        <a class="rc rc-concept" href="./img/concept-2.jpg"><span class="rc-img"><img src="./img/concept-2.jpg" alt="Maquette du site Atelier Ligne, projet fictif" width="1280" height="800"><span class="rc-badge">Concept</span></span><span class="rc-cap"><b>Atelier Ligne</b><span>Cabinet d'architecte · Projet fictif</span></span></a>
+        <a class="rc rc-concept" href="./img/concept-3.jpg"><span class="rc-img"><img src="./img/concept-3.jpg" alt="Maquette du site Le Petit Comptoir, projet fictif" width="1280" height="800"><span class="rc-badge">Concept</span></span><span class="rc-cap"><b>Le Petit Comptoir</b><span>Bistrot · Projet fictif</span></span></a>
+        <a class="rc rc-concept" href="./img/concept-4.jpg"><span class="rc-img"><img src="./img/concept-4.jpg" alt="Maquette du site Pétale, projet fictif" width="1280" height="800"><span class="rc-badge">Concept</span></span><span class="rc-cap"><b>Pétale</b><span>Fleuriste · Projet fictif</span></span></a>
+        <a class="rc rc-concept" href="./img/concept-5.jpg"><span class="rc-img"><img src="./img/concept-5.jpg" alt="Maquette du site Garage du Pont, projet fictif" width="1280" height="800"><span class="rc-badge">Concept</span></span><span class="rc-cap"><b>Garage du Pont</b><span>Garage · Projet fictif</span></span></a>
+        <a class="rc rc-concept" href="./img/concept-6.jpg"><span class="rc-img"><img src="./img/concept-6.jpg" alt="Maquette du site Élan, projet fictif" width="1280" height="800"><span class="rc-badge">Concept</span></span><span class="rc-cap"><b>Élan</b><span>Coach sportif · Projet fictif</span></span></a>
         <a class="rc rc-soon" href="#contact"><span class="rc-img"><span class="soon-in"><b>+</b>Le vôtre ?</span></span><span class="rc-cap"><b>Votre site</b><span>Nos premiers clients</span></span></a>
       </div>
     </div>
@@ -131,7 +155,7 @@
       <h2 class="sec-title split" id="t-serv">Tout votre site, <em class="serif">de A à Z.</em></h2>
     </div>
     <div class="bento">
-      <article class="sv sv-a">
+      <article class="glow-b sv sv-a">
         <header><span class="sv-n">01</span><h3>Création</h3></header>
         <p>On imagine et on construit votre site, de la première maquette à la mise en ligne.</p>
         <div class="compare" id="compare" style="--p:50%">
@@ -142,7 +166,7 @@
           <span class="cmp-h" aria-hidden="true"><i>‹ ›</i></span>
         </div>
       </article>
-      <article class="sv sv-b">
+      <article class="glow-b sv sv-b">
         <header><span class="sv-n">02</span><h3>Design</h3></header>
         <p>Une identité qui vous ressemble : couleurs, typographie, mise en page et animations.</p>
         <div class="tester">
@@ -150,7 +174,7 @@
           <label class="tester-s"><span>Graisse</span><input type="range" id="tester-w" min="200" max="900" value="600" aria-label="Graisse de la police"><output id="tester-o">600</output></label>
         </div>
       </article>
-      <article class="sv sv-c">
+      <article class="glow-b sv sv-c">
         <header><span class="sv-n">03</span><h3>Développement</h3></header>
         <p>Un code propre et rapide, lisible sur téléphone comme sur ordinateur, et pensé pour être bien trouvé sur Google.</p>
         <div class="term">
@@ -158,13 +182,21 @@
           <button type="button" class="term-btn" id="term-btn" data-snd="pop">Mettre en ligne</button>
         </div>
       </article>
-      <article class="sv sv-d">
+      <article class="glow-b sv sv-d">
         <header><span class="sv-n">04</span><h3>Maintenance</h3></header>
         <p>On garde votre site à jour et en bonne santé, longtemps après sa mise en ligne.</p>
         <div class="hold-wrap">
           <button type="button" class="hold" id="hold"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="hold-p" cx="60" cy="60" r="54"/></svg><span id="hold-t">Maintenir<br>pour mettre à jour</span></button>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- Tunnel d'images qu'on traverse au défilement -->
+  <section class="tunnel" id="tunnel" aria-label="Sur mesure">
+    <div class="tunnel-pin">
+      <div class="tun" id="tun" aria-hidden="true"></div>
+      <h2 class="tun-t cond">Sur mesure<b class="brand-dot">,</b><br>de bout en bout<b class="brand-dot">.</b></h2>
     </div>
   </section>
 
@@ -192,7 +224,8 @@
       <h2 class="sec-title split" id="t-team">Deux têtes, <em class="serif">un studio.</em></h2>
     </div>
     <div class="team-grid">
-      <article class="person tilt">
+      <div class="hang"><span class="cord" aria-hidden="true"></span><span class="clip" aria-hidden="true"></span>
+      <article class="person tilt glow-b">
         <div class="face" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></div>
         <p class="label">Cofondateur · 01</p>
         <h3 class="p-name">Gabriel <em class="serif">Aillet</em></h3>
@@ -202,8 +235,9 @@
           <div><dt>Outils</dt><dd>HTML / CSS, JavaScript, PHP / SQL, Photoshop, Illustrator</dd></div>
         </dl>
         <a class="link" href="https://gabyaillet.github.io/port/" data-snd="pop">Son portfolio <i aria-hidden="true">↗</i></a>
-      </article>
-      <article class="person tilt">
+      </article></div>
+      <div class="hang"><span class="cord" aria-hidden="true"></span><span class="clip" aria-hidden="true"></span>
+      <article class="person tilt glow-b">
         <div class="face" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></div>
         <p class="label">Cofondateur · 02</p>
         <h3 class="p-name">Arthur <em class="serif">Goubill</em></h3>
@@ -212,12 +246,13 @@
           <div><dt>Chez Obtura</dt><dd>Design, développement, démarchage et relation client.</dd></div>
           <div><dt>Outils</dt><dd class="todo">À compléter</dd></div>
         </dl>
-      </article>
+      </article></div>
     </div>
   </section>
 
   <!-- Contact -->
   <section class="contact" id="contact" aria-labelledby="t-contact">
+    <div class="trail" id="trail" aria-hidden="true"></div>
     <p class="label wrap">(05) Contact</p>
     <h2 class="c-title" id="t-contact"><span class="c-row">Parlons de</span><span class="c-row">votre <em class="serif">projet</em><b class="brand-dot">.</b></span></h2>
     <div class="c-grid wrap">
@@ -241,6 +276,7 @@
 
 <footer class="foot" id="foot">
   <div class="scatter" id="scatter" aria-hidden="true"></div>
+  <div class="glowgrid wrap" id="glowgrid" aria-hidden="true"><div class="gg-in" id="gg-in"></div></div>
   <p class="foot-word" id="foot-word" aria-label="Obtura">obtura</p>
   <div class="foot-row wrap">
     <span>© 2026 Obtura Studio · Nantes</span>
@@ -251,8 +287,9 @@
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="./sound.js?v=4" defer></script>
-<script src="./fluid.js?v=4" defer></script>
-<script src="./main.js?v=4" defer></script>
+<script src="./sound.js?v=9" defer></script>
+<script src="./fluid.js?v=9" defer></script>
+<script src="./main.js?v=9" defer></script>
+<script src="./extra.js?v=9" defer></script>
 </body>
 </html>
