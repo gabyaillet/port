@@ -57,7 +57,10 @@ scene.background = SKY; scene.fog = new THREE.FogExp2(SKY, .00028);
   g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }))); }
 const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, .2, 14000);
 scene.add(new THREE.HemisphereLight(0xd6dde0, 0x39402e, 1.35));
-const sun = new THREE.DirectionalLight(0xfff4e6, 1.6); sun.position.set(-900, 650, 300); scene.add(sun);
+const sun = new THREE.DirectionalLight(0xfff4e6, 1.9); sun.position.set(-900, 650, 300); scene.add(sun, sun.target);
+const SUN_DIR = sun.position.clone().normalize();
+if (!LITE) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 1, far: 900 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .04; }
 
 /* ---------- Textures dessinées en code ---------- */
 function tex(w, h, draw, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); } return t; }
@@ -73,7 +76,7 @@ const planks = (base, dir = 'h') => tex(512, 512, (c, w, h) => { const n = 10; f
   const p = g.attributes.position; for (let k = 0; k < p.count; k++) p.setY(k, grid[k]); g.computeVertexNormals();
   const sat = new THREE.CanvasTexture(satC); sat.colorSpace = THREE.SRGBColorSpace; sat.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const bump = grain.clone(); bump.repeat.set(SIZE / 4, SIZE / 4); bump.needsUpdate = true;
-  scene.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: sat, bumpMap: bump, bumpScale: 1.2, color: new THREE.Color(1.7, 1.62, 1.5) })));
+  { const gm = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: sat, bumpMap: bump, bumpScale: 1.2, color: new THREE.Color(1.7, 1.62, 1.5) })); gm.receiveShadow = true; scene.add(gm); }
 }
 
 /* ---------- Le sentier ---------- */
@@ -90,49 +93,93 @@ const trail = new THREE.CatmullRomCurve3(trailPts);
 }
 const distToTrail = (x, z) => Math.abs(x - vx(z)) - 6;
 
-/* ---------- La forêt : des milliers de sapins en une seule passe ---------- */
+/* ---------- Vent : l'herbe et les branches ondulent (calculé par la carte graphique) ---------- */
+const WIND = { value: 0 };
+function sway(mat, amp) { mat.onBeforeCompile = sh => { sh.uniforms.uT = WIND; sh.vertexShader = 'uniform float uT;\n' + sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = vec3(position);
+  #ifdef USE_INSTANCING
+  float ph = instanceMatrix[3].x * .21 + instanceMatrix[3].z * .17;
+  #else
+  float ph = 0.;
+  #endif
+  float w = sin(uT * 1.3 + ph) * .6 + sin(uT * 2.9 + ph * 1.7) * .3, k = position.y * position.y;
+  transformed.x += w * ${amp} * k; transformed.z += w * ${amp} * .5 * k;`); }; return mat; }
+const near = (x, z) => z > REF.z - 140 && z < REF.z + 760 && Math.abs(x - vx(z)) < 260;      // zone vue de près par le drone
+
+/* ---------- Les sapins : détaillés près du sentier, silhouettes au loin ---------- */
 {
-  const N = LITE ? 7000 : 16000;
+  // une branche d'épicéa : un rameau et ses aiguilles, dessinés une fois
+  const branch = tex(128, 256, (c, w, h) => { c.lineCap = 'round';
+    c.strokeStyle = '#3a2a1c'; c.lineWidth = 3; c.beginPath(); c.moveTo(w / 2, h); c.lineTo(w / 2, 6); c.stroke();
+    for (let i = 0; i < 26; i++) { const y = h - 8 - i * (h - 16) / 26, L = (w * .46) * (1 - i / 34) * (.8 + Math.random() * .3);
+      for (const sd of [-1, 1]) { c.strokeStyle = '#2d2418'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(w / 2, y); c.lineTo(w / 2 + sd * L, y - L * .55); c.stroke();
+        for (let k = 0; k < 9; k++) { const t = k / 9, px = w / 2 + sd * L * t, py = y - L * .55 * t; c.strokeStyle = `hsl(${120 + Math.random() * 25},${30 + Math.random() * 20}%,${10 + t * 14 + Math.random() * 8}%)`; c.lineWidth = 1.4;
+          for (const nd of [-1, 1]) { c.beginPath(); c.moveTo(px, py); c.lineTo(px + sd * 7 + nd * 3, py - 6 + nd * 4); c.stroke(); } } } } });
+  branch.colorSpace = THREE.SRGBColorSpace;
+  // le sapin : 14 étages de branches tombantes, plus sombres vers le tronc et le bas
+  const pos = [], uv = [], col = [], idx = [];
+  const quad = (a, b, c, d, ca, cb) => { const n = pos.length / 3; pos.push(...a, ...b, ...c, ...d); uv.push(0, 0, 1, 0, 1, 1, 0, 1); col.push(ca, ca, ca, cb, cb, cb, cb, cb, cb, ca, ca, ca); idx.push(n, n + 1, n + 2, n, n + 2, n + 3); };
+  for (let k = 0; k < 15; k++) { const y = .1 + k * .06, r = .44 * Math.pow(1 - (y - .08) / .95, .95) + .03, nb = Math.max(4, Math.round(9 - k * .35));
+    for (let b = 0; b < nb; b++) { const a = b / nb * 6.283 + k * 1.7 + Math.random() * .4, ca = Math.cos(a), sa = Math.sin(a), px = -sa, pz = ca, wt = r * .55, dr = r * (.35 + Math.random() * .2), sh = .45 + .55 * (k / 15);
+      quad([px * .02, y + .03, pz * .02], [-px * .02, y + .03, -pz * .02], [ca * r - px * wt, y - dr, sa * r - pz * wt], [ca * r + px * wt, y - dr, sa * r + pz * wt], .35 * sh, .95 * sh); } }
+  quad([-.03, .9, 0], [.03, .9, 0], [.03, 1.04, 0], [-.03, 1.04, 0], .8, 1);
+  const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); fg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); fg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); fg.setIndex(idx); fg.computeVertexNormals();
+  const fm = sway(new THREE.MeshLambertMaterial({ map: branch, vertexColors: true, alphaTest: .45, side: THREE.DoubleSide }), .015);
+  const trunk = new THREE.CylinderGeometry(.012, .03, 1, 6); trunk.translate(0, .5, 0);
+  // silhouettes au loin (deux plans croisés)
   const fir = tex(128, 256, (c, w, h) => { c.fillStyle = '#241a12'; c.fillRect(w / 2 - 3, h * .78, 6, h * .22);
     for (let i = 0; i < 38; i++) { const t = i / 37, y = h * .02 + t * h * .8, half = (w * .04 + t * w * .45) * (.8 + Math.random() * .35);
       c.fillStyle = `hsl(${118 + Math.random() * 30},${22 + Math.random() * 22}%,${6 + Math.random() * 13}%)`; c.beginPath(); c.moveTo(w / 2 + (Math.random() - .5) * 4, y - h * .045);
-      c.lineTo(w / 2 - half, y + h * .05 + Math.random() * 6); c.quadraticCurveTo(w / 2, y + h * .02, w / 2 + half, y + h * .05 + Math.random() * 6); c.fill(); }
-    for (let i = 0; i < 900; i++) { const t = Math.random(), hw = w * .04 + t * w * .43; c.fillStyle = Math.random() < .5 ? 'rgba(14,26,12,.6)' : 'rgba(70,96,52,.45)'; c.fillRect(w / 2 + (Math.random() * 2 - 1) * hw, h * .03 + t * h * .8, 2, 2); } });
-  const quad = new THREE.PlaneGeometry(1, 1); quad.translate(0, .5, 0); const q2 = quad.clone(); q2.rotateY(Math.PI / 2);
-  const foliage = new THREE.BufferGeometry(), cat = a => [...quad.attributes[a].array, ...q2.attributes[a].array];
-  foliage.setAttribute('position', new THREE.Float32BufferAttribute(cat('position'), 3)); foliage.setAttribute('uv', new THREE.Float32BufferAttribute(cat('uv'), 2));
-  foliage.setAttribute('normal', new THREE.Float32BufferAttribute(new Array(8).fill([0, 1, 0]).flat(), 3)); foliage.setIndex([0, 2, 1, 2, 3, 1, 4, 6, 5, 6, 7, 5]);
-  const mF = new THREE.InstancedMesh(foliage, new THREE.MeshLambertMaterial({ map: fir, alphaTest: .5, side: THREE.DoubleSide }), N);
-  const o = new THREE.Object3D(), c = new THREE.Color(); let k = 0, tries = 0;
-  while (k < N && tries++ < N * 30) {
-    const x = REF.x + (Math.random() - .5) * 2600, z = REF.z - 600 + Math.random() * 2600, y = H(x, z);
-    const dens = fbm(x * .006, z * .006, 3) + .25;                                    // forêts en massifs, pas uniformes
+      c.lineTo(w / 2 - half, y + h * .05 + Math.random() * 6); c.quadraticCurveTo(w / 2, y + h * .02, w / 2 + half, y + h * .05 + Math.random() * 6); c.fill(); } });
+  const q1 = new THREE.PlaneGeometry(1, 1); q1.translate(0, .5, 0); const q2 = q1.clone(); q2.rotateY(Math.PI / 2);
+  const bb = new THREE.BufferGeometry(), cat = a => [...q1.attributes[a].array, ...q2.attributes[a].array];
+  bb.setAttribute('position', new THREE.Float32BufferAttribute(cat('position'), 3)); bb.setAttribute('uv', new THREE.Float32BufferAttribute(cat('uv'), 2)); bb.setAttribute('normal', new THREE.Float32BufferAttribute(new Array(8).fill([0, 1, 0]).flat(), 3)); bb.setIndex([0, 2, 1, 2, 3, 1, 4, 6, 5, 6, 7, 5]);
+  const NN = LITE ? 900 : 3200, NF = LITE ? 6000 : 13000;
+  const mN = new THREE.InstancedMesh(fg, fm, NN), mT = new THREE.InstancedMesh(trunk, new THREE.MeshLambertMaterial({ color: 0x3a2a1d }), NN), mF = new THREE.InstancedMesh(bb, new THREE.MeshLambertMaterial({ map: fir, alphaTest: .5, side: THREE.DoubleSide }), NF);
+  mN.castShadow = mT.castShadow = true; mN.receiveShadow = true;
+  mN.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: branch, alphaTest: .45 });
+  const o = new THREE.Object3D(), c = new THREE.Color(); let kn = 0, kf = 0, tries = 0;
+  while ((kn < NN || kf < NF) && tries++ < (NN + NF) * 40) {
+    const close = kn < NN && Math.random() < .5, x = close ? vx(REF.z) + (Math.random() - .5) * 520 + 0 : REF.x + (Math.random() - .5) * 2600, z = close ? REF.z - 140 + Math.random() * 900 : REF.z - 600 + Math.random() * 2600, y = H(x, z);
     if (y > 780 || !isForest(x, z) || Math.hypot(x - REF.x, z - REF.z) < 70 || (z > REF.z - 60 && Math.abs(x - vx(z)) < 26 + 10 * fbm(z * .01, 1, 2))) continue;
-    const s = 1 - (H(x + 4, z) - y) ** 2 / 30 - (H(x, z + 4) - y) ** 2 / 30; if (s < .4) continue;   // pas sur les pentes trop raides
-    const ht = (12 + Math.random() * 18) * (1 - sstep(600, 780, y) * .5), wd = ht * (.4 + Math.random() * .12);
-    o.position.set(x, y - .4, z); o.rotation.set(0, Math.random() * 6, 0); o.scale.set(wd, ht, wd); o.updateMatrix(); mF.setMatrixAt(k, o.matrix);
-    const v = .75 + Math.random() * .5; c.setRGB(v, v * (.95 + Math.random() * .1), v); mF.setColorAt(k, c); k++;
+    const sl = 1 - (H(x + 4, z) - y) ** 2 / 30 - (H(x, z + 4) - y) ** 2 / 30; if (sl < .4) continue;
+    const ht = (12 + Math.random() * 20) * (1 - sstep(600, 780, y) * .5), wd = ht * (.8 + Math.random() * .3);
+    if (near(x, z)) { if (kn >= NN) continue; o.position.set(x, y - .3, z); o.rotation.set(0, Math.random() * 6, 0); o.scale.set(wd, ht, wd); o.updateMatrix(); mN.setMatrixAt(kn, o.matrix); mT.setMatrixAt(kn, o.matrix);
+      const v = .8 + Math.random() * .4; c.setRGB(v * (.95 + Math.random() * .1), v, v * .95); mN.setColorAt(kn++, c); }
+    else { if (kf >= NF) continue; const w2 = ht * (.4 + Math.random() * .12); o.position.set(x, y - .4, z); o.rotation.set(0, Math.random() * 6, 0); o.scale.set(w2, ht, w2); o.updateMatrix(); mF.setMatrixAt(kf, o.matrix);
+      const v = .75 + Math.random() * .5; c.setRGB(v, v, v); mF.setColorAt(kf++, c); }
   }
-  mF.count = k; scene.add(mF);
+  mN.count = mT.count = kn; mF.count = kf; scene.add(mN, mT, mF);
 }
 
-/* ---------- Touffes d'herbe et rochers ---------- */
+/* ---------- L'herbe : des centaines de milliers de brins, qui ondulent ---------- */
 {
-  const gt = tex(64, 64, (c, w, h) => { for (let i = 0; i < 46; i++) { c.strokeStyle = `hsl(${78 + Math.random() * 22},${24 + Math.random() * 14}%,${32 + Math.random() * 14}%)`; c.lineWidth = 1.6; const x = 6 + Math.random() * (w - 12);
-    c.beginPath(); c.moveTo(x, h); c.quadraticCurveTo(x + (Math.random() - .5) * 10, h * .55, x + (Math.random() - .5) * 20, h * (.05 + Math.random() * .45)); c.stroke(); } });
-  const q = new THREE.PlaneGeometry(1, 1); q.translate(0, .5, 0); const q2 = q.clone(); q2.rotateY(Math.PI / 2);
-  const gg = new THREE.BufferGeometry(), cat = a => [...q.attributes[a].array, ...q2.attributes[a].array];
-  gg.setAttribute('position', new THREE.Float32BufferAttribute(cat('position'), 3)); gg.setAttribute('uv', new THREE.Float32BufferAttribute(cat('uv'), 2)); gg.setAttribute('normal', new THREE.Float32BufferAttribute(new Array(8).fill([0, 1, 0]).flat(), 3)); gg.setIndex([0, 2, 1, 2, 3, 1, 4, 6, 5, 6, 7, 5]);
-  const NG = LITE ? 7000 : 22000, mG = new THREE.InstancedMesh(gg, new THREE.MeshLambertMaterial({ map: gt, alphaTest: .4, side: THREE.DoubleSide }), NG), o = new THREE.Object3D(); let k = 0;
-  while (k < NG) { const near = Math.random() < .25, z = near ? REF.z + (Math.random() - .5) * 120 : REF.z + Math.random() * 520, x = near ? REF.x + (Math.random() - .5) * 140 : vx(z) + (Math.random() - .5) * 64;
-    if ((Math.abs(x - REF.x) < 5 && Math.abs(z - REF.z) < 4.5) || Math.abs(x - vx(z) - 6 * Math.sin(z * .03)) < 1.6) continue;
-    const sc = .18 + Math.random() * .32; o.position.set(x, H(x, z) - .04, z); o.rotation.set(0, Math.random() * 6, 0); o.scale.set(sc * 1.6, sc, sc * 1.6); o.updateMatrix(); mG.setMatrixAt(k++, o.matrix); }
+  const pos = [], col = [];
+  for (let b = 0; b < 7; b++) { const a = Math.random() * 6.283, ox = (Math.random() - .5) * .5, oz = (Math.random() - .5) * .5, ht = .55 + Math.random() * .45, bend = (Math.random() - .3) * .35, wd = .035 + Math.random() * .02;
+    const dry = Math.random() < .18, tip = dry ? [.66, .6, .34] : [.42 + Math.random() * .12, .55 + Math.random() * .1, .2], base = [.13, .2, .07];
+    const P = t => [ox + Math.cos(a) * bend * t * t, ht * t, oz + Math.sin(a) * bend * t * t], px = -Math.sin(a), pz = Math.cos(a);
+    for (let s2 = 0; s2 < 3; s2++) { const t0 = s2 / 3, t1 = (s2 + 1) / 3, w0 = wd * (1 - t0), w1 = wd * (1 - t1), A = P(t0), B = P(t1);
+      const L = [A[0] - px * w0, A[1], A[2] - pz * w0], R = [A[0] + px * w0, A[1], A[2] + pz * w0], L2 = [B[0] - px * w1, B[1], B[2] - pz * w1], R2 = [B[0] + px * w1, B[1], B[2] + pz * w1];
+      const c0 = base.map((v, i) => v + (tip[i] - v) * t0), c1 = base.map((v, i) => v + (tip[i] - v) * t1);
+      pos.push(...L, ...R, ...R2, ...L, ...R2, ...L2); col.push(...c0, ...c0, ...c1, ...c0, ...c1, ...c1); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
+  const m = sway(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), .09);
+  const NG = LITE ? 14000 : 52000, mG = new THREE.InstancedMesh(g, m, NG), o = new THREE.Object3D(), c = new THREE.Color(); mG.receiveShadow = true; let k = 0;
+  while (k < NG) { const inC = Math.random() < .3, z = inC ? REF.z + (Math.random() - .5) * 150 : REF.z + Math.random() * 720, x = inC ? REF.x + (Math.random() - .5) * 170 : vx(z) + (Math.random() - .5) * 70;
+    if ((Math.abs(x - REF.x) < 4.2 && Math.abs(z - REF.z) < 3.8) || Math.abs(x - vx(z) - 6 * Math.sin(z * .03)) < 1.1) continue;
+    const sc = .55 + Math.random() * .7; o.position.set(x, H(x, z) - .03, z); o.rotation.set(0, Math.random() * 6, 0); o.scale.set(sc, sc * (.7 + Math.random() * .6), sc); o.updateMatrix(); mG.setMatrixAt(k, o.matrix);
+    const v = .8 + Math.random() * .35; c.setRGB(v * (1 + Math.random() * .12), v, v * .9); mG.setColorAt(k++, c); }
   scene.add(mG);
-  const rg = new THREE.IcosahedronGeometry(1, 1), rp = rg.attributes.position; for (let i = 0; i < rp.count; i++) { const f = .75 + .5 * hash(rp.getX(i) * 9, rp.getZ(i) * 7 + rp.getY(i) * 3); rp.setXYZ(i, rp.getX(i) * f, rp.getY(i) * f * .7, rp.getZ(i) * f); } rg.computeVertexNormals();
-  const NR = 260, mR = new THREE.InstancedMesh(rg, new THREE.MeshLambertMaterial({ color: 0x8a8a84 }), NR), cc = new THREE.Color(); let r = 0;
-  while (r < NR) { const z = REF.z - 80 + Math.random() * 700, side = Math.random() < .5 ? -1 : 1, x = vx(z) + side * (9 + Math.random() * 90); if (Math.hypot(x - REF.x, z - REF.z) < 14) continue;
-    const sc = .4 + Math.random() ** 3 * 3.5; o.position.set(x, H(x, z) + sc * .15, z); o.rotation.set(Math.random(), Math.random() * 6, Math.random()); o.scale.setScalar(sc); o.updateMatrix(); mR.setMatrixAt(r, o.matrix);
-    const v = .5 + Math.random() * .35; cc.setRGB(v, v, v * .97); mR.setColorAt(r++, cc); }
+}
+
+/* ---------- Rochers ---------- */
+{
+  const rg = new THREE.IcosahedronGeometry(1, 3), rp = rg.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < rp.count; i++) { v.fromBufferAttribute(rp, i); const f = 1 + .35 * fbm(v.x * 1.6 + 3, v.z * 1.6 + v.y * 1.3, 3); v.multiplyScalar(f); v.y *= .62; if (v.y < -.2) v.y = -.2; rp.setXYZ(i, v.x, v.y, v.z); } rg.computeVertexNormals();
+  const rc = []; for (let i = 0; i < rp.count; i++) { const y = rp.getY(i), n = .5 + .5 * fbm(rp.getX(i) * 4, rp.getZ(i) * 4, 2); const l = .42 + .22 * n + .12 * y; rc.push(l, l * .99, l * .95 + (y > .3 ? .0 : -.03)); }
+  rg.setAttribute('color', new THREE.Float32BufferAttribute(rc, 3));
+  const NR = 300, mR = new THREE.InstancedMesh(rg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95, map: grain, bumpMap: grain, bumpScale: 2 }), NR), o = new THREE.Object3D(); mR.castShadow = mR.receiveShadow = true; let r = 0;
+  while (r < NR) { const z = REF.z - 80 + Math.random() * 760, x = vx(z) + (Math.random() < .5 ? -1 : 1) * (4 + Math.random() * 90); if (Math.hypot(x - REF.x, z - REF.z) < 14) continue;
+    const sc = .3 + Math.random() ** 3 * 3.2; o.position.set(x, H(x, z) + sc * .05, z); o.rotation.set((Math.random() - .5) * .4, Math.random() * 6, (Math.random() - .5) * .4); o.scale.set(sc * (.8 + Math.random() * .5), sc, sc); o.updateMatrix(); mR.setMatrixAt(r++, o.matrix); }
   scene.add(mR);
 }
 
@@ -169,16 +216,27 @@ const floorM = new THREE.MeshStandardMaterial({ map: planks([150, 108, 66], 'v')
 const box = (w, h, d, mat, x, y, z, parent = refuge) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); parent.add(m); return m; };
 {
   const T = .18, dw = 1.15, dh = 2.1;
-  // murs : la face qui regarde l'intérieur en bois clair, l'extérieur en bois sombre
-  const wall = (w, h, x, y, z, ry, inSide) => { const mats = [wallOut, wallOut, wallOut, wallOut, wallOut, wallOut]; mats[inSide] = wallIn; const m = box(w, h, T, mats, x, y, z); m.rotation.y = ry; return m; };
-  wall(W, WH, 0, WH / 2, -D / 2, 0, 4);                                   // fond (face +z vers l'intérieur)
-  wall(D, WH, -W / 2, WH / 2, 0, Math.PI / 2, 4); wall(D, WH, W / 2, WH / 2, 0, -Math.PI / 2, 4);
-  const side = (W - dw) / 2; wall(side, WH, -(dw / 2 + side / 2), WH / 2, D / 2, 0, 5); wall(side, WH, dw / 2 + side / 2, WH / 2, D / 2, 0, 5); wall(dw, WH - dh, 0, dh + (WH - dh) / 2, D / 2, 0, 5);
-  box(W + .6, .3, D + .6, new THREE.MeshStandardMaterial({ color: 0x6e6a62, roughness: 1 }), 0, -.12, 0);   // soubassement en pierre
+  // murs en rondins croisés aux angles, ouverts pour la porte et les fenêtres
+  const bark = tex(256, 128, (c, w, h) => { c.fillStyle = '#6b4a30'; c.fillRect(0, 0, w, h); for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(${Math.random() < .5 ? '30,18,10' : '150,110,70'},${Math.random() * .35})`; c.fillRect(Math.random() * w, Math.random() * h, 20 + Math.random() * 70, 1 + Math.random() * 2); }
+    for (let i = 0; i < 6; i++) { const x = Math.random() * w, y = Math.random() * h; c.fillStyle = 'rgba(40,24,12,.7)'; c.beginPath(); c.ellipse(x, y, 5, 3, 0, 0, 6.3); c.fill(); } }, [3, 1]);
+  const R = .14, logG = new THREE.CylinderGeometry(R, R, 1, 14, 1); logG.rotateZ(Math.PI / 2);
+  { const n = logG.attributes.normal, lc = []; for (let i = 0; i < n.count; i++) { const k = Math.abs(n.getX(i)) > .9 ? .85 : .3 + .7 * Math.pow(Math.max(0, 1 - Math.abs(n.getY(i)) * .9), 1.2) * (n.getY(i) > 0 ? 1 : .7); lc.push(k, k, k); } logG.setAttribute('color', new THREE.Float32BufferAttribute(lc, 3)); }   // rondin bien arrondi : sombre en haut et en bas
+  const runs = [], add = (a, b, y, along, at) => { if (b - a > .05) runs.push([a, b, y, along, at]); };
+  const win = (y, a, b, lo, hi) => y > lo && y < hi ? [[a, -.55 + .2], [.55 + .2, b]] : [[a, b]];
+  for (let i = 0; ; i++) { const y = R + i * R * 1.96; if (y > WH) break;
+    add(-W / 2 - .28, W / 2 + .28, y, 'x', -D / 2);                                                           // fond
+    if (y < dh) { add(-W / 2 - .28, -dw / 2, y, 'x', D / 2); add(dw / 2, W / 2 + .28, y, 'x', D / 2); } else add(-W / 2 - .28, W / 2 + .28, y, 'x', D / 2);   // façade et porte
+    const ys = y + R * .98; if (ys < WH) for (const sx of [-1, 1]) for (const [a, b] of win(ys, -D / 2 - .28, D / 2 + .28, 1.05, 1.95)) add(a, b, ys, 'z', sx * W / 2); }
+  const mLog = new THREE.InstancedMesh(logG, new THREE.MeshStandardMaterial({ map: bark, roughness: .95, color: 0xc49a6c, vertexColors: true }), runs.length), oL = new THREE.Object3D();
+  runs.forEach(([a, b, y, al, at], i) => { const m = (a + b) / 2; al === 'x' ? oL.position.set(m, y, at) : oL.position.set(at, y, m); oL.rotation.set(0, al === 'x' ? 0 : Math.PI / 2, (Math.random() - .5) * .01); oL.scale.set(b - a, 1, 1); oL.updateMatrix(); mLog.setMatrixAt(i, oL.matrix); });
+  mLog.castShadow = mLog.receiveShadow = true; refuge.add(mLog);
+  const stone = tex(256, 128, (c, w, h) => { c.fillStyle = '#5d5a55'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 22) for (let x = -(y % 44); x < w; x += 34 + Math.random() * 20) { const l = 85 + Math.random() * 55; c.fillStyle = `rgb(${l},${l - 3},${l - 8})`; c.beginPath(); c.roundRect(x + 2, y + 2, 30 + Math.random() * 16, 18, 6); c.fill(); } }, [6, 1]);
+  const base = box(W + .7, .45, D + .7, new THREE.MeshStandardMaterial({ map: stone, roughness: 1 }), 0, -.2, 0); base.castShadow = base.receiveShadow = true;
   box(W - .2, .05, D - .2, floorM, 0, .03, 0);                                                               // plancher
   // toit à deux pans, avec débord
-  const roofM = new THREE.MeshStandardMaterial({ color: 0x6b3426, roughness: .8, map: planks([120, 62, 44], 'v') }), ang = .55, half = (W / 2 + .7) / Math.cos(ang);
-  for (const s of [-1, 1]) { const r = box(half, .14, D + 1.4, roofM, s * (W / 2 + .7) / 2, WH + Math.tan(ang) * (W / 2 - .7) / 2 + .08, 0); r.rotation.z = -s * ang; }
+  const shingle = tex(512, 512, (c, w, h) => { c.fillStyle = '#2b2622'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 32) for (let x = (y / 32 % 2) * 20 - 20; x < w; x += 40) { const l = 60 + Math.random() * 40; c.fillStyle = `rgb(${l + 10},${l},${l - 8})`; c.fillRect(x + 1, y + 1, 38, 30); c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(x, y + 27, 40, 5); } }, [3, 3]);
+  const roofM = new THREE.MeshStandardMaterial({ roughness: .9, map: shingle }), ang = .55, half = (W / 2 + .7) / Math.cos(ang);
+  for (const s of [-1, 1]) { const r = box(half, .16, D + 1.4, roofM, s * (W / 2 + .7) / 2, WH + Math.tan(ang) * (W / 2 - .7) / 2 + .08, 0); r.rotation.z = -s * ang; r.castShadow = r.receiveShadow = true; }
   const gable = new THREE.Shape(); gable.moveTo(-W / 2, 0); gable.lineTo(W / 2, 0); gable.lineTo(0, Math.tan(ang) * W / 2); gable.closePath();
   for (const z of [-D / 2, D / 2]) { const m = new THREE.Mesh(new THREE.ShapeGeometry(gable), new THREE.MeshStandardMaterial({ map: planks([92, 58, 38]), side: THREE.DoubleSide })); m.position.set(0, WH, z); refuge.add(m); }
   const ceil = new THREE.MeshStandardMaterial({ map: planks([170, 125, 80], 'v'), side: THREE.DoubleSide });
@@ -289,7 +347,8 @@ let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / inne
 const V = new THREE.Vector3(), clock = new THREE.Clock(); let yaw = 0, pitch = 0;
 renderer.compile(scene, camera);
 renderer.setAnimationLoop(() => {
-  const dt = Math.min(.05, clock.getDelta()), t = clock.elapsedTime; introT += dt;
+  const dt = Math.min(.05, clock.getDelta()), t = clock.elapsedTime; WIND.value = t;
+  if (!inside) { sun.target.position.copy(camera.position); sun.position.copy(camera.position).addScaledVector(SUN_DIR, 450); } introT += dt;
   if (performance.now() - t0 > 2200) $('#title').classList.add('out');
   if (!done) { path.getPointAt(s / L, P); s = Math.min(L, s + speed(P) * dt); place(s / L); $('#prog').style.transform = `scaleX(${(s / L).toFixed(4)})`;
     if (s >= L) { done = true; inside = true; document.body.classList.add('inside'); $('#bar').classList.add('gone'); } }
