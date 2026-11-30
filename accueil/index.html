@@ -5,16 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gabriel Aillet · Portfolio</title>
 <meta name="description" content="Gabriel Aillet, étudiant en BUT informatique à Polytech Nantes et cofondateur d'Obtura Studio.">
-<meta name="theme-color" content="#cfd3cf">
+<meta name="theme-color" content="#b7baaf">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&display=swap">
 <style>
-  :root { --bg: #cfd3cf; --ink: #1c1b18; --mid: #4f514c; --glass: rgba(246,247,244,.58); --ease: cubic-bezier(.2,.8,.2,1); --pad: clamp(18px, 3.2vw, 44px); --pos: 52% 50%; }
+  :root { --bg: #b7baaf; --sc: .7; --ink: #1c1b18; --mid: #4f514c; --glass: rgba(246,247,244,.58); --ease: cubic-bezier(.2,.8,.2,1); --pad: clamp(18px, 3.2vw, 44px); --pos: 52% 50%; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font: 15px/1.45 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: radial-gradient(ellipse 70% 85% at 52% 72%, #d2d5ce, #c2c5bb 55%, var(--bg)); color: var(--ink); font: 15px/1.45 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; } button { font: inherit; color: inherit; cursor: pointer; }
   /* ordre des couches : vidéo (fond) → grand nom → personnage découpé (la tête passe devant le nom) → interface */
-  #vid, #cut { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); }
+  #vid, #cut { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); transform-origin: 52% 100%; transition: transform 1.4s cubic-bezier(.65,0,.2,1); }
+  /* après le zoom de la vidéo, le personnage rapetisse en restant posé en bas ; les bords de la vidéo se fondent dans le fond */
+  .done #vid, .done #cut { transform: scale(var(--sc)); }
+  .done #vid { -webkit-mask-image: radial-gradient(ellipse 58% 92% at 52% 100%, #000 40%, transparent 98%); mask-image: radial-gradient(ellipse 58% 92% at 52% 100%, #000 40%, transparent 98%); }
   #cut { z-index: 2; opacity: 0; pointer-events: none; }
   .done #cut { opacity: 1; }
   .name { position: fixed; z-index: 1; left: 0; right: 0; top: clamp(70px, 9vh, 110px); margin: 0; text-align: center; font: 400 clamp(84px, 15.5vw, 300px)/.86 'Anton', Impact, sans-serif; letter-spacing: -.005em; text-transform: uppercase; white-space: nowrap; color: var(--ink); }
@@ -55,6 +58,7 @@
   .panel aside { color: #a8a397; opacity: 0; transition: opacity .6s .6s; } .open .panel aside { opacity: 1; }
   .panel aside p { margin: 0 0 14px; } .panel aside b { color: #f1eee6; font-weight: 500; }
   @media (max-width: 760px) {
+    :root { --sc: 1; }
     .clock { display: none; } .top { grid-template-columns: 1fr auto; }
     .name { top: auto; bottom: 150px; z-index: 3; font-size: 21vw; line-height: .86; white-space: normal; color: #f3f1ea; text-shadow: 0 4px 24px rgba(20,30,45,.35); } .name .ln { display: block; }
     .bio { display: none; }
@@ -101,8 +105,9 @@
   const root = document.documentElement, vid = document.getElementById('vid'), hello = document.getElementById('hello');
   let k = 0; document.querySelectorAll('.name .ln').forEach(s => { s.innerHTML = [...s.textContent].map(c => `<i style="--k:${k++}">${c}</i>`).join(''); });
   // position de la main sur la dernière image (1280 x 720), pour la bulle « Salut ! »
-  function place() { const W = innerWidth, H = innerHeight, s = Math.max(W / 1280, H / 720), ox = (W - 1280 * s) * .52, oy = (H - 720 * s) / 2;
-    hello.style.left = Math.max(12, ox + 210 * s - 110) + 'px'; hello.style.top = Math.max(70, oy + 330 * s) + 'px'; }
+  function place() { const W = innerWidth, H = innerHeight, s = Math.max(W / 1280, H / 720), ox = (W - 1280 * s) * .52, oy = (H - 720 * s) / 2, k = +getComputedStyle(root).getPropertyValue('--sc');
+    const hx = W * .52 + (ox + 210 * s - W * .52) * k, hy = H + (oy + 330 * s - H) * k;
+    hello.style.left = Math.max(12, hx - 110) + 'px'; hello.style.top = Math.max(70, hy) + 'px'; }
   function end() { place(); root.classList.add('done'); }
   function play() { root.classList.remove('done', 'open'); vid.currentTime = 0; vid.play().catch(end); }
   vid.addEventListener('ended', end); vid.addEventListener('error', end, true); addEventListener('resize', place);
