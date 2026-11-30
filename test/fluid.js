@@ -8,7 +8,10 @@
   if (!gl || !gl.getExtension('EXT_color_buffer_float')) { cv.remove(); return; }
   gl.getExtension('OES_texture_float_linear');
   const touch = matchMedia('(hover: none)').matches;
-  const SIM = touch ? 96 : 128, DYE = touch ? 384 : 640;
+  const SIM = touch ? 96 : 128;
+  // qualité adaptative : on ne baisse la résolution de l'encre que si l'ordinateur n'arrive pas à suivre
+  const LEVELS = [{ dye: touch ? 384 : 640, scale: .5, iter: 10 }, { dye: 448, scale: .4, iter: 8 }, { dye: 320, scale: .33, iter: 6 }];
+  let lvl = 0, DYE = LEVELS[0].dye;
 
   const VS = `#version 300 es
   in vec2 p; out vec2 uv; out vec2 L; out vec2 R; out vec2 T; out vec2 B; uniform vec2 tx;
@@ -33,7 +36,7 @@
     clear: head + `uniform sampler2D t; uniform float k; void main(){ o = k*texture(t,uv); }`,
     show: head + `uniform sampler2D t; uniform vec3 brand;
       void main(){ vec3 d = texture(t,uv).rgb; float a = clamp(max(d.r,max(d.g,d.b)),0.,1.) * smoothstep(0.,.03,uv.x)*smoothstep(1.,.97,uv.x)*smoothstep(0.,.03,uv.y)*smoothstep(1.,.97,uv.y);
-        vec3 c = mix(vec3(1.), brand, smoothstep(0.,.9,a)); o = vec4(c,1.); }`,
+        float k = smoothstep(0.,.9,a) * .92; o = vec4(brand * k, k); }`,
   };
   function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; }
   const vs = sh(gl.VERTEX_SHADER, VS), P = {};
@@ -58,7 +61,7 @@
   let vel, dye, divg, crl, prs;
   function size() {
     const W = innerWidth, H = innerHeight, ar = W / H;
-    cv.width = Math.round(W * Math.min(devicePixelRatio, 1.5) * 0.5); cv.height = Math.round(H * Math.min(devicePixelRatio, 1.5) * 0.5);
+    const sc = LEVELS[lvl].scale; DYE = LEVELS[lvl].dye; cv.width = Math.round(W * Math.min(devicePixelRatio, 1.5) * sc); cv.height = Math.round(H * Math.min(devicePixelRatio, 1.5) * sc);
     const sw = ar > 1 ? Math.round(SIM * ar) : SIM, sh2 = ar > 1 ? SIM : Math.round(SIM / ar);
     const dw = ar > 1 ? Math.round(DYE * ar) : DYE, dh = ar > 1 ? DYE : Math.round(DYE / ar);
     vel = dbl(sw, sh2, gl.RG16F, gl.RG); dye = dbl(dw, dh, gl.RGBA16F, gl.RGBA);
@@ -93,22 +96,27 @@
     run(P.vort, vel.w_, u => { setTx(u); gl.uniform1i(u.v, vel.r.bind(0)); gl.uniform1i(u.c, crl.bind(1)); gl.uniform1f(u.k, 22); gl.uniform1f(u.dt, dt); }); vel.swap();
     run(P.div, divg, u => { setTx(u); gl.uniform1i(u.v, vel.r.bind(0)); });
     run(P.clear, prs.w_, u => { setTx(u); gl.uniform1i(u.t, prs.r.bind(0)); gl.uniform1f(u.k, 0.8); }); prs.swap();
-    for (let i = 0; i < 10; i++) { run(P.pres, prs.w_, u => { setTx(u); gl.uniform1i(u.p, prs.r.bind(0)); gl.uniform1i(u.d, divg.bind(1)); }); prs.swap(); }
+    for (let i = 0; i < LEVELS[lvl].iter; i++) { run(P.pres, prs.w_, u => { setTx(u); gl.uniform1i(u.p, prs.r.bind(0)); gl.uniform1i(u.d, divg.bind(1)); }); prs.swap(); }
     run(P.grad, vel.w_, u => { setTx(u); gl.uniform1i(u.p, prs.r.bind(0)); gl.uniform1i(u.v, vel.r.bind(1)); }); vel.swap();
     run(P.adv, vel.w_, u => { setTx(u); gl.uniform1i(u.v, vel.r.bind(0)); gl.uniform1i(u.s, vel.r.bind(0)); gl.uniform1f(u.dt, dt); gl.uniform1f(u.dis, 0.6); }); vel.swap();
     run(P.adv, dye.w_, u => { setTx(u); gl.uniform1i(u.v, vel.r.bind(0)); gl.uniform1i(u.s, dye.r.bind(1)); gl.uniform1f(u.dt, dt); gl.uniform1f(u.dis, 1.4); }); dye.swap();
   }
-  let last = performance.now(), quiet = 0;
+  let last = performance.now(), quiet = 9, cleared = true, slow = 0, busy = 0;
+  gl.clearColor(0, 0, 0, 0);
   function frame(now) {
-    const dt = Math.min(0.016 * 2, (now - last) / 1000); last = now;
+    const raw = (now - last) / 1000, dt = Math.min(0.016 * 2, raw); last = now;
     if (!calm() && !document.hidden) {
       const had = pts.length > 0;
+      // au plus 4 touches d'encre par image : au-delà, on fusionne (même rendu, moins de calcul)
+      if (pts.length > 4) { const m = pts.splice(0, pts.length - 3); let sx = 0, sy = 0; m.forEach(q => { sx += q[2]; sy += q[3]; }); const q = m[m.length - 1]; pts.unshift([q[0], q[1], sx, sy]); }
       while (pts.length) { const [x, y, dx, dy] = pts.shift(); splat(x, y, dx, dy); }
       quiet = had ? 0 : quiet + dt;
       if (quiet < 4) {   // après 4 s sans mouvement, l'encre a disparu : on arrête de calculer
-        step(dt);
+        step(dt); cleared = false;
         run(P.show, null, u => { setTx2(u); gl.uniform1i(u.t, dye.r.bind(0)); gl.uniform3f(u.brand, 0.184, 0.27, 1.0); });
-      }
+        // si l'image prend plus de 22 ms pendant plus d'une seconde, on passe à la qualité en dessous
+        busy += raw; if (raw > .022) slow += raw; if (busy > 1.2) { if (slow / busy > .6 && lvl < LEVELS.length - 1) { lvl++; size(); } busy = slow = 0; }
+      } else if (!cleared) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT); cleared = true; }
     }
     requestAnimationFrame(frame);
   }

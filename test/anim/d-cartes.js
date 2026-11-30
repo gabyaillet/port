@@ -63,7 +63,7 @@
     const N = 14; let cells = []; const reset = () => { cells = []; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) cells.push({ i, j, t: Math.random() }); cells.sort((a, b) => a.t - b.t); };
     let k = 0, dir = 0; reset(); c.addEventListener('pointerenter', () => { dir = 1; A.S.whoosh(); }); c.addEventListener('pointerleave', () => { dir = -1; });
     h('p', 'hint', 'Survolez pour dévoiler', el);
-    return dt => { k = clamp(k + dir * dt * 1.6); cv.width = c.clientWidth; cv.height = c.clientHeight; const cw = cv.width / N, ch = cv.height / N; x.fillStyle = '#1f1e1b';
+    return dt => { k = clamp(k + dir * dt * 1.6); A.size(cv, c.clientWidth, c.clientHeight); x.clearRect(0, 0, cv.width, cv.height); const cw = cv.width / N, ch = cv.height / N; x.fillStyle = '#1f1e1b';
       const n = Math.floor((1 - k) * cells.length); for (let q = 0; q < n; q++) { const p = cells[q]; x.fillStyle = q % 7 ? '#1f1e1b' : '#2f45ff'; x.fillRect(p.i * cw, p.j * ch, cw + 1, ch + 1); } }; };
 
   // 11. Bento : la case survolée s'agrandit

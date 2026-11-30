@@ -53,7 +53,7 @@
   // 10. Confettis au clic
   D.confetti = el => { const b = h('button', 'btn', 'Envoyer 🎉', el); b.type = 'button'; const cv = h('canvas', '', null, el); cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'; const c = cv.getContext('2d'); const P = [];
     b.addEventListener('click', () => { const r = b.getBoundingClientRect(), s = el.getBoundingClientRect(); for (let i = 0; i < 90; i++) P.push({ x: r.left - s.left + r.width / 2, y: r.top - s.top, vx: rnd(-7, 7), vy: rnd(-12, -4), r: rnd(0, 6), vr: rnd(-.3, .3), c: ['#2f45ff', '#1f1e1b', '#c9c6bf', '#f3f2ef'][i % 4], l: 1 }); A.S.chime(); });
-    return dt => { const d = devicePixelRatio; cv.width = el.clientWidth * d; cv.height = el.clientHeight * d; c.scale(d, d);
+    return dt => { const d = devicePixelRatio; A.size(cv, el.clientWidth * d, el.clientHeight * d); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, el.clientWidth, el.clientHeight);
       for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.l -= dt * .5; if (p.l <= 0) { P.splice(i, 1); continue; }
         c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.globalAlpha = p.l; c.fillStyle = p.c; c.fillRect(-5, -3, 10, 6); c.restore(); } }; };
 

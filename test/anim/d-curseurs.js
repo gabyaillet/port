@@ -32,7 +32,7 @@
   D.sparks = el => { el.classList.add('dark'); const cv = h('canvas', '', null, el); cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'; const c = cv.getContext('2d'); const ptr = A.ptr(el); const P = [];
     h('p', 'hint', 'Bougez ou cliquez', el);
     el.addEventListener('pointerdown', () => { for (let i = 0; i < 40; i++) { const a = rnd(0, 6.28), s = rnd(2, 9); P.push({ x: ptr.x, y: ptr.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: 1 }); } A.S.pop(); });
-    return dt => { const W = cv.width = el.clientWidth * devicePixelRatio, H = cv.height = el.clientHeight * devicePixelRatio; c.scale(devicePixelRatio, devicePixelRatio);
+    return dt => { const d = devicePixelRatio; A.size(cv, el.clientWidth * d, el.clientHeight * d); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, el.clientWidth, el.clientHeight);
       if (ptr.in) for (let i = 0; i < 3; i++) P.push({ x: ptr.x, y: ptr.y, vx: rnd(-1.5, 1.5) + ptr.vx * .2, vy: rnd(-2, 0) + ptr.vy * .2, l: 1 });
       for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.vy += .12; p.x += p.vx; p.y += p.vy; p.l -= dt * .9; if (p.l <= 0) { P.splice(i, 1); continue; }
         c.fillStyle = i % 5 ? `rgba(243,242,239,${p.l})` : `rgba(47,69,255,${p.l})`; c.beginPath(); c.arc(p.x, p.y, 2.5 * p.l + .5, 0, 6.28); c.fill(); } }; };
@@ -50,7 +50,7 @@
 
   // 8. Grille de points qui se creuse sous la souris
   D.dotgrid = el => { const cv = h('canvas', '', null, el); cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'; const c = cv.getContext('2d'); const ptr = A.ptr(el); let mx = -999, my = -999;
-    return () => { const W = el.clientWidth, H = el.clientHeight, d = devicePixelRatio; cv.width = W * d; cv.height = H * d; c.scale(d, d); mx = lerp(mx, ptr.in ? ptr.x : -999, .2); my = lerp(my, ptr.in ? ptr.y : -999, .2);
+    return () => { const W = el.clientWidth, H = el.clientHeight, d = devicePixelRatio; A.size(cv, W * d, H * d); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H); mx = lerp(mx, ptr.in ? ptr.x : -999, .2); my = lerp(my, ptr.in ? ptr.y : -999, .2);
       for (let x = 12; x < W; x += 22) for (let y = 12; y < H; y += 22) { const dx = x - mx, dy = y - my, dd = Math.hypot(dx, dy), k = clamp(1 - dd / 130);
         const px = x + dx / (dd || 1) * k * 18, py = y + dy / (dd || 1) * k * 18; c.fillStyle = k > .05 ? `rgba(47,69,255,${.4 + k * .6})` : '#c9c6bf'; c.beginPath(); c.arc(px, py, 1.6 + k * 3, 0, 6.28); c.fill(); } }; };
 

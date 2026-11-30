@@ -36,7 +36,7 @@
   D.weight = el => { const p = h('p', 'big', 'Passez la souris', el); p.style.fontWeight = 400; const cs = A.chars(p); cs.forEach(c => c.style.transition = 'font-weight .25s');
     const ptr = A.ptr(el); h('p', 'hint', 'Survolez les lettres', el);
     return () => { if (!ptr.in) { cs.forEach(c => c.style.fontWeight = 400); return; } const r = el.getBoundingClientRect();
-      cs.forEach(c => { const q = c.getBoundingClientRect(), d = Math.hypot(q.left + q.width / 2 - r.left - ptr.x, q.top + q.height / 2 - r.top - ptr.y); c.style.fontWeight = Math.round(lerp(900, 300, clamp(d / 200))); }); }; };
+      const qs = cs.map(c => c.getBoundingClientRect()); cs.forEach((c, i) => { const q = qs[i], d = Math.hypot(q.left + q.width / 2 - r.left - ptr.x, q.top + q.height / 2 - r.top - ptr.y), w = Math.round(lerp(900, 300, clamp(d / 200))); if (c._w !== w) { c._w = w; c.style.fontWeight = w; } }); }; };
 
   // 6. Reflet qui glisse sur le texte
   D.shiny = el => { el.classList.add('dark'); const p = h('p', 'big', 'Sur mesure.', el);

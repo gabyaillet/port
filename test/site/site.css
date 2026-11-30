@@ -111,3 +111,6 @@ body { background: var(--bg); }
 .s-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; z-index: 1; pointer-events: none; background: linear-gradient(transparent, rgba(232,231,228,.92) 55%, var(--bg)); }
 .s-hero.dark::after { background: linear-gradient(transparent, rgba(31,30,27,.9) 55%, var(--ink)); }
 .s-title .wd { padding-top: .14em; margin-top: -.14em; }
+
+/* Performance : les sections loin de l'écran ne sont pas dessinées */
+.blk { content-visibility: auto; contain-intrinsic-size: auto 620px; }

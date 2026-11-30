@@ -34,6 +34,7 @@
       el.addEventListener('pointerleave', () => { p.in = false; p.down = false; });
       el.addEventListener('pointerdown', () => { p.down = true; }); el.addEventListener('pointerup', () => { p.down = false; });
       return p; },
+    size(cv, w, h) { w = Math.round(w); h = Math.round(h); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; return true; } return false; },
     S: window.SFX || { on: false, set() {}, tick() {}, hover() {}, pop() {}, toggle() {}, whoosh() {}, chime() {}, type() {}, holdStart() {}, holdStop() {} },
   };
   window.DEMOS = window.DEMOS || {};
@@ -64,6 +65,7 @@
       const r = made.get(st);
       if (r && r.tick) { if (e.isIntersecting) active.add(r); else active.delete(r); }
       if (r && r.visible) r.visible(e.isIntersecting);
+      st.classList.toggle('live', e.isIntersecting);   // hors de l'écran, ses animations CSS se mettent en pause
     }), { rootMargin: '120px 0px' });
     document.querySelectorAll('.stage[data-demo]').forEach(s => io.observe(s));
     let last = performance.now();

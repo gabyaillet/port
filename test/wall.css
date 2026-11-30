@@ -20,3 +20,6 @@
 /* les lettres des animations ne sont pas cachées comme celles du titre d'accueil */
 .js .wall .ch { opacity: 1; transform: none; }
 @media (max-width: 760px) { .wall-ch { grid-template-columns: 1fr; gap: 6px; } .wall-nav { padding-top: 66px; } }
+
+/* Performance : les sections loin de l'écran ne sont pas dessinées (rendu identique quand on y arrive) */
+.wall .blk { content-visibility: auto; contain-intrinsic-size: auto 620px; }

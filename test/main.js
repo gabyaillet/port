@@ -216,8 +216,8 @@
           const x = Math.sin(rad) * R, yy = -Math.cos(rad) * ry - y * .25, vis = Math.cos(rad);
           im.style.transform = `translate3d(${x.toFixed(1)}px, ${yy.toFixed(1)}px, 0) rotate(${(Math.sin(rad) * 28).toFixed(1)}deg) scale(${(.75 + vis * .25).toFixed(3)})`;
           im.style.opacity = clamp(vis * 1.6 + .2).toFixed(2); im.style.zIndex = vis > 0 ? 0 : -1; });
-        if (fine && moved) heroChars.forEach(c => { const r = c.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - mx, r.top + r.height / 2 - my);
-          const w = Math.round(lerp(900, 700, clamp(d / 220))); if (c._w !== w) { c._w = w; c.style.fontWeight = w; } });
+        if (fine && moved) { const rs = heroChars.map(c => c.getBoundingClientRect()); /* on lit toutes les positions d'abord, puis on écrit : pas de recalcul en boucle */ heroChars.forEach((c, i) => { const r = rs[i], d = Math.hypot(r.left + r.width / 2 - mx, r.top + r.height / 2 - my);
+          const w = Math.round(lerp(900, 700, clamp(d / 220))); if (c._w !== w) { c._w = w; c.style.fontWeight = w; } }); }
         if (hero.classList.contains('in')) {
           if (!ghostsEl.classList.contains('on')) { const W = hero.clientWidth, Hh = hero.clientHeight; ghosts.forEach((g, i) => { g.x = g.tx = i ? W * .85 : W * .1; g.y = g.ty = Hh * (i ? .8 : .3); }); ghostsEl.classList.add('on'); }
           ghosts.forEach(g => { g.next -= dt * 1000;

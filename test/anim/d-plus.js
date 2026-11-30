@@ -79,7 +79,7 @@
   // 11. Saut dans l'hyperespace
   D.warp = el => { el.classList.add('dark'); const cv = h('canvas', '', null, el); cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'; const c = cv.getContext('2d'); const S = Array.from({ length: 300 }, () => ({ x: rnd(-1, 1), y: rnd(-1, 1), z: rnd(.1, 1), pz: 1 })); let sp = .2, to = .2;
     el.addEventListener('pointerdown', () => { to = 3; A.S.whoosh(); }); el.addEventListener('pointerup', () => to = .2); el.addEventListener('pointerleave', () => to = .2); h('p', 'hint', 'Restez appuyé pour accélérer', el);
-    return dt => { const d = devicePixelRatio, W = cv.width = el.clientWidth * d, H = cv.height = el.clientHeight * d; sp = lerp(sp, to, .05); c.lineCap = 'round';
+    return dt => { const d = devicePixelRatio; A.size(cv, el.clientWidth * d, el.clientHeight * d); const W = cv.width, H = cv.height; c.clearRect(0, 0, W, H); sp = lerp(sp, to, .05); c.lineCap = 'round';
       S.forEach(s => { s.pz = s.z; s.z -= dt * sp; if (s.z < .02) { s.z = s.pz = 1; s.x = rnd(-1, 1); s.y = rnd(-1, 1); } const k = W * .4, x = W / 2 + s.x / s.z * k, y = H / 2 + s.y / s.z * k, px = W / 2 + s.x / s.pz * k, py = H / 2 + s.y / s.pz * k;
         c.strokeStyle = s.x > .5 ? '#2f45ff' : `rgba(243,242,239,${1 - s.z})`; c.lineWidth = (1 - s.z) * 3 * d; c.beginPath(); c.moveTo(px, py); c.lineTo(x, y); c.stroke(); }); }; };
 
@@ -97,7 +97,7 @@
     const tex = gl.createTexture(), im = A.img(A.concepts[2]); let ok = false;
     im.onload = () => { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); ok = true; };
     const U = n => gl.getUniformLocation(pr, n), ptr = A.ptr(el); let k = 0, mx = .5, my = .5; h('p', 'hint', 'Survolez l\'image', el);
-    return (dt, t) => { if (!ok) return; cv.width = el.clientWidth; cv.height = el.clientHeight; gl.viewport(0, 0, cv.width, cv.height); k = lerp(k, ptr.in ? 1 : .15, .05); mx = lerp(mx, ptr.in ? ptr.nx : .5, .1); my = lerp(my, ptr.in ? ptr.ny : .5, .1);
+    return (dt, t) => { if (!ok) return; A.size(cv, el.clientWidth, el.clientHeight); gl.viewport(0, 0, cv.width, cv.height); k = lerp(k, ptr.in ? 1 : .15, .05); mx = lerp(mx, ptr.in ? ptr.nx : .5, .1); my = lerp(my, ptr.in ? ptr.ny : .5, .1);
       gl.uniform1f(U('T'), t); gl.uniform1f(U('K'), k); gl.uniform2f(U('M'), mx, my); gl.uniform2f(U('R'), cv.width, cv.height); gl.drawArrays(gl.TRIANGLES, 0, 3); }; };
 
   // 14. Chiffres qui comptent en arrivant (que des vrais chiffres)

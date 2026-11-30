@@ -73,7 +73,7 @@
   // 12. Grain de film
   D.grain = el => { A.img(A.concepts[2], 'pic', el).style.position = 'absolute'; const cv = canvas(el), c = cv.getContext('2d'); cv.style.mixBlendMode = 'overlay'; cv.style.opacity = '.55';
     const N = []; for (let k = 0; k < 6; k++) { const o = document.createElement('canvas'); o.width = 200; o.height = 140; const ox = o.getContext('2d'), id = ox.createImageData(200, 140); for (let i = 0; i < id.data.length; i += 4) { const v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } ox.putImageData(id, 0, 0); N.push(o); }
-    let f = 0, tt = 0; return dt => { tt -= dt; if (tt > 0) return; tt = .05; cv.width = 400; cv.height = 280; c.drawImage(N[f++ % 6], 0, 0, 400, 280); }; };
+    let f = 0, tt = 0; return dt => { tt -= dt; if (tt > 0) return; tt = .05; A.size(cv, 400, 280); c.drawImage(N[f++ % 6], 0, 0, 400, 280); }; };
 
   // 13. Dégradé maillé animé (mesh) en CSS
   D.mesh = el => { const b = h('div', '', null, el); b.style.cssText = 'position:absolute;inset:-20%;background:radial-gradient(at 20% 30%,#2f45ff 0,transparent 45%),radial-gradient(at 80% 20%,#c9c6bf 0,transparent 50%),radial-gradient(at 60% 80%,#8f9bff 0,transparent 45%),radial-gradient(at 10% 90%,#1f1e1b 0,transparent 40%),#e8e7e4;filter:blur(30px)';
