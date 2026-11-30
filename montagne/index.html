@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Refuge Gaïa · Montagne</title>
+<meta name="description" content="Un vol en drone au-dessus des sentiers jusqu'au refuge Gaïa, puis la visite de l'intérieur.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 27 13 9l5 8 3-4 8 14z' fill='%232d3a2a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400..700&display=swap">
+<style>
+  :root { --ink: #f2efe8; --dark: #161a15; --wood: #c8943d; --accent: #e9b949; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #9aa3a6; overflow: hidden; font: 16px/1.5 'Schibsted Grotesk', system-ui, sans-serif; color: var(--ink); }
+  canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; }
+  .ui { position: fixed; inset: 0; pointer-events: none; }
+  .ui a, .ui button { pointer-events: auto; }
+  button { font: inherit; cursor: pointer; }
+  .title { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); text-align: center; text-shadow: 0 2px 30px rgba(0,0,0,.35); transition: opacity 1.4s, transform 1.4s; }
+  .title h1 { margin: 0; font: italic 400 clamp(56px, 10vw, 140px)/.9 'Instrument Serif', serif; letter-spacing: -.02em; }
+  .title p { margin: 10px 0 0; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
+  .title.out { opacity: 0; transform: translate(-50%, -60%); }
+  .bar { position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; align-items: center; gap: 16px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; transition: opacity .8s; }
+  .bar i { flex: 1; height: 2px; background: rgba(255,255,255,.25); position: relative; overflow: hidden; }
+  .bar i b { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(0); }
+  .btn { padding: 10px 16px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(20,24,20,.25); color: var(--ink); backdrop-filter: blur(6px); }
+  .btn:hover { background: rgba(20,24,20,.5); }
+  .head { position: absolute; left: 24px; top: 20px; right: 24px; display: flex; justify-content: space-between; align-items: flex-start; opacity: 0; transition: opacity 1s; }
+  .head h2 { margin: 0; font: italic 400 46px/1 'Instrument Serif', serif; text-shadow: 0 2px 20px rgba(0,0,0,.5); }
+  .head p { margin: 6px 0 0; font-size: 14px; opacity: .85; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+  .inside .head { opacity: 1; } .inside .bar { opacity: 0; pointer-events: none; }
+  .bar.gone { opacity: 0; }
+  /* points d'information */
+  .pt { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px; border-radius: 50%; border: 0; background: var(--accent); color: var(--dark); font-weight: 700; display: none; place-items: center; box-shadow: 0 4px 16px rgba(0,0,0,.45); }
+  .inside .pt { display: grid; }
+  .pt::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--accent); animation: ring 2s infinite; }
+  .pt span { position: absolute; left: 44px; white-space: nowrap; padding: 4px 10px; border-radius: 6px; background: rgba(22,26,21,.82); color: var(--ink); font-weight: 500; font-size: 14px; opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s; pointer-events: none; }
+  .pt:hover span, .pt:focus-visible span { opacity: 1; transform: none; }
+  .pt.seen { background: var(--ink); } .pt.seen::after { border-color: var(--ink); }
+  @keyframes ring { 0% { transform: scale(.8); opacity: .9; } 100% { transform: scale(1.7); opacity: 0; } }
+  /* fiche */
+  .card { position: absolute; right: 20px; top: 50%; width: min(420px, calc(100% - 40px)); max-height: calc(100% - 40px); overflow: auto; padding: 26px 26px 22px; border-radius: 14px; background: #f4efe4; color: #1d221b; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); transform: translate(30px, -50%); opacity: 0; transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .card.on { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+  .card .k { margin: 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8a6a2a; }
+  .card h3 { margin: 6px 0 12px; font: italic 400 40px/1 'Instrument Serif', serif; }
+  .card p, .card li { font-size: 15px; } .card ul { padding-left: 18px; margin: 8px 0; }
+  .card .why { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #e7dcc4; font-size: 14px; }
+  .card .x { position: absolute; right: 14px; top: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #1d221b; color: #fff; font-size: 18px; }
+  .count { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  @media (max-width: 640px) { .card { right: 10px; left: 10px; width: auto; top: auto; bottom: 10px; transform: translateY(30px); } .card.on { transform: none; } .head h2 { font-size: 34px; } }
+</style>
+<script type="importmap">{ "imports": { "three": "../vitrine/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div class="ui" id="ui">
+  <div class="title" id="title"><h1>Refuge Gaïa</h1><p>Vol en drone · Massif imaginaire</p></div>
+  <div class="bar" id="bar"><span>Vol vers le refuge</span><i><b id="prog"></b></i><button class="btn" id="skip" type="button">Passer le vol</button></div>
+  <div class="head">
+    <div><h2>Refuge Gaïa</h2><p>Bienvenue au refuge. Cliquez sur les points pour en savoir plus.</p></div>
+    <div style="text-align:right"><button class="btn" id="replay" type="button">Revoir le vol</button><p class="count" id="count">0 / 4 découverts</p></div>
+  </div>
+  <button class="pt" data-i="0" type="button">1<span>La plante</span></button>
+  <button class="pt" data-i="1" type="button">2<span>Le guide</span></button>
+  <button class="pt" data-i="2" type="button">3<span>L'équipement</span></button>
+  <button class="pt" data-i="3" type="button">4<span>La neige</span></button>
+  <article class="card" id="card" aria-live="polite"><button class="x" id="close" type="button" aria-label="Fermer">×</button><div id="card-in"></div></article>
+</div>
+<script type="module" src="./main.js?v=1"></script>
+</body>
+</html>
