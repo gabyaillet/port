@@ -16,10 +16,14 @@
   /* ordre des couches : vidéo (fond) → grand nom → personnage découpé (la tête passe devant le nom) → interface */
   /* vidéo un peu plus petite (personnage réduit), bords fondus dans le fond de la page */
   /* vidéo réduite, posée en bas ; ses bords gauche, droit et haut se fondent dans le fond */
-  #cam { position: fixed; inset: 0; transform: scale(.72); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
-  /* haut de la vidéo fondu sur les côtés seulement : au centre, les cheveux restent entiers */
-  #vid { -webkit-mask-image: linear-gradient(transparent, #000 8%), linear-gradient(90deg, transparent 26%, #000 32%, #000 70%, transparent 76%); mask-image: linear-gradient(transparent, #000 8%), linear-gradient(90deg, transparent 26%, #000 32%, #000 70%, transparent 76%); }
-  #vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #cam { position: fixed; inset: 0; transform: scale(.72); transform-origin: 50% 100%; }
+  /* au-dessus de la vidéo, sa toute première ligne de pixels (le fond, sans cheveux) est étirée jusqu'en haut de l'écran : aucun bord visible, aucune mèche coupée */
+  #ext { position: absolute; bottom: 100%; display: block; image-rendering: auto; }
+  /* fondu sur les côtés de la vidéo elle-même (et de son prolongement), quelle que soit la largeur de l'écran */
+  #vid { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+  #ext { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(transparent, #000 85%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(transparent, #000 85%); mask-composite: intersect; }
+  /* la vidéo garde toujours toute sa hauteur (jamais rognée en haut, même sur écran très large) */
+  #vid { position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
 
 
 
@@ -76,7 +80,7 @@
 </style>
 </head>
 <body>
-<div id="cam"><video id="vid" poster="./arrivee2-debut.jpg" muted playsinline preload="auto" aria-hidden="true"><source src="./arrivee2.mp4" type="video/mp4"><source src="./arrivee2.webm" type="video/webm"></video></div>
+<div id="cam"><canvas id="ext" width="480" height="2" aria-hidden="true"></canvas><video id="vid" poster="./arrivee2-debut.jpg" muted playsinline preload="auto" aria-hidden="true"><source src="./arrivee2.mp4" type="video/mp4"><source src="./arrivee2.webm" type="video/webm"></video></div>
 <h1 class="name" aria-label="Gabriel Aillet"><span class="ln" aria-hidden="true">Gabriel</span> <span class="ln" aria-hidden="true">Aillet</span></h1>
 
 <div class="ui">
@@ -112,8 +116,16 @@
   const cam = document.getElementById('cam');
   // repères sur la dernière image de la vidéo (1920 x 1080) pour placer la bulle « Salut ! »
   const VE = { x: 999, y: 371, d: 162 }, BE = { x: 657, y: 392, d: 160 }; let SC = .72;
-  function fit() { SC = innerWidth < innerHeight ? .5 : .72; cam.style.transform = `scale(${SC})`; const W = innerWidth, H = innerHeight, s = Math.max(W / 1920, H / 1080) * SC, ox = W / 2 - 960 * s, oy = H - (H / 2 + 540 * Math.max(W / 1920, H / 1080)) * SC - 0;
-    const top = H - H * SC + (H - 1080 * Math.max(W / 1920, H / 1080)) / 2 * SC;   // haut de la vidéo affichée
+  const ext = document.getElementById('ext'), ex2 = ext.getContext('2d');
+  // prolongement au-dessus de la vidéo : sa ligne du haut, sauf au-dessus de la tête (30 % à 70 %), comblée par un dégradé entre les deux côtés
+  const probe = document.createElement('canvas'); probe.width = 40; probe.height = 1; const pc = probe.getContext('2d', { willReadFrequently: true });
+  function edge() { if (vid.readyState < 2) return; pc.drawImage(vid, 0, 1, vid.videoWidth, 4, 0, 0, 40, 1); const d = pc.getImageData(0, 0, 40, 1).data, g = ex2.createLinearGradient(0, 0, 480, 0);
+    for (let i = 0; i < 40; i++) { if (i >= 12 && i <= 27) continue; g.addColorStop((i + .5) / 40, `rgb(${d[i * 4]},${d[i * 4 + 1]},${d[i * 4 + 2]})`); }
+    ex2.fillStyle = g; ex2.fillRect(0, 0, 480, 2); }
+  (function loop() { if (!vid.paused || vid.readyState >= 2) edge(); requestAnimationFrame(loop); })();
+  function fit() { SC = innerWidth < innerHeight ? .5 : .72; cam.style.transform = `scale(${SC})`;
+    { const W = innerWidth, H = innerHeight, dw = H * 16 / 9; ext.style.width = dw + 'px'; ext.style.left = (W - dw) / 2 + 'px'; ext.style.height = (H * (1 - SC) / SC + 2) + 'px'; ext.style.marginBottom = '-1px'; } const W = innerWidth, H = innerHeight, s = (H / 1080) * SC, ox = W / 2 - 960 * s, oy = H - (H / 2 + 540 * (H / 1080)) * SC - 0;
+    const top = H - H * SC + (H - 1080 * (H / 1080)) / 2 * SC;   // haut de la vidéo affichée
     const ex = ox + VE.x * s, ey = top + VE.y * s, k = VE.d * s / BE.d;
         hello.style.left = Math.max(12, ex - BE.x * k + 150 * k - 110) + 'px'; hello.style.top = Math.max(70, ey - BE.y * k + 380 * k) + 'px'; }
   function end() { fit(); root.classList.add('done'); }
