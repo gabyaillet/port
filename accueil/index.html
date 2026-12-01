@@ -16,9 +16,8 @@
   /* ordre des couches : vidéo (fond) → grand nom → personnage découpé (la tête passe devant le nom) → interface */
   /* vidéo un peu plus petite (personnage réduit), bords fondus dans le fond de la page */
   /* vidéo réduite, posée en bas ; ses bords gauche, droit et haut se fondent dans le fond */
-  #cam { position: fixed; inset: 0; transform: scale(.72); transform-origin: 50% 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
-  /* le haut de la vidéo touche le haut de l'écran (les cheveux continuent au-delà) ; c'est le bas qui se fond dans le fond */
-  #vid { -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  #cam { position: fixed; inset: 0; transform: scale(.72); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+  #vid { -webkit-mask-image: linear-gradient(transparent, #000 4%); mask-image: linear-gradient(transparent, #000 4%); }
   #vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 
@@ -72,12 +71,11 @@
     .replay { bottom: auto; top: 30px; left: auto; right: 130px; transform: none; color: var(--mid); text-shadow: none; } .done .replay { transform: none !important; }
     .panel { grid-template-columns: 1fr; align-content: center; }
   }
-  @media (max-width: 760px) { .name { top: auto; bottom: 96px; transform: none; } .name .ln:first-child { font-size: 15vw; } .name .ln:last-child { font-size: 16.5vw; } }
   @media (prefers-reduced-motion: reduce) { .name i, .ui > *, .panel, .panel nav a { transition: none !important; } }
 </style>
 </head>
 <body>
-<div id="cam"><video id="vid" poster="./arrivee-debut.jpg" muted playsinline preload="auto" aria-hidden="true"><source src="./arrivee.mp4" type="video/mp4"><source src="./arrivee.webm" type="video/webm"></video></div>
+<div id="cam"><video id="vid" poster="./arrivee2-debut.jpg" muted playsinline preload="auto" aria-hidden="true"><source src="./arrivee2.mp4" type="video/mp4"><source src="./arrivee2.webm" type="video/webm"></video></div>
 <h1 class="name" aria-label="Gabriel Aillet"><span class="ln" aria-hidden="true">Gabriel</span> <span class="ln" aria-hidden="true">Aillet</span></h1>
 
 <div class="ui">
@@ -112,9 +110,9 @@
   let k = 0; document.querySelectorAll('.name .ln').forEach(s => { s.innerHTML = [...s.textContent].map(c => `<i style="--k:${k++}">${c}</i>`).join(''); });
   const cam = document.getElementById('cam');
   // repères sur la dernière image de la vidéo (1920 x 1080) pour placer la bulle « Salut ! »
-  const VE = { x: 991, y: 370, d: 146 }, BE = { x: 657, y: 392, d: 160 }; let SC = .72;
-  function fit() { SC = innerWidth < innerHeight ? .66 : .72; cam.style.transform = `scale(${SC})`; const W = innerWidth, H = innerHeight, s = Math.max(W / 1920, H / 1080) * SC, ox = W / 2 - 960 * s, oy = H - (H / 2 + 540 * Math.max(W / 1920, H / 1080)) * SC - 0;
-    const top = (H - 1080 * Math.max(W / 1920, H / 1080)) / 2 * SC;   // haut de la vidéo affichée
+  const VE = { x: 999, y: 371, d: 162 }, BE = { x: 657, y: 392, d: 160 }; let SC = .72;
+  function fit() { SC = innerWidth < innerHeight ? .5 : .72; cam.style.transform = `scale(${SC})`; const W = innerWidth, H = innerHeight, s = Math.max(W / 1920, H / 1080) * SC, ox = W / 2 - 960 * s, oy = H - (H / 2 + 540 * Math.max(W / 1920, H / 1080)) * SC - 0;
+    const top = H - H * SC + (H - 1080 * Math.max(W / 1920, H / 1080)) / 2 * SC;   // haut de la vidéo affichée
     const ex = ox + VE.x * s, ey = top + VE.y * s, k = VE.d * s / BE.d;
         hello.style.left = Math.max(12, ex - BE.x * k + 150 * k - 110) + 'px'; hello.style.top = Math.max(70, ey - BE.y * k + 380 * k) + 'px'; }
   function end() { fit(); root.classList.add('done'); }
