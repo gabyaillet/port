@@ -11,13 +11,14 @@
 <style>
   :root { --bg: #c8bfb5; --ink: #1c1b18; --mid: #4f514c; --glass: rgba(246,247,244,.58); --ease: cubic-bezier(.2,.8,.2,1); --pad: clamp(18px, 3.2vw, 44px); --pos: 52% 50%; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: radial-gradient(ellipse 60% 75% at 50% 85%, #d3cbc1, #c6beb3 55%, #bab1a6); color: var(--ink); font: 15px/1.45 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: radial-gradient(ellipse 22% 34% at 50% 28%, #d7d2c9 45%, rgba(215,210,201,0) 100%), radial-gradient(ellipse 65% 80% at 50% 75%, #d9d2c9, #d1cac0 55%, #c6beb3); color: var(--ink); font: 15px/1.45 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; } button { font: inherit; color: inherit; cursor: pointer; }
   /* ordre des couches : vidéo (fond) → grand nom → personnage découpé (la tête passe devant le nom) → interface */
   /* vidéo un peu plus petite (personnage réduit), bords fondus dans le fond de la page */
   /* vidéo réduite, posée en bas ; ses bords gauche, droit et haut se fondent dans le fond */
   #cam { position: fixed; inset: 0; transform: scale(.72); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
-  #vid { -webkit-mask-image: linear-gradient(transparent, #000 4%); mask-image: linear-gradient(transparent, #000 4%); }
+  /* haut de la vidéo fondu sur les côtés seulement : au centre, les cheveux restent entiers */
+  #vid { -webkit-mask-image: linear-gradient(transparent, #000 8%), linear-gradient(90deg, transparent 26%, #000 32%, #000 70%, transparent 76%); mask-image: linear-gradient(transparent, #000 8%), linear-gradient(90deg, transparent 26%, #000 32%, #000 70%, transparent 76%); }
   #vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 
