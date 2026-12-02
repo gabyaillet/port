@@ -266,7 +266,6 @@ label { display: block; margin-bottom: .6rem; }
 </head>
 <body>
 <div class="wall" aria-hidden="true"><canvas id="light"></canvas></div>
-<div class="cur" id="cur" aria-hidden="true"><span id="cur-label"></span></div>
 <div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
 <div class="intro" id="intro" aria-hidden="true">
   <div class="aura"><i></i><i></i><i></i><i></i></div>
@@ -877,7 +876,7 @@ window.ObturaCarousel = function (opts) {
   ObturaCarousel({
     el: $('ring'), canvas: $('ring-gl'), count: views.length, textures: ObturaScreens.build(), reduce,
     active: () => html.classList.contains('ready'),
-    share: () => innerWidth < 700 ? .8 : .67, maxH: .66, slow: 1.35,
+    share: () => innerWidth < 700 ? .8 : .56, maxH: .5, slow: 1.35,
     onChange: i => { $('p-name').textContent = views[i].name; $('p-type').textContent = views[i].sub; },
     onOpen: i => { const a = document.createElement('a'); a.href = views[i].link; a.dataset.label = views[i].name; document.body.appendChild(a); a.click(); a.remove(); }
   });
@@ -917,20 +916,6 @@ window.ObturaCarousel = function (opts) {
   addEventListener('load', () => { layout(); toHash(); req(); });
   layout(); toHash(); scroll();
 
-  /* ---------- Curseur ---------- */
-  const curEl = $('cur'), cl = $('cur-label');
-  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let mx = -100, my = -100, fx = -100, fy = -100;
-    addEventListener('pointermove', e => {
-      mx = e.clientX; my = e.clientY; curEl.classList.add('show');
-      const el = e.target instanceof Element ? e.target : null;
-      const onRing = el && el.closest('#ring'), link = el && el.closest('a, button');
-      curEl.classList.toggle('big', !!onRing); curEl.classList.toggle('link', !onRing && !!link);
-      if (onRing) cl.textContent = 'Glisser';
-    }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => curEl.classList.remove('show'));
-    (function follow() { fx += (mx - fx) * .2; fy += (my - fy) * .2; curEl.style.transform = `translate3d(${fx.toFixed(1)}px,${fy.toFixed(1)}px,0)`; requestAnimationFrame(follow); })();
-  }
 
 })();
 </script>

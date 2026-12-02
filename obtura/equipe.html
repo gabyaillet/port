@@ -269,7 +269,6 @@ main, footer { position: relative; z-index: 1; }
 <body>
 <div class="wall" aria-hidden="true"><canvas id="light"></canvas></div>
 <div class="cols" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="cur" id="cur" aria-hidden="true"><span id="cur-label"></span></div>
 <div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
 
 <header class="top">
@@ -509,22 +508,6 @@ main, footer { position: relative; z-index: 1; }
     w.addEventListener('pointerleave', () => { w.style.setProperty('--ry', '0deg'); w.style.setProperty('--rx', '0deg'); });
   });
 
-  /* ---------- Curseur ---------- */
-  const curEl = $('cur'), cl = $('cur-label');
-  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let mx = -100, my = -100, fx = -100, fy = -100;
-    addEventListener('pointermove', e => {
-      mx = e.clientX; my = e.clientY; curEl.classList.add('show');
-      const el = e.target instanceof Element ? e.target : null;
-      const big = el && el.closest('[data-cur]');
-      const link = el && el.closest('a, button');
-      curEl.classList.toggle('big', !!big);
-      curEl.classList.toggle('link', !big && !!link);
-      if (big) cl.textContent = big.dataset.cur;
-    }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => curEl.classList.remove('show'));
-    (function follow() { fx += (mx - fx) * .2; fy += (my - fy) * .2; curEl.style.transform = `translate3d(${fx.toFixed(1)}px,${fy.toFixed(1)}px,0)`; requestAnimationFrame(follow); })();
-  }
 })();
 </script>
 </body>
