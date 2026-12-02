@@ -8,480 +8,513 @@
 <meta name="description" content="Obtura Studio crée et entretient des sites web sur mesure pour les entreprises, à Nantes. Design, développement et suivi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
 <style>
-/* Layout : un obturateur. Le site s'ouvre comme un appareil photo, l'image se met au point au défilement,
-   puis bandes éditoriales claires et sombres. Les photos portent la couleur, l'interface reste en encre et papier. */
+/* Layout : une page éditoriale qui défile d'abord de côté (nom, mosaïque, page magazine), puis un champ de photos
+   d'où une image grandit jusqu'au plein écran, une feuille blanche qui remonte, et un carrousel courbe des projets. */
 :root {
-  --paper: #edeeea;      /* fond principal, gris papier légèrement vert */
-  --paper-2: #e1e3dd;    /* bande secondaire */
-  --ink: #141613;        /* texte et bandes sombres */
-  --soft: #5a5e56;       /* texte secondaire */
-  --muted: #a3a69e;      /* mots inactifs */
-  --moss: #5d7a52;       /* seul accent : repère de mise au point, confirmations */
-  --on-ink: #edeeea;
-  --on-ink-soft: #9a9d95;
+  --paper: #f2f2f0;     /* fond, gris très clair */
+  --white: #fbfbfa;     /* feuilles posées par-dessus */
+  --ink: #0f0f0e;       /* texte, bandes noires, gouttières de la mosaïque */
+  --grey: #6b6b67;      /* texte secondaire */
+  --mute: #b9b9b4;      /* mots inactifs */
+  --line: rgba(15, 15, 14, .14);
+  --on-ink: #f2f2f0;
+  --on-ink-mute: #8c8c87;
 
-  --f-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --f-accent: "Newsreader", Georgia, "Times New Roman", serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --f-mark: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --f-sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
 
-  --s-cap: 0.75rem;
-  --s-body: 1.0625rem;
-  --s-lead: clamp(1.15rem, 1.6vw, 1.35rem);
-  --s-h3: clamp(1.6rem, 3.4vw, 3rem);
-  --s-h2: clamp(2.2rem, 5.2vw, 4.6rem);
-  --s-h1: clamp(2.6rem, 5.6vw, 5.6rem);
+  --t-xs: .72rem;
+  --t-s: .9rem;
+  --t-m: 1.0625rem;
+  --t-l: clamp(1.15rem, 1.5vw, 1.35rem);
+  --t-xl: clamp(2rem, 4.4vw, 4rem);
+  --t-xxl: clamp(3rem, 8.4vw, 8rem);
 
-  --gut-l: max(16px, env(safe-area-inset-left, 0px), 4vw);
-  --gut-r: max(16px, env(safe-area-inset-right, 0px), 4vw);
-  --ease: cubic-bezier(.65, 0, .2, 1);
+  --gl: max(16px, env(safe-area-inset-left, 0px), 2.4vw);
+  --gr: max(16px, env(safe-area-inset-right, 0px), 2.4vw);
+  --out: cubic-bezier(.16, 1, .3, 1);
+  --io: cubic-bezier(.76, 0, .24, 1);
   color-scheme: light;
 }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--paper); color: var(--ink);
-  font: 400 var(--s-body)/1.55 var(--f-display);
-  -webkit-font-smoothing: antialiased; overflow-x: clip;
-}
+html.lock { overflow: hidden; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-m)/1.5 var(--f-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-em { font-family: var(--f-accent); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
 h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
 p { margin: 0; }
-.cap { font: 500 var(--s-cap)/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; }
-.wrap { padding-left: var(--gut-l); padding-right: var(--gut-r); }
-:focus-visible { outline: 2px solid var(--moss); outline-offset: 3px; }
+button { font: inherit; color: inherit; }
+.xs { font-size: var(--t-xs); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; line-height: 1.35; }
+.mark { font-family: var(--f-mark); font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+.gut { padding-left: var(--gl); padding-right: var(--gr); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+sup.n { font-size: .42em; font-weight: 500; vertical-align: .95em; margin-left: .12em; letter-spacing: 0; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--paper); }
-
-/* ---------- Ouverture de l'obturateur au chargement ---------- */
-.shutter-intro { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
-.shutter-intro i { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--ink); animation: open .95s var(--ease) .45s forwards; }
-.shutter-intro i:first-child { top: 0; }
-.shutter-intro i:last-child { bottom: 0; --dir: 1; }
-.shutter-intro span { position: absolute; inset: 0; display: grid; place-items: center; color: var(--on-ink); animation: fade .3s ease .4s forwards; }
-@keyframes open { to { transform: translateY(calc(-101% + var(--dir, 0) * 202%)); } }
-@keyframes fade { to { opacity: 0; } }
+/* ---------- Intro : le nom au centre, puis la mosaïque arrive par la droite ---------- */
+.intro { position: fixed; inset: 0; z-index: 100; background: var(--paper); }
+.intro .mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-size: clamp(3.4rem, 9vw, 8.6rem); overflow: hidden; padding: .06em .08em; }
+.intro .mark span { display: block; transform: translateY(110%); animation: up 1s var(--out) .15s forwards; }
+.intro .cap { position: absolute; left: 0; right: 0; bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); text-align: center; color: var(--grey); opacity: 0; animation: fadein .8s ease .5s forwards; }
+.intro.out { background: transparent; pointer-events: none; }
+.intro.out .cap { animation: none; opacity: 0; }
+@keyframes up { to { transform: none; } }
+@keyframes fadein { to { opacity: 1; } }
 
 /* ---------- En-tête ---------- */
-.top {
-  position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50;
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding-block: 1.1rem; padding-left: var(--gut-l); padding-right: var(--gut-r);
-  color: var(--ink); background: var(--hbg, transparent); transition: color .35s ease, background-color .35s ease;
-}
-.top.on-dark { color: var(--on-ink); }
-.mark { display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; font-size: 1.15rem; letter-spacing: -0.04em; text-decoration: none; }
-.mark::before { content: ""; width: .72em; height: .72em; border-radius: 50%; border: 2px solid currentColor; box-shadow: inset 0 0 0 .14em transparent; background: radial-gradient(circle, currentColor 0 28%, transparent 30%); }
-.top nav { display: flex; gap: 1.6rem; }
-.top nav a, .top .where { font-size: .92rem; text-decoration: none; }
-.top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.top .right { display: flex; align-items: center; gap: 1.2rem; }
-.btn {
-  display: inline-flex; align-items: center; gap: .55rem; border: 0; cursor: pointer;
-  font: 500 .92rem/1 var(--f-display); text-decoration: none;
-  padding: .78rem 1.1rem; border-radius: 999px; background: var(--ink); color: var(--paper);
-  transition: background .25s ease, color .25s ease;
-}
-.btn:hover { background: var(--moss); color: var(--paper); }
-.top.on-dark .btn { background: var(--paper); color: var(--ink); }
-.btn.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
-.btn.ghost:hover { background: var(--ink); color: var(--paper); }
+.top { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
+  padding-block: 1rem; padding-left: var(--gl); padding-right: var(--gr); color: #fff; mix-blend-mode: difference; font-size: var(--t-s); }
+.top .mark { font-size: 1.35rem; text-decoration: none; justify-self: start; }
+.top nav { display: flex; gap: 1.5rem; }
+.top a { text-decoration: none; }
+.top nav a:hover, .top .right a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.top .right { justify-self: end; display: flex; gap: 1.6rem; }
 
-/* ---------- Accueil : mise au point puis valeurs ---------- */
-.hero { position: relative; height: 420vh; --a: 0; --b: 0; }
-.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--paper); }
-.hero-text { position: absolute; left: var(--gut-l); top: 19%; width: min(46vw, 40rem); z-index: 3;
-  opacity: calc(1 - var(--a) * 2.2); transform: translateY(calc(var(--a) * -60px)); }
-.hero-text .cap { color: var(--soft); margin-bottom: 1.4rem; }
-.hero h1 { font-size: var(--s-h1); }
-.hero-text .lead { margin-top: 1.6rem; max-width: 32rem; font-size: var(--s-lead); line-height: 1.45; color: var(--soft); }
-.hero-text .cta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .7rem; }
+/* ---------- Pilule fixe en bas : section en cours | suite ---------- */
+.pill { position: fixed; z-index: 40; left: 50%; bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px)); translate: -50% 0; display: flex; align-items: center;
+  background: var(--ink); color: var(--on-ink); border-radius: 6px; font-size: var(--t-s); line-height: 1; padding: 4px; transition: opacity .4s, translate .5s var(--out); }
+.pill span { white-space: nowrap; padding: .6rem .7rem .6rem .8rem; color: var(--on-ink-mute); }
+.pill a { white-space: nowrap; padding: .6rem .8rem; text-decoration: none; border-radius: 4px; background: #262624; }
+.pill a:hover { background: var(--on-ink); color: var(--ink); }
+.pill.hide { opacity: 0; translate: -50% 140%; pointer-events: none; }
 
-.scatter img { position: absolute; z-index: 1; object-fit: cover; will-change: transform, opacity; }
+/* ---------- 1. Défilement horizontal : nom, mosaïque, page magazine ---------- */
+.hz { position: relative; }
+.hz-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.hz-track { display: flex; height: 100%; width: max-content; will-change: transform; }
+.p-name { width: 38vw; flex: none; position: relative; background: var(--paper); }
+.p-name .mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-size: clamp(3.4rem, 9vw, 8.6rem); }
+.p-name .foot { position: absolute; left: var(--gl); right: 2vw; bottom: 1.6rem; display: grid; grid-template-columns: 1fr 1.4fr; gap: 1rem; color: var(--grey); }
+.p-name .foot p:last-child { color: var(--ink); }
+.js .p-name .foot, .js .p-name .mark { opacity: 0; transition: opacity .6s ease; }
+.ready .p-name .foot, .ready .p-name .mark { opacity: 1; }
 
-.frame { --t: 30%; --r: 6%; --bo: 17%; --l: 54%; position: absolute; inset: 0; z-index: 2;
-  clip-path: inset(calc(var(--t) * (1 - var(--a))) calc(var(--r) * (1 - var(--a))) calc(var(--bo) * (1 - var(--a))) calc(var(--l) * (1 - var(--a)))); }
-.frame img { width: 100%; height: 100%; object-fit: cover;
-  transform: scale(calc(1.22 - var(--a) * .22)); filter: blur(calc((1 - var(--a)) * 7px)); }
-.frame::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: calc(var(--b) * .45 + var(--a) * .12); }
-.finder { position: absolute; z-index: 3; pointer-events: none;
-  top: calc(30% * (1 - var(--a))); right: calc(6% * (1 - var(--a))); bottom: calc(17% * (1 - var(--a))); left: calc(54% * (1 - var(--a)));
-  opacity: calc(1 - var(--a) * 1.6); }
-.finder i { position: absolute; width: 18px; height: 18px; border: 0 solid var(--ink); }
-.finder i:nth-child(1) { top: -10px; left: -10px; border-width: 1.5px 0 0 1.5px; }
-.finder i:nth-child(2) { top: -10px; right: -10px; border-width: 1.5px 1.5px 0 0; }
-.finder i:nth-child(3) { bottom: -10px; left: -10px; border-width: 0 0 1.5px 1.5px; }
-.finder i:nth-child(4) { bottom: -10px; right: -10px; border-width: 0 1.5px 1.5px 0; }
+.p-mosaic { flex: none; width: 128vw; height: 100%; margin: 0; background: var(--ink); padding: 6px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.js .p-mosaic { transform: translateX(var(--enter, 0px)); transition: transform 1.25s var(--io); }
+.tile { overflow: hidden; position: relative; min-width: 0; min-height: 0; margin: 0; }
+.tile img { position: absolute; top: 0; left: -8%; width: 116%; max-width: none; height: 100%; object-fit: cover; will-change: transform; }
 
-/* bague de mise au point : échelle de distances d'un objectif */
-.focus { position: absolute; z-index: 4; left: 54%; right: 6%; bottom: 5%;
-  color: var(--ink); opacity: calc(1 - var(--b) * 4); }
-.focus .cap { display: flex; justify-content: space-between; color: var(--soft); margin-bottom: .55rem; transition: color .3s; }
-.hero.is-full .focus .cap, .hero.is-full .focus .scale { color: var(--on-ink); }
-.scale { position: relative; display: flex; justify-content: space-between; font: 400 .78rem/1 var(--f-mono); padding-top: .7rem;
-  border-top: 1px solid currentColor; transition: color .3s; }
-.scale::before { content: ""; position: absolute; top: -5px; left: calc(var(--a) * 100%); width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--moss); }
+.p-edito { flex: none; width: 100vw; height: 100%; background: var(--paper); display: grid; grid-template-columns: 4.2vw minmax(0, 1fr); }
+.side { border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 1.4rem 0; color: var(--grey); }
+.side .mark { writing-mode: vertical-rl; rotate: 180deg; font-size: 1.6rem; color: var(--ink); }
+.side .xs { writing-mode: vertical-rl; rotate: 180deg; }
+.edito { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .9fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 1.2rem 2vw; padding: 5.2rem 2.4vw 1.6rem; }
+.edito .big { font-size: clamp(3rem, 7.6vw, 8.4rem); font-weight: 500; letter-spacing: -0.05em; line-height: .86; text-transform: uppercase; }
+.edito .t1 { grid-column: 1 / 3; align-self: end; }
+.edito .meta { grid-column: 3; align-self: end; display: grid; gap: .8rem; color: var(--grey); font-size: var(--t-s); max-width: 22rem; justify-self: end; }
+.edito .meta b { color: var(--ink); font-weight: 500; }
+.edito .photo { grid-column: 1 / 3; overflow: hidden; position: relative; min-height: 0; }
+.edito .photo img { position: absolute; top: 0; left: -6%; width: 112%; max-width: none; height: 100%; object-fit: cover; }
+.edito .year { grid-column: 3; align-self: end; justify-self: end; }
+.edito .t2 { grid-column: 1 / 3; align-self: end; }
+.edito .go { grid-column: 3; align-self: end; justify-self: end; display: inline-flex; gap: .5rem; border: 1px solid var(--ink); border-radius: 4px; padding: .55rem .8rem; font-size: var(--t-s); text-decoration: none; }
+.edito .go:hover { background: var(--ink); color: var(--paper); }
 
-.values { position: absolute; inset: 0; z-index: 4; color: var(--on-ink); pointer-events: none; opacity: calc(var(--b) * 5); }
-.values .cap.label { position: absolute; left: var(--gut-l); top: 20%; color: var(--on-ink-soft); }
-.values .count { position: absolute; right: var(--gut-r); top: 20%; font: 500 var(--s-cap)/1.3 var(--f-mono); color: var(--on-ink-soft); }
-.track { position: absolute; left: var(--gut-l); top: 27%; display: flex; gap: 7vw; white-space: nowrap; will-change: transform; }
-.track h2 { font-size: clamp(2.8rem, 8vw, 7.4rem); letter-spacing: -0.045em; transition: opacity .2s linear; }
-.vtexts { position: absolute; right: var(--gut-r); bottom: 16%; width: min(26rem, 80vw); }
-.vtexts p { position: absolute; bottom: 0; left: 0; right: 0; font-size: var(--s-lead); line-height: 1.45; opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .4s ease; }
+.p-band { flex: none; width: 46vw; height: 100%; background: var(--ink); color: var(--on-ink); display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.band-text { overflow: hidden; padding: 5.2rem 0 1.4rem; }
+.band-text p { white-space: nowrap; font-size: clamp(3rem, 7.6vw, 8.4rem); font-weight: 500; letter-spacing: -0.05em; line-height: .86; text-transform: uppercase; will-change: transform; }
+.band-pic { position: relative; overflow: hidden; margin: 0 6px 6px; }
+.band-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- 2. Approche : champ de photos, une image grandit, puis les valeurs ---------- */
+.vision { position: relative; height: 560vh; --a: 0; --b: 0; }
+.v-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--white); }
+.field img { position: absolute; object-fit: cover; will-change: transform; z-index: 1; }
+.field img.far { opacity: .5; }
+.field img.over { z-index: 3; }
+.v-label { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 4; font-size: var(--t-xl); letter-spacing: -0.04em; white-space: nowrap; opacity: calc(1 - var(--a) * 4); mix-blend-mode: difference; color: #fff; }
+.v-img { position: absolute; inset: 0; z-index: 2;
+  clip-path: inset(calc(31% * (1 - var(--a))) calc(37% * (1 - var(--a))) calc(29% * (1 - var(--a))) calc(37% * (1 - var(--a)))); }
+.v-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.3 - var(--a) * .3)); }
+.v-img::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(.12 + var(--b) * .3); }
+.vals { position: absolute; inset: 0; z-index: 5; color: #fff; pointer-events: none; opacity: calc(var(--b) * 6); }
+.vals .rule { position: absolute; left: var(--gl); right: var(--gr); top: 44%; height: 1px; background: rgba(255,255,255,.4); }
+.vals .num, .vals .name { position: absolute; top: calc(44% + .7rem); }
+.vals .num { left: var(--gl); } .vals .name { right: var(--gr); }
+.vtrack { position: absolute; left: calc(var(--gl) + 4vw); top: calc(44% - 1.3rem); translate: 0 -100%; display: flex; gap: 4.5vw; white-space: nowrap; will-change: transform; }
+.vtrack h2 { font-size: var(--t-xl); letter-spacing: -0.04em; transition: opacity .25s linear; }
+.vtexts { position: absolute; left: 56%; top: calc(44% + 2.6rem); width: min(25rem, 38vw); }
+.vtexts p { position: absolute; top: 0; left: 0; right: 0; font-size: var(--t-m); line-height: 1.5; opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s var(--out); }
 .vtexts p.on { opacity: 1; transform: none; }
-.hero-line { position: absolute; z-index: 4; left: var(--gut-l); right: var(--gut-r); top: 50%; height: 1px; background: var(--on-ink); opacity: calc(var(--b) * 1.2 * .35); }
+.vals .vline { position: absolute; left: calc(56% - 2.2vw); top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.18); }
 
-/* ---------- Manifeste : les mots s'allument ---------- */
-.manifest { padding-block: clamp(6rem, 16vh, 11rem); }
-.manifest .cap { color: var(--soft); margin-bottom: 2rem; }
-.manifest p.big { font-size: clamp(1.9rem, 4.3vw, 3.9rem); line-height: 1.12; letter-spacing: -0.03em; max-width: 21ch; max-width: 58rem; text-wrap: pretty; }
-.manifest .w { transition: color .35s ease; }
-.js .manifest .w { color: var(--muted); }
-.js .manifest .w.lit { color: var(--ink); }
-
-/* ---------- Le studio : texte et mosaïque de photos ---------- */
-.studio { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--paper-2); }
-.studio-text { padding-block: clamp(4rem, 10vh, 7rem); padding-left: var(--gut-l); padding-right: 3vw; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; min-width: 0; }
-.studio-text .word { font-size: clamp(3.6rem, 11vw, 10rem); font-weight: 600; letter-spacing: -0.06em; line-height: .85; }
-.studio-text .sub { display: flex; justify-content: space-between; align-items: baseline; margin-top: 1.2rem; border-top: 1px solid var(--ink); padding-top: .8rem; }
-.studio-text .sub em { font-size: 1.6rem; }
-.studio-text .body { max-width: 30rem; display: grid; gap: 1.1rem; color: var(--soft); }
-.studio-text .body strong { color: var(--ink); font-weight: 500; }
-.people { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 1px solid rgba(20, 22, 19, .2); padding-top: 1.1rem; }
-.people .cap { color: var(--soft); display: block; margin-bottom: .35rem; }
-.people a { font-size: .92rem; color: var(--soft); }
-.mosaic { position: relative; height: clamp(560px, 118vh, 1100px); overflow: hidden; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0 10px; }
-.mosaic .col { display: grid; gap: 10px; align-content: start; will-change: transform; }
-.mosaic .col:nth-child(2) { margin-top: -140px; }
-.mosaic img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.mosaic img.tall { aspect-ratio: 3 / 5; }
-
-/* ---------- Services : liste continue, image à droite ---------- */
-.services { padding-block: clamp(6rem, 14vh, 10rem); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 4vw; align-items: end; }
-.services header .cap { color: var(--soft); margin-bottom: 1.2rem; }
-.services header h2 { font-size: var(--s-h3); color: var(--soft); font-weight: 400; margin-bottom: clamp(2.5rem, 6vh, 4rem); }
-.svc-list { font-size: clamp(2rem, 4.4vw, 4.1rem); line-height: 1.12; letter-spacing: -0.04em; color: var(--muted); }
-.svc-list button { all: unset; cursor: pointer; color: var(--muted); transition: color .3s ease; }
+/* ---------- 3. Services : feuille blanche qui remonte sur la photo ---------- */
+.services { position: relative; z-index: 6; margin-top: -100vh; margin-top: -100svh; background: var(--white); padding-block: clamp(5rem, 13vh, 8rem); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 4vw; align-items: end; min-height: 100vh; min-height: 100svh; }
+.services .head { display: flex; justify-content: space-between; gap: 2rem; color: var(--grey); margin-bottom: clamp(3rem, 9vh, 6rem); }
+.svc-list { font-size: clamp(2rem, 4.2vw, 4rem); line-height: 1.12; letter-spacing: -0.04em; color: var(--mute); }
+.svc-list button { all: unset; cursor: pointer; color: var(--mute); transition: color .35s ease; }
 .svc-list button:hover, .svc-list button[aria-pressed="true"] { color: var(--ink); }
-.svc-list button:focus-visible { outline: 2px solid var(--moss); outline-offset: 2px; }
-.svc-list sup { font: 500 .32em/1 var(--f-mono); letter-spacing: 0; vertical-align: .9em; margin-left: .15em; }
-.svc-list .sep { padding: 0 .18em; }
-.svc-detail { margin-top: clamp(2rem, 5vh, 3rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; max-width: 48rem; border-top: 1px solid var(--ink); padding-top: 1.2rem; }
-.svc-detail p { font-size: var(--s-lead); line-height: 1.45; }
-.svc-detail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; color: var(--soft); }
-.svc-detail li::before { content: "+ "; font-family: var(--f-mono); }
-.svc-pic { position: relative; aspect-ratio: 4 / 5; }
-.svc-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .6s ease, transform 1.2s var(--ease); }
+.svc-list button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.svc-list .sep { padding: 0 .16em; }
+.svc-detail { margin-top: clamp(2rem, 5vh, 3rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; max-width: 46rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
+.svc-detail p { font-size: var(--t-l); line-height: 1.45; }
+.svc-detail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; color: var(--grey); }
+.svc-pic { position: relative; aspect-ratio: 4 / 5; background: #dfe1dc; padding: 8%; }
+.svc-pic div { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.svc-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s ease, transform 1.4s var(--out); }
 .svc-pic img.on { opacity: 1; transform: none; }
-.svc-pic .finder { inset: 0; opacity: 1; }
 
-/* ---------- Méthode : le trait suit le défilement ---------- */
-.method { background: var(--paper-2); padding-block: clamp(6rem, 14vh, 10rem); --p: 0; }
-.method-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(3rem, 8vh, 5rem); }
-.method-head .cap { color: var(--soft); margin-bottom: 1.2rem; }
-.method-head h2 { font-size: var(--s-h2); }
-.method-head p { max-width: 24rem; color: var(--soft); }
-.steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5vw; }
-.steps::before, .steps::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(20, 22, 19, .2); }
-.steps::after { background: var(--ink); height: 2px; top: -.5px; transform-origin: left; transform: scaleX(var(--p)); }
-.steps li { padding-top: 2.2rem; position: relative; min-width: 0; }
-.steps li::before { content: ""; position: absolute; top: -6px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--paper-2); box-shadow: inset 0 0 0 2px rgba(20, 22, 19, .3); transition: background .3s, box-shadow .3s; }
-.steps li.lit::before { background: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-.steps .cap { color: var(--soft); }
-.steps h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); margin: .9rem 0 .8rem; }
-.steps p { color: var(--soft); max-width: 22rem; }
+/* ---------- 4. Projets : carrousel courbe ---------- */
+.projects { position: relative; z-index: 6; background: var(--paper); padding-block: clamp(5rem, 12vh, 8rem) clamp(5rem, 12vh, 7rem); }
+.projects .head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
+.projects h2 { font-size: var(--t-xl); letter-spacing: -0.04em; }
+.projects .head p { color: var(--grey); max-width: 24rem; }
+.ring { position: relative; height: clamp(300px, 46vw, 700px); margin-top: clamp(1.5rem, 4vh, 3rem); margin-left: calc(-1 * var(--gl)); margin-right: calc(-1 * var(--gr)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.ring.drag { cursor: grabbing; }
+.ring:focus-visible { outline-offset: -4px; }
+.ring canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ring .fallback { position: absolute; inset: 8% 20%; display: none; }
+.ring .fallback img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.ring.nogl .fallback { display: block; }
+.proj-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 1.6rem; margin-top: 1.4rem; }
+.proj-info { min-width: 0; }
+.proj-info h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); letter-spacing: -0.03em; }
+.proj-info p { color: var(--grey); margin-top: .3rem; font-size: var(--t-s); }
+.proj-nav { display: flex; align-items: center; gap: .4rem; }
+.proj-nav button { all: unset; cursor: pointer; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
+.proj-nav button:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.proj-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.proj-nav .count { min-width: 5.2rem; text-align: center; font-variant-numeric: tabular-nums; font-size: var(--t-s); }
+.proj-link { justify-self: end; font-size: var(--t-s); }
+.proj-link a { display: inline-flex; gap: .5rem; border: 1px solid var(--ink); border-radius: 4px; padding: .55rem .8rem; text-decoration: none; }
+.proj-link a:hover { background: var(--ink); color: var(--paper); }
+.proj-link span { color: var(--grey); }
 
-/* ---------- Rideau : l'obturateur se ferme, le nom défile ---------- */
-.curtain { position: relative; height: 210vh; --c: 0; --m: 0; }
-.curtain .stage { background: var(--paper); }
-.blade { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--ink); z-index: 2; }
-.blade.t { top: 0; transform-origin: top; transform: scaleY(var(--c)); }
-.blade.b { bottom: 0; transform-origin: bottom; transform: scaleY(var(--c)); }
-.curtain .hint { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; color: var(--soft); }
-.rows { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-rows: repeat(5, 1fr); }
-.row { display: flex; align-items: center; overflow: hidden; background: var(--ink); color: var(--on-ink); clip-path: inset(0 0 calc(100% - var(--r, 0) * 100%) 0); }
-.row:nth-child(even) { background: var(--paper); color: var(--ink); clip-path: inset(calc(100% - var(--r, 0) * 100%) 0 0 0); }
-.row div { display: flex; gap: .35em; white-space: nowrap; font-size: clamp(3rem, 11vh, 8.5rem); letter-spacing: -0.05em; font-weight: 600; line-height: 1; will-change: transform; }
-.row div span:nth-child(odd) { font: 400 italic 1em/1 var(--f-accent); letter-spacing: -0.03em; }
+/* ---------- 5. Méthode ---------- */
+.method { position: relative; z-index: 6; background: var(--white); padding-block: clamp(5rem, 13vh, 8rem); --p: 0; }
+.method .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: clamp(3rem, 9vh, 5rem); }
+.method h2 { font-size: var(--t-xxl); letter-spacing: -0.05em; }
+.method .head p { color: var(--grey); max-width: 24rem; justify-self: end; }
+.steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4vw; }
+.steps::before, .steps::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); }
+.steps::after { background: var(--ink); transform-origin: left; transform: scaleX(var(--p)); }
+.steps li { padding-top: 1.4rem; min-width: 0; }
+.steps .xs { color: var(--grey); }
+.steps h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); letter-spacing: -0.03em; margin: 1.6rem 0 .7rem; }
+.steps p { color: var(--grey); max-width: 22rem; }
 
-/* ---------- Contact ---------- */
-.contact { background: var(--ink); color: var(--on-ink); padding-block: clamp(6rem, 16vh, 11rem) 2.5rem; }
-.contact .cap { color: var(--on-ink-soft); }
-.contact h2 { font-size: clamp(3rem, 9vw, 8.6rem); letter-spacing: -0.05em; margin: 1.4rem 0 clamp(3rem, 8vh, 5rem); }
+/* ---------- 6. Contact ---------- */
+.contact { position: relative; z-index: 6; background: var(--ink); color: var(--on-ink); padding-block: clamp(5rem, 14vh, 9rem) 1.4rem; overflow: hidden; }
+.contact .xs { color: var(--on-ink-mute); }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4vw; align-items: start; }
-.mail { font-size: clamp(1.5rem, 3.4vw, 3rem); letter-spacing: -0.03em; word-break: break-all; user-select: all; }
-.mail-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
-.contact .btn { background: var(--paper); color: var(--ink); }
-.contact .btn:hover { background: var(--moss); color: var(--paper); }
-.contact .btn.ghost { background: transparent; color: var(--on-ink); }
-.contact .btn.ghost:hover { background: var(--paper); color: var(--ink); }
-.contact form { margin-top: 3rem; max-width: 36rem; }
-.contact label { display: block; margin-bottom: .8rem; }
-.field { display: flex; gap: .6rem; border-bottom: 1px solid var(--on-ink-soft); padding-bottom: .5rem; }
-.field input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--on-ink); font: 400 var(--s-lead)/1.4 var(--f-display); padding: .4rem 0; }
-.field input::placeholder { color: var(--on-ink-soft); }
-.field input:focus { outline: none; }
+.contact h2 { font-size: var(--t-xxl); letter-spacing: -0.05em; margin: 1.2rem 0 clamp(2.5rem, 7vh, 4rem); }
+.mail { font-size: clamp(1.4rem, 3vw, 2.6rem); letter-spacing: -0.03em; overflow-wrap: anywhere; user-select: all; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+.btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; font-size: var(--t-s); line-height: 1; padding: .8rem 1rem; border-radius: 4px; background: var(--on-ink); color: var(--ink); }
+.btn:hover { background: #fff; }
+.btn.line { background: transparent; color: var(--on-ink); box-shadow: inset 0 0 0 1px rgba(242,242,240,.4); }
+.btn.line:hover { box-shadow: inset 0 0 0 1px var(--on-ink); }
+.btn:focus-visible { outline: 2px solid var(--on-ink); outline-offset: 3px; }
+form { margin-top: 2.6rem; max-width: 34rem; }
+label { display: block; margin-bottom: .7rem; }
+.field { display: flex; gap: .6rem; border-bottom: 1px solid rgba(242,242,240,.3); padding-bottom: .5rem; }
 .field:focus-within { border-color: var(--on-ink); }
-.form-note { min-height: 1.5em; margin-top: .7rem; font-size: .92rem; color: var(--on-ink-soft); }
-.facts { display: grid; gap: 1.4rem; }
-.facts div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; border-top: 1px solid rgba(237, 238, 234, .18); padding-top: 1rem; }
-.facts dt { margin: 0; } .facts dd { margin: 0; }
-.foot { margin-top: clamp(5rem, 14vh, 9rem); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: var(--on-ink-soft); font-size: .88rem; border-top: 1px solid rgba(237, 238, 234, .18); padding-top: 1.4rem; }
+.field input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--on-ink); font: 400 var(--t-l)/1.4 var(--f-sans); padding: .4rem 0; }
+.field input::placeholder { color: var(--on-ink-mute); }
+.field input:focus { outline: none; }
+.note { min-height: 1.5em; margin-top: .7rem; font-size: var(--t-s); color: var(--on-ink-mute); }
+.facts { margin: 0; display: grid; gap: 1.2rem; padding-top: .4rem; }
+.facts div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; border-top: 1px solid rgba(242,242,240,.16); padding-top: .9rem; }
+.facts dd { margin: 0; }
+.sign { margin-top: clamp(4rem, 12vh, 8rem); font-size: 24vw; line-height: .78; text-align: center; letter-spacing: -0.04em; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 1.6rem; color: var(--on-ink-mute); font-size: var(--t-s); }
 .foot a { text-decoration: none; } .foot a:hover { color: var(--on-ink); }
 
-/* ---------- Petites apparitions ---------- */
-.js .rise { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .9s var(--ease); }
+.js .rise { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform 1s var(--out); }
 .js .rise.in { opacity: 1; transform: none; }
 
-/* ---------- Téléphone ---------- */
-@media (max-width: 820px) {
+/* ---------- Téléphone et tablette ---------- */
+@media (max-width: 860px) {
+  .top { grid-template-columns: 1fr auto; }
   .top nav, .top .where { display: none; }
-  .hero { height: 360vh; }
-  .hero-text { top: 15%; width: auto; right: var(--gut-r); }
-  .hero-text .lead { font-size: 1.05rem; }
-  .frame { --t: 60%; --r: 6%; --bo: 13%; --l: 6%; }
-  .finder { top: calc(60% * (1 - var(--a))); right: calc(6% * (1 - var(--a))); bottom: calc(13% * (1 - var(--a))); left: calc(6% * (1 - var(--a))); }
-  .scatter img:nth-child(n+3) { display: none; }
-  .focus { left: var(--gut-l); right: var(--gut-r); bottom: 4%; }
-  .track { top: 30%; }
-  .vtexts { left: var(--gut-l); right: var(--gut-r); width: auto; bottom: 14%; }
-  .studio { grid-template-columns: 1fr; }
-  .studio-text { padding-right: var(--gut-r); }
-  .mosaic { height: 520px; }
+  .hz-stage { position: relative; height: auto; overflow: visible; }
+  .hz-track { flex-direction: column; width: 100%; transform: none !important; }
+  .p-name { width: 100%; height: 86vh; height: 86svh; }
+  .p-name .foot { right: var(--gr); grid-template-columns: 1fr; }
+  .p-mosaic { width: 100%; height: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 30vw; grid-auto-flow: dense; }
+  .p-mosaic .tile { grid-column: auto / span 2 !important; grid-row: auto / span 1 !important; }
+  .p-mosaic .tile.tall { grid-row: auto / span 2 !important; }
+  .p-mosaic .tile.hide-s { display: none; }
+  .p-edito { width: 100%; height: auto; grid-template-columns: 1fr; }
+  .side { display: none; }
+  .edito { grid-template-columns: 1fr 1fr; grid-template-rows: auto; padding: 4rem var(--gr) 2.4rem var(--gl); }
+  .edito .t1, .edito .photo, .edito .t2, .edito .meta { grid-column: 1 / -1; }
+  .edito .meta { justify-self: start; }
+  .edito .photo { height: 62vw; }
+  .edito .year { grid-column: 1; justify-self: start; }
+  .edito .go { grid-column: 2; }
+  .p-band { width: 100%; height: 120vw; }
+  .vision { height: 480vh; }
+  .vtrack { left: var(--gl); }
+  .vtexts { left: var(--gl); right: var(--gr); width: auto; top: calc(44% + 2.8rem); }
+  .vals .vline, .vals .name { display: none; }
   .services { grid-template-columns: 1fr; }
-  .svc-pic { max-width: 26rem; aspect-ratio: 4 / 3; }
-  .svc-detail { grid-template-columns: 1fr; gap: 1.2rem; }
-  .steps { grid-template-columns: 1fr; gap: 0; padding-left: 1.6rem; }
-  .steps::before, .steps::after { left: 0; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
-  .steps::after { width: 2px; left: -.5px; transform-origin: top; transform: scaleY(var(--p)); }
-  .steps li { padding: 0 0 2.6rem; }
-  .steps li::before { top: .1rem; left: calc(-1.6rem - 6px); }
+  .svc-pic { max-width: 28rem; aspect-ratio: 4 / 3; }
+  .svc-detail { grid-template-columns: 1fr; gap: 1rem; }
+  .ring { height: 72vw; }
+  .proj-bar { grid-template-columns: 1fr auto; }
+  .proj-link { grid-column: 1 / -1; justify-self: start; }
+  .method .head { grid-template-columns: 1fr; }
+  .method .head p { justify-self: start; }
+  .steps { grid-template-columns: 1fr; gap: 2.4rem; }
   .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
 }
-@media (max-width: 820px) and (max-height: 640px) { .hero-text .lead { display: none; } }
 
-/* ---------- Mouvement réduit : tout est posé, rien n'est épinglé ---------- */
+/* ---------- Mouvement réduit : rien n'est épinglé ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .shutter-intro { display: none; }
-  .hero, .curtain { height: auto; }
-  .hero .stage { position: relative; height: auto; min-height: 100svh; }
-  .hero .values, .hero-line, .focus, .scatter { display: none; }
-  .curtain { display: none; }
-  .frame img { filter: none; }
+  .intro { display: none; }
+  .js .p-mosaic { transform: none; }
+  .js .p-name .foot, .js .p-name .mark { opacity: 1; }
+  .hz-stage { position: relative; height: auto; }
+  .hz-track { flex-wrap: wrap; width: 100%; transform: none !important; }
+  .p-name, .p-mosaic, .p-edito, .p-band { width: 100%; height: 100vh; }
+  .vision { height: auto; }
+  .v-stage { position: relative; }
+  .field, .v-label { display: none; }
+  .vision { --a: 1; --b: 1; }
+  .services { margin-top: 0; }
   .js .rise { opacity: 1; transform: none; }
-  .js .manifest .w { color: var(--ink); }
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
 }
 </style>
 </head>
 <body>
-<div class="shutter-intro" aria-hidden="true"><i></i><span class="mark">Obtura</span><i></i></div>
+<div class="intro" id="intro" aria-hidden="true">
+  <p class="mark"><span>Obtura</span></p>
+  <p class="cap xs">Studio web · Nantes</p>
+</div>
 
-<header class="top" id="top-bar">
-  <a class="mark" href="#accueil" aria-label="Obtura, retour en haut">Obtura</a>
+<header class="top">
+  <a class="mark" href="#studio" aria-label="Obtura, retour en haut">Obtura</a>
   <nav aria-label="Navigation principale">
-    <a href="#studio">Studio</a>
+    <a href="#approche">Approche</a>
     <a href="#services">Services</a>
+    <a href="#projets">Projets</a>
     <a href="#methode">Méthode</a>
   </nav>
-  <div class="right">
-    <span class="where">Nantes, France</span>
-    <a class="btn" href="#contact">Contact</a>
-  </div>
+  <div class="right"><span class="where">Nantes, FR</span><a href="#contact">Contact</a></div>
 </header>
 
+<nav class="pill hide" id="pill" aria-label="Section en cours"><span id="pill-label">Studio</span><a id="pill-next" href="#approche">Découvrir +</a></nav>
+
 <main>
-  <section class="hero" id="accueil" aria-label="Accueil">
-    <div class="stage">
-      <div class="scatter" aria-hidden="true">
-        <img src="images/coquelicots.jpg" alt="" style="left:57%;top:10%;width:7vw;aspect-ratio:4/5">
-        <img src="images/lac.jpg" alt="" style="left:87%;top:11%;width:8vw;aspect-ratio:1">
-        <img src="images/sommets.jpg" alt="" style="left:72%;top:12%;width:5vw;aspect-ratio:3/4">
-        <img src="images/cretes.jpg" alt="" style="left:95%;top:47%;width:6vw;aspect-ratio:2/3">
-        <img src="images/brume.jpg" alt="" style="left:6%;top:90%;width:8vw;aspect-ratio:3/2">
-        <img src="images/sentier.jpg" alt="" style="left:26%;top:92%;width:6vw;aspect-ratio:1">
-        <img src="images/route.jpg" alt="" style="left:40%;top:87%;width:8vw;aspect-ratio:4/3">
-        <img src="images/neige.jpg" alt="" style="left:96%;top:80%;width:6vw;aspect-ratio:3/2">
-      </div>
+  <!-- 1. Studio : défilement horizontal -->
+  <section class="hz" id="studio" data-label="Studio" data-next="#approche" aria-label="Le studio">
+    <div class="hz-stage">
+      <div class="hz-track" id="hz-track">
+        <div class="p-name">
+          <h1 class="mark" id="hero-mark">Obtura<span class="sr"> Studio, création de sites web à Nantes</span></h1>
+          <div class="foot xs">
+            <p>Studio web<br>Nantes, 2026</p>
+            <p>Création et maintenance de sites sur mesure pour les entreprises.</p>
+          </div>
+        </div>
 
-      <div class="hero-text">
-        <p class="cap">Studio web · Nantes</p>
-        <h1>Des sites web qui donnent <em>envie</em> de vous appeler.</h1>
-        <p class="lead">Obtura crée et entretient des sites sur mesure pour les entreprises. Design, développement et suivi, du premier échange à la mise en ligne.</p>
-        <div class="cta">
-          <a class="btn" href="#contact">Parlons de votre projet</a>
-          <a class="btn ghost" href="#services">Voir les services</a>
+        <div class="p-mosaic" id="mosaic" aria-hidden="true">
+          <figure class="tile" style="grid-column:1/2;grid-row:1/2"><img src="images/canopee.jpg" alt=""></figure>
+          <figure class="tile tall" style="grid-column:1/2;grid-row:2/4"><img src="images/cascade-xl.jpg" alt=""></figure>
+          <figure class="tile" style="grid-column:2/4;grid-row:1/2"><img src="images/nuages.jpg" alt=""></figure>
+          <figure class="tile" style="grid-column:2/3;grid-row:2/3"><img src="images/ponton.jpg" alt=""></figure>
+          <figure class="tile tall" style="grid-column:3/4;grid-row:2/4"><img src="images/cretes.jpg" alt=""></figure>
+          <figure class="tile" style="grid-column:2/3;grid-row:3/4"><img src="images/neige.jpg" alt=""></figure>
+          <figure class="tile tall" style="grid-column:4/6;grid-row:1/3"><img src="images/brume-xl.jpg" alt=""></figure>
+          <figure class="tile" style="grid-column:4/5;grid-row:3/4"><img src="images/lac.jpg" alt=""></figure>
+          <figure class="tile" style="grid-column:5/6;grid-row:3/4"><img src="images/collines.jpg" alt=""></figure>
+          <figure class="tile tall hide-s" style="grid-column:6/7;grid-row:1/4"><img src="images/ocean.jpg" alt=""></figure>
+          <figure class="tile hide-s" style="grid-column:7/9;grid-row:1/2"><img src="images/chalet.jpg" alt=""></figure>
+          <figure class="tile hide-s" style="grid-column:7/8;grid-row:2/4"><img src="images/pont.jpg" alt=""></figure>
+          <figure class="tile hide-s" style="grid-column:8/9;grid-row:2/3"><img src="images/falaise.jpg" alt=""></figure>
+          <figure class="tile hide-s" style="grid-column:8/9;grid-row:3/4"><img src="images/route.jpg" alt=""></figure>
+        </div>
+
+        <div class="p-edito">
+          <div class="side" aria-hidden="true"><span class="xs">Studio web</span><span class="mark">Obtura</span><span class="xs">FR</span></div>
+          <div class="edito">
+            <h2 class="big t1">Sur mesure</h2>
+            <div class="meta">
+              <p><b>Deux étudiants, un seul studio.</b> Gabriel Aillet et Arthur Goubill créent et entretiennent des sites web pour les entreprises.</p>
+              <p>Le design, le développement et le lien avec vous : on fait tout ensemble, du premier appel aux mises à jour.</p>
+            </div>
+            <div class="photo" aria-hidden="true"><img src="images/brume-xl.jpg" alt=""></div>
+            <p class="big year" aria-hidden="true">/26</p>
+            <p class="big t2">Nantes</p>
+            <a class="go" href="#projets">Voir les projets <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <div class="p-band" aria-hidden="true">
+          <div class="band-text"><p id="band-text">Création / Design / Développement / Maintenance / Création /</p></div>
+          <div class="band-pic"><img src="images/cretes-xl.jpg" alt=""></div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="frame" aria-hidden="true"><img src="images/vallee.jpg" alt=""></div>
-      <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
-      <div class="focus" aria-hidden="true">
-        <div class="cap"><span>Mise au point</span><span>Défilez</span></div>
-        <div class="scale"><span>∞</span><span>10</span><span>5</span><span>3</span><span>2</span><span>1,5</span><span>1 m</span></div>
+  <!-- 2. Approche -->
+  <section class="vision" id="approche" data-label="Approche" data-next="#services" aria-label="Notre approche">
+    <div class="v-stage">
+      <div class="field" aria-hidden="true">
+        <img src="images/chalet.jpg" alt="" data-s="0.9" class="far" style="left:4%;top:8vh;width:7vw;aspect-ratio:3/4">
+        <img src="images/coquelicots.jpg" alt="" data-s="1.5" class="over" style="left:18%;top:62vh;width:12vw;aspect-ratio:4/3">
+        <img src="images/sommets.jpg" alt="" data-s="0.7" class="far" style="left:31%;top:16vh;width:6vw;aspect-ratio:4/5">
+        <img src="images/lac.jpg" alt="" data-s="1.3" class="over" style="left:58%;top:12vh;width:9vw;aspect-ratio:1">
+        <img src="images/arbre.jpg" alt="" data-s="0.8" class="far" style="left:84%;top:22vh;width:8vw;aspect-ratio:3/2">
+        <img src="images/route.jpg" alt="" data-s="1.6" class="over" style="left:72%;top:70vh;width:13vw;aspect-ratio:3/4">
+        <img src="images/brume.jpg" alt="" data-s="1" style="left:2%;top:40vh;width:9vw;aspect-ratio:2/3">
+        <img src="images/falaise.jpg" alt="" data-s="1.2" style="left:88%;top:52vh;width:10vw;aspect-ratio:4/5">
+        <img src="images/neige.jpg" alt="" data-s="0.75" class="far" style="left:44%;top:86vh;width:7vw;aspect-ratio:3/2">
+        <img src="images/ponton.jpg" alt="" data-s="1.4" class="over" style="left:10%;top:112vh;width:11vw;aspect-ratio:1">
+        <img src="images/canopee.jpg" alt="" data-s="1.1" style="left:62%;top:118vh;width:9vw;aspect-ratio:4/5">
+        <img src="images/collines.jpg" alt="" data-s="1.7" class="over" style="left:36%;top:140vh;width:14vw;aspect-ratio:4/3">
+        <img src="images/nuages.jpg" alt="" data-s="0.85" class="far" style="left:80%;top:128vh;width:7vw;aspect-ratio:1">
+        <img src="images/pont.jpg" alt="" data-s="1.25" style="left:24%;top:170vh;width:8vw;aspect-ratio:3/4">
       </div>
-
-      <div class="hero-line" aria-hidden="true"></div>
-      <div class="values">
-        <p class="cap label">Ce qu'on vous promet</p>
-        <p class="count"><span id="v-num">01</span> / 03</p>
-        <div class="track" id="track">
-          <h2>Clarté</h2>
-          <h2>Rapidité</h2>
-          <h2>Suivi</h2>
-        </div>
-        <div class="vtexts">
-          <p class="on">Un visiteur comprend en quelques secondes ce que vous faites et comment vous joindre. Le design part de votre métier et de vos clients.</p>
+      <div class="v-img" aria-hidden="true"><img src="images/sentier-xl.jpg" alt=""></div>
+      <p class="v-label" aria-hidden="true">Approche<sup class="n">(03)</sup></p>
+      <div class="vals" aria-hidden="true">
+        <div class="vline"></div>
+        <div class="rule"></div>
+        <span class="num xs">02</span><span class="name xs">Approche</span>
+        <div class="vtrack" id="vtrack"><h2>Clarté</h2><h2>Rapidité</h2><h2>Suivi</h2></div>
+        <div class="vtexts" id="vtexts">
+          <p class="on">Un visiteur comprend en quelques secondes ce que vous faites et comment vous joindre. Chaque page part de votre métier et de vos clients.</p>
           <p>Un code propre et léger. Votre site s'ouvre vite sur téléphone comme sur ordinateur, et il est pensé pour être bien trouvé sur Google.</p>
           <p>On reste là après la mise en ligne : mises à jour, corrections et évolutions, aussi longtemps que vous en avez besoin.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="manifest wrap" aria-label="Notre approche">
-    <p class="cap">Notre approche</p>
-    <p class="big" id="manifest">Chaque site commence par une conversation. On écoute votre métier, on vous montre le design avant d'écrire une ligne de code, puis on construit un site rapide et lisible sur tous les écrans. Vous savez toujours où en est votre projet.</p>
-  </section>
-
-  <section class="studio" id="studio" aria-labelledby="t-studio">
-    <div class="studio-text">
-      <div class="rise">
-        <p class="cap" id="t-studio" style="color:var(--soft);margin-bottom:1.6rem">Le studio</p>
-        <p class="word" aria-hidden="true">Obtura</p>
-        <div class="sub"><span class="cap">Studio web, Nantes</span><em>/26</em></div>
-      </div>
-      <div class="body">
-        <p><strong>Deux étudiants, un seul studio.</strong> On crée et on entretient des sites web pour les entreprises, et on fait tout ensemble : le design, le développement et le lien avec vous.</p>
-        <p>Vous avez toujours les mêmes interlocuteurs, du premier appel aux mises à jour.</p>
-      </div>
-      <div class="people">
-        <div><span class="cap">Cofondateur</span>Gabriel Aillet<br><a href="https://gabyaillet.github.io/port/index.html" target="_blank" rel="noopener">Portfolio ↗</a></div>
-        <div><span class="cap">Cofondateur</span>Arthur Goubill</div>
-      </div>
-    </div>
-    <div class="mosaic" aria-hidden="true">
-      <div class="col" data-speed="-1">
-        <img src="images/canopee.jpg" alt=""><img src="images/cascade.jpg" alt="" class="tall"><img src="images/ponton.jpg" alt=""><img src="images/brume.jpg" alt="">
-      </div>
-      <div class="col" data-speed="1">
-        <img src="images/ocean.jpg" alt="" class="tall"><img src="images/collines.jpg" alt=""><img src="images/chalet.jpg" alt=""><img src="images/sentier.jpg" alt="" class="tall">
-      </div>
-      <div class="col" data-speed="-0.6">
-        <img src="images/falaise.jpg" alt=""><img src="images/pont.jpg" alt=""><img src="images/nuages.jpg" alt="" class="tall"><img src="images/lac.jpg" alt="">
+      <div class="sr">
+        <h2>Notre approche</h2>
+        <p>Clarté : un visiteur comprend en quelques secondes ce que vous faites et comment vous joindre.</p>
+        <p>Rapidité : un code propre et léger, rapide sur téléphone comme sur ordinateur, pensé pour Google.</p>
+        <p>Suivi : mises à jour, corrections et évolutions après la mise en ligne.</p>
       </div>
     </div>
   </section>
 
-  <section class="services wrap" id="services" aria-labelledby="t-serv">
+  <!-- 3. Services -->
+  <section class="services gut" id="services" data-label="Services" data-next="#projets" aria-labelledby="t-serv">
     <div>
-      <header>
-        <p class="cap" id="t-serv">Services</p>
-        <h2>Tout votre site, de A à Z.</h2>
-      </header>
+      <div class="head xs"><span id="t-serv">03 · Services</span><span>Tout votre site, de A à Z</span></div>
       <div class="svc-list" role="group" aria-label="Choisir un service">
-        <button type="button" aria-pressed="true" data-i="0">Création<sup>01</sup></button><span class="sep" aria-hidden="true">/</span><button type="button" aria-pressed="false" data-i="1">Design<sup>02</sup></button><span class="sep" aria-hidden="true">/</span><button type="button" aria-pressed="false" data-i="2">Développement<sup>03</sup></button><span class="sep" aria-hidden="true">/</span><button type="button" aria-pressed="false" data-i="3">Maintenance<sup>04</sup></button>
+        <button type="button" aria-pressed="true">Création<sup class="n">(01)</sup></button><span class="sep" aria-hidden="true">/</span><button type="button" aria-pressed="false">Design<sup class="n">(02)</sup></button><span class="sep" aria-hidden="true">/</span><button type="button" aria-pressed="false">Développement<sup class="n">(03)</sup></button><span class="sep" aria-hidden="true">/</span><button type="button" aria-pressed="false">Maintenance<sup class="n">(04)</sup></button>
       </div>
       <div class="svc-detail" aria-live="polite">
         <p id="svc-text">On imagine et on construit votre site, de la première maquette à la mise en ligne.</p>
         <ul id="svc-items"><li>Maquette avant le code</li><li>Textes et structure des pages</li><li>Mise en ligne et nom de domaine</li></ul>
       </div>
     </div>
-    <div class="svc-pic" aria-hidden="true">
-      <img src="images/canopee.jpg" alt="" class="on">
-      <img src="images/cretes.jpg" alt="">
-      <img src="images/collines.jpg" alt="">
-      <img src="images/arbre.jpg" alt="">
-      <div class="finder"><i></i><i></i><i></i><i></i></div>
+    <div class="svc-pic" aria-hidden="true"><div>
+      <img src="images/canopee.jpg" alt="" class="on"><img src="images/cretes.jpg" alt=""><img src="images/collines.jpg" alt=""><img src="images/arbre.jpg" alt="">
+    </div></div>
+  </section>
+
+  <!-- 4. Projets -->
+  <section class="projects gut" id="projets" data-label="Projets" data-next="#methode" aria-labelledby="t-proj">
+    <div class="head">
+      <h2 id="t-proj">Projets<sup class="n">(10)</sup></h2>
+      <p>Sites, boutiques et expériences en 3D. Les six concepts sont des projets fictifs, faits pour montrer ce qu'on peut construire.</p>
+    </div>
+    <div class="ring" id="ring" role="region" aria-roledescription="carrousel" aria-label="Projets, flèches gauche et droite pour tourner">
+      <canvas id="ring-gl" aria-hidden="true"></canvas>
+      <div class="fallback"><img id="ring-fallback" src="images/projets/boutique.jpg" alt="Capture du projet La boutique Obtura"></div>
+    </div>
+    <div class="proj-bar">
+      <div class="proj-info" aria-live="polite"><h3 id="p-name">La boutique Obtura</h3><p id="p-type">Intro en 3D · 2026</p></div>
+      <div class="proj-nav">
+        <button type="button" id="p-prev" aria-label="Projet précédent">←</button>
+        <span class="count" id="p-count">01 / 10</span>
+        <button type="button" id="p-next" aria-label="Projet suivant">→</button>
+      </div>
+      <div class="proj-link" id="p-link"></div>
     </div>
   </section>
 
-  <section class="method wrap" id="methode" aria-labelledby="t-meth">
-    <div class="method-head">
-      <div>
-        <p class="cap">Méthode</p>
-        <h2 id="t-meth">Comment ça <em>se passe.</em></h2>
-      </div>
+  <!-- 5. Méthode -->
+  <section class="method gut" id="methode" data-label="Méthode" data-next="#contact" aria-labelledby="t-meth">
+    <div class="head">
+      <h2 id="t-meth" class="rise">Comment ça se passe</h2>
       <p>Quatre étapes, toujours dans le même ordre. Vous validez chacune avant de passer à la suivante.</p>
     </div>
-    <ol class="steps" id="steps">
-      <li><span class="cap">Étape 1</span><h3>On en parle</h3><p>Vous nous expliquez votre activité et ce que votre site doit faire pour vous.</p></li>
-      <li><span class="cap">Étape 2</span><h3>On dessine</h3><p>On vous montre le design avant de coder, et on l'ajuste avec vous.</p></li>
-      <li><span class="cap">Étape 3</span><h3>On construit</h3><p>On développe le site, rapide et lisible sur tous les écrans, puis on le met en ligne.</p></li>
-      <li><span class="cap">Étape 4</span><h3>On l'entretient</h3><p>On reste là après la mise en ligne : mises à jour, corrections et évolutions.</p></li>
+    <ol class="steps">
+      <li><span class="xs">Étape 1</span><h3>On en parle</h3><p>Vous nous expliquez votre activité et ce que votre site doit faire pour vous.</p></li>
+      <li><span class="xs">Étape 2</span><h3>On dessine</h3><p>On vous montre le design avant de coder, et on l'ajuste avec vous.</p></li>
+      <li><span class="xs">Étape 3</span><h3>On construit</h3><p>On développe le site, rapide et lisible sur tous les écrans, puis on le met en ligne.</p></li>
+      <li><span class="xs">Étape 4</span><h3>On l'entretient</h3><p>On reste là après la mise en ligne : mises à jour, corrections et évolutions.</p></li>
     </ol>
   </section>
 
-  <section class="curtain" id="curtain" aria-hidden="true">
-    <div class="stage">
-      <p class="hint cap">Clic.</p>
-      <div class="blade t"></div><div class="blade b"></div>
-      <div class="rows" id="rows"></div>
-    </div>
-  </section>
-
-  <section class="contact wrap" id="contact" aria-labelledby="t-contact">
-    <p class="cap">Contact</p>
-    <h2 id="t-contact">Parlons de <em>votre</em> site.</h2>
+  <!-- 6. Contact -->
+  <section class="contact gut" id="contact" data-label="Contact" aria-labelledby="t-contact">
+    <p class="xs">06 · Contact</p>
     <div class="contact-grid">
       <div>
-        <p class="cap" style="margin-bottom:1rem">Écrivez-nous</p>
+        <h2 id="t-contact">Parlons de votre site.</h2>
         <p class="mail" id="mail">contact@obturastudio.fr</p>
-        <div class="mail-actions">
+        <div class="actions">
           <button class="btn" type="button" id="copy">Copier l'adresse</button>
-          <a class="btn ghost" href="mailto:contact@obturastudio.fr">Ouvrir la messagerie</a>
+          <a class="btn line" href="mailto:contact@obturastudio.fr">Ouvrir la messagerie</a>
         </div>
         <form id="brief" novalidate>
-          <label class="cap" for="brief-text">Ou décrivez votre projet en une phrase</label>
+          <label class="xs" for="brief-text">Ou décrivez votre projet en une phrase</label>
           <div class="field">
-            <input id="brief-text" name="brief" type="text" placeholder="Un site pour ma boulangerie à Rezé…" autocomplete="off">
+            <input id="brief-text" type="text" placeholder="Un site pour ma boulangerie à Rezé" autocomplete="off">
             <button class="btn" type="submit">Envoyer</button>
           </div>
-          <p class="form-note" id="form-note" role="status"></p>
+          <p class="note" id="note" role="status"></p>
         </form>
       </div>
       <dl class="facts">
-        <div><dt class="cap">Où</dt><dd>Nantes, et partout à distance</dd></div>
-        <div><dt class="cap">Qui</dt><dd>Gabriel Aillet et Arthur Goubill</dd></div>
-        <div><dt class="cap">Réseaux</dt><dd>Instagram et TikTok : Obtura Web</dd></div>
+        <div><dt class="xs">Où</dt><dd>Nantes, et partout à distance</dd></div>
+        <div><dt class="xs">Qui</dt><dd>Gabriel Aillet et Arthur Goubill</dd></div>
+        <div><dt class="xs">Réseaux</dt><dd>Instagram et TikTok : Obtura Web</dd></div>
       </dl>
     </div>
-    <footer class="foot">
-      <span>© 2026 Obtura Studio</span>
-      <span>Photos : Unsplash</span>
-      <a href="#accueil">Retour en haut ↑</a>
-    </footer>
+    <p class="sign mark" aria-hidden="true">Obtura</p>
+    <footer class="foot"><span>© 2026 Obtura Studio</span><span>Photos : Unsplash</span><a href="#studio">Retour en haut ↑</a></footer>
   </section>
 </main>
 
 <script>
 (() => {
-  document.documentElement.classList.add('js');
+  const html = document.documentElement;
+  html.classList.add('js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const narrow = () => innerWidth <= 860;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const vh = () => innerHeight;
-  const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - vh())); };
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const mod = (n, m) => ((n % m) + m) % m;
+  const $ = id => document.getElementById(id);
 
-  /* ---------- Manifeste : découpe en mots ---------- */
-  const man = document.getElementById('manifest');
-  man.innerHTML = man.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
-  const words = [...man.querySelectorAll('.w')];
-
-  /* ---------- Rideau : lignes du nom ---------- */
-  const rows = document.getElementById('rows');
-  for (let i = 0; i < 5; i++) {
-    const r = document.createElement('div'); r.className = 'row';
-    r.innerHTML = '<div>' + Array.from({ length: 10 }, () => '<span>Obtura</span>').join('') + '</div>';
-    rows.appendChild(r);
+  /* ---------- Intro : le nom au centre, puis il glisse à sa place pendant que la mosaïque arrive ---------- */
+  const intro = $('intro'), mosaic = $('mosaic'), heroMark = $('hero-mark');
+  let seen = false;
+  try { seen = sessionStorage.getItem('obtura-intro') === '1'; } catch (e) {}
+  const ready = () => { html.classList.add('ready'); html.classList.remove('lock'); if (intro.isConnected) intro.remove(); req(); };
+  let req = () => {};
+  if (reduce || seen) { ready(); }
+  else {
+    html.classList.add('lock');
+    if (!narrow()) mosaic.style.setProperty('--enter', '62vw');
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      try { sessionStorage.setItem('obtura-intro', '1'); } catch (e) {}
+      const m = intro.querySelector('.mark');
+      const a = m.getBoundingClientRect(), b = heroMark.getBoundingClientRect();
+      m.style.transition = 'transform 1.2s cubic-bezier(.76,0,.24,1)';
+      m.style.transform = `translate(${(b.left + b.width / 2) - (a.left + a.width / 2)}px, ${(b.top + b.height / 2) - (a.top + a.height / 2)}px)`;
+      intro.classList.add('out');
+      mosaic.style.setProperty('--enter', '0px');
+      setTimeout(ready, 1250);
+    };
+    setTimeout(finish, 1500);
+    addEventListener('keydown', finish, { once: true });
+    intro.addEventListener('click', finish);
   }
-  const rowEls = [...rows.children];
 
   /* ---------- Services ---------- */
   const svc = [
@@ -490,31 +523,28 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     ['Un code propre et rapide, lisible sur téléphone comme sur ordinateur, et pensé pour être bien trouvé sur Google.', ['Chargement rapide', 'Adapté à tous les écrans', 'Bases du référencement']],
     ['On garde votre site à jour et en bonne santé, longtemps après sa mise en ligne.', ['Mises à jour et sauvegardes', 'Corrections rapides', 'Nouvelles pages quand il faut']]
   ];
-  const btns = [...document.querySelectorAll('.svc-list button')];
-  const pics = [...document.querySelectorAll('.svc-pic img')];
-  const sText = document.getElementById('svc-text'), sItems = document.getElementById('svc-items');
-  let cur = 0;
-  const pick = i => {
-    if (i === cur) return; cur = i;
-    btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    pics.forEach((p, k) => p.classList.toggle('on', k === i));
-    sText.textContent = svc[i][0];
-    sItems.innerHTML = svc[i][1].map(t => `<li>${t}</li>`).join('');
+  const sb = [...document.querySelectorAll('.svc-list button')], sp = [...document.querySelectorAll('.svc-pic img')];
+  let si = 0;
+  const pickSvc = i => {
+    if (i === si) return; si = i;
+    sb.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    sp.forEach((p, k) => p.classList.toggle('on', k === i));
+    $('svc-text').textContent = svc[i][0];
+    $('svc-items').innerHTML = svc[i][1].map(t => `<li>${t}</li>`).join('');
   };
-  btns.forEach((b, i) => { b.addEventListener('click', () => pick(i)); b.addEventListener('mouseenter', () => pick(i)); b.addEventListener('focus', () => pick(i)); });
+  sb.forEach((b, i) => ['click', 'mouseenter', 'focus'].forEach(ev => b.addEventListener(ev, () => pickSvc(i))));
 
   /* ---------- Contact ---------- */
-  const copy = document.getElementById('copy');
+  const copy = $('copy');
+  const reset = () => setTimeout(() => copy.textContent = "Copier l'adresse", 2000);
   copy.addEventListener('click', () => {
-    const done = () => { copy.textContent = 'Adresse copiée'; setTimeout(() => copy.textContent = "Copier l'adresse", 2000); };
-    const fallback = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Adresse sélectionnée'; setTimeout(() => copy.textContent = "Copier l'adresse", 2000); };
-    try { navigator.clipboard.writeText('contact@obturastudio.fr').then(done, fallback); } catch (e) { fallback(); }
+    const fb = () => { const r = document.createRange(); r.selectNodeContents($('mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Adresse sélectionnée'; reset(); };
+    try { navigator.clipboard.writeText('contact@obturastudio.fr').then(() => { copy.textContent = 'Adresse copiée'; reset(); }, fb); } catch (e) { fb(); }
   });
-  const form = document.getElementById('brief'), note = document.getElementById('form-note'), input = document.getElementById('brief-text');
-  form.addEventListener('submit', e => {
+  $('brief').addEventListener('submit', e => {
     e.preventDefault();
-    const t = input.value.trim();
-    if (!t) { note.textContent = 'Écrivez une phrase sur votre projet avant d’envoyer.'; input.focus(); return; }
+    const t = $('brief-text').value.trim(), note = $('note');
+    if (!t) { note.textContent = 'Écrivez une phrase sur votre projet avant d’envoyer.'; $('brief-text').focus(); return; }
     location.href = 'mailto:contact@obturastudio.fr?subject=' + encodeURIComponent('Projet de site') + '&body=' + encodeURIComponent(t);
     note.textContent = 'Votre messagerie s’ouvre avec ce texte. Si rien ne s’ouvre, copiez l’adresse ci-dessus.';
   });
@@ -523,100 +553,173 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   document.querySelectorAll('.rise').forEach(el => io.observe(el));
 
-  if (reduce) { words.forEach(w => w.classList.add('lit')); return; }
+  /* ---------- Projets : carrousel courbe en WebGL (les écrans sont posés à l'intérieur d'un cylindre) ---------- */
+  const projects = [
+    ['La boutique Obtura', 'Intro en 3D · 2026', 'boutique', 'https://gabyaillet.github.io/port/magasin/index.html'],
+    ['La ville en 2CV', 'Scène 3D · Gabriel', 'ville-2cv', 'https://gabyaillet.github.io/port/vitrine/'],
+    ['Le Cellier', 'Boutique de vins · Projet d’IUT', 'vins', 'https://gabyaillet.github.io/port/projets.html'],
+    ['Générateur de particules', 'Programmation · Projet d’IUT', 'particules', 'https://gabyaillet.github.io/port/projets.html'],
+    ['Maison Brioche', 'Boulangerie · Concept fictif', 'concept-1', ''],
+    ['Atelier Ligne', 'Cabinet d’architecte · Concept fictif', 'concept-2', ''],
+    ['Le Petit Comptoir', 'Bistrot · Concept fictif', 'concept-3', ''],
+    ['Pétale', 'Fleuriste · Concept fictif', 'concept-4', ''],
+    ['Garage du Pont', 'Garage · Concept fictif', 'concept-5', ''],
+    ['Élan', 'Coach sportif · Concept fictif', 'concept-6', '']
+  ];
+  const N = projects.length, ring = $('ring'), cv = $('ring-gl');
+  let target = 0, cur = 0, lastShown = -1, autoT = 0, dragging = false, ringVisible = false;
+  const show = i => {
+    const p = projects[i];
+    $('p-name').textContent = p[0]; $('p-type').textContent = p[1];
+    $('p-count').textContent = String(i + 1).padStart(2, '0') + ' / ' + N;
+    $('p-link').innerHTML = p[3] ? `<a href="${p[3]}" target="_blank" rel="noopener">Voir le projet <span aria-hidden="true">↗</span></a>` : '<span>Maquette, pas de site en ligne</span>';
+    const fb = $('ring-fallback'); fb.src = 'images/projets/' + p[2] + '.jpg'; fb.alt = 'Capture du projet ' + p[0];
+  };
+  const go = d => { target = Math.round(target) + d; autoT = performance.now(); };
+  $('p-prev').addEventListener('click', () => go(-1));
+  $('p-next').addEventListener('click', () => go(1));
+  ring.tabIndex = 0;
+  ring.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } if (e.key === 'ArrowRight') { go(1); e.preventDefault(); } });
 
-  /* ---------- Tout ce qui suit le défilement ---------- */
-  const hero = document.getElementById('accueil');
-  const scatter = [...hero.querySelectorAll('.scatter img')];
-  const track = document.getElementById('track');
-  const vWords = [...track.children];
-  const vTexts = [...hero.querySelectorAll('.vtexts p')];
-  const vNum = document.getElementById('v-num');
-  const studio = document.getElementById('studio');
-  const cols = [...studio.querySelectorAll('.col')];
-  const method = document.getElementById('methode');
-  const steps = [...document.querySelectorAll('#steps li')];
-  const curtain = document.getElementById('curtain');
-  const bar = document.getElementById('top-bar');
-  const frameEl = hero.querySelector('.frame');
-  let lastV = 0;
+  // glisser pour tourner ; un clic sur un côté avance, un clic au centre ouvre le projet
+  let sx = 0, st = 0, moved = 0;
+  ring.addEventListener('pointerdown', e => { dragging = true; moved = 0; sx = e.clientX; st = target; ring.classList.add('drag'); ring.setPointerCapture(e.pointerId); });
+  ring.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); target = st - dx / (ring.clientWidth * .4); });
+  const up = e => {
+    if (!dragging) return; dragging = false; ring.classList.remove('drag'); autoT = performance.now();
+    if (moved < 6) {
+      const x = (e.clientX - ring.getBoundingClientRect().left) / ring.clientWidth;
+      if (x < .28) target = Math.round(target) - 1;
+      else if (x > .72) target = Math.round(target) + 1;
+      else { target = Math.round(target); const p = projects[mod(target, N)]; if (p[3]) window.open(p[3], '_blank', 'noopener'); }
+    } else target = Math.round(target);
+  };
+  ring.addEventListener('pointerup', up); ring.addEventListener('pointercancel', up);
+  new IntersectionObserver(es => { ringVisible = es[0].isIntersecting; if (ringVisible) autoT = performance.now(); }).observe(ring);
 
-  function frame() {
-    const H = vh();
-
-    // Accueil : de 0 à 0,4 l'image se met au point et remplit l'écran, puis les valeurs défilent
-    const p = progress(hero);
-    const a = clamp(p / .4);
-    const ea = a < .5 ? 2 * a * a : 1 - Math.pow(-2 * a + 2, 2) / 2;
-    const b = clamp((p - .45) / .55);
-    hero.style.setProperty('--a', ea.toFixed(4));
-    hero.style.setProperty('--b', b.toFixed(4));
-    hero.classList.toggle('is-full', ea > .55);
-    const cx = innerWidth * .67, cy = H * .56;
-    scatter.forEach(img => {
-      const dx = (img.offsetLeft + img.offsetWidth / 2 - cx) * ea * .9, dy = (img.offsetTop + img.offsetHeight / 2 - cy) * ea * .9;
-      img.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-      img.style.opacity = (1 - ea * 1.5).toFixed(3);
-    });
-    const f = b * (vWords.length - 1);
-    const i0 = Math.floor(f), i1 = Math.min(vWords.length - 1, i0 + 1), t = f - i0;
-    const x = vWords[i0].offsetLeft + (vWords[i1].offsetLeft - vWords[i0].offsetLeft) * t;
-    track.style.transform = `translateX(${-x}px)`;
-    vWords.forEach((w, i) => w.style.opacity = (1 - Math.min(1, Math.abs(i - f)) * .7).toFixed(3));
-    const vi = Math.round(f);
-    if (vi !== lastV) { vTexts.forEach((el, k) => el.classList.toggle('on', k === vi)); vNum.textContent = '0' + (vi + 1); lastV = vi; }
-
-    // Manifeste : les mots s'allument à mesure qu'on lit
-    const mr = man.getBoundingClientRect();
-    const mp = clamp((H * .78 - mr.top) / (mr.height + H * .25));
-    const lit = Math.round(mp * words.length);
-    words.forEach((w, k) => w.classList.toggle('lit', k < lit));
-
-    // Studio : les colonnes de photos glissent en sens opposé
-    const sr = studio.getBoundingClientRect();
-    if (sr.bottom > 0 && sr.top < H) {
-      const sp = (H - sr.top) / (H + sr.height) - .5;
-      cols.forEach(c => c.style.transform = `translateY(${(sp * 260 * +c.dataset.speed).toFixed(1)}px)`);
-    }
-
-    // Méthode : le trait avance avec le défilement
-    const qr = method.getBoundingClientRect();
-    const qp = clamp((H * .7 - qr.top) / (qr.height * .8));
-    method.style.setProperty('--p', qp.toFixed(4));
-    steps.forEach((s, k) => s.classList.toggle('lit', qp >= (innerWidth > 820 ? k / 4 + .02 : (k + .15) / 4)));
-
-    // Rideau : les lames se ferment, puis le nom défile
-    const cp = progress(curtain);
-    curtain.style.setProperty('--c', clamp(cp / .16).toFixed(4));
-    rowEls.forEach((r, k) => {
-      r.style.setProperty('--r', clamp((cp - .17 - k * .07) / .2).toFixed(4));
-      r.firstChild.style.transform = `translateX(${((k % 2 ? -1 : 1) * cp * 30 - (k % 2 ? 5 : 25)).toFixed(2)}%)`;
-    });
-
-    // En-tête : il prend la couleur de ce qui passe dessous
-    const insetTop = parseFloat(getComputedStyle(frameEl).getPropertyValue('--t')) / 100 * H * (1 - ea);
-    const hr = hero.getBoundingClientRect();
-    let bg = null, dark = false;
-    if (hr.bottom > 70 && insetTop < 70) { bg = 'transparent'; dark = true; }
+  let draw = () => {};
+  const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
+  if (!gl) ring.classList.add('nogl');
+  else {
+    const vs = `attribute vec2 a; uniform float c, w, h, cz, asp, f; varying vec2 uv; varying float sh;
+      void main(){ float phi = c + (a.x - .5) * w; vec3 p = vec3(sin(phi), (a.y - .5) * h, -cos(phi));
+        uv = vec2(a.x, 1. - a.y); sh = 1. - .5 * smoothstep(.2, 1.4, abs(c));
+        float z = p.z - cz; gl_Position = vec4(p.x * f / asp, p.y * f, .5 * (-z), -z); }`;
+    const fs = `precision mediump float; uniform sampler2D t; uniform float ar; varying vec2 uv; varying float sh;
+      void main(){ vec2 q = abs(uv - .5) * vec2(ar, 1.); vec2 b = vec2(ar * .5, .5) - .025;
+        float d = length(max(q - b, 0.)) - .025; float al = 1. - smoothstep(0., .004, d);
+        gl_FragColor = vec4(texture2D(t, uv).rgb * sh, al); }`;
+    const mk = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram(); gl.attachShader(pr, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) ring.classList.add('nogl');
     else {
-      const el = document.elementsFromPoint(innerWidth / 2, 34).find(n => !bar.contains(n));
-      for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
-        const c = getComputedStyle(n).backgroundColor;
-        if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') { bg = c; break; }
-      }
-      bg = bg || getComputedStyle(document.body).backgroundColor;
-      const m = bg.match(/\d+/g).map(Number);
-      dark = (m[0] * .3 + m[1] * .59 + m[2] * .11) < 110;
+      gl.useProgram(pr);
+      const S = 48, verts = [];
+      for (let i = 0; i < S; i++) { const x0 = i / S, x1 = (i + 1) / S; verts.push(x0, 0, x1, 0, x0, 1, x0, 1, x1, 0, x1, 1); }
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const U = n => gl.getUniformLocation(pr, n);
+      const uc = U('c'), uw = U('w'), uh = U('h'), ucz = U('cz'), uasp = U('asp'), uf = U('f'), uar = U('ar');
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      const tex = projects.map(p => {
+        const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([28, 28, 26, 255]));
+        const im = new Image();
+        im.onload = () => {
+          gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          if (ringVisible) draw();
+        };
+        im.src = 'images/projets/' + p[2] + '.jpg'; return t;
+      });
+      const step = (2 * Math.PI) / N, W = step * .87, H = W / 1.6, CZ = .82;
+      draw = () => {
+        const dpr = Math.min(2, devicePixelRatio || 1), w = ring.clientWidth, h = ring.clientHeight;
+        if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+        gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        const asp = w / h, share = w < 700 ? .78 : .56;
+        const f = Math.min(share * asp * (Math.cos(W / 2) + CZ) / Math.sin(W / 2), .92 * (1 + CZ) / (H / 2));
+        gl.uniform1f(uw, W); gl.uniform1f(uh, H); gl.uniform1f(ucz, CZ); gl.uniform1f(uasp, asp); gl.uniform1f(uf, f); gl.uniform1f(uar, 1.6);
+        const order = [];
+        for (let i = 0; i < N; i++) { const c = mod((i - cur) * step + Math.PI, 2 * Math.PI) - Math.PI; if (Math.abs(c) < 1.6) order.push([i, c]); }
+        order.sort((x, y) => Math.abs(x[1]) - Math.abs(y[1]));
+        order.forEach(([i, c]) => { gl.uniform1f(uc, c); gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.drawArrays(gl.TRIANGLES, 0, S * 6); });
+      };
     }
-    bar.style.setProperty('--hbg', bg);
-    bar.classList.toggle('on-dark', dark);
   }
 
-  let ticking = false;
-  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; frame(); }); } };
+  /* ---------- Tout ce qui suit le défilement ---------- */
+  const hz = $('studio'), track = $('hz-track'), band = $('band-text');
+  const tiles = [...document.querySelectorAll('.tile img, .edito .photo img')];
+  const vision = $('approche'), field = [...vision.querySelectorAll('.field img')];
+  const vtrack = $('vtrack'), vw = [...vtrack.children], vt = [...$('vtexts').children];
+  const method = document.querySelector('.method'), sections = [...document.querySelectorAll('main > section')];
+  const pill = $('pill'), pl = $('pill-label'), pn = $('pill-next');
+  let lastV = 0, hzDist = 0;
+
+  const layout = () => {
+    if (narrow() || reduce) { hz.style.height = ''; hzDist = 0; return; }
+    hzDist = track.scrollWidth - innerWidth;
+    hz.style.height = (hzDist + innerHeight) + 'px';
+  };
+
+  function scroll() {
+    const H = innerHeight, Wd = innerWidth;
+    if (hzDist > 0) {
+      const p = clamp(-hz.getBoundingClientRect().top / hzDist);
+      track.style.transform = `translate3d(${(-p * hzDist).toFixed(1)}px,0,0)`;
+      band.style.transform = `translateX(${(-p * 38).toFixed(2)}%)`;
+    }
+    if (!narrow()) tiles.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.right < 0 || r.left > Wd) return;
+      img.style.transform = `translateX(${(-((r.left + r.width / 2) / Wd - .5) * 7).toFixed(2)}%)`;
+    });
+
+    if (!reduce) {
+      const y = -vision.getBoundingClientRect().top;
+      const a = ease(clamp(y / (H * 1.5)));
+      const b = clamp((y - H * 1.85) / (H * 1.55));
+      vision.style.setProperty('--a', a.toFixed(4));
+      vision.style.setProperty('--b', b.toFixed(4));
+      const fp = clamp(y / (H * 1.9), 0, 1.2);
+      field.forEach(img => { img.style.transform = `translate3d(0,${(-fp * H * 1.9 * +img.dataset.s).toFixed(1)}px,0)`; });
+      const f = b * (vw.length - 1), i0 = Math.floor(f), i1 = Math.min(vw.length - 1, i0 + 1), t = f - i0;
+      vtrack.style.transform = `translateX(${-(vw[i0].offsetLeft + (vw[i1].offsetLeft - vw[i0].offsetLeft) * t)}px)`;
+      vw.forEach((w, i) => w.style.opacity = (1 - Math.min(1, Math.abs(i - f)) * .62).toFixed(3));
+      const vi = Math.round(f);
+      if (vi !== lastV) { vt.forEach((el, k) => el.classList.toggle('on', k === vi)); lastV = vi; }
+    }
+
+    const mr = method.getBoundingClientRect();
+    method.style.setProperty('--p', clamp((H * .75 - mr.top) / (mr.height * .75)).toFixed(4));
+
+    const cs = sections.find(s => { const r = s.getBoundingClientRect(); return r.top <= H * .5 && r.bottom > H * .5; });
+    if (cs) {
+      pl.textContent = cs.dataset.label;
+      if (cs.dataset.next) pn.href = cs.dataset.next;
+      pill.classList.toggle('hide', !html.classList.contains('ready') || cs.id === 'contact');
+    }
+  }
+
+  let tick = false;
+  req = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; scroll(); }); } };
   addEventListener('scroll', req, { passive: true });
-  addEventListener('resize', req);
-  frame();
+  addEventListener('resize', () => { layout(); req(); });
+  addEventListener('load', () => { layout(); req(); });
+  layout(); scroll(); show(0);
+
+  function loop(now) {
+    if (ringVisible && !dragging && !reduce && now - autoT > 3200) { target = Math.round(target) + 1; autoT = now; }
+    cur += (target - cur) * (reduce ? 1 : .08);
+    if (Math.abs(target - cur) < .0005) cur = target;
+    const ci = mod(Math.round(cur), N);
+    if (ci !== lastShown) { show(ci); lastShown = ci; }
+    if (ringVisible) draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
 })();
 </script>
 
