@@ -214,7 +214,7 @@ label { display: block; margin-bottom: .6rem; }
 
 /* ---------- Réglages : carrousel plein écran, services minimalistes, contact sans couleur ---------- */
 .hero { display: block; padding: 0; }
-.ring { position: absolute; left: 0; right: 0; top: calc(var(--head) + 1.2vh + clamp(3.4rem, 6.4vw, 6.4rem) * 1.15); bottom: 4.6rem; margin: 0; }
+.ring { position: absolute; left: 0; right: 0; top: calc(var(--head) + 1.2vh + clamp(3.4rem, 6.4vw, 6.4rem) * 1.15); bottom: 3.2rem; margin: 0; }
 .hero .title { position: absolute; z-index: 2; left: 50%; top: calc(var(--head) + 1.2vh); translate: -50% 0; font-size: clamp(3.4rem, 6.4vw, 6.4rem); white-space: nowrap; }
 .hero .cap { position: absolute; left: var(--gl); right: var(--gr); bottom: 1.4rem; }
 .services { display: block; padding-block: clamp(8rem, 22vh, 13rem); }
@@ -459,7 +459,7 @@ label { display: block; margin-bottom: .6rem; }
 /* Les écrans du carrousel, dessinés en 2D (1280 × 800) dans des toiles hors écran, puis posés sur le tambour.
    Pages sombres façon portfolio éditorial (#111, typographie blanche, filets fins), avec le contenu réel d'Obtura. */
 window.ObturaScreens = (() => {
-  const W = 1280, H = 800, M = 48;
+  const W = 1520, H = 800, M = 48;
   const INK = '#111111', WHITE = '#f2f2f0', GREY = '#8a8a86', DIM = '#3a3a38', LINE = 'rgba(255,255,255,.10)';
   const SANS = '"Inter Tight", "Helvetica Neue", Arial, sans-serif', SERIF = '"Instrument Serif", Georgia, serif', MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
 
@@ -534,10 +534,10 @@ window.ObturaScreens = (() => {
       text(g, 'INDEX', M, 108, `400 13px ${MONO}`, GREY);
       const on = 4;
       PROJECTS.forEach((p, i) => text(g, p[0], M, 172 + i * 54, `500 44px ${SANS}`, i === on ? WHITE : DIM));
-      cover(g, im['concept-1'], 760, 132, 472, 296);
-      text(g, '05 / 10', 760, 468, `400 13px ${MONO}`, GREY);
-      wrap(g, 'Concept de site pour une boulangerie de quartier : la carte du jour, les horaires et la commande à emporter.', 760, 506, 440, 28, `400 19px ${SANS}`, '#c9c9c5');
-      text(g, 'CONCEPT FICTIF', 760, 640, `400 12px ${MONO}`, GREY);
+      const rx = W - M - 520; cover(g, im['concept-1'], rx, 132, 520, 326);
+      text(g, '05 / 10', rx, 500, `400 13px ${MONO}`, GREY);
+      wrap(g, 'Concept de site pour une boulangerie de quartier : la carte du jour, les horaires et la commande à emporter.', rx, 538, 480, 28, `400 19px ${SANS}`, '#c9c9c5');
+      text(g, 'CONCEPT FICTIF', rx, 672, `400 12px ${MONO}`, GREY);
       foot(g, 'SURVOLEZ UN NOM', '02 / 08');
     } },
     { name: '404', sub: 'Page introuvable', link: '#accueil', draw(g) {
@@ -568,16 +568,16 @@ window.ObturaScreens = (() => {
         const y = 470 + i * 52; line(g, M, y, M + 480, y, 'rgba(0,0,0,.14)');
         text(g, r[0].toUpperCase(), M, y + 32, `400 12px ${MONO}`, '#6b6b67'); text(g, r[1], M + 180, y + 32, `400 18px ${SANS}`, INK);
       });
-      cover(g, im['concept-1'], 600, 96, W - M - 600, H - 96 - M);
+      cover(g, im['concept-1'], 640, 96, W - M - 640, H - 96 - M);
       foot(g, '', '', false);
     } },
     { name: 'Archive', sub: 'Projet, catégorie, statut', link: '#studio', draw(g) {
       bg(g, INK); chrome(g, true, 'Projets');
-      const cols = [M, 470, 800, W - M];
+      const cols = [M, 600, 1020, W - M];
       ['PROJET', 'CATÉGORIE', 'STATUT'].forEach((h, i) => text(g, h, cols[i], 120, `400 12px ${MONO}`, GREY));
       text(g, 'LIEN', cols[3], 120, `400 12px ${MONO}`, GREY, 'right');
       line(g, M, 136, W - M, 136, 'rgba(255,255,255,.22)');
-      [470, 800].forEach(x => line(g, x - 24, 136, x - 24, 136 + PROJECTS.length * 56, LINE));
+      [600, 1020].forEach(x => line(g, x - 24, 136, x - 24, 136 + PROJECTS.length * 56, LINE));
       PROJECTS.forEach((p, i) => {
         const y = 136 + i * 56;
         text(g, p[0], cols[0], y + 36, `500 20px ${SANS}`, WHITE); text(g, p[1], cols[1], y + 36, `400 18px ${SANS}`, '#c9c9c5');
@@ -597,8 +597,8 @@ window.ObturaScreens = (() => {
         const x = M + i * 270; line(g, x, 560, x + 240, 560, 'rgba(255,255,255,.22)');
         text(g, p[1].toUpperCase(), x, 592, `400 12px ${MONO}`, GREY); text(g, p[0], x, 624, `500 22px ${SANS}`, WHITE);
       });
-      cover(g, im.gabriel, 720, 96, W - M - 720, H - 96 - M);
-      text(g, 'GABRIEL AILLET', 736, H - M - 18, `400 12px ${MONO}`, WHITE);
+      cover(g, im.gabriel, 820, 96, W - M - 820, H - 96 - M);
+      text(g, 'GABRIEL AILLET', 836, H - M - 18, `400 12px ${MONO}`, WHITE);
       foot(g, 'NANTES', '07 / 08');
     } },
     { name: 'Contact', sub: 'Parlons de votre site', link: '#contact', draw(g) {
@@ -608,7 +608,7 @@ window.ObturaScreens = (() => {
       text(g, 'votre site.', M, 470, `italic 400 150px ${SERIF}`, WHITE);
       text(g, 'contact@obturastudio.fr', M, 580, `500 36px ${SANS}`, WHITE);
       [['Où', 'Nantes, et partout à distance'], ['Réseaux', 'Instagram et TikTok : Obtura Web']].forEach((r, i) => {
-        const x = 760; const y = 500 + i * 62; line(g, x, y, W - M, y, 'rgba(255,255,255,.22)');
+        const x = W - M - 520; const y = 500 + i * 62; line(g, x, y, W - M, y, 'rgba(255,255,255,.22)');
         text(g, r[0].toUpperCase(), x, y + 34, `400 12px ${MONO}`, GREY); text(g, r[1], x + 130, y + 34, `400 18px ${SANS}`, WHITE);
       });
       foot(g, '© 2026 OBTURA STUDIO', '08 / 08');
@@ -645,9 +645,8 @@ window.ObturaCarousel = function (opts) {
   const along = ms => { const f = (ms % PERIOD) / 1000 * 30, i = Math.floor(f); return Math.floor(ms / PERIOD) + CURVE[i] + (CURVE[i + 1] - CURVE[i]) * (f - i); };
 
   /* ---------- état ---------- */
-  // écrans plus étroits et plus serrés que la vidéo pour que la bande remplisse toute la largeur sans grandir en hauteur
-  // (même écart entre voisins que la vidéo : le bord intérieur du voisin à 1,26 demi-largeur)
-  const STEP = .365, PW = .32, PH = .2061, CZ = 1.6;
+  // géométrie de la vidéo (caméra à 1,6 rayon, écrans de 0,55 rad espacés de 0,64 rad) ; écrans au format 1,9 pour remplir la largeur sans trop de hauteur
+  const STEP = .64, PW = .55, PH = 0.2690, CZ = 1.6;
   let pos = 0, vel = 0, goal = null, mode = 'auto', base = 0, clock = 0, lastInput = -1e9, lastNow = 0, shown = -1, visible = true;
   let dragging = false, dragX = 0, dragPos = 0, samples = [], moved = 0;
 
@@ -660,9 +659,7 @@ window.ObturaCarousel = function (opts) {
     const vs = `attribute vec2 a; uniform float c, w, h, cz, asp, f; varying vec2 uv; varying float sh;
       void main(){ float phi = c + (a.x - .5) * w; vec3 p = vec3(sin(phi), (a.y - .5) * h, cos(phi));
         uv = vec2(a.x, 1. - a.y); sh = 1. - .12 * smoothstep(.3, 1.5, abs(c));
-        float z = p.z - cz; vec4 P = vec4(p.x * f / asp, p.y * f, .5 * (-z), -z);
-        // courbure en anneau, comme la vidéo : pleine hauteur au centre, de plus en plus petit vers les bords
-        float xn = P.x / P.w; P.y *= 1. - .3 * xn * xn; gl_Position = P; }`;
+        float z = p.z - cz; gl_Position = vec4(p.x * f / asp, p.y * f, .5 * (-z), -z); }`;
     // bords lissés au pixel près (dérivées écran) : plus d'escalier en haut et en bas des cartes vues de biais
     const deriv = !!gl.getExtension('OES_standard_derivatives');
     const fs = (deriv ? '#extension GL_OES_standard_derivatives : enable\n' : '') + `precision mediump float; uniform sampler2D t; uniform float ar, bl; varying vec2 uv; varying float sh;
@@ -697,9 +694,9 @@ window.ObturaCarousel = function (opts) {
         gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
         const asp = w / h, f = Math.min(share() * asp * (CZ - Math.cos(PW / 2)) / Math.sin(PW / 2), maxH * (CZ - 1) / (PH / 2));
         fRef = f; aspRef = asp;
-        gl.uniform1f(u.w, PW); gl.uniform1f(u.h, PH); gl.uniform1f(u.cz, CZ); gl.uniform1f(u.asp, asp); gl.uniform1f(u.f, f); gl.uniform1f(u.ar, 1.55); gl.uniform1f(u.bl, blur);
+        gl.uniform1f(u.w, PW); gl.uniform1f(u.h, PH); gl.uniform1f(u.cz, CZ); gl.uniform1f(u.asp, asp); gl.uniform1f(u.f, f); gl.uniform1f(u.ar, 2.045); gl.uniform1f(u.bl, blur);
         const order = [];
-        for (let i = 0; i < N; i++) { const c = (mod(i - pos + N / 2, N) - N / 2) * STEP; if (Math.abs(c) < 1.45) order.push([i, c]); }
+        for (let i = 0; i < N; i++) { const c = (mod(i - pos + N / 2, N) - N / 2) * STEP; if (Math.abs(c) < 1.62) order.push([i, c]); }
         order.sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]));
         order.forEach(([i, c]) => { gl.uniform1f(u.c, c); gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.drawArrays(gl.TRIANGLES, 0, S * 6); });
       };
@@ -731,7 +728,7 @@ window.ObturaCarousel = function (opts) {
     let best = null;
     for (let i = 0; i < N; i++) {
       const d = mod(i - pos + N / 2, N) - N / 2, c = d * STEP;
-      if (Math.abs(c) > 1.45) continue;
+      if (Math.abs(c) > 1.5) continue;
       const a = screenX(c - PW / 2), b = screenX(c + PW / 2);
       if (x >= Math.min(a, b) && x <= Math.max(a, b)) best = { i, d };
     }
@@ -905,7 +902,7 @@ window.ObturaCarousel = function (opts) {
   ObturaCarousel({
     el: $('ring'), canvas: $('ring-gl'), count: views.length, textures: ObturaScreens.build(), reduce,
     active: () => html.classList.contains('ready'),
-    share: () => innerWidth < 700 ? .62 : .43, maxH: .8, slow: 1.35,
+    share: () => innerWidth < 700 ? .66 : .66, maxH: .9, slow: 1.35,
     onChange: i => { $('p-name').textContent = views[i].name; $('p-type').textContent = views[i].sub; },
     onOpen: i => { const a = document.createElement('a'); a.href = views[i].link; a.dataset.label = views[i].name; document.body.appendChild(a); a.click(); a.remove(); }
   });
