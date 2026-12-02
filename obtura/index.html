@@ -262,6 +262,19 @@ label { display: block; margin-bottom: .6rem; }
 .top.dark .where { color: #8a8a86; }
 .top.dark nav a:hover, .top.dark nav a.on { background: rgba(255, 255, 255, .1); }
 .top.dark .cta { background: #f2f2f0; color: #111; }
+
+/* ---------- Services : remplissage au survol (repris de la page test, n° 016), puis un petit texte apparaît ---------- */
+.s-min li { cursor: default; }
+.s-min li:focus-visible { outline: none; }
+.s-name { min-width: 0; }
+.s-min h3.fh { padding-bottom: .06em; background: linear-gradient(90deg, var(--v1) 50%, var(--ink) 50%); background-size: 200% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-position .7s cubic-bezier(.7, 0, .3, 1); }
+.s-min li:hover h3.fh, .s-min li:focus-within h3.fh { background-position: 0 0; }
+.s-more { display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(6px); transition: grid-template-rows .45s var(--out), opacity .3s ease, transform .45s var(--out); }
+.s-min .s-more > p { min-height: 0; overflow: hidden; max-width: 34rem; color: var(--grey); font-size: .95rem; text-align: left; }
+.s-more > p::before { content: ""; display: block; height: .55rem; }
+.s-min li:hover .s-more, .s-min li:focus-within .s-more { grid-template-rows: 1fr; opacity: 1; transform: none; transition-delay: .7s; }
+@media (prefers-reduced-motion: reduce) { .s-min h3.fh { transition: none; } .s-more { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -309,10 +322,10 @@ label { display: block; margin-bottom: .6rem; }
   <section class="services gut" id="services" aria-labelledby="t-serv">
     <div class="s-top"><p class="xs" id="t-serv">Services</p><p class="xs">Tout votre site, de A à Z</p></div>
     <ul class="s-min">
-      <li><h3>Création</h3><p>De la première maquette à la mise en ligne.</p></li>
-      <li><h3>Design</h3><p>Couleurs, typographie, mise en page.</p></li>
-      <li><h3>Développement</h3><p>Rapide, lisible partout, bien trouvé sur Google.</p></li>
-      <li><h3>Maintenance</h3><p>Mises à jour et corrections, sur la durée.</p></li>
+      <li tabindex="0"><div class="s-name"><h3 class="fh">Création</h3><div class="s-more"><p>Maquette avant le code, textes et structure des pages, mise en ligne et nom de domaine.</p></div></div><p>De la première maquette à la mise en ligne.</p></li>
+      <li tabindex="0"><div class="s-name"><h3 class="fh">Design</h3><div class="s-more"><p>Une palette et une typographie à vous, des pages pensées pour vos clients, des animations sobres.</p></div></div><p>Couleurs, typographie, mise en page.</p></li>
+      <li tabindex="0"><div class="s-name"><h3 class="fh">Développement</h3><div class="s-more"><p>Chargement rapide, adapté au téléphone comme à l’ordinateur, et les bases du référencement.</p></div></div><p>Rapide, lisible partout, bien trouvé sur Google.</p></li>
+      <li tabindex="0"><div class="s-name"><h3 class="fh">Maintenance</h3><div class="s-more"><p>Mises à jour, sauvegardes, corrections rapides et nouvelles pages quand il en faut.</p></div></div><p>Mises à jour et corrections, sur la durée.</p></li>
     </ul>
   </section>
 
