@@ -441,23 +441,23 @@ label { display: block; margin-bottom: .6rem; }
 
   /* ---------- Intro : le nom au centre, puis il monte à sa place, et le carrousel apparaît ---------- */
   const intro = $('intro'), heroMark = $('logo-mark');
-  let seen = !!arrived;
-  try { seen = seen || sessionStorage.getItem('obtura-intro') === '1'; } catch (e) {}
-  const ready = () => { html.classList.add('ready'); html.classList.remove('lock'); if (intro.isConnected) intro.remove(); };
-  if (reduce || seen || location.hash) ready();
+  const ready = () => { html.classList.add('ready'); html.classList.remove('lock'); heroMark.style.opacity = ''; if (intro.isConnected) intro.remove(); };
+  if (reduce || arrived || location.hash) ready();
   else {
     html.classList.add('lock'); heroMark.style.opacity = 0;
     let done = false;
     const finish = () => {
       if (done) return; done = true;
-      try { sessionStorage.setItem('obtura-intro', '1'); } catch (e) {}
-      const m = intro.querySelector('.mark'), a = m.getBoundingClientRect(), b = heroMark.getBoundingClientRect();
-      const k = b.height / a.height;
-      m.style.transition = 'transform 1.2s cubic-bezier(.76,0,.24,1)';
-      m.style.transform = `translate(${(b.left + b.width / 2) - (a.left + a.width / 2)}px, ${(b.top + b.height / 2) - (a.top + a.height / 2)}px) scale(${k.toFixed(3)})`;
+      // on mesure le mot lui-même (sans la marge du masque) et on garde le rapport des tailles de police
+      const m = intro.querySelector('.mark'), word = m.querySelector('span');
+      const a = word.getBoundingClientRect(), b = heroMark.getBoundingClientRect();
+      const k = parseFloat(getComputedStyle(heroMark).fontSize) / parseFloat(getComputedStyle(m).fontSize);
+      m.style.overflow = 'visible';
+      m.style.transition = 'transform 1.15s cubic-bezier(.76,0,.24,1)';
+      m.style.transform = `translate(${((b.left + b.width / 2) - (a.left + a.width / 2)).toFixed(1)}px, ${((b.top + b.height / 2) - (a.top + a.height / 2)).toFixed(1)}px) scale(${k.toFixed(4)})`;
       intro.classList.add('out');
-      setTimeout(() => { heroMark.style.opacity = ''; html.classList.add('ready'); }, 1150);
-      setTimeout(ready, 1300);
+      setTimeout(() => html.classList.add('ready'), 350);   // le carrousel apparaît pendant que le nom monte
+      setTimeout(ready, 1180);
     };
     setTimeout(finish, 1500);
     addEventListener('keydown', finish, { once: true });
@@ -497,9 +497,14 @@ label { display: block; margin-bottom: .6rem; }
     ['Élan', 'Coach sportif · Concept fictif', 'concept-6', '']
   ];
   const N = projects.length, ring = $('ring'), cv = $('ring-gl');
-  let cur = 0, from = 0, to = 0, t0 = 0, vel = 0, moving = false, shown = -1, ringVisible = true, nextAt = performance.now() + 1600;
-  const HOLD = 1350, DUR = 560;
-  const swing = t => t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+  let cur = 0, vel = 0, shown = -1, ringVisible = true, clock = 0, lastNow = 0;
+  // La rotation relevée image par image sur la vidéo (30 images/s) : un écran toutes les 1,73 s, sans jamais s'arrêter.
+  // L'écran avance très lentement, file au centre, puis ralentit longuement.
+  const CURVE = [0, .0019, .0039, .0081, .0122, .0163, .0223, .0284, .0344, .0423, .0503, .0581, .0678, .0795, .0909, .1061, .1228, .1413, .1613, .1863,
+    .2161, .2508, .295, .3519, .4247, .5108, .5948, .6625, .7145, .7552, .7877, .815, .8391, .8595, .8762, .8933, .9062, .9173, .9284, .9375,
+    .9466, .9534, .9605, .9675, .9722, .977, .9817, .9842, .9891, .9914, .9939, .9964, 1];
+  const PERIOD = (CURVE.length - 1) / 30 * 1000;
+  const along = ms => { const f = (ms % PERIOD) / 1000 * 30, i = Math.floor(f); return Math.floor(ms / PERIOD) + CURVE[i] + (CURVE[i + 1] - CURVE[i]) * (f - i); };
   const show = i => {
     $('p-name').textContent = projects[i][0]; $('p-type').textContent = projects[i][1];
     const fb = $('ring-fallback'); fb.src = 'images/projets/' + projects[i][2] + '.jpg';
@@ -557,7 +562,7 @@ label { display: block; margin-bottom: .6rem; }
         const asp = w / h, share = .67;
         const f = Math.min(share * asp * (CZ - Math.cos(W / 2)) / Math.sin(W / 2), .74 * (CZ - 1) / (H / 2));
         gl.uniform1f(uw, W); gl.uniform1f(uh, H); gl.uniform1f(ucz, CZ); gl.uniform1f(uasp, asp); gl.uniform1f(uf, f); gl.uniform1f(uar, 1.63);
-        gl.uniform1f(ubl, Math.min(.035, Math.abs(vel) * .009));
+        gl.uniform1f(ubl, Math.min(.03, Math.abs(vel) * .32));
         const order = [];
         for (let i = 0; i < N; i++) { const d = mod(i - cur + N / 2, N) - N / 2, c = d * step; if (Math.abs(c) < 1.62) order.push([i, c]); }
         order.sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]));
@@ -617,14 +622,11 @@ label { display: block; margin-bottom: .6rem; }
 
   /* ---------- Boucle : le carrousel avance d'un écran toutes les 2,8 s ---------- */
   function loop(now) {
-    // une pause d'environ 1,3 s, puis une bascule rapide d'un écran (accélère puis freine), comme la vidéo
-    if (!moving && !reduce && ringVisible && !document.hidden && html.classList.contains('ready') && now > nextAt) { moving = true; from = cur; to = cur + 1; t0 = now; }
-    const prev = cur;
-    if (moving) {
-      const k = Math.min(1, (now - t0) / DUR); cur = from + (to - from) * swing(k);
-      if (k >= 1) { moving = false; cur = to; nextAt = now + HOLD; }
-    }
-    vel = (cur - prev) * 60;
+    // le temps du carrousel n'avance que s'il est à l'écran
+    const dt = lastNow ? Math.min(64, now - lastNow) : 0; lastNow = now;
+    if (!reduce && ringVisible && !document.hidden && html.classList.contains('ready')) clock += dt;
+    const prev = cur; cur = along(clock);
+    vel = dt ? (cur - prev) / dt * 1000 / 60 : 0;
     const ci = mod(Math.round(cur), N);
     if (ci !== shown) { show(ci); shown = ci; }
     if (ringVisible) draw();
