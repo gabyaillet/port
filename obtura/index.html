@@ -214,8 +214,8 @@ label { display: block; margin-bottom: .6rem; }
 
 /* ---------- Réglages : carrousel plein écran, services minimalistes, contact sans couleur ---------- */
 .hero { display: block; padding: 0; }
-.ring { position: absolute; inset: 0; margin: 0; }
-.hero .title { position: absolute; z-index: 2; left: 50%; top: calc(var(--head) + .2rem); translate: -50% 0; font-size: clamp(2.4rem, 3.8vw, 3.6rem); white-space: nowrap; }
+.ring { position: absolute; left: 0; right: 0; top: calc(var(--head) + 1.2vh + clamp(3.4rem, 6.4vw, 6.4rem) * 1.15); bottom: 4.6rem; margin: 0; }
+.hero .title { position: absolute; z-index: 2; left: 50%; top: calc(var(--head) + 1.2vh); translate: -50% 0; font-size: clamp(3.4rem, 6.4vw, 6.4rem); white-space: nowrap; }
 .hero .cap { position: absolute; left: var(--gl); right: var(--gr); bottom: 1.4rem; }
 .services { display: block; padding-block: clamp(8rem, 22vh, 13rem); }
 .s-top { display: flex; justify-content: space-between; gap: 1rem; color: var(--grey); margin-bottom: clamp(2.5rem, 7vh, 4.5rem); }
@@ -632,7 +632,9 @@ window.ObturaCarousel = function (opts) {
   const along = ms => { const f = (ms % PERIOD) / 1000 * 30, i = Math.floor(f); return Math.floor(ms / PERIOD) + CURVE[i] + (CURVE[i + 1] - CURVE[i]) * (f - i); };
 
   /* ---------- état ---------- */
-  const STEP = .64, PW = .55, PH = .3376, CZ = 1.6;
+  // écrans plus étroits et plus serrés que la vidéo pour que la bande remplisse toute la largeur sans grandir en hauteur
+  // (même écart entre voisins que la vidéo : le bord intérieur du voisin à 1,26 demi-largeur)
+  const STEP = .365, PW = .32, PH = .2061, CZ = 1.6;
   let pos = 0, vel = 0, goal = null, mode = 'auto', base = 0, clock = 0, lastInput = -1e9, lastNow = 0, shown = -1, visible = true;
   let dragging = false, dragX = 0, dragPos = 0, samples = [], moved = 0;
 
@@ -676,9 +678,9 @@ window.ObturaCarousel = function (opts) {
         gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
         const asp = w / h, f = Math.min(share() * asp * (CZ - Math.cos(PW / 2)) / Math.sin(PW / 2), maxH * (CZ - 1) / (PH / 2));
         fRef = f; aspRef = asp;
-        gl.uniform1f(u.w, PW); gl.uniform1f(u.h, PH); gl.uniform1f(u.cz, CZ); gl.uniform1f(u.asp, asp); gl.uniform1f(u.f, f); gl.uniform1f(u.ar, 1.63); gl.uniform1f(u.bl, blur);
+        gl.uniform1f(u.w, PW); gl.uniform1f(u.h, PH); gl.uniform1f(u.cz, CZ); gl.uniform1f(u.asp, asp); gl.uniform1f(u.f, f); gl.uniform1f(u.ar, 1.55); gl.uniform1f(u.bl, blur);
         const order = [];
-        for (let i = 0; i < N; i++) { const c = (mod(i - pos + N / 2, N) - N / 2) * STEP; if (Math.abs(c) < 1.62) order.push([i, c]); }
+        for (let i = 0; i < N; i++) { const c = (mod(i - pos + N / 2, N) - N / 2) * STEP; if (Math.abs(c) < 1.45) order.push([i, c]); }
         order.sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]));
         order.forEach(([i, c]) => { gl.uniform1f(u.c, c); gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.drawArrays(gl.TRIANGLES, 0, S * 6); });
       };
@@ -702,7 +704,7 @@ window.ObturaCarousel = function (opts) {
     let best = null;
     for (let i = 0; i < N; i++) {
       const d = mod(i - pos + N / 2, N) - N / 2, c = d * STEP;
-      if (Math.abs(c) > 1.5) continue;
+      if (Math.abs(c) > 1.45) continue;
       const a = screenX(c - PW / 2), b = screenX(c + PW / 2);
       if (x >= Math.min(a, b) && x <= Math.max(a, b)) best = { i, d };
     }
@@ -876,7 +878,7 @@ window.ObturaCarousel = function (opts) {
   ObturaCarousel({
     el: $('ring'), canvas: $('ring-gl'), count: views.length, textures: ObturaScreens.build(), reduce,
     active: () => html.classList.contains('ready'),
-    share: () => innerWidth < 700 ? .8 : .56, maxH: .5, slow: 1.35,
+    share: () => innerWidth < 700 ? .62 : .43, maxH: .8, slow: 1.35,
     onChange: i => { $('p-name').textContent = views[i].name; $('p-type').textContent = views[i].sub; },
     onOpen: i => { const a = document.createElement('a'); a.href = views[i].link; a.dataset.label = views[i].name; document.body.appendChild(a); a.click(); a.remove(); }
   });
