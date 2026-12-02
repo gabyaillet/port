@@ -661,9 +661,13 @@ window.ObturaCarousel = function (opts) {
       void main(){ float phi = c + (a.x - .5) * w; vec3 p = vec3(sin(phi), (a.y - .5) * h, cos(phi));
         uv = vec2(a.x, 1. - a.y); sh = 1. - .12 * smoothstep(.3, 1.5, abs(c));
         float z = p.z - cz; gl_Position = vec4(p.x * f / asp, p.y * f, .5 * (-z), -z); }`;
-    const fs = `precision mediump float; uniform sampler2D t; uniform float ar, bl; varying vec2 uv; varying float sh;
+    // bords lissés au pixel près (dérivées écran) : plus d'escalier en haut et en bas des cartes vues de biais
+    const deriv = !!gl.getExtension('OES_standard_derivatives');
+    const fs = (deriv ? '#extension GL_OES_standard_derivatives : enable\n' : '') + `precision mediump float; uniform sampler2D t; uniform float ar, bl; varying vec2 uv; varying float sh;
       void main(){ vec2 q = abs(uv - .5) * vec2(ar, 1.); vec2 b = vec2(ar * .5, .5) - .012;
-        float d = length(max(q - b, 0.)) - .012; float al = 1. - smoothstep(0., .003, d);
+        float d = length(max(q - b, 0.)) - .012;
+        float aa = ${deriv ? 'max(fwidth(d) * .9, 1e-4)' : '.003'};
+        float al = 1. - smoothstep(-aa, aa, d + aa);
         vec3 col = vec3(0.);
         for (int k = -3; k <= 3; k++) col += texture2D(t, vec2(clamp(uv.x + float(k) * bl, 0., 1.), uv.y)).rgb;
         gl_FragColor = vec4(col / 7. * sh, al); }`;
@@ -700,12 +704,20 @@ window.ObturaCarousel = function (opts) {
     }
   }
   // quand les écrans sont dessinés, on les envoie à la carte graphique
+  // les écrans passent en 2048 × 1024 (puissance de deux) pour avoir des versions réduites (mipmaps) :
+  // le petit texte du haut des cartes ne scintille plus quand une carte rapetisse en tournant
   const setTextures = canvases => {
     if (!gl || !tex.length) return;
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+    const pot = document.createElement('canvas'); pot.width = 2048; pot.height = 1024; const pg = pot.getContext('2d');
+    pg.imageSmoothingQuality = 'high';
     canvases.forEach((c, i) => {
-      gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      pg.clearRect(0, 0, 2048, 1024); pg.drawImage(c, 0, 0, 2048, 1024);
+      gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pot);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
     });
   };
   if (texSources) texSources.then(setTextures);
