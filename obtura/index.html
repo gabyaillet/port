@@ -78,6 +78,8 @@ sup.n { font-size: .42em; font-weight: 500; vertical-align: .95em; margin-left: 
 .wipe { position: fixed; inset: 0; z-index: 95; background: var(--ink); color: var(--on-ink); display: grid; place-items: center; transform: translateY(101%); pointer-events: none; }
 .wipe p { font-size: var(--t-xl); letter-spacing: -0.04em; overflow: hidden; }
 .wipe p span { display: block; transform: translateY(110%); }
+.wipe.hold, .wipe.hold p span { transform: none; }
+.team-link { color: var(--ink); font-weight: 500; text-underline-offset: 4px; }
 .wipe.in { transform: none; transition: transform .6s var(--io); }
 .wipe.in p span { transform: none; transition: transform .7s var(--out) .25s; }
 .wipe.out { transform: translateY(-101%); transition: transform .65s var(--io); }
@@ -336,6 +338,7 @@ label { display: block; margin-bottom: .7rem; }
     <a href="#services">Services</a>
     <a href="#projets">Projets</a>
     <a href="#methode">Méthode</a>
+    <a href="equipe.html" data-label="Équipe">Équipe</a>
   </nav>
   <div class="right"><span class="where">Nantes, FR</span><a href="#contact">Contact</a></div>
 </header>
@@ -379,6 +382,7 @@ label { display: block; margin-bottom: .7rem; }
             <div class="meta">
               <p><b>Deux étudiants, un seul studio.</b> Gabriel Aillet et Arthur Goubill créent et entretiennent des sites web pour les entreprises.</p>
               <p>Le design, le développement et le lien avec vous : on fait tout ensemble, du premier appel aux mises à jour.</p>
+              <a class="team-link" href="equipe.html" data-label="Équipe">Rencontrer l'équipe <span aria-hidden="true">→</span></a>
             </div>
             <div class="photo" aria-hidden="true"><img src="images/brume-xl.jpg" alt=""></div>
             <p class="big year" aria-hidden="true">/26</p>
@@ -515,7 +519,7 @@ label { display: block; margin-bottom: .7rem; }
       </div>
       <dl class="facts">
         <div><dt class="xs">Où</dt><dd>Nantes, et partout à distance</dd></div>
-        <div><dt class="xs">Qui</dt><dd>Gabriel Aillet et Arthur Goubill</dd></div>
+        <div><dt class="xs">Qui</dt><dd><a href="equipe.html" data-label="Équipe">Gabriel Aillet et Arthur Goubill</a> <span aria-hidden="true">↗</span></dd></div>
         <div><dt class="xs">Réseaux</dt><dd>Instagram et TikTok : Obtura Web</dd></div>
       </dl>
     </div>
@@ -537,8 +541,28 @@ label { display: block; margin-bottom: .7rem; }
 
   /* ---------- Intro : le nom au centre, puis il glisse à sa place pendant que la mosaïque arrive ---------- */
   const intro = $('intro'), mosaic = $('mosaic'), heroMark = $('hero-mark');
-  let seen = false;
-  try { seen = sessionStorage.getItem('obtura-intro') === '1'; } catch (e) {}
+  /* ---------- Arrivée depuis la page Équipe : le panneau sombre repart ---------- */
+  const wipeEl = $('wipe');
+  let arrived = null;
+  try { arrived = sessionStorage.getItem('obtura-wipe'); sessionStorage.removeItem('obtura-wipe'); } catch (e) {}
+  if (arrived && !reduce) {
+    $('wipe-label').textContent = arrived; wipeEl.className = 'wipe hold';
+    setTimeout(() => { wipeEl.className = 'wipe out'; setTimeout(() => wipeEl.className = 'wipe', 700); }, 260);
+  }
+  /* ---------- Départ vers une autre page ---------- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || reduce || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || a.getAttribute('href').startsWith('#') || a.href.startsWith('mailto:')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.pathname === location.pathname) return;
+    e.preventDefault();
+    try { sessionStorage.setItem('obtura-wipe', a.dataset.label || 'Obtura'); } catch (err) {}
+    $('wipe-label').textContent = a.dataset.label || 'Obtura'; wipeEl.className = 'wipe'; void wipeEl.offsetWidth; wipeEl.classList.add('in');
+    setTimeout(() => { location.href = url.href; }, 720);
+  });
+
+  let seen = !!arrived;
+  try { seen = seen || sessionStorage.getItem('obtura-intro') === '1'; } catch (e) {}
   const ready = () => { html.classList.add('ready'); html.classList.remove('lock'); if (intro.isConnected) intro.remove(); req(); };
   let req = () => {};
   if (reduce || seen) { ready(); }
@@ -794,8 +818,9 @@ label { display: block; margin-bottom: .7rem; }
   req = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; scroll(); }); } };
   addEventListener('scroll', req, { passive: true });
   addEventListener('resize', () => { layout(); req(); });
-  addEventListener('load', () => { layout(); req(); });
-  layout(); scroll();
+  const toHash = () => { if (!location.hash) return; const t = document.querySelector(location.hash); if (t) scrollTo(0, Math.round(t.getBoundingClientRect().top + scrollY)); };
+  addEventListener('load', () => { layout(); toHash(); req(); });
+  layout(); toHash(); scroll();
 
   function loop(now) {
     cur += (target - cur) * (reduce ? 1 : .14);
