@@ -159,30 +159,14 @@ sup.n { font-size: .42em; font-weight: 500; vertical-align: .95em; margin-left: 
 .svc-pic img.on { opacity: 1; transform: none; }
 
 /* ---------- 4. Projets : carrousel courbe ---------- */
-.projects { position: relative; z-index: 6; background: var(--paper); padding-block: clamp(5rem, 12vh, 8rem) clamp(5rem, 12vh, 7rem); }
-.projects .head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
-.projects h2 { font-size: var(--t-xl); letter-spacing: -0.04em; }
-.projects .head p { color: var(--grey); max-width: 24rem; }
-.ring { position: relative; height: clamp(300px, 46vw, 700px); margin-top: clamp(1.5rem, 4vh, 3rem); margin-left: calc(-1 * var(--gl)); margin-right: calc(-1 * var(--gr)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.ring.drag { cursor: grabbing; }
-.ring:focus-visible { outline-offset: -4px; }
+.projects { position: relative; z-index: 6; background: var(--paper); height: 690vh; }
+.pj-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.ring { position: absolute; inset: 0; cursor: pointer; }
 .ring canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.ring .fallback { position: absolute; inset: 8% 20%; display: none; }
-.ring .fallback img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.ring .fallback { position: absolute; inset: 14% 17%; display: none; }
+.ring .fallback img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
 .ring.nogl .fallback { display: block; }
-.proj-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 1.6rem; margin-top: 1.4rem; }
-.proj-info { min-width: 0; }
-.proj-info h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); letter-spacing: -0.03em; }
-.proj-info p { color: var(--grey); margin-top: .3rem; font-size: var(--t-s); }
-.proj-nav { display: flex; align-items: center; gap: .4rem; }
-.proj-nav button { all: unset; cursor: pointer; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
-.proj-nav button:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.proj-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.proj-nav .count { min-width: 5.2rem; text-align: center; font-variant-numeric: tabular-nums; font-size: var(--t-s); }
-.proj-link { justify-self: end; font-size: var(--t-s); }
-.proj-link a { display: inline-flex; gap: .5rem; border: 1px solid var(--ink); border-radius: 4px; padding: .55rem .8rem; text-decoration: none; }
-.proj-link a:hover { background: var(--ink); color: var(--paper); }
-.proj-link span { color: var(--grey); }
+.pj-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* ---------- 5. Méthode ---------- */
 .method { position: relative; z-index: 6; background: var(--white); padding-block: clamp(5rem, 13vh, 8rem); --p: 0; }
@@ -255,9 +239,6 @@ label { display: block; margin-bottom: .7rem; }
   .services { grid-template-columns: 1fr; }
   .svc-pic { max-width: 28rem; aspect-ratio: 4 / 3; }
   .svc-detail { grid-template-columns: 1fr; gap: 1rem; }
-  .ring { height: 72vw; }
-  .proj-bar { grid-template-columns: 1fr auto; }
-  .proj-link { grid-column: 1 / -1; justify-self: start; }
   .method .head { grid-template-columns: 1fr; }
   .method .head p { justify-self: start; }
   .steps { grid-template-columns: 1fr; gap: 2.4rem; }
@@ -277,6 +258,9 @@ label { display: block; margin-bottom: .7rem; }
   .field, .v-label { display: none; }
   .vision { --a: 1; --b: 1; }
   .services { margin-top: 0; }
+  .projects { height: auto; }
+  .pj-stage { position: relative; }
+  .pj-list { position: static; width: auto; height: auto; clip: auto; overflow: visible; display: grid; gap: .4rem; padding: 2rem var(--gr) 3rem var(--gl); margin: 0; list-style: none; }
   .js .rise { opacity: 1; transform: none; }
   * { transition: none !important; animation: none !important; }
 }
@@ -413,24 +397,26 @@ label { display: block; margin-bottom: .7rem; }
   </section>
 
   <!-- 4. Projets -->
-  <section class="projects gut" id="projets" data-label="Projets" data-next="#methode" aria-labelledby="t-proj">
-    <div class="head">
-      <h2 id="t-proj">Projets<sup class="n">(10)</sup></h2>
-      <p>Sites, boutiques et expériences en 3D. Les six concepts sont des projets fictifs, faits pour montrer ce qu'on peut construire.</p>
-    </div>
-    <div class="ring" id="ring" role="region" aria-roledescription="carrousel" aria-label="Projets, flèches gauche et droite pour tourner">
-      <canvas id="ring-gl" aria-hidden="true"></canvas>
-      <div class="fallback"><img id="ring-fallback" src="images/projets/boutique.jpg" alt="Capture du projet La boutique Obtura"></div>
-    </div>
-    <div class="proj-bar">
-      <div class="proj-info" aria-live="polite"><h3 id="p-name">La boutique Obtura</h3><p id="p-type">Intro en 3D · 2026</p></div>
-      <div class="proj-nav">
-        <button type="button" id="p-prev" aria-label="Projet précédent">←</button>
-        <span class="count" id="p-count">01 / 10</span>
-        <button type="button" id="p-next" aria-label="Projet suivant">→</button>
+  <section class="projects" id="projets" data-label="Projets" data-next="#methode" aria-labelledby="t-proj">
+    <div class="pj-stage">
+      <h2 id="t-proj" class="sr">Projets</h2>
+      <div class="ring" id="ring" aria-hidden="true">
+        <canvas id="ring-gl"></canvas>
+        <div class="fallback"><img id="ring-fallback" src="images/projets/boutique.jpg" alt=""></div>
       </div>
-      <div class="proj-link" id="p-link"></div>
     </div>
+    <ul class="pj-list">
+      <li><a href="https://gabyaillet.github.io/port/magasin/index.html" target="_blank" rel="noopener">La boutique Obtura</a> · Intro en 3D</li>
+      <li><a href="https://gabyaillet.github.io/port/vitrine/" target="_blank" rel="noopener">La ville en 2CV</a> · Scène 3D</li>
+      <li><a href="https://gabyaillet.github.io/port/projets.html" target="_blank" rel="noopener">Le Cellier</a> · Boutique de vins, projet d’IUT</li>
+      <li><a href="https://gabyaillet.github.io/port/projets.html" target="_blank" rel="noopener">Générateur de particules</a> · Programmation, projet d’IUT</li>
+      <li>Maison Brioche · Boulangerie, concept fictif</li>
+      <li>Atelier Ligne · Cabinet d’architecte, concept fictif</li>
+      <li>Le Petit Comptoir · Bistrot, concept fictif</li>
+      <li>Pétale · Fleuriste, concept fictif</li>
+      <li>Garage du Pont · Garage, concept fictif</li>
+      <li>Élan · Coach sportif, concept fictif</li>
+    </ul>
   </section>
 
   <!-- 5. Méthode -->
@@ -566,36 +552,16 @@ label { display: block; margin-bottom: .7rem; }
     ['Garage du Pont', 'Garage · Concept fictif', 'concept-5', ''],
     ['Élan', 'Coach sportif · Concept fictif', 'concept-6', '']
   ];
-  const N = projects.length, ring = $('ring'), cv = $('ring-gl');
-  let target = 0, cur = 0, lastShown = -1, autoT = 0, dragging = false, ringVisible = false;
-  const show = i => {
-    const p = projects[i];
-    $('p-name').textContent = p[0]; $('p-type').textContent = p[1];
-    $('p-count').textContent = String(i + 1).padStart(2, '0') + ' / ' + N;
-    $('p-link').innerHTML = p[3] ? `<a href="${p[3]}" target="_blank" rel="noopener">Voir le projet <span aria-hidden="true">↗</span></a>` : '<span>Maquette, pas de site en ligne</span>';
-    const fb = $('ring-fallback'); fb.src = 'images/projets/' + p[2] + '.jpg'; fb.alt = 'Capture du projet ' + p[0];
-  };
-  const go = d => { target = Math.round(target) + d; autoT = performance.now(); };
-  $('p-prev').addEventListener('click', () => go(-1));
-  $('p-next').addEventListener('click', () => go(1));
-  ring.tabIndex = 0;
-  ring.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } if (e.key === 'ArrowRight') { go(1); e.preventDefault(); } });
-
-  // glisser pour tourner ; un clic sur un côté avance, un clic au centre ouvre le projet
-  let sx = 0, st = 0, moved = 0;
-  ring.addEventListener('pointerdown', e => { dragging = true; moved = 0; sx = e.clientX; st = target; ring.classList.add('drag'); ring.setPointerCapture(e.pointerId); });
-  ring.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); target = st - dx / (ring.clientWidth * .4); });
-  const up = e => {
-    if (!dragging) return; dragging = false; ring.classList.remove('drag'); autoT = performance.now();
-    if (moved < 6) {
-      const x = (e.clientX - ring.getBoundingClientRect().left) / ring.clientWidth;
-      if (x < .28) target = Math.round(target) - 1;
-      else if (x > .72) target = Math.round(target) + 1;
-      else { target = Math.round(target); const p = projects[mod(target, N)]; if (p[3]) window.open(p[3], '_blank', 'noopener'); }
-    } else target = Math.round(target);
-  };
-  ring.addEventListener('pointerup', up); ring.addEventListener('pointercancel', up);
-  new IntersectionObserver(es => { ringVisible = es[0].isIntersecting; if (ringVisible) autoT = performance.now(); }).observe(ring);
+  const N = projects.length, ring = $('ring'), cv = $('ring-gl'), pj = $('projets');
+  let target = 0, cur = 0, lastShown = -1, ringVisible = false;
+  const show = i => { const fb = $('ring-fallback'); fb.src = 'images/projets/' + projects[i][2] + '.jpg'; };
+  // un clic sur l'écran du centre ouvre le projet quand il existe en ligne
+  ring.addEventListener('click', e => {
+    const x = (e.clientX - ring.getBoundingClientRect().left) / ring.clientWidth;
+    const p = projects[mod(Math.round(cur), N)];
+    if (x > .2 && x < .8 && p[3]) window.open(p[3], '_blank', 'noopener');
+  });
+  new IntersectionObserver(es => { ringVisible = es[0].isIntersecting; }).observe(ring);
 
   let draw = () => {};
   const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
@@ -603,7 +569,7 @@ label { display: block; margin-bottom: .7rem; }
   else {
     const vs = `attribute vec2 a; uniform float c, w, h, cz, asp, f; varying vec2 uv; varying float sh;
       void main(){ float phi = c + (a.x - .5) * w; vec3 p = vec3(sin(phi), (a.y - .5) * h, -cos(phi));
-        uv = vec2(a.x, 1. - a.y); sh = 1. - .5 * smoothstep(.2, 1.4, abs(c));
+        uv = vec2(a.x, 1. - a.y); sh = 1. - .3 * smoothstep(.3, 1.4, abs(c));
         float z = p.z - cz; gl_Position = vec4(p.x * f / asp, p.y * f, .5 * (-z), -z); }`;
     const fs = `precision mediump float; uniform sampler2D t; uniform float ar; varying vec2 uv; varying float sh;
       void main(){ vec2 q = abs(uv - .5) * vec2(ar, 1.); vec2 b = vec2(ar * .5, .5) - .025;
@@ -638,7 +604,7 @@ label { display: block; margin-bottom: .7rem; }
         const dpr = Math.min(2, devicePixelRatio || 1), w = ring.clientWidth, h = ring.clientHeight;
         if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
         gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        const asp = w / h, share = w < 700 ? .78 : .56;
+        const asp = w / h, share = w < 700 ? .86 : .66;
         const f = Math.min(share * asp * (Math.cos(W / 2) + CZ) / Math.sin(W / 2), .92 * (1 + CZ) / (H / 2));
         gl.uniform1f(uw, W); gl.uniform1f(uh, H); gl.uniform1f(ucz, CZ); gl.uniform1f(uasp, asp); gl.uniform1f(uf, f); gl.uniform1f(uar, 1.6);
         const order = [];
@@ -659,6 +625,7 @@ label { display: block; margin-bottom: .7rem; }
   let lastV = 0, hzDist = 0;
 
   const layout = () => {
+    if (!reduce) pj.style.height = ((N - 1) * .62 * innerHeight + innerHeight) + 'px';
     if (narrow() || reduce) { hz.style.height = ''; hzDist = 0; return; }
     hzDist = track.scrollWidth - innerWidth;
     hz.style.height = (hzDist + innerHeight) + 'px';
@@ -692,6 +659,14 @@ label { display: block; margin-bottom: .7rem; }
       if (vi !== lastV) { vt.forEach((el, k) => el.classList.toggle('on', k === vi)); lastV = vi; }
     }
 
+    // projets : le défilement fait tourner les écrans, avec une courte pause sur chacun
+    if (!reduce) {
+      const r = pj.getBoundingClientRect();
+      const f = clamp(-r.top / (r.height - H)) * (N - 1), i = Math.floor(f), fr = f - i;
+      const sm = clamp((fr - .18) / .64);
+      target = Math.min(N - 1, i + sm * sm * (3 - 2 * sm));
+    }
+
     const mr = method.getBoundingClientRect();
     method.style.setProperty('--p', clamp((H * .75 - mr.top) / (mr.height * .75)).toFixed(4));
 
@@ -708,11 +683,10 @@ label { display: block; margin-bottom: .7rem; }
   addEventListener('scroll', req, { passive: true });
   addEventListener('resize', () => { layout(); req(); });
   addEventListener('load', () => { layout(); req(); });
-  layout(); scroll(); show(0);
+  layout(); scroll();
 
   function loop(now) {
-    if (ringVisible && !dragging && !reduce && now - autoT > 3200) { target = Math.round(target) + 1; autoT = now; }
-    cur += (target - cur) * (reduce ? 1 : .08);
+    cur += (target - cur) * (reduce ? 1 : .14);
     if (Math.abs(target - cur) < .0005) cur = target;
     const ci = mod(Math.round(cur), N);
     if (ci !== lastShown) { show(ci); lastShown = ci; }
