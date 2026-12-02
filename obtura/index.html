@@ -21,6 +21,10 @@
   --line: rgba(15, 15, 14, .14);
   --on-ink: #f2f2f0;
   --on-ink-mute: #8c8c87;
+  --c1: #dde6d3;        /* mousse */
+  --c2: #dfe6ef;        /* brume */
+  --c3: #eee4d3;        /* sable */
+  --c4: #e7e0e8;        /* bruyère */
 
   --f-mark: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
   --f-sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -54,6 +58,35 @@ button { font: inherit; color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 sup.n { font-size: .42em; font-weight: 500; vertical-align: .95em; margin-left: .12em; letter-spacing: 0; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Lignes de colonnes, comme une grille de mise en page ---------- */
+.cols { position: fixed; inset: 0; z-index: 30; pointer-events: none; mix-blend-mode: difference; }
+.cols i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, .085); }
+.cols i:nth-child(1) { left: 25%; } .cols i:nth-child(2) { left: 50%; } .cols i:nth-child(3) { left: 75%; }
+
+/* ---------- Curseur qui suit ---------- */
+.cur { position: fixed; left: 0; top: 0; z-index: 90; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1px solid #fff; mix-blend-mode: difference; pointer-events: none;
+  display: grid; place-items: center; opacity: 0; transition: width .45s var(--out), height .45s var(--out), margin .45s var(--out), background-color .3s, opacity .3s; }
+.cur span { font-size: .72rem; font-weight: 500; color: #000; opacity: 0; transition: opacity .2s; white-space: nowrap; }
+.cur.show { opacity: 1; }
+.cur.link { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+.cur.big { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: #fff; }
+.cur.big span { opacity: 1; }
+@media (hover: none), (pointer: coarse) { .cur { display: none; } }
+
+/* ---------- Transition entre sections ---------- */
+.wipe { position: fixed; inset: 0; z-index: 95; background: var(--ink); color: var(--on-ink); display: grid; place-items: center; transform: translateY(101%); pointer-events: none; }
+.wipe p { font-size: var(--t-xl); letter-spacing: -0.04em; overflow: hidden; }
+.wipe p span { display: block; transform: translateY(110%); }
+.wipe.in { transform: none; transition: transform .6s var(--io); }
+.wipe.in p span { transform: none; transition: transform .7s var(--out) .25s; }
+.wipe.out { transform: translateY(-101%); transition: transform .65s var(--io); }
+.wipe.out p span { transform: translateY(-110%); transition: transform .4s var(--io); }
+
+/* ---------- Titres : les mots montent ---------- */
+.ln { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.ln > span { display: inline-block; transform: translateY(110%); transition: transform 1.1s var(--out); }
+.in .ln > span { transform: none; }
 
 /* ---------- Intro : le nom au centre, puis la mosaïque arrive par la droite ---------- */
 .intro { position: fixed; inset: 0; z-index: 100; background: var(--paper); }
@@ -153,7 +186,7 @@ sup.n { font-size: .42em; font-weight: 500; vertical-align: .95em; margin-left: 
 .svc-detail { margin-top: clamp(2rem, 5vh, 3rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; max-width: 46rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
 .svc-detail p { font-size: var(--t-l); line-height: 1.45; }
 .svc-detail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; color: var(--grey); }
-.svc-pic { position: relative; aspect-ratio: 4 / 5; background: #dfe1dc; padding: 8%; }
+.svc-pic { position: relative; aspect-ratio: 4 / 5; background: var(--tint, var(--c1)); padding: 8%; transition: background-color .7s ease; }
 .svc-pic div { position: relative; width: 100%; height: 100%; overflow: hidden; }
 .svc-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s ease, transform 1.4s var(--out); }
 .svc-pic img.on { opacity: 1; transform: none; }
@@ -168,18 +201,27 @@ sup.n { font-size: .42em; font-weight: 500; vertical-align: .95em; margin-left: 
 .ring.nogl .fallback { display: block; }
 .pj-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-/* ---------- 5. Méthode ---------- */
-.method { position: relative; z-index: 6; background: var(--white); padding-block: clamp(5rem, 13vh, 8rem); --p: 0; }
-.method .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: clamp(3rem, 9vh, 5rem); }
+/* ---------- 5. Méthode : cartes qui se déploient, un trait se dessine au défilement ---------- */
+.method { position: relative; z-index: 6; background: var(--white); height: 320vh; }
+.m-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; gap: clamp(1.4rem, 4vh, 2.6rem); padding-block: 5.2rem 4.8rem; }
+.method .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
 .method h2 { font-size: var(--t-xxl); letter-spacing: -0.05em; }
 .method .head p { color: var(--grey); max-width: 24rem; justify-self: end; }
-.steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4vw; }
-.steps::before, .steps::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); }
-.steps::after { background: var(--ink); transform-origin: left; transform: scaleX(var(--p)); }
-.steps li { padding-top: 1.4rem; min-width: 0; }
-.steps .xs { color: var(--grey); }
-.steps h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); letter-spacing: -0.03em; margin: 1.6rem 0 .7rem; }
-.steps p { color: var(--grey); max-width: 22rem; }
+.cards { position: relative; flex: 1; min-height: 0; display: flex; gap: 8px; }
+.card { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 6px; background: var(--tint); padding: clamp(1rem, 1.6vw, 1.6rem);
+  display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: flex-grow 1s var(--io); }
+.card.on { flex-grow: 3.6; }
+.card .c-top { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.card .no { font-family: var(--f-mark); font-weight: 500; font-size: clamp(3rem, 7vw, 7rem); line-height: .8; letter-spacing: -0.03em; }
+.card .lab { color: var(--grey); text-align: right; }
+.card .lab { transition: opacity .3s; }
+.card:not(.on) .lab { opacity: 0; }
+.card .body { width: min(27rem, 34vw); opacity: 0; transform: translateY(18px); transition: opacity .35s ease, transform .5s var(--out); }
+.card.on .body { opacity: 1; transform: none; transition: opacity .6s ease .45s, transform .9s var(--out) .45s; }
+.card h3 { font-size: clamp(1.5rem, 2.4vw, 2.3rem); letter-spacing: -0.035em; margin-bottom: .7rem; }
+.card p { color: #4b4b47; }
+.trail { position: absolute; left: 0; right: 0; top: 34%; height: 140px; z-index: 2; pointer-events: none; overflow: visible; }
+.trail path { fill: none; stroke: var(--ink); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 0)); }
 
 /* ---------- 6. Contact ---------- */
 .contact { position: relative; z-index: 6; background: var(--ink); color: var(--on-ink); padding-block: clamp(5rem, 14vh, 9rem) 1.4rem; overflow: hidden; }
@@ -239,9 +281,15 @@ label { display: block; margin-bottom: .7rem; }
   .services { grid-template-columns: 1fr; }
   .svc-pic { max-width: 28rem; aspect-ratio: 4 / 3; }
   .svc-detail { grid-template-columns: 1fr; gap: 1rem; }
+  .method { height: auto; }
+  .m-stage { position: relative; height: auto; padding-block: 5rem; }
   .method .head { grid-template-columns: 1fr; }
   .method .head p { justify-self: start; }
-  .steps { grid-template-columns: 1fr; gap: 2.4rem; }
+  .cards { flex-direction: column; }
+  .card { min-height: 15rem; gap: 2rem; }
+  .card .body { width: auto; opacity: 1; transform: none; }
+  .trail, .cols { display: none; }
+  .card:not(.on) .lab { opacity: 1; }
   .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
 }
 
@@ -258,6 +306,11 @@ label { display: block; margin-bottom: .7rem; }
   .field, .v-label { display: none; }
   .vision { --a: 1; --b: 1; }
   .services { margin-top: 0; }
+  .method { height: auto; }
+  .m-stage { position: relative; height: auto; }
+  .card .body { opacity: 1; transform: none; }
+  .trail, .cur { display: none; }
+  .ln > span { transform: none; }
   .projects { height: auto; }
   .pj-stage { position: relative; }
   .pj-list { position: static; width: auto; height: auto; clip: auto; overflow: visible; display: grid; gap: .4rem; padding: 2rem var(--gr) 3rem var(--gl); margin: 0; list-style: none; }
@@ -271,6 +324,10 @@ label { display: block; margin-bottom: .7rem; }
   <p class="mark"><span>Obtura</span></p>
   <p class="cap xs">Studio web · Nantes</p>
 </div>
+
+<div class="cols" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="cur" id="cur" aria-hidden="true"><span id="cur-label"></span></div>
+<div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
 
 <header class="top">
   <a class="mark" href="#studio" aria-label="Obtura, retour en haut">Obtura</a>
@@ -318,14 +375,14 @@ label { display: block; margin-bottom: .7rem; }
         <div class="p-edito">
           <div class="side" aria-hidden="true"><span class="xs">Studio web</span><span class="mark">Obtura</span><span class="xs">FR</span></div>
           <div class="edito">
-            <h2 class="big t1">Sur mesure</h2>
+            <h2 class="big t1 lines">Sur mesure</h2>
             <div class="meta">
               <p><b>Deux étudiants, un seul studio.</b> Gabriel Aillet et Arthur Goubill créent et entretiennent des sites web pour les entreprises.</p>
               <p>Le design, le développement et le lien avec vous : on fait tout ensemble, du premier appel aux mises à jour.</p>
             </div>
             <div class="photo" aria-hidden="true"><img src="images/brume-xl.jpg" alt=""></div>
             <p class="big year" aria-hidden="true">/26</p>
-            <p class="big t2">Nantes</p>
+            <p class="big t2 lines">Nantes</p>
             <a class="go" href="#projets">Voir les projets <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -420,17 +477,20 @@ label { display: block; margin-bottom: .7rem; }
   </section>
 
   <!-- 5. Méthode -->
-  <section class="method gut" id="methode" data-label="Méthode" data-next="#contact" aria-labelledby="t-meth">
-    <div class="head">
-      <h2 id="t-meth" class="rise">Comment ça se passe</h2>
-      <p>Quatre étapes, toujours dans le même ordre. Vous validez chacune avant de passer à la suivante.</p>
+  <section class="method" id="methode" data-label="Méthode" data-next="#contact" aria-labelledby="t-meth">
+    <div class="m-stage gut">
+      <div class="head">
+        <h2 id="t-meth" class="lines">Comment ça se passe</h2>
+        <p>Quatre étapes, toujours dans le même ordre. Vous validez chacune avant de passer à la suivante.</p>
+      </div>
+      <div class="cards" id="cards">
+        <svg class="trail" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-10,90 C90,20 170,130 260,74 S420,8 510,70 S690,138 770,62 S930,10 1010,52"/></svg>
+        <article class="card on" style="--tint:var(--c1)"><div class="c-top"><span class="no" aria-hidden="true">01</span><span class="xs lab">On en parle</span></div><div class="body"><h3>On en parle</h3><p>Vous nous expliquez votre activité et ce que votre site doit faire pour vous.</p></div></article>
+        <article class="card" style="--tint:var(--c2)"><div class="c-top"><span class="no" aria-hidden="true">02</span><span class="xs lab">On dessine</span></div><div class="body"><h3>On dessine</h3><p>On vous montre le design avant de coder, et on l'ajuste avec vous.</p></div></article>
+        <article class="card" style="--tint:var(--c3)"><div class="c-top"><span class="no" aria-hidden="true">03</span><span class="xs lab">On construit</span></div><div class="body"><h3>On construit</h3><p>On développe le site, rapide et lisible sur tous les écrans, puis on le met en ligne.</p></div></article>
+        <article class="card" style="--tint:var(--c4)"><div class="c-top"><span class="no" aria-hidden="true">04</span><span class="xs lab">On l'entretient</span></div><div class="body"><h3>On l'entretient</h3><p>On reste là après la mise en ligne : mises à jour, corrections et évolutions.</p></div></article>
+      </div>
     </div>
-    <ol class="steps">
-      <li><span class="xs">Étape 1</span><h3>On en parle</h3><p>Vous nous expliquez votre activité et ce que votre site doit faire pour vous.</p></li>
-      <li><span class="xs">Étape 2</span><h3>On dessine</h3><p>On vous montre le design avant de coder, et on l'ajuste avec vous.</p></li>
-      <li><span class="xs">Étape 3</span><h3>On construit</h3><p>On développe le site, rapide et lisible sur tous les écrans, puis on le met en ligne.</p></li>
-      <li><span class="xs">Étape 4</span><h3>On l'entretient</h3><p>On reste là après la mise en ligne : mises à jour, corrections et évolutions.</p></li>
-    </ol>
   </section>
 
   <!-- 6. Contact -->
@@ -438,7 +498,7 @@ label { display: block; margin-bottom: .7rem; }
     <p class="xs">06 · Contact</p>
     <div class="contact-grid">
       <div>
-        <h2 id="t-contact">Parlons de votre site.</h2>
+        <h2 id="t-contact" class="lines">Parlons de votre site.</h2>
         <p class="mail" id="mail">contact@obturastudio.fr</p>
         <div class="actions">
           <button class="btn" type="button" id="copy">Copier l'adresse</button>
@@ -515,6 +575,7 @@ label { display: block; margin-bottom: .7rem; }
     if (i === si) return; si = i;
     sb.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
     sp.forEach((p, k) => p.classList.toggle('on', k === i));
+    document.querySelector('.svc-pic').style.setProperty('--tint', `var(--c${i + 1})`);
     $('svc-text').textContent = svc[i][0];
     $('svc-items').innerHTML = svc[i][1].map(t => `<li>${t}</li>`).join('');
   };
@@ -615,6 +676,48 @@ label { display: block; margin-bottom: .7rem; }
     }
   }
 
+  /* ---------- Titres : chaque mot monte de son masque ---------- */
+  document.querySelectorAll('.lines').forEach(el => {
+    const txt = el.textContent.trim();
+    el.setAttribute('aria-label', txt);
+    el.innerHTML = txt.split(/\s+/).map((w, i) => `<span class="ln" aria-hidden="true"><span style="transition-delay:${i * 70}ms">${w}</span></span>`).join(' ');
+    io.observe(el);
+  });
+
+  /* ---------- Transition : un panneau sombre passe pendant qu'on change de section ---------- */
+  const wipe = $('wipe'), wl = $('wipe-label');
+  let wiping = false;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || reduce || wiping) return;
+    const t = document.querySelector(a.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault(); wiping = true;
+    wl.textContent = t.dataset.label || 'Obtura';
+    wipe.className = 'wipe'; void wipe.offsetWidth; wipe.classList.add('in');
+    setTimeout(() => {
+      scrollTo(0, Math.round(t.getBoundingClientRect().top + scrollY));
+      setTimeout(() => { wipe.classList.remove('in'); wipe.classList.add('out'); setTimeout(() => { wipe.className = 'wipe'; wiping = false; }, 700); }, 120);
+    }, 820);
+  });
+
+  /* ---------- Curseur : un cercle suit la souris et grandit sur les liens ---------- */
+  const curEl = $('cur'), cl = $('cur-label');
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let mx = -100, my = -100, fx = -100, fy = -100;
+    addEventListener('pointermove', e => {
+      mx = e.clientX; my = e.clientY; curEl.classList.add('show');
+      const el = e.target instanceof Element ? e.target : null;
+      const onRing = el && el.closest('#ring');
+      const link = el && el.closest('a, button, .card');
+      curEl.classList.toggle('big', !!onRing);
+      curEl.classList.toggle('link', !onRing && !!link);
+      if (onRing) cl.textContent = projects[mod(Math.round(cur), N)][3] ? 'Ouvrir' : 'Défiler';
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => curEl.classList.remove('show'));
+    (function follow() { fx += (mx - fx) * .2; fy += (my - fy) * .2; curEl.style.transform = `translate3d(${fx.toFixed(1)}px,${fy.toFixed(1)}px,0)`; requestAnimationFrame(follow); })();
+  }
+
   /* ---------- Tout ce qui suit le défilement ---------- */
   const hz = $('studio'), track = $('hz-track'), band = $('band-text');
   const tiles = [...document.querySelectorAll('.tile img, .edito .photo img')];
@@ -622,7 +725,10 @@ label { display: block; margin-bottom: .7rem; }
   const vtrack = $('vtrack'), vw = [...vtrack.children], vt = [...$('vtexts').children];
   const method = document.querySelector('.method'), sections = [...document.querySelectorAll('main > section')];
   const pill = $('pill'), pl = $('pill-label'), pn = $('pill-next');
-  let lastV = 0, hzDist = 0;
+  let lastV = 0, hzDist = 0, cardScroll = 0;
+  const cards = [...document.querySelectorAll('.card')];
+  const openCard = i => cards.forEach((c, k) => c.classList.toggle('on', k === i));
+  cards.forEach((c, i) => { c.addEventListener('click', () => openCard(i)); c.addEventListener('mouseenter', () => { if (!narrow()) openCard(i); }); });
 
   const layout = () => {
     if (!reduce) pj.style.height = ((N - 1) * .62 * innerHeight + innerHeight) + 'px';
@@ -667,8 +773,14 @@ label { display: block; margin-bottom: .7rem; }
       target = Math.min(N - 1, i + sm * sm * (3 - 2 * sm));
     }
 
-    const mr = method.getBoundingClientRect();
-    method.style.setProperty('--p', clamp((H * .75 - mr.top) / (mr.height * .75)).toFixed(4));
+    // méthode : la carte ouverte suit le défilement, le trait se dessine
+    if (!narrow() && !reduce) {
+      const mr = method.getBoundingClientRect();
+      const mp = clamp(-mr.top / (mr.height - H));
+      method.style.setProperty('--p', mp.toFixed(4));
+      const ai = Math.min(3, Math.floor(mp * 4));
+      if (ai !== cardScroll) { cardScroll = ai; openCard(ai); }
+    }
 
     const cs = sections.find(s => { const r = s.getBoundingClientRect(); return r.top <= H * .5 && r.bottom > H * .5; });
     if (cs) {
