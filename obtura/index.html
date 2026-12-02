@@ -211,6 +211,57 @@ label { display: block; margin-bottom: .6rem; }
   .p-name, .p-mosaic, .p-contact { width: 100%; height: 100vh; border-radius: 0; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Réglages : carrousel plein écran, services minimalistes, contact sans couleur ---------- */
+.hero { display: block; padding: 0; }
+.ring { position: absolute; inset: 0; margin: 0; }
+.hero .title { position: absolute; z-index: 2; left: 50%; top: calc(var(--head) + .2rem); translate: -50% 0; font-size: clamp(2.4rem, 3.8vw, 3.6rem); white-space: nowrap; }
+.hero .cap { position: absolute; left: var(--gl); right: var(--gr); bottom: 1.4rem; }
+.services { display: block; padding-block: clamp(8rem, 22vh, 13rem); }
+.s-top { display: flex; justify-content: space-between; gap: 1rem; color: var(--grey); margin-bottom: clamp(2.5rem, 7vh, 4.5rem); }
+.s-min { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.s-min li { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; padding: 1rem 0 1.2rem; border-top: 1px solid var(--line); }
+.s-min h3 { font-size: clamp(2.6rem, 6.4vw, 6rem); font-weight: 400; letter-spacing: -.055em; }
+.s-min p { color: var(--grey); max-width: 19rem; text-align: right; font-size: .95rem; }
+.js .s-min li { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform 1s var(--out); }
+.js .s-min li.in { opacity: 1; transform: none; }
+.p-contact { background: transparent; color: var(--ink); border-radius: 0; }
+.p-contact .xs, .p-contact .foot { color: var(--grey); }
+.p-contact .btn { background: var(--ink); color: #fff; }
+.p-contact .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(20, 20, 20, .3); }
+.p-contact .btn:focus-visible { outline-color: var(--ink); }
+.p-contact .field { border-color: rgba(20, 20, 20, .3); }
+.p-contact .field input { color: var(--ink); }
+.p-contact .field input::placeholder { color: var(--mute); }
+.p-contact .note { color: var(--grey); }
+.p-contact .facts div { border-color: var(--line); }
+@media (max-width: 860px) {
+  .s-min li { flex-direction: column; gap: .3rem; }
+  .s-min p { text-align: left; }
+  .p-contact { border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .js .s-min li { opacity: 1; transform: none; } }
+
+/* ---------- Le bas de page en noir : le nom, les images et le contact enchaînent sans rupture ---------- */
+.hz { background: #111; color: #f2f2f0; }
+.p-name .foot { color: #8a8a86; }
+.p-name .foot p:nth-child(2) { color: #f2f2f0; }
+.p-mosaic { background: #111; }
+.p-contact { color: #f2f2f0; }
+.p-contact .xs, .p-contact .foot { color: #8a8a86; }
+.p-contact .btn { background: #f2f2f0; color: #111; }
+.p-contact .btn.line { background: transparent; color: #f2f2f0; box-shadow: inset 0 0 0 1px rgba(242, 242, 240, .35); }
+.p-contact .btn:focus-visible { outline-color: #f2f2f0; }
+.p-contact .field { border-color: rgba(242, 242, 240, .3); }
+.p-contact .field input { color: #f2f2f0; }
+.p-contact .field input::placeholder { color: #6b6b67; }
+.p-contact .note { color: #8a8a86; }
+.p-contact .facts div { border-color: rgba(242, 242, 240, .14); }
+.p-contact .foot a:hover, .p-contact .facts a:hover { color: #fff; }
+.top.dark { background: rgba(17, 17, 17, .92); color: #f2f2f0; box-shadow: 0 1px 0 rgba(255, 255, 255, .1); }
+.top.dark .where { color: #8a8a86; }
+.top.dark nav a:hover, .top.dark nav a.on { background: rgba(255, 255, 255, .1); }
+.top.dark .cta { background: #f2f2f0; color: #111; }
 </style>
 </head>
 <body>
@@ -257,17 +308,13 @@ label { display: block; margin-bottom: .6rem; }
 
   <!-- 2. Services -->
   <section class="services gut" id="services" aria-labelledby="t-serv">
-    <div class="s-head">
-      <p class="xs">Services</p>
-      <h2 id="t-serv">Tout votre site, <span class="serif">de A à Z.</span></h2>
-      <p>Deux étudiants à Nantes, un seul studio. On fait tout à deux, du premier appel aux mises à jour.</p>
-    </div>
-    <ol class="s-list">
-      <li><span class="xs">01</span><h3>Création</h3><p>On imagine et on construit votre site, de la première maquette à la mise en ligne.</p></li>
-      <li><span class="xs">02</span><h3>Design</h3><p>Une identité qui vous ressemble : couleurs, typographie, mise en page et animations.</p></li>
-      <li><span class="xs">03</span><h3>Développement</h3><p>Un code propre et rapide, lisible sur téléphone comme sur ordinateur, pensé pour être bien trouvé sur Google.</p></li>
-      <li><span class="xs">04</span><h3>Maintenance</h3><p>On garde votre site à jour et en bonne santé, longtemps après sa mise en ligne.</p></li>
-    </ol>
+    <div class="s-top"><p class="xs" id="t-serv">Services</p><p class="xs">Tout votre site, de A à Z</p></div>
+    <ul class="s-min">
+      <li><h3>Création</h3><p>De la première maquette à la mise en ligne.</p></li>
+      <li><h3>Design</h3><p>Couleurs, typographie, mise en page.</p></li>
+      <li><h3>Développement</h3><p>Rapide, lisible partout, bien trouvé sur Google.</p></li>
+      <li><h3>Maintenance</h3><p>Mises à jour et corrections, sur la durée.</p></li>
+    </ul>
   </section>
 
   <!-- 3. Le nom, les images, le contact -->
@@ -575,7 +622,7 @@ window.ObturaScreens = (() => {
    - Au repos : la rotation relevée image par image sur la vidéo (un écran toutes les 1,73 s, sans arrêt).
    - Flou de mouvement horizontal proportionnel à la vitesse. */
 window.ObturaCarousel = function (opts) {
-  const { el, canvas: cv, count: N, textures: texSources, onChange = () => {}, onOpen = () => {}, active = () => true, share = () => .5, reduce = false } = opts;
+  const { el, canvas: cv, count: N, textures: texSources, onChange = () => {}, onOpen = () => {}, active = () => true, share = () => .5, maxH = .9, slow = 1, reduce = false } = opts;
   const mod = (n, m) => ((n % m) + m) % m;
 
   /* ---------- la courbe de la vidéo ---------- */
@@ -628,7 +675,7 @@ window.ObturaCarousel = function (opts) {
         if (!w || !h) return;
         if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
         gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        const asp = w / h, f = Math.min(share() * asp * (CZ - Math.cos(PW / 2)) / Math.sin(PW / 2), .9 * (CZ - 1) / (PH / 2));
+        const asp = w / h, f = Math.min(share() * asp * (CZ - Math.cos(PW / 2)) / Math.sin(PW / 2), maxH * (CZ - 1) / (PH / 2));
         fRef = f; aspRef = asp;
         gl.uniform1f(u.w, PW); gl.uniform1f(u.h, PH); gl.uniform1f(u.cz, CZ); gl.uniform1f(u.asp, asp); gl.uniform1f(u.f, f); gl.uniform1f(u.ar, 1.63); gl.uniform1f(u.bl, blur);
         const order = [];
@@ -713,7 +760,7 @@ window.ObturaCarousel = function (opts) {
     const running = visible && !document.hidden && active();
     if (mode === 'auto') {
       if (running && !reduce) clock += dt * 1000;
-      pos = base + along(clock);
+      pos = base + along(clock / slow);
     } else if (!dragging) {
       if (goal !== null) {                                    // ressort amorti vers l'écran visé
         const k = 1 - Math.exp(-dt * 9); pos += (goal - pos) * k;
@@ -823,14 +870,14 @@ window.ObturaCarousel = function (opts) {
 
   /* ---------- Services : les lignes montent à leur tour ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.s-list li').forEach((li, i) => { li.style.transitionDelay = (i * 90) + 'ms'; io.observe(li); });
+  document.querySelectorAll('.s-min li').forEach((li, i) => { li.style.transitionDelay = (i * 90) + 'ms'; io.observe(li); });
 
   /* ---------- Le carrousel : les pages du studio sur un tambour (voir ObturaScreens et ObturaCarousel) ---------- */
   const views = ObturaScreens.views;
   ObturaCarousel({
     el: $('ring'), canvas: $('ring-gl'), count: views.length, textures: ObturaScreens.build(), reduce,
     active: () => html.classList.contains('ready'),
-    share: () => innerWidth < 700 ? .8 : .5,
+    share: () => innerWidth < 700 ? .8 : .67, maxH: .66, slow: 1.35,
     onChange: i => { $('p-name').textContent = views[i].name; $('p-type').textContent = views[i].sub; },
     onOpen: i => { const a = document.createElement('a'); a.href = views[i].link; a.dataset.label = views[i].name; document.body.appendChild(a); a.click(); a.remove(); }
   });
@@ -846,6 +893,7 @@ window.ObturaCarousel = function (opts) {
   function scroll() {
     const H = innerHeight, Wd = innerWidth;
     top.classList.toggle('solid', scrollY > 20);
+    { const r = hz.getBoundingClientRect(); top.classList.toggle('dark', r.top <= 40 && r.bottom > 40); }
     if (hzDist > 0) {
       const p = clamp(-hz.getBoundingClientRect().top / hzDist);
       track.style.transform = `translate3d(${(-p * hzDist).toFixed(1)}px,0,0)`;
