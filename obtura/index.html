@@ -8,7 +8,7 @@
 <meta name="description" content="Obtura Studio crée et entretient des sites web sur mesure pour les entreprises, à Nantes. Design, développement et suivi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap">
 <style>
 /* Layout : une page éditoriale qui défile d'abord de côté (nom, mosaïque, page magazine), puis un champ de photos
    d'où une image grandit jusqu'au plein écran, une feuille blanche qui remonte, et un carrousel courbe des projets. */
@@ -319,20 +319,121 @@ label { display: block; margin-bottom: .7rem; }
   .js .rise { opacity: 1; transform: none; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* ==========================================================================
+   Direction artistique reprise de « magasin » (qui-sommes-nous), en version sobre :
+   le mur d'enduit gris où passe la lumière à travers le feuillage, Inter Tight, un italique à empattements
+   (Instrument Serif) pour quelques mots, des étiquettes en mono, le logo « ○ Obtura », et les couleurs vives
+   (bleu électrique, violet, rose, orange, cyan) gardées pour quelques moments seulement.
+   ========================================================================== */
+:root {
+  --paper: #e8e7e4;     /* le mur */
+  --white: #efeeeb;     /* feuilles posées sur le mur */
+  --ink: #141414;
+  --grey: #5d5d5a;
+  --mute: #b1b0ac;
+  --line: rgba(20, 20, 20, .14);
+  --v1: #2f45ff; --v2: #7a3cff; --v3: #ff4f8b; --v4: #ff8a3d; --v5: #22c1ff;
+  --c1: #dddcd8; --c2: #d8d7d3; --c3: #dddcd8; --c4: #d8d7d3;
+  --f-mark: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --f-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+body { background: var(--paper); }
+.xs { font-family: var(--f-mono); font-weight: 400; font-size: .64rem; letter-spacing: .16em; }
+.mark { font-family: var(--f-mark); font-style: italic; font-weight: 400; letter-spacing: -.015em; }
+.serif { font-family: var(--f-mark); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+.grad { background: linear-gradient(90deg, var(--v1), var(--v2) 45%, var(--v3) 75%, var(--v4)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* le mur : la lumière à travers le feuillage, dessinée sur une toile fixe */
+.wall { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.wall canvas { position: absolute; left: 0; top: -25%; width: 100%; height: 150%; display: block; will-change: transform; }
+main, footer { position: relative; z-index: 1; }
+
+/* le logo, comme sur l'enseigne */
+.logo { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--f-sans); font-style: normal; font-size: .95rem; font-weight: 500; letter-spacing: -.01em; text-decoration: none; justify-self: start; }
+.logo i { width: .9em; height: .9em; border-radius: 50%; border: 1.5px solid currentColor; }
+
+/* le curseur : un petit point en dégradé */
+.cur { width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 0; mix-blend-mode: normal; background: linear-gradient(135deg, var(--v1), var(--v3)); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9); }
+.cur span { font-family: var(--f-mono); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: #fff; }
+.cur.link { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+.cur.big { width: 80px; height: 80px; margin: -40px 0 0 -40px; background: linear-gradient(135deg, var(--v1), var(--v3)); }
+
+/* le rideau en dégradé, bord du haut arrondi qui s'aplatit en montant */
+.wipe { background: linear-gradient(115deg, var(--v1) 0%, var(--v2) 40%, var(--v3) 75%, var(--v4) 100%); color: #fff; border-radius: 50% 50% 0 0 / 14% 14% 0 0; }
+.wipe p { font-family: var(--f-mark); font-style: italic; font-weight: 400; font-size: clamp(3rem, 8vw, 7rem); letter-spacing: -.02em; }
+.wipe.hold { border-radius: 0; }
+.wipe.in { border-radius: 0; transition: transform .8s var(--io), border-radius .8s var(--io); }
+.wipe.out { border-radius: 0 0 50% 50% / 0 0 14% 14%; transition: transform .9s var(--io), border-radius .9s var(--io); }
+
+/* la grille de colonnes, plus discrète sur le mur */
+.cols i { background: rgba(255, 255, 255, .06); }
+
+/* une matière colorée qui coule doucement (cartes actives, carte d'Arthur) */
+.fluid { background:
+    radial-gradient(55% 75% at 22% 25%, var(--a, var(--v1)), transparent 70%),
+    radial-gradient(60% 70% at 82% 68%, var(--b, var(--v2)), transparent 70%),
+    radial-gradient(45% 55% at 45% 105%, var(--c, var(--v3)), transparent 70%),
+    #12121a;
+  background-size: 170% 170%; animation: flow 14s ease-in-out infinite alternate; color: #fff; }
+@keyframes flow { 0% { background-position: 0% 0%; } 50% { background-position: 100% 40%; } 100% { background-position: 30% 100%; } }
+@media (prefers-reduced-motion: reduce) { .fluid { animation: none; } }
+
+/* ---------- Accueil : réglages propres à la nouvelle direction ---------- */
+.p-name, .p-edito, .v-stage, .projects, .method { background: transparent; }
+.intro .mark, .p-name .mark { font-size: clamp(4.4rem, 12vw, 11rem); }
+.aura { position: absolute; left: 50%; top: 50%; width: min(96vmin, 860px); aspect-ratio: 1.5; translate: -50% -50%; pointer-events: none; transition: opacity .9s ease; }
+.aura i { position: absolute; border-radius: 50%; }
+.aura i:nth-child(1) { left: 4%; top: 14%; width: 52%; height: 70%; background: radial-gradient(closest-side, var(--v1), transparent); opacity: .62; animation: drift1 15s ease-in-out infinite alternate; }
+.aura i:nth-child(2) { right: 2%; top: 8%; width: 48%; height: 64%; background: radial-gradient(closest-side, var(--v3), transparent); opacity: .5; animation: drift2 18s ease-in-out infinite alternate; }
+.aura i:nth-child(3) { left: 30%; bottom: 0; width: 44%; height: 52%; background: radial-gradient(closest-side, var(--v4), transparent); opacity: .55; animation: drift3 13s ease-in-out infinite alternate; }
+.aura i:nth-child(4) { left: 34%; top: 0; width: 34%; height: 46%; background: radial-gradient(closest-side, var(--v2), transparent); opacity: .5; animation: drift2 21s ease-in-out infinite alternate-reverse; }
+@keyframes drift1 { to { transform: translate(12%, 10%) scale(1.12); } }
+@keyframes drift2 { to { transform: translate(-14%, 12%) scale(.9); } }
+@keyframes drift3 { to { transform: translate(10%, -16%) scale(1.15); } }
+.intro.out .aura { opacity: 0; }
+.p-name .foot b { font-weight: inherit; }
+.edito .meta .serif { font-size: 1.15em; }
+.v-label { font-family: var(--f-sans); }
+.card { background: rgba(20, 20, 20, .045); border: 1px solid var(--line); }
+.card .no { font-style: italic; font-weight: 400; }
+.card.on { border-color: transparent; color: #fff; background:
+    radial-gradient(55% 75% at 22% 25%, var(--a), transparent 70%), radial-gradient(60% 70% at 82% 68%, var(--b), transparent 70%),
+    radial-gradient(45% 55% at 45% 105%, var(--c), transparent 70%), #12121a;
+  background-size: 170% 170%; animation: flow 14s ease-in-out infinite alternate; }
+.card.on .lab, .card.on p { color: rgba(255, 255, 255, .86); }
+.trail { z-index: 3; }
+.trail path { stroke: url(#tg); stroke-width: 9; stroke-linecap: round; }
+.contact { color: #fff; background: linear-gradient(115deg, var(--v1) 0%, var(--v2) 40%, var(--v3) 75%, var(--v4) 100%);
+  border-radius: calc(var(--r, 1) * 50%) calc(var(--r, 1) * 50%) 0 0 / calc(var(--r, 1) * 7vw) calc(var(--r, 1) * 7vw) 0 0; }
+.contact .xs, .contact .foot { color: rgba(255, 255, 255, .82); }
+.contact h2 { font-family: var(--f-mark); font-style: italic; font-weight: 400; letter-spacing: -.02em; font-size: clamp(3.6rem, 10vw, 10rem); line-height: .9; }
+.contact .btn { background: #fff; color: var(--ink); }
+.contact .btn.line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); }
+.contact .field { border-color: rgba(255, 255, 255, .5); }
+.contact .field input::placeholder { color: rgba(255, 255, 255, .72); }
+.contact .note { color: rgba(255, 255, 255, .9); }
+.contact .facts div { border-color: rgba(255, 255, 255, .32); }
+.contact .sign { color: #fff; font-size: 26vw; }
+.contact .foot a:hover { color: #fff; }
+
 </style>
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true">
+  <div class="aura"><i></i><i></i><i></i><i></i></div>
   <p class="mark"><span>Obtura</span></p>
   <p class="cap xs">Studio web · Nantes</p>
 </div>
 
+<div class="wall" aria-hidden="true"><canvas id="light"></canvas></div>
 <div class="cols" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="cur" id="cur" aria-hidden="true"><span id="cur-label"></span></div>
 <div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
 
 <header class="top">
-  <a class="mark" href="#studio" aria-label="Obtura, retour en haut">Obtura</a>
+  <a class="logo" href="#studio" aria-label="Obtura Studio, retour en haut"><i></i>Obtura Studio</a>
   <nav aria-label="Navigation principale">
     <a href="#approche">Approche</a>
     <a href="#services">Services</a>
@@ -354,7 +455,7 @@ label { display: block; margin-bottom: .7rem; }
           <h1 class="mark" id="hero-mark">Obtura<span class="sr"> Studio, création de sites web à Nantes</span></h1>
           <div class="foot xs">
             <p>Studio web<br>Nantes, 2026</p>
-            <p>Création et maintenance de sites sur mesure pour les entreprises.</p>
+            <p>Création et maintenance de sites <b class="grad">sur mesure</b> pour les entreprises.</p>
           </div>
         </div>
 
@@ -380,7 +481,7 @@ label { display: block; margin-bottom: .7rem; }
           <div class="edito">
             <h2 class="big t1 lines">Sur mesure</h2>
             <div class="meta">
-              <p><b>Deux étudiants, un seul studio.</b> Gabriel Aillet et Arthur Goubill créent et entretiennent des sites web pour les entreprises.</p>
+              <p><b>Deux étudiants, <span class="serif grad">un seul studio.</span></b> Gabriel Aillet et Arthur Goubill créent et entretiennent des sites web pour les entreprises.</p>
               <p>Le design, le développement et le lien avec vous : on fait tout ensemble, du premier appel aux mises à jour.</p>
               <a class="team-link" href="equipe.html" data-label="Équipe">Rencontrer l'équipe <span aria-hidden="true">→</span></a>
             </div>
@@ -488,11 +589,11 @@ label { display: block; margin-bottom: .7rem; }
         <p>Quatre étapes, toujours dans le même ordre. Vous validez chacune avant de passer à la suivante.</p>
       </div>
       <div class="cards" id="cards">
-        <svg class="trail" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-10,90 C90,20 170,130 260,74 S420,8 510,70 S690,138 770,62 S930,10 1010,52"/></svg>
-        <article class="card on" style="--tint:var(--c1)"><div class="c-top"><span class="no" aria-hidden="true">01</span><span class="xs lab">On en parle</span></div><div class="body"><h3>On en parle</h3><p>Vous nous expliquez votre activité et ce que votre site doit faire pour vous.</p></div></article>
-        <article class="card" style="--tint:var(--c2)"><div class="c-top"><span class="no" aria-hidden="true">02</span><span class="xs lab">On dessine</span></div><div class="body"><h3>On dessine</h3><p>On vous montre le design avant de coder, et on l'ajuste avec vous.</p></div></article>
-        <article class="card" style="--tint:var(--c3)"><div class="c-top"><span class="no" aria-hidden="true">03</span><span class="xs lab">On construit</span></div><div class="body"><h3>On construit</h3><p>On développe le site, rapide et lisible sur tous les écrans, puis on le met en ligne.</p></div></article>
-        <article class="card" style="--tint:var(--c4)"><div class="c-top"><span class="no" aria-hidden="true">04</span><span class="xs lab">On l'entretient</span></div><div class="body"><h3>On l'entretient</h3><p>On reste là après la mise en ligne : mises à jour, corrections et évolutions.</p></div></article>
+        <svg class="trail" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f45ff"/><stop offset=".4" stop-color="#7a3cff"/><stop offset=".75" stop-color="#ff4f8b"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path pathLength="1" d="M-10,90 C90,20 170,130 260,74 S420,8 510,70 S690,138 770,62 S930,10 1010,52"/></svg>
+        <article class="card on" style="--tint:var(--c1);--a:var(--v1);--b:var(--v2);--c:var(--v5)"><div class="c-top"><span class="no" aria-hidden="true">01</span><span class="xs lab">On en parle</span></div><div class="body"><h3>On en parle</h3><p>Vous nous expliquez votre activité et ce que votre site doit faire pour vous.</p></div></article>
+        <article class="card" style="--tint:var(--c2);--a:var(--v2);--b:var(--v3);--c:var(--v1)"><div class="c-top"><span class="no" aria-hidden="true">02</span><span class="xs lab">On dessine</span></div><div class="body"><h3>On dessine</h3><p>On vous montre le design avant de coder, et on l'ajuste avec vous.</p></div></article>
+        <article class="card" style="--tint:var(--c3);--a:var(--v3);--b:var(--v4);--c:var(--v2)"><div class="c-top"><span class="no" aria-hidden="true">03</span><span class="xs lab">On construit</span></div><div class="body"><h3>On construit</h3><p>On développe le site, rapide et lisible sur tous les écrans, puis on le met en ligne.</p></div></article>
+        <article class="card" style="--tint:var(--c4);--a:var(--v4);--b:var(--v5);--c:var(--v3)"><div class="c-top"><span class="no" aria-hidden="true">04</span><span class="xs lab">On l'entretient</span></div><div class="body"><h3>On l'entretient</h3><p>On reste là après la mise en ligne : mises à jour, corrections et évolutions.</p></div></article>
       </div>
     </div>
   </section>
@@ -528,6 +629,73 @@ label { display: block; margin-bottom: .7rem; }
   </section>
 </main>
 
+<script>
+/* Le mur d'enduit et la lumière qui passe à travers le feuillage (repris de « magasin », simplifié).
+   Dessiné en petit (1/4) puis agrandi : le flou ne coûte presque rien. Pendant le défilement, la toile
+   est seulement déplacée ; elle n'est redessinée qu'au rythme lent des feuilles. */
+(() => {
+  const cv = document.getElementById('light');
+  if (!cv) return;
+  const g = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const SC = .25, PER = 2.4, PAR = .3, MARG = .25;
+  let W = 0, H = 0, OFF = 0, d0 = 0;
+  const spots = Array.from({ length: 34 }, () => ({ x: rnd(), y: rnd() * 2.4, rx: .05 + rnd() * .12, ry: .03 + rnd() * .07, a: rnd() * 3, ph: rnd() * 9, f: .04 + rnd() * .06, amp: .004 + rnd() * .005 }));
+  const leaves = Array.from({ length: 150 }, () => ({ x: rnd() * 1.2 - .1, y: rnd() * 2.4, r: .012 + rnd() * .03, a: rnd() * 3, ph: rnd() * 9, f: .06 + rnd() * .1, amp: .002 + rnd() * .004 }));
+  const branches = [
+    { x0: -.05, y0: .25, x1: .35, y1: 1.05, w: .022 }, { x0: .78, y0: -.05, x1: 1.05, y1: .55, w: .03 },
+    { x0: .6, y0: 1.05, x1: 1.05, y1: .62, w: .016 }, { x0: -.05, y0: .8, x1: .18, y1: .55, w: .012 },
+    { x0: .55, y0: 1.5, x1: -.05, y1: 2.1, w: .02 }, { x0: 1.05, y0: 1.75, x1: .7, y1: 2.35, w: .014 }
+  ];
+  const lay1 = document.createElement('canvas'), lay2 = document.createElement('canvas'), g1 = lay1.getContext('2d'), g2 = lay2.getContext('2d');
+  const wy = y => { const o = y - scrollY * PAR / innerHeight; return ((o + .7) % PER + PER) % PER - .7; };
+  function size() {
+    W = Math.max(64, Math.round(innerWidth * SC)); H = Math.max(64, Math.round(innerHeight * SC)); OFF = Math.round(H * MARG);
+    cv.width = lay1.width = lay2.width = W; cv.height = lay1.height = lay2.height = H + 2 * OFF;
+  }
+  function draw(t) {
+    d0 = scrollY; cv.style.transform = '';
+    const HH = H + 2 * OFF, m = Math.max(W, H), wind = Math.sin(t * .09) * .6 + Math.sin(t * .031 + 2) * .4;
+    g1.clearRect(0, 0, W, HH); g2.clearRect(0, 0, W, HH);
+    g1.fillStyle = '#e1e1df';
+    for (const s of spots) {
+      const dx = (Math.sin(t * s.f + s.ph) + Math.sin(t * s.f * 1.7 + s.ph * 2) * .5 + wind * .6) * s.amp, dy = Math.cos(t * s.f * .8 + s.ph) * s.amp;
+      g1.beginPath(); g1.ellipse((s.x + dx) * W, (wy(s.y) + dy) * H + OFF, s.rx * m, s.ry * m, s.a + wind * .05, 0, 7); g1.fill();
+    }
+    g2.fillStyle = '#dedcd8'; g2.strokeStyle = '#dedcd8'; g2.lineCap = 'round';
+    for (const b of branches) {
+      const sway = wind * .012, sh = wy((b.y0 + b.y1) / 2) - (b.y0 + b.y1) / 2, y0 = b.y0 + sh, y1 = b.y1 + sh;
+      g2.lineWidth = b.w * m; g2.beginPath(); g2.moveTo(b.x0 * W, y0 * H + OFF);
+      g2.quadraticCurveTo(((b.x0 + b.x1) / 2 + sway) * W, ((y0 + y1) / 2 - sway) * H + OFF, (b.x1 + sway * 1.5) * W, y1 * H + OFF); g2.stroke();
+    }
+    for (const l of leaves) {
+      const dx = (Math.sin(t * l.f + l.ph) + wind) * l.amp, dy = Math.cos(t * l.f * 1.3 + l.ph) * l.amp;
+      g2.beginPath(); g2.ellipse((l.x + dx) * W, (wy(l.y) + dy) * H + OFF, l.r * m, l.r * m * .45, l.a, 0, 7); g2.fill();
+    }
+    g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#e8e7e4'; g.fillRect(0, 0, W, HH);
+    g.filter = `blur(${Math.round(m * .03)}px)`; g.drawImage(lay1, 0, 0);
+    g.filter = `blur(${Math.round(m * .014)}px)`; g.globalAlpha = .45; g.drawImage(lay2, 0, 0);
+    g.filter = 'none'; g.globalAlpha = 1;
+  }
+  size();
+  addEventListener('resize', () => { size(); draw(performance.now() / 1000); });
+  if (!('filter' in g)) cv.style.filter = 'blur(14px)';
+  if (reduce) { draw(0); return; }
+  const IDLE = matchMedia('(hover: none) and (pointer: coarse)').matches ? 100 : 66;
+  let lastDraw = 0, lastY = -1;
+  function loop(now) {
+    if (scrollY !== lastY) {
+      lastY = scrollY; const shift = (scrollY - d0) * PAR;
+      if (Math.abs(shift) > innerHeight * MARG * .8) { draw(now / 1000); lastDraw = now; }
+      else cv.style.transform = `translate3d(0, ${(-shift).toFixed(1)}px, 0)`;
+    }
+    if (now - lastDraw > IDLE && !document.hidden) { draw(now / 1000); lastDraw = now; }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
 <script>
 (() => {
   const html = document.documentElement;
@@ -805,6 +973,8 @@ label { display: block; margin-bottom: .7rem; }
       const ai = Math.min(3, Math.floor(mp * 4));
       if (ai !== cardScroll) { cardScroll = ai; openCard(ai); }
     }
+
+    const kt = $('contact'); kt.style.setProperty('--r', clamp(kt.getBoundingClientRect().top / H).toFixed(3));
 
     const cs = sections.find(s => { const r = s.getBoundingClientRect(); return r.top <= H * .5 && r.bottom > H * .5; });
     if (cs) {
