@@ -660,7 +660,9 @@ window.ObturaCarousel = function (opts) {
     const vs = `attribute vec2 a; uniform float c, w, h, cz, asp, f; varying vec2 uv; varying float sh;
       void main(){ float phi = c + (a.x - .5) * w; vec3 p = vec3(sin(phi), (a.y - .5) * h, cos(phi));
         uv = vec2(a.x, 1. - a.y); sh = 1. - .12 * smoothstep(.3, 1.5, abs(c));
-        float z = p.z - cz; gl_Position = vec4(p.x * f / asp, p.y * f, .5 * (-z), -z); }`;
+        float z = p.z - cz; vec4 P = vec4(p.x * f / asp, p.y * f, .5 * (-z), -z);
+        // courbure en anneau, comme la vidéo : pleine hauteur au centre, de plus en plus petit vers les bords
+        float xn = P.x / P.w; P.y *= 1. - .3 * xn * xn; gl_Position = P; }`;
     // bords lissés au pixel près (dérivées écran) : plus d'escalier en haut et en bas des cartes vues de biais
     const deriv = !!gl.getExtension('OES_standard_derivatives');
     const fs = (deriv ? '#extension GL_OES_standard_derivatives : enable\n' : '') + `precision mediump float; uniform sampler2D t; uniform float ar, bl; varying vec2 uv; varying float sh;
