@@ -418,6 +418,77 @@ main, footer { position: relative; z-index: 1; }
 .contact .sign { color: #fff; font-size: 26vw; }
 .contact .foot a:hover { color: #fff; }
 
+
+/* ---------- Manifeste (repris de magasin) ---------- */
+.manifest { position: relative; z-index: 6; padding-block: clamp(7rem, 22vh, 12rem); }
+.manifest > .xs { color: var(--grey); margin-bottom: 2rem; display: flex; align-items: center; gap: .9rem; }
+.manifest > .xs::after { content: ""; width: 4rem; height: 1px; background: currentColor; opacity: .5; }
+.manifest .big { max-width: 17em; font: 500 clamp(1.9rem, 4.4vw, 4rem)/1.08 var(--f-sans); letter-spacing: -.035em; }
+.manifest .big .serif { font-size: 1.08em; }
+.js .manifest .w { opacity: .14; }
+.manifest .row { margin-top: clamp(2.5rem, 6vh, 4rem); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.4rem; color: var(--grey); }
+.more { display: inline-flex; gap: .8rem; align-items: center; padding: .45rem .5rem .45rem 1.2rem; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 500; text-decoration: none; }
+.more span { display: grid; place-items: center; width: 2rem; aspect-ratio: 1; border-radius: 50%; color: #fff; background: linear-gradient(135deg, var(--v1), var(--v3)); transition: transform .4s var(--out); }
+.more:hover span { transform: rotate(-45deg); }
+
+/* ---------- Valeurs : trois colonnes en bas de la photo ---------- */
+.vals::before { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(rgba(8, 8, 8, 0), rgba(8, 8, 8, .74)); }
+.vcols { position: absolute; left: var(--gl); right: var(--gr); bottom: clamp(5.5rem, 13vh, 8rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3vw; }
+.vc { border-top: 1px solid rgba(255, 255, 255, .35); padding-top: 1.1rem; opacity: .22; transform: translateY(18px); transition: opacity .7s ease, transform .9s var(--out); }
+.vc.on { opacity: 1; transform: none; }
+.vc .xs { display: block; color: rgba(255, 255, 255, .72); margin-bottom: 1.4rem; }
+.vc h3 { font: italic 400 clamp(2.6rem, 4.8vw, 4.8rem)/.95 var(--f-mark); letter-spacing: -.02em; margin-bottom: .9rem; }
+.vc p { max-width: 24rem; color: rgba(255, 255, 255, .88); }
+
+/* ---------- Méthode : la liste des étapes, la photo qui change ---------- */
+.method { height: 340vh; }
+.m-stage { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 5vw; padding-block: 5.6rem 4.6rem; }
+.m-left { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; min-height: 0; }
+.mlab { color: var(--grey); margin-bottom: 1.2rem; }
+.method h2 { font-size: clamp(2.8rem, 6vw, 6rem); letter-spacing: -.05em; }
+.method h2 .ln:nth-last-child(-n+2) > span { font-family: var(--f-mark); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+.m-sub { margin-top: 1.2rem; color: var(--grey); max-width: 26rem; }
+.steps2 { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.st { border-bottom: 1px solid var(--line); padding: .95rem 0; cursor: pointer; }
+.st .t { display: flex; align-items: baseline; gap: 1.2rem; font-size: clamp(1.4rem, 2.3vw, 2.2rem); font-weight: 500; letter-spacing: -.035em; color: var(--mute); transition: color .45s ease; }
+.st .t .xs { color: inherit; }
+.st .dot { margin-left: auto; align-self: center; width: .6rem; height: .6rem; border-radius: 50%; background: linear-gradient(135deg, var(--v1), var(--v3)); transform: scale(0); transition: transform .5s var(--out); }
+.st.on .t { color: var(--ink); }
+.st.on .dot { transform: scale(1); }
+.st .d { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s var(--out); }
+.st .d > div { min-height: 0; overflow: hidden; }
+.st .d p { padding: .7rem 0 .2rem 2.6rem; color: var(--grey); max-width: 32rem; }
+.st.on .d { grid-template-rows: 1fr; }
+.m-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.2rem; color: var(--grey); }
+.prog { position: relative; height: 1px; background: var(--line); }
+.prog::after { content: ""; position: absolute; inset: -.5px 0; background: linear-gradient(90deg, var(--v1), var(--v2), var(--v3), var(--v4)); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.m-pic { position: relative; border-radius: 10px; overflow: hidden; min-height: 0; background: #d9d8d4; }
+.m-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); transform: scale(1.14); transition: clip-path 1.1s var(--io), transform 1.6s var(--out); }
+.m-pic img.on { clip-path: inset(0 0 0 0); transform: none; }
+.m-pic img:nth-child(1) { z-index: 1; } .m-pic img:nth-child(2) { z-index: 2; } .m-pic img:nth-child(3) { z-index: 3; } .m-pic img:nth-child(4) { z-index: 4; }
+.m-pic::after { content: ""; position: absolute; inset: 55% 0 0; z-index: 5; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .45)); }
+.m-num { position: absolute; left: 1.4rem; bottom: .6rem; z-index: 6; font: italic 400 clamp(5rem, 10vw, 9.5rem)/.85 var(--f-mark); color: #fff; letter-spacing: -.03em; }
+
+@media (max-width: 860px) {
+  .vcols { grid-template-columns: 1fr; gap: 1.2rem; bottom: 5.5rem; }
+  .vc .xs { display: none; }
+  .vc h3 { font-size: 2.2rem; margin-bottom: .4rem; }
+  .vc p { font-size: .92rem; }
+  .method { height: auto; }
+  .m-stage { position: relative; height: auto; grid-template-columns: 1fr; padding-block: 5rem; }
+  .st .t { color: var(--ink); }
+  .st .d { grid-template-rows: 1fr; }
+  .st .dot { display: none; }
+  .m-meta { display: none; }
+  .m-pic { aspect-ratio: 4 / 3; order: -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .method { height: auto; }
+  .m-stage { position: relative; height: auto; }
+  .st .d { grid-template-rows: 1fr; }
+  .vc { opacity: 1; transform: none; }
+  .js .manifest .w { opacity: 1; }
+}
 </style>
 </head>
 <body>
@@ -476,27 +547,21 @@ main, footer { position: relative; z-index: 1; }
           <figure class="tile hide-s" style="grid-column:8/9;grid-row:3/4"><img src="images/route.jpg" alt=""></figure>
         </div>
 
-        <div class="p-edito">
-          <div class="side" aria-hidden="true"><span class="xs">Studio web</span><span class="mark">Obtura</span><span class="xs">FR</span></div>
-          <div class="edito">
-            <h2 class="big t1 lines">Sur mesure</h2>
-            <div class="meta">
-              <p><b>Deux étudiants, <span class="serif grad">un seul studio.</span></b> Gabriel Aillet et Arthur Goubill créent et entretiennent des sites web pour les entreprises.</p>
-              <p>Le design, le développement et le lien avec vous : on fait tout ensemble, du premier appel aux mises à jour.</p>
-              <a class="team-link" href="equipe.html" data-label="Équipe">Rencontrer l'équipe <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="photo" aria-hidden="true"><img src="images/brume-xl.jpg" alt=""></div>
-            <p class="big year" aria-hidden="true">/26</p>
-            <p class="big t2 lines">Nantes</p>
-            <a class="go" href="#projets">Voir les projets <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-
-        <div class="p-band" aria-hidden="true">
-          <div class="band-text"><p id="band-text">Création / Design / Développement / Maintenance / Création /</p></div>
-          <div class="band-pic"><img src="images/cretes-xl.jpg" alt=""></div>
-        </div>
       </div>
+    </div>
+  </section>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Manifeste -->
+  <section class="manifest gut" data-label="Studio" data-next="#approche" aria-labelledby="t-man">
+    <p class="xs" id="t-man">Qui sommes-nous</p>
+    <p class="big" id="manifest">Deux étudiants à Nantes, <span class="serif grad">un seul studio.</span> On crée et on entretient des sites web pour les entreprises, et on fait tout à deux : le design, le développement et le lien avec vous.</p>
+    <div class="row">
+      <a class="more" href="equipe.html" data-label="Équipe">Rencontrer l'équipe <span aria-hidden="true">→</span></a>
+      <span class="xs">Gabriel Aillet · Arthur Goubill</span>
     </div>
   </section>
 
@@ -522,14 +587,10 @@ main, footer { position: relative; z-index: 1; }
       <div class="v-img" aria-hidden="true"><img src="images/sentier-xl.jpg" alt=""></div>
       <p class="v-label" aria-hidden="true">Approche<sup class="n">(03)</sup></p>
       <div class="vals" aria-hidden="true">
-        <div class="vline"></div>
-        <div class="rule"></div>
-        <span class="num xs">02</span><span class="name xs">Approche</span>
-        <div class="vtrack" id="vtrack"><h2>Clarté</h2><h2>Rapidité</h2><h2>Suivi</h2></div>
-        <div class="vtexts" id="vtexts">
-          <p class="on">Un visiteur comprend en quelques secondes ce que vous faites et comment vous joindre. Chaque page part de votre métier et de vos clients.</p>
-          <p>Un code propre et léger. Votre site s'ouvre vite sur téléphone comme sur ordinateur, et il est pensé pour être bien trouvé sur Google.</p>
-          <p>On reste là après la mise en ligne : mises à jour, corrections et évolutions, aussi longtemps que vous en avez besoin.</p>
+        <div class="vcols">
+          <div class="vc"><span class="xs">Approche</span><h3>Clarté</h3><p>Un visiteur comprend en quelques secondes ce que vous faites et comment vous joindre. Chaque page part de votre métier et de vos clients.</p></div>
+          <div class="vc"><span class="xs">&nbsp;</span><h3>Rapidité</h3><p>Un code propre et léger. Votre site s'ouvre vite sur téléphone comme sur ordinateur, et il est pensé pour être bien trouvé sur Google.</p></div>
+          <div class="vc"><span class="xs">&nbsp;</span><h3>Suivi</h3><p>On reste là après la mise en ligne : mises à jour, corrections et évolutions, aussi longtemps que vous en avez besoin.</p></div>
         </div>
       </div>
       <div class="sr">
@@ -584,16 +645,23 @@ main, footer { position: relative; z-index: 1; }
   <!-- 5. Méthode -->
   <section class="method" id="methode" data-label="Méthode" data-next="#contact" aria-labelledby="t-meth">
     <div class="m-stage gut">
-      <div class="head">
-        <h2 id="t-meth" class="lines">Comment ça se passe</h2>
-        <p>Quatre étapes, toujours dans le même ordre. Vous validez chacune avant de passer à la suivante.</p>
+      <div class="m-left">
+        <div>
+          <p class="xs mlab">Méthode</p>
+          <h2 id="t-meth" class="lines">Comment ça se passe</h2>
+          <p class="m-sub">Quatre étapes, toujours dans le même ordre. Vous validez chacune avant de passer à la suivante.</p>
+        </div>
+        <ol class="steps2">
+          <li class="st on"><div class="t"><span class="xs">01</span><span>On en parle</span><i class="dot"></i></div><div class="d"><div><p>Vous nous expliquez votre activité et ce que votre site doit faire pour vous.</p></div></div></li>
+          <li class="st"><div class="t"><span class="xs">02</span><span>On dessine</span><i class="dot"></i></div><div class="d"><div><p>On vous montre le design avant de coder, et on l'ajuste avec vous.</p></div></div></li>
+          <li class="st"><div class="t"><span class="xs">03</span><span>On construit</span><i class="dot"></i></div><div class="d"><div><p>On développe le site, rapide et lisible sur tous les écrans, puis on le met en ligne.</p></div></div></li>
+          <li class="st"><div class="t"><span class="xs">04</span><span>On l'entretient</span><i class="dot"></i></div><div class="d"><div><p>On reste là après la mise en ligne : mises à jour, corrections et évolutions.</p></div></div></li>
+        </ol>
+        <div class="m-meta"><span class="xs" id="m-count">Étape 01 / 04</span><div class="prog"></div></div>
       </div>
-      <div class="cards" id="cards">
-        <svg class="trail" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f45ff"/><stop offset=".4" stop-color="#7a3cff"/><stop offset=".75" stop-color="#ff4f8b"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path pathLength="1" d="M-10,90 C90,20 170,130 260,74 S420,8 510,70 S690,138 770,62 S930,10 1010,52"/></svg>
-        <article class="card on" style="--tint:var(--c1);--a:var(--v1);--b:var(--v2);--c:var(--v5)"><div class="c-top"><span class="no" aria-hidden="true">01</span><span class="xs lab">On en parle</span></div><div class="body"><h3>On en parle</h3><p>Vous nous expliquez votre activité et ce que votre site doit faire pour vous.</p></div></article>
-        <article class="card" style="--tint:var(--c2);--a:var(--v2);--b:var(--v3);--c:var(--v1)"><div class="c-top"><span class="no" aria-hidden="true">02</span><span class="xs lab">On dessine</span></div><div class="body"><h3>On dessine</h3><p>On vous montre le design avant de coder, et on l'ajuste avec vous.</p></div></article>
-        <article class="card" style="--tint:var(--c3);--a:var(--v3);--b:var(--v4);--c:var(--v2)"><div class="c-top"><span class="no" aria-hidden="true">03</span><span class="xs lab">On construit</span></div><div class="body"><h3>On construit</h3><p>On développe le site, rapide et lisible sur tous les écrans, puis on le met en ligne.</p></div></article>
-        <article class="card" style="--tint:var(--c4);--a:var(--v4);--b:var(--v5);--c:var(--v3)"><div class="c-top"><span class="no" aria-hidden="true">04</span><span class="xs lab">On l'entretient</span></div><div class="body"><h3>On l'entretient</h3><p>On reste là après la mise en ligne : mises à jour, corrections et évolutions.</p></div></article>
+      <div class="m-pic" aria-hidden="true">
+        <img src="images/ponton.jpg" alt="" class="on"><img src="images/collines.jpg" alt=""><img src="images/cretes.jpg" alt=""><img src="images/canopee.jpg" alt="">
+        <span class="m-num" id="m-num">01</span>
       </div>
     </div>
   </section>
@@ -821,8 +889,8 @@ main, footer { position: relative; z-index: 1; }
   if (!gl) ring.classList.add('nogl');
   else {
     const vs = `attribute vec2 a; uniform float c, w, h, cz, asp, f; varying vec2 uv; varying float sh;
-      void main(){ float phi = c + (a.x - .5) * w; vec3 p = vec3(sin(phi), (a.y - .5) * h, -cos(phi));
-        uv = vec2(a.x, 1. - a.y); sh = 1. - .3 * smoothstep(.3, 1.4, abs(c));
+      void main(){ float phi = c + (a.x - .5) * w; vec3 p = vec3(sin(phi), (a.y - .5) * h, cos(phi));
+        uv = vec2(a.x, 1. - a.y); sh = 1. - .22 * smoothstep(.3, 1.2, abs(c));
         float z = p.z - cz; gl_Position = vec4(p.x * f / asp, p.y * f, .5 * (-z), -z); }`;
     const fs = `precision mediump float; uniform sampler2D t; uniform float ar; varying vec2 uv; varying float sh;
       void main(){ vec2 q = abs(uv - .5) * vec2(ar, 1.); vec2 b = vec2(ar * .5, .5) - .025;
@@ -852,17 +920,17 @@ main, footer { position: relative; z-index: 1; }
         };
         im.src = 'images/projets/' + p[2] + '.jpg'; return t;
       });
-      const step = (2 * Math.PI) / N, W = step * .87, H = W / 1.6, CZ = .82;
+      const step = .85, W = .7, H = W / 1.52, CZ = 2.4;
       draw = () => {
         const dpr = Math.min(2, devicePixelRatio || 1), w = ring.clientWidth, h = ring.clientHeight;
         if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
         gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        const asp = w / h, share = w < 700 ? .86 : .66;
-        const f = Math.min(share * asp * (Math.cos(W / 2) + CZ) / Math.sin(W / 2), .92 * (1 + CZ) / (H / 2));
-        gl.uniform1f(uw, W); gl.uniform1f(uh, H); gl.uniform1f(ucz, CZ); gl.uniform1f(uasp, asp); gl.uniform1f(uf, f); gl.uniform1f(uar, 1.6);
+        const asp = w / h, share = w < 700 ? .78 : .44;
+        const f = Math.min(share * asp * (CZ - Math.cos(W / 2)) / Math.sin(W / 2), .46 * (CZ - 1) / (H / 2));
+        gl.uniform1f(uw, W); gl.uniform1f(uh, H); gl.uniform1f(ucz, CZ); gl.uniform1f(uasp, asp); gl.uniform1f(uf, f); gl.uniform1f(uar, 1.52);
         const order = [];
-        for (let i = 0; i < N; i++) { const c = mod((i - cur) * step + Math.PI, 2 * Math.PI) - Math.PI; if (Math.abs(c) < 1.6) order.push([i, c]); }
-        order.sort((x, y) => Math.abs(x[1]) - Math.abs(y[1]));
+        for (let i = 0; i < N; i++) { const c = (i - cur) * step; if (Math.abs(c) < 1.35) order.push([i, c]); }
+        order.sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]));
         order.forEach(([i, c]) => { gl.uniform1f(uc, c); gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.drawArrays(gl.TRIANGLES, 0, S * 6); });
       };
     }
@@ -914,13 +982,30 @@ main, footer { position: relative; z-index: 1; }
   const hz = $('studio'), track = $('hz-track'), band = $('band-text');
   const tiles = [...document.querySelectorAll('.tile img, .edito .photo img')];
   const vision = $('approche'), field = [...vision.querySelectorAll('.field img')];
-  const vtrack = $('vtrack'), vw = [...vtrack.children], vt = [...$('vtexts').children];
+  const vcs = [...document.querySelectorAll('.vc')];
+  const man = $('manifest'), mwords = [];
+  (function split(node) {
+    [...node.childNodes].forEach(c => {
+      if (c.nodeType === 3) { const fr = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) fr.appendChild(document.createTextNode(t)); else { const w = document.createElement('span'); w.className = 'w'; w.textContent = t; fr.appendChild(w); mwords.push(w); } });
+        c.replaceWith(fr); }
+      else if (c.nodeType === 1) split(c);
+    });
+  })(man);
+  man.querySelectorAll('.grad .w').forEach(w => w.classList.add('grad'));
+  let lastMan = -1;
   const method = document.querySelector('.method'), sections = [...document.querySelectorAll('main > section')];
   const pill = $('pill'), pl = $('pill-label'), pn = $('pill-next');
-  let lastV = 0, hzDist = 0, cardScroll = 0;
-  const cards = [...document.querySelectorAll('.card')];
-  const openCard = i => cards.forEach((c, k) => c.classList.toggle('on', k === i));
-  cards.forEach((c, i) => { c.addEventListener('click', () => openCard(i)); c.addEventListener('mouseenter', () => { if (!narrow()) openCard(i); }); });
+  let lastV = -2, hzDist = 0;
+  const steps = [...document.querySelectorAll('.st')], mpics = [...document.querySelectorAll('.m-pic img')];
+  let stepNow = 0;
+  const setStep = i => {
+    if (i === stepNow) return; stepNow = i;
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    mpics.forEach((p, k) => p.classList.toggle('on', k <= i));
+    $('m-num').textContent = '0' + (i + 1); $('m-count').textContent = `Étape 0${i + 1} / 04`;
+  };
+  steps.forEach((s, i) => s.addEventListener('click', () => setStep(i)));
 
   const layout = () => {
     if (!reduce) pj.style.height = ((N - 1) * .62 * innerHeight + innerHeight) + 'px';
@@ -934,7 +1019,6 @@ main, footer { position: relative; z-index: 1; }
     if (hzDist > 0) {
       const p = clamp(-hz.getBoundingClientRect().top / hzDist);
       track.style.transform = `translate3d(${(-p * hzDist).toFixed(1)}px,0,0)`;
-      band.style.transform = `translateX(${(-p * 38).toFixed(2)}%)`;
     }
     if (!narrow()) tiles.forEach(img => {
       const r = img.parentElement.getBoundingClientRect();
@@ -950,11 +1034,14 @@ main, footer { position: relative; z-index: 1; }
       vision.style.setProperty('--b', b.toFixed(4));
       const fp = clamp(y / (H * 1.9), 0, 1.2);
       field.forEach(img => { img.style.transform = `translate3d(0,${(-fp * H * 1.9 * +img.dataset.s).toFixed(1)}px,0)`; });
-      const f = b * (vw.length - 1), i0 = Math.floor(f), i1 = Math.min(vw.length - 1, i0 + 1), t = f - i0;
-      vtrack.style.transform = `translateX(${-(vw[i0].offsetLeft + (vw[i1].offsetLeft - vw[i0].offsetLeft) * t)}px)`;
-      vw.forEach((w, i) => w.style.opacity = (1 - Math.min(1, Math.abs(i - f)) * .62).toFixed(3));
-      const vi = Math.round(f);
-      if (vi !== lastV) { vt.forEach((el, k) => el.classList.toggle('on', k === vi)); lastV = vi; }
+      const vi = b <= .02 ? -1 : Math.min(2, Math.floor(b * 3.3));
+      if (vi !== lastV) { vcs.forEach((el, k) => el.classList.toggle('on', k <= vi)); lastV = vi; }
+
+      // manifeste : les mots s'allument au fil de la lecture
+      const mr = man.getBoundingClientRect();
+      const mp = clamp((H * .85 - mr.top) / (H * .5 + mr.height * .5));
+      const n = Math.round(mp * mwords.length * 1.08 * 50) / 50;
+      if (n !== lastMan) { lastMan = n; mwords.forEach((w, i) => w.style.opacity = (.14 + .86 * clamp(n - i)).toFixed(2)); }
     }
 
     // projets : le défilement fait tourner les écrans, avec une courte pause sur chacun
@@ -971,7 +1058,7 @@ main, footer { position: relative; z-index: 1; }
       const mp = clamp(-mr.top / (mr.height - H));
       method.style.setProperty('--p', mp.toFixed(4));
       const ai = Math.min(3, Math.floor(mp * 4));
-      if (ai !== cardScroll) { cardScroll = ai; openCard(ai); }
+      setStep(ai);
     }
 
     const kt = $('contact'); kt.style.setProperty('--r', clamp(kt.getBoundingClientRect().top / H).toFixed(3));
