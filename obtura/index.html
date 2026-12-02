@@ -489,6 +489,12 @@ main, footer { position: relative; z-index: 1; }
   .vc { opacity: 1; transform: none; }
   .js .manifest .w { opacity: 1; }
 }
+
+/* ---------- Ouverture : nom plus grand, mosaïque plus courte ---------- */
+.intro .mark, .p-name .mark { font-size: clamp(4.4rem, 14vw, 18rem); }
+.p-mosaic { width: 84vw; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.p-mosaic .tile.cut { display: none; }
+@media (max-width: 860px) { .intro .mark, .p-name .mark { font-size: 26vw; } .p-mosaic { width: 100%; } }
 </style>
 </head>
 <body>
@@ -541,10 +547,10 @@ main, footer { position: relative; z-index: 1; }
           <figure class="tile" style="grid-column:4/5;grid-row:3/4"><img src="images/lac.jpg" alt=""></figure>
           <figure class="tile" style="grid-column:5/6;grid-row:3/4"><img src="images/collines.jpg" alt=""></figure>
           <figure class="tile tall hide-s" style="grid-column:6/7;grid-row:1/4"><img src="images/ocean.jpg" alt=""></figure>
-          <figure class="tile hide-s" style="grid-column:7/9;grid-row:1/2"><img src="images/chalet.jpg" alt=""></figure>
-          <figure class="tile hide-s" style="grid-column:7/8;grid-row:2/4"><img src="images/pont.jpg" alt=""></figure>
-          <figure class="tile hide-s" style="grid-column:8/9;grid-row:2/3"><img src="images/falaise.jpg" alt=""></figure>
-          <figure class="tile hide-s" style="grid-column:8/9;grid-row:3/4"><img src="images/route.jpg" alt=""></figure>
+          <figure class="tile hide-s cut" style="grid-column:7/9;grid-row:1/2"><img src="images/chalet.jpg" alt=""></figure>
+          <figure class="tile hide-s cut" style="grid-column:7/8;grid-row:2/4"><img src="images/pont.jpg" alt=""></figure>
+          <figure class="tile hide-s cut" style="grid-column:8/9;grid-row:2/3"><img src="images/falaise.jpg" alt=""></figure>
+          <figure class="tile hide-s cut" style="grid-column:8/9;grid-row:3/4"><img src="images/route.jpg" alt=""></figure>
         </div>
 
       </div>
