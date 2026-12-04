@@ -365,10 +365,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .cta h2 { line-height: 1.14; }
   .cta h2 .ln { margin-bottom: 0; }
 }
+
+/* ---------- Passage crème → beige, repris du portfolio (noir ↔ blanc) : quand une zone beige passe le milieu de l'écran,
+   toute la page change de couleur en fondu, 0,9 s, même courbe ---------- */
+.tone { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--beige); opacity: 0; transition: opacity .9s cubic-bezier(.65, 0, .35, 1); }
+body.inverted .tone { opacity: 1; }
+.top { transition: background-color .9s cubic-bezier(.65, 0, .35, 1), box-shadow .4s; }
+body.inverted .top, body.inverted .top.solid { background: rgba(214, 198, 171, .95); }
+@media (prefers-reduced-motion: reduce) { .tone { transition: none; } }
+.cta { background: transparent; border-radius: 0; }
 </style>
 </head>
 <body>
 <div class="wall" aria-hidden="true"><canvas id="light"></canvas></div>
+<div class="tone" aria-hidden="true"></div>
 <div class="cols" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
 
@@ -478,7 +488,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     </ul>
   </section>
 
-  <section class="cta gut" aria-labelledby="t-cta">
+  <section class="cta gut" aria-labelledby="t-cta" data-dark>
     <p class="xs">Contact</p>
     <h2 id="t-cta" class="lines">Un projet ? Parlons-en.</h2>
     <div class="row">
@@ -593,6 +603,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     mm.addEventListener('click', e => { if (e.target.closest('a')) setM(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) { setM(false); mb.focus(); } });
     addEventListener('resize', () => { if (innerWidth > 860 && !mm.hidden) setM(false); }); }
+
+
+  /* ---------- Sections qui passent au beige (comme le portfolio) ---------- */
+  { const zones = [...document.querySelectorAll('[data-dark]')];
+    const darkIO = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) document.body.classList.add('inverted');
+      else if (!zones.some(s => { const r = s.getBoundingClientRect(); return r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5; })) document.body.classList.remove('inverted');
+    }), { rootMargin: '-50% 0px -50% 0px' });
+    zones.forEach(s => darkIO.observe(s)); }
 
   /* ---------- Titres : chaque mot monte ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });

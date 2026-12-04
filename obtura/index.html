@@ -377,10 +377,20 @@ body.menu-open { overflow: hidden; }
   .facts div { grid-template-columns: 5.5rem minmax(0, 1fr); }
   .p-contact .foot { flex-direction: column; gap: .5rem; }
 }
+
+/* ---------- Passage crème → beige, repris du portfolio (noir ↔ blanc) : quand une zone beige passe le milieu de l'écran,
+   toute la page change de couleur en fondu, 0,9 s, même courbe ---------- */
+.tone { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--beige); opacity: 0; transition: opacity .9s cubic-bezier(.65, 0, .35, 1); }
+body.inverted .tone { opacity: 1; }
+.top { transition: background-color .9s cubic-bezier(.65, 0, .35, 1), box-shadow .4s; }
+body.inverted .top, body.inverted .top.solid { background: rgba(214, 198, 171, .95); }
+@media (prefers-reduced-motion: reduce) { .tone { transition: none; } }
+.hz, .p-mosaic { background: transparent; }
 </style>
 </head>
 <body>
 <div class="wall" aria-hidden="true"><canvas id="light"></canvas></div>
+<div class="tone" aria-hidden="true"></div>
 <div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
 <div class="intro" id="intro" aria-hidden="true">
   <div class="aura"><i></i><i></i><i></i><i></i></div>
@@ -450,7 +460,7 @@ body.menu-open { overflow: hidden; }
   </section>
 
   <!-- 3. Le nom, les images, le contact -->
-  <section class="hz" id="studio" aria-label="Le studio">
+  <section class="hz" id="studio" aria-label="Le studio" data-dark>
     <div class="hz-stage">
       <div class="hz-track" id="hz-track">
         <div class="p-name">
@@ -1006,6 +1016,15 @@ window.ObturaCarousel = function (opts) {
     mm.addEventListener('click', e => { if (e.target.closest('a')) setM(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) { setM(false); mb.focus(); } });
     addEventListener('resize', () => { if (innerWidth > 860 && !mm.hidden) setM(false); }); }
+
+
+  /* ---------- Sections qui passent au beige (comme le portfolio) ---------- */
+  { const zones = [...document.querySelectorAll('[data-dark]')];
+    const darkIO = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) document.body.classList.add('inverted');
+      else if (!zones.some(s => { const r = s.getBoundingClientRect(); return r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5; })) document.body.classList.remove('inverted');
+    }), { rootMargin: '-50% 0px -50% 0px' });
+    zones.forEach(s => darkIO.observe(s)); }
 
   /* ---------- Contact ---------- */
   const copy = $('copy');
