@@ -275,6 +275,45 @@ label { display: block; margin-bottom: .6rem; }
 .s-more > p::before { content: ""; display: block; height: .55rem; }
 .s-min li:hover .s-more, .s-min li:focus-within .s-more { grid-template-rows: 1fr; opacity: 1; transform: none; transition-delay: .7s; }
 @media (prefers-reduced-motion: reduce) { .s-min h3.fh { transition: none; } .s-more { transition: none !important; } }
+
+/* ==========================================================================
+   Charte de couleurs (04/12/2026), règle du 60 / 30 / 10, comme sur le site du dépôt commun :
+   crème #F3EEE1 (60 %, le fond), beige #C8B399 (30 %, les grandes surfaces), vert sauge #7C8A6E (10 %, les accents).
+   Texte en gris-vert très foncé #23251F.
+   ========================================================================== */
+:root {
+  --creme: #F3EEE1; --beige: #C8B399; --sauge: #7C8A6E;
+  --paper: #F3EEE1; --white: #F7F3E9; --ink: #23251F; --grey: #65675C; --mute: #B4AC9B; --line: rgba(35, 37, 31, .15);
+  --v1: #7C8A6E; --v2: #6A775D; --v3: #C8B399; --v4: #B59F82; --v5: #A7B199;
+  --c1: #EAE2D0; --c2: #DFE3D6; --c3: #EAE2D0; --c4: #DFE3D6;
+}
+body { background: var(--paper); color: var(--ink); }
+.wipe { background: var(--sauge); color: var(--creme); }
+
+.top.solid { background: rgba(243, 238, 225, .93); }
+/* le bas de page en beige (30 %) : le nom, les images, le contact */
+.hz { background: var(--beige); color: var(--ink); }
+.p-name .foot { color: #3c3e35; }
+.p-name .foot p:nth-child(2) { color: var(--ink); }
+.p-name .foot .grad { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); font-family: var(--f-mark); font-style: italic; font-size: 1.25em; letter-spacing: 0; text-transform: none; }
+.p-mosaic { background: var(--beige); }
+.p-contact { color: var(--ink); }
+.p-contact .xs, .p-contact .foot { color: #3c3e35; }
+.p-contact .btn { background: var(--ink); color: var(--creme); }
+.p-contact .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(35, 37, 31, .4); }
+.p-contact .btn:focus-visible { outline-color: var(--ink); }
+.p-contact .field { border-color: rgba(35, 37, 31, .35); }
+.p-contact .field input { color: var(--ink); }
+.p-contact .field input::placeholder { color: #5d5f53; }
+.p-contact .note { color: #3c3e35; }
+.p-contact .facts div { border-color: rgba(35, 37, 31, .2); }
+.p-contact .foot a:hover, .p-contact .facts a:hover { color: var(--ink); text-decoration: underline; }
+.top.dark { background: rgba(200, 179, 153, .95); color: var(--ink); box-shadow: 0 1px 0 rgba(35, 37, 31, .14); }
+.top.dark .where { color: #3c3e35; }
+.top.dark nav a:hover, .top.dark nav a.on { background: rgba(35, 37, 31, .09); }
+.top.dark .cta { background: var(--ink); color: var(--creme); }
+.cta { background: var(--ink); color: var(--creme); }
+.cta span { background: var(--sauge); color: var(--creme); }
 </style>
 </head>
 <body>
@@ -416,12 +455,12 @@ label { display: block; margin-bottom: .6rem; }
     d0 = scrollY; cv.style.transform = '';
     const HH = H + 2 * OFF, m = Math.max(W, H), wind = Math.sin(t * .09) * .6 + Math.sin(t * .031 + 2) * .4;
     g1.clearRect(0, 0, W, HH); g2.clearRect(0, 0, W, HH);
-    g1.fillStyle = '#e1e1df';
+    g1.fillStyle = '#ECE5D4';
     for (const s of spots) {
       const dx = (Math.sin(t * s.f + s.ph) + Math.sin(t * s.f * 1.7 + s.ph * 2) * .5 + wind * .6) * s.amp, dy = Math.cos(t * s.f * .8 + s.ph) * s.amp;
       g1.beginPath(); g1.ellipse((s.x + dx) * W, (wy(s.y) + dy) * H + OFF, s.rx * m, s.ry * m, s.a + wind * .05, 0, 7); g1.fill();
     }
-    g2.fillStyle = '#dedcd8'; g2.strokeStyle = '#dedcd8'; g2.lineCap = 'round';
+    g2.fillStyle = '#E4DAC4'; g2.strokeStyle = '#E4DAC4'; g2.lineCap = 'round';
     for (const b of branches) {
       const sway = wind * .012, sh = wy((b.y0 + b.y1) / 2) - (b.y0 + b.y1) / 2, y0 = b.y0 + sh, y1 = b.y1 + sh;
       g2.lineWidth = b.w * m; g2.beginPath(); g2.moveTo(b.x0 * W, y0 * H + OFF);
@@ -431,7 +470,7 @@ label { display: block; margin-bottom: .6rem; }
       const dx = (Math.sin(t * l.f + l.ph) + wind) * l.amp, dy = Math.cos(t * l.f * 1.3 + l.ph) * l.amp;
       g2.beginPath(); g2.ellipse((l.x + dx) * W, (wy(l.y) + dy) * H + OFF, l.r * m, l.r * m * .45, l.a, 0, 7); g2.fill();
     }
-    g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#e8e7e4'; g.fillRect(0, 0, W, HH);
+    g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#F3EEE1'; g.fillRect(0, 0, W, HH);
     g.filter = `blur(${Math.round(m * .03)}px)`; g.drawImage(lay1, 0, 0);
     g.filter = `blur(${Math.round(m * .014)}px)`; g.globalAlpha = .45; g.drawImage(lay2, 0, 0);
     g.filter = 'none'; g.globalAlpha = 1;
@@ -460,7 +499,7 @@ label { display: block; margin-bottom: .6rem; }
    Pages sombres façon portfolio éditorial (#111, typographie blanche, filets fins), avec le contenu réel d'Obtura. */
 window.ObturaScreens = (() => {
   const W = 1520, H = 800, M = 48;
-  const INK = '#111111', WHITE = '#f2f2f0', GREY = '#8a8a86', DIM = '#3a3a38', LINE = 'rgba(255,255,255,.10)';
+  const INK = '#23251F', WHITE = '#F3EEE1', GREY = '#A8A291', DIM = '#4a4c41', LINE = 'rgba(243,238,225,.12)', SAUGE = '#7C8A6E', BEIGE = '#C8B399';
   const SANS = '"Inter Tight", "Helvetica Neue", Arial, sans-serif', SERIF = '"Instrument Serif", Georgia, serif', MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
 
   const PROJECTS = [
@@ -533,7 +572,7 @@ window.ObturaScreens = (() => {
       bg(g, INK); chrome(g, true, 'Projets');
       text(g, 'INDEX', M, 108, `400 13px ${MONO}`, GREY);
       const on = 4;
-      PROJECTS.forEach((p, i) => text(g, p[0], M, 172 + i * 54, `500 44px ${SANS}`, i === on ? WHITE : DIM));
+      PROJECTS.forEach((p, i) => text(g, p[0], M, 172 + i * 54, `500 44px ${SANS}`, i === on ? BEIGE : DIM));
       const rx = W - M - 520; cover(g, im['concept-1'], rx, 132, 520, 326);
       text(g, '05 / 10', rx, 500, `400 13px ${MONO}`, GREY);
       wrap(g, 'Concept de site pour une boulangerie de quartier : la carte du jour, les horaires et la commande à emporter.', rx, 538, 480, 28, `400 19px ${SANS}`, '#c9c9c5');
@@ -542,7 +581,7 @@ window.ObturaScreens = (() => {
     } },
     { name: '404', sub: 'Page introuvable', link: '#accueil', draw(g) {
       bg(g, INK); chrome(g, true);
-      text(g, '404', W / 2, H / 2 + 70, `500 230px ${SANS}`, WHITE, 'center');
+      text(g, '404', W / 2, H / 2 + 70, `500 230px ${SANS}`, BEIGE, 'center');
       text(g, 'Page introuvable', M, H - 92, `500 22px ${SANS}`, WHITE);
       text(g, "La page demandée n'existe pas, ou plus.", M, H - 64, `400 16px ${SANS}`, GREY);
       text(g, "RETOUR À L'ACCUEIL →", W - M, H - 64, `400 12px ${MONO}`, WHITE, 'right');
@@ -560,7 +599,7 @@ window.ObturaScreens = (() => {
       text(g, 'DÉFILER ↓', W - M, H - 78, `400 12px ${MONO}`, WHITE, 'right');
     } },
     { name: 'Maison Brioche', sub: 'Étude de cas', link: '#studio', draw(g, im) {
-      bg(g, '#ecebe8'); chrome(g, false, 'Projets');
+      bg(g, '#F3EEE1'); chrome(g, false, 'Projets');
       text(g, 'ÉTUDE DE CAS · CONCEPT FICTIF', M, 116, `400 13px ${MONO}`, '#6b6b67');
       text(g, 'Maison Brioche', M, 196, `500 64px ${SANS}`, INK);
       wrap(g, "Un site de boulangerie de quartier : la carte du jour, les horaires et la commande à emporter, lisibles d'un coup d'œil sur téléphone.", M, 254, 470, 30, `400 20px ${SANS}`, '#3d3d3a');
@@ -605,7 +644,7 @@ window.ObturaScreens = (() => {
       bg(g, INK); chrome(g, true, 'Contact');
       text(g, 'CONTACT', M, 116, `400 13px ${MONO}`, GREY);
       text(g, 'Parlons de', M, 330, `italic 400 150px ${SERIF}`, WHITE);
-      text(g, 'votre site.', M, 470, `italic 400 150px ${SERIF}`, WHITE);
+      text(g, 'votre site.', M, 470, `italic 400 150px ${SERIF}`, BEIGE);
       text(g, 'contact@obturastudio.fr', M, 580, `500 36px ${SANS}`, WHITE);
       [['Où', 'Nantes, et partout à distance'], ['Réseaux', 'Instagram et TikTok : Obtura Web']].forEach((r, i) => {
         const x = W - M - 520; const y = 500 + i * 62; line(g, x, y, W - M, y, 'rgba(255,255,255,.22)');
