@@ -320,6 +320,63 @@ body { background: var(--paper); color: var(--ink); }
 :root { --sauge-deep: #6E7E5F; }
 .wipe { color: var(--ink); }
 .s-min h3.fh { background-image: linear-gradient(90deg, var(--sauge-deep) 50%, var(--ink) 50%); }
+
+/* ---------- Menu du téléphone : un bouton « Menu » qui ouvre tous les liens en plein écran ---------- */
+.menu-btn { display: none; }
+.m-menu { position: fixed; inset: 0; z-index: 45; background: var(--paper); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+  padding: calc(4.4rem + env(safe-area-inset-top, 0px) + 1.4rem) max(16px, env(safe-area-inset-right, 0px)) calc(1.6rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); overflow-y: auto; }
+.m-menu[hidden] { display: none; }
+.m-menu nav { display: grid; border-top: 1px solid var(--line); }
+.m-menu nav a { display: flex; justify-content: space-between; align-items: baseline; padding: .6rem 0; border-bottom: 1px solid var(--line); text-decoration: none;
+  font-family: var(--f-sans); font-size: clamp(2.1rem, 10vw, 3rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.15; color: var(--ink); }
+.m-menu nav a::after { content: "→"; font-size: .5em; color: var(--grey); }
+.m-foot { display: grid; gap: 1rem; }
+.m-foot .xs { color: var(--grey); }
+.m-cta { display: flex; justify-content: space-between; align-items: center; padding: .95rem 1.2rem; border-radius: 99px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; }
+body.menu-open { overflow: hidden; }
+.top.menu { background: var(--paper) !important; box-shadow: 0 1px 0 var(--line) !important; color: var(--ink) !important; }
+@media (max-width: 860px) {
+  .menu-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: .55rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(58, 49, 43, .28); font: 500 .9rem/1 var(--f-sans); color: inherit; }
+  .menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .top .right .cta, .top .right .hbtn, .top .right .where { display: none; }
+}
+
+/* ---------- Sans chevauchement : titres plus aérés, contact qui tient sur les écrans bas ---------- */
+.m-lead { display: none; }
+.p-contact h2 { line-height: 1; margin: 1.4rem 0 1.6rem; font-size: clamp(3rem, min(8.4vw, 12vh), 8.4rem); }
+.s-min h3 { line-height: 1.02; }
+@media (min-width: 861px) and (max-height: 800px) {
+  .p-contact .in { gap: 1rem 4vw; }
+  .p-contact form { margin-top: 1.1rem; }
+  .p-contact .facts { gap: .6rem; }
+  .p-contact .facts div { padding-top: .5rem; }
+}
+
+/* ---------- Téléphone : refait ---------- */
+@media (max-width: 860px) {
+  .hero { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: .9rem;
+    padding: calc(var(--head) + 1.6rem) 0 2rem; }
+  .hero .title { position: static; translate: none; align-self: center; font-size: 25vw; line-height: 1; }
+  .ring { position: relative; inset: auto; height: clamp(190px, 30svh, 300px); }
+  .hero .cap { position: static; padding: 0 var(--gr) 0 var(--gl); }
+  .m-lead { display: grid; justify-items: center; gap: 1.2rem; padding: 1rem var(--gr) 0 var(--gl); text-align: center; }
+  .m-lead p { max-width: 21rem; color: var(--grey); font-size: 1.05rem; line-height: 1.45; }
+  .services { padding-block: 5rem 4.5rem; }
+  .s-top { margin-bottom: 1.6rem; }
+  .s-min li { padding: 1.1rem 0 1.2rem; }
+  .s-min h3 { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+  .s-min p { font-size: .95rem; }
+  .p-name { height: auto; padding: 5.5rem var(--gr) 2.4rem var(--gl); display: grid; gap: 2rem; }
+  .p-name .mark { position: static; translate: none; font-size: 24vw; line-height: 1; }
+  .p-name .foot { position: static; display: grid; gap: .8rem; }
+  .p-mosaic { gap: 5px; padding: 5px; grid-auto-rows: 34vw; }
+  .p-contact .in { padding: 4rem var(--gr) 2.4rem var(--gl); gap: 2.6rem; }
+  .p-contact h2 { font-size: clamp(2.8rem, 13vw, 4rem); margin: 1rem 0 1.4rem; }
+  .p-contact .field { flex-wrap: wrap; }
+  .p-contact .field input { flex-basis: 100%; }
+  .facts div { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  .p-contact .foot { flex-direction: column; gap: .5rem; }
+}
 </style>
 </head>
 <body>
@@ -339,8 +396,22 @@ body { background: var(--paper); color: var(--ink); }
     <a href="equipe.html" data-label="Équipe">Équipe</a>
     <a href="#contact" data-label="Contact">Contact</a>
   </nav>
-  <div class="right"><span class="where">Nantes, FR</span><a class="cta" href="#contact" data-label="Contact">Démarrer un projet <span aria-hidden="true">→</span></a></div>
+  <div class="right"><span class="where">Nantes, FR</span><a class="cta" href="#contact" data-label="Contact">Démarrer un projet <span aria-hidden="true">→</span></a><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button></div>
 </header>
+<div class="m-menu" id="m-menu" hidden>
+  <nav aria-label="Menu">
+    <a href="#accueil" data-label="Projets">Projets</a>
+    <a href="#services" data-label="Services">Services</a>
+    <a href="#studio" data-label="Studio">Studio</a>
+    <a href="equipe.html" data-label="Équipe">Équipe</a>
+    <a href="#contact" data-label="Contact">Contact</a>
+  </nav>
+  <div class="m-foot">
+    <a class="m-cta" href="#contact" data-label="Contact">Démarrer un projet <span aria-hidden="true">→</span></a>
+    <p class="xs">Nantes, FR · contact@obturastudio.fr</p>
+  </div>
+</div>
+
 
 <main>
   <!-- 1. Le nom et le carrousel -->
@@ -354,6 +425,10 @@ body { background: var(--paper); color: var(--ink); }
       <p class="xs">Studio web · Nantes</p>
       <p class="now" aria-live="polite"><b id="p-name">Projets</b><span class="xs" id="p-type">La grille</span></p>
       <p class="xs">Glisser · ← →</p>
+    </div>
+    <div class="m-lead">
+      <p>Création et maintenance de sites web sur mesure, à Nantes.</p>
+      <a class="cta" href="#contact" data-label="Contact">Démarrer un projet <span aria-hidden="true">→</span></a>
     </div>
     <ul class="sr">
       <li><a href="https://gabyaillet.github.io/port/magasin/index.html">La boutique Obtura, intro en 3D</a></li>
@@ -923,6 +998,15 @@ window.ObturaCarousel = function (opts) {
     intro.addEventListener('click', finish);
   }
 
+
+  /* ---------- Menu du téléphone ---------- */
+  { const mb = document.getElementById('menu-btn'), mm = document.getElementById('m-menu'), bar = document.querySelector('.top');
+    const setM = o => { mm.hidden = !o; mb.setAttribute('aria-expanded', String(o)); mb.textContent = o ? 'Fermer' : 'Menu'; document.body.classList.toggle('menu-open', o); bar.classList.toggle('menu', o); if (o) mm.querySelector('a').focus({ preventScroll: true }); };
+    mb.addEventListener('click', () => setM(mm.hidden));
+    mm.addEventListener('click', e => { if (e.target.closest('a')) setM(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) { setM(false); mb.focus(); } });
+    addEventListener('resize', () => { if (innerWidth > 860 && !mm.hidden) setM(false); }); }
+
   /* ---------- Contact ---------- */
   const copy = $('copy');
   const reset = () => setTimeout(() => copy.textContent = "Copier l'adresse", 2000);
@@ -947,7 +1031,7 @@ window.ObturaCarousel = function (opts) {
   ObturaCarousel({
     el: $('ring'), canvas: $('ring-gl'), count: views.length, textures: ObturaScreens.build(), reduce,
     active: () => html.classList.contains('ready'),
-    share: () => innerWidth < 700 ? .66 : .66, maxH: .9, slow: 1.35,
+    share: () => innerWidth < 700 ? .9 : .66, maxH: .9, slow: 1.35,
     onChange: i => { $('p-name').textContent = views[i].name; $('p-type').textContent = views[i].sub; },
     onOpen: i => { const a = document.createElement('a'); a.href = views[i].link; a.dataset.label = views[i].name; document.body.appendChild(a); a.click(); a.remove(); }
   });
