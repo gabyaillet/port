@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page introuvable · Obtura Studio</title>
+<meta name="description" content="Cette page n'existe pas, ou plus.">
+<meta property="og:title" content="Page introuvable · Obtura Studio">
+<meta property="og:description" content="Cette page n'existe pas, ou plus.">
+<meta name="theme-color" content="#F0E5DB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23474329' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23FC75B4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Inter+Tight:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* ==========================================================================
+   Pages intérieures d'Obtura (Projets, Services, Contact, Mentions légales, 404).
+   Charte 60 / 30 / 10 : crème #F0E5DB (fond), olive #474329 (titres géants, texte, grandes surfaces), rose #FC75B4 (accent).
+   Style repris des maquettes : très grandes capitales condensées (Anton) en olive, un mot écrit à la main en rose (Yellowtail),
+   petites étiquettes en capitales soulignées d'un trait rose.
+   ========================================================================== */
+:root {
+  --creme: #F0E5DB; --paper: #F0E5DB; --olive: #474329; --rose: #FC75B4; --rose-deep: #C2357A;
+  --ink: #474329; --grey: #6F6A55; --line: rgba(71, 67, 41, .16);
+  --f-big: "Anton", Impact, "Arial Narrow", sans-serif;
+  --f-script: "Yellowtail", "Brush Script MT", cursive;
+  --f-mark: "Instrument Serif", Georgia, serif;
+  --f-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --gl: max(16px, env(safe-area-inset-left, 0px), 2.4vw);
+  --gr: max(16px, env(safe-area-inset-right, 0px), 2.4vw);
+  --head: 4.4rem;
+  --out: cubic-bezier(.16, 1, .3, 1); --io: cubic-bezier(.76, 0, .24, 1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--f-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; transition: color .9s cubic-bezier(.65, 0, .35, 1); }
+body.menu-open { overflow: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.035em; line-height: 1.05; text-wrap: balance; }
+.gut { padding-left: var(--gl); padding-right: var(--gr); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--rose-deep); outline-offset: 3px; }
+
+/* étiquette en petites capitales, soulignée d'un trait rose */
+.lab { font: 700 .72rem/1.3 var(--f-sans); letter-spacing: .06em; text-transform: uppercase; }
+.lab::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: var(--rose); }
+.hatch { display: block; width: 2.6rem; height: .7rem; margin-bottom: .8rem; background: repeating-linear-gradient(-45deg, var(--rose) 0 2px, transparent 2px 9px); }
+
+/* mur, fondu de couleur, rideau */
+.wall { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.wall canvas { position: absolute; left: 0; top: -25%; width: 100%; height: 150%; display: block; will-change: transform; }
+.tone { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--olive); opacity: 0; transition: opacity .9s cubic-bezier(.65, 0, .35, 1); }
+body.inverted .tone { opacity: 1; }
+main, footer { position: relative; z-index: 1; }
+.wipe { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; pointer-events: none; transform: translateY(101%); background: var(--rose); color: var(--olive); border-radius: 50% 50% 0 0 / 14% 14% 0 0; }
+.wipe p { font: 400 clamp(3rem, 9vw, 7.5rem)/1 var(--f-script); overflow: hidden; padding: .1em .2em; }
+.wipe p span { display: block; transform: translateY(110%); }
+.wipe.hold, .wipe.hold p span { transform: none; border-radius: 0; }
+.wipe.in { transform: none; border-radius: 0; transition: transform .8s var(--io), border-radius .8s var(--io); }
+.wipe.in p span { transform: none; transition: transform .7s var(--out) .25s; }
+.wipe.out { transform: translateY(-101%); border-radius: 0 0 50% 50% / 0 0 14% 14%; transition: transform .9s var(--io), border-radius .9s var(--io); }
+.wipe.out p span { transform: translateY(-110%); transition: transform .4s var(--io); }
+
+/* ---------- menu du haut ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--paper); }
+.top { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50; height: var(--head); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
+  padding-left: var(--gl); padding-right: var(--gr); font-size: .9rem; background: rgba(240, 229, 219, .93); box-shadow: 0 1px 0 var(--line); transition: background-color .9s cubic-bezier(.65, 0, .35, 1), color .9s cubic-bezier(.65, 0, .35, 1); }
+.top a { text-decoration: none; }
+.logo { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; }
+.logo i { width: .95rem; height: .95rem; border-radius: 50%; border: 1.5px solid currentColor; }
+.top nav { display: flex; gap: .3rem; }
+.top nav a { padding: .45rem .8rem; border-radius: 99px; transition: background-color .25s; }
+.top nav a:hover, .top nav a[aria-current] { background: rgba(71, 67, 41, .08); }
+.top nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--rose); border-radius: 99px 99px 4px 4px; }
+.top .right { justify-self: end; display: flex; align-items: center; gap: 1.2rem; }
+.top .where { color: var(--grey); }
+.cta { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem .45rem .4rem 1rem; border-radius: 99px; background: var(--olive); color: var(--creme); font-weight: 500; }
+.cta span { display: grid; place-items: center; width: 1.7rem; aspect-ratio: 1; border-radius: 50%; background: var(--rose); color: var(--olive); transition: transform .4s var(--out); }
+.cta:hover span { transform: rotate(-45deg); }
+body.inverted .top { background: rgba(71, 67, 41, .95); color: var(--creme); box-shadow: 0 1px 0 rgba(240, 229, 219, .14); }
+body.inverted .top .where { color: rgba(240, 229, 219, .7); }
+body.inverted .top nav a:hover, body.inverted .top nav a[aria-current] { background: rgba(240, 229, 219, .1); }
+body.inverted .top .cta { background: var(--creme); color: var(--olive); }
+.menu-btn { display: none; }
+.m-menu { position: fixed; inset: 0; z-index: 45; background: var(--paper); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+  padding: calc(var(--head) + env(safe-area-inset-top, 0px) + 1.4rem) var(--gr) calc(1.6rem + env(safe-area-inset-bottom, 0px)) var(--gl); overflow-y: auto; }
+.m-menu[hidden] { display: none; }
+.m-menu nav { display: grid; border-top: 1px solid var(--line); }
+.m-menu nav a { display: flex; justify-content: space-between; align-items: baseline; padding: .5rem 0; border-bottom: 1px solid var(--line); text-decoration: none;
+  font: 400 clamp(2.4rem, 12vw, 3.4rem)/1.1 var(--f-big); text-transform: uppercase; color: var(--olive); }
+.m-menu nav a::after { content: "→"; font: 400 1.4rem/1 var(--f-sans); color: var(--rose-deep); }
+.m-foot { display: grid; gap: 1rem; }
+.m-foot p { color: var(--grey); font-size: .9rem; }
+.top.menu { background: var(--paper) !important; color: var(--ink) !important; }
+
+/* ---------- l'ouverture façon affiche ---------- */
+.poster { padding-block: calc(var(--head) + clamp(2rem, 6vh, 4rem)) clamp(3rem, 8vh, 5rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "a txt" "s s" "labs b"; gap: 1.6rem 3vw; align-items: end; }
+.big { font: 400 clamp(3.6rem, 13vw, 13rem)/1 var(--f-big); text-transform: uppercase; letter-spacing: -.005em; color: var(--olive); }
+.poster .a { grid-area: a; }
+.poster .b { grid-area: b; justify-self: end; text-align: right; white-space: nowrap; }
+.poster .txt { grid-area: txt; justify-self: end; align-self: start; max-width: 24rem; font: 700 .8rem/1.35 var(--f-sans); letter-spacing: .03em; text-transform: uppercase; text-align: justify; }
+.script { grid-area: s; justify-self: center; font: 400 clamp(2.8rem, 8vw, 7.5rem)/1.2 var(--f-script); color: var(--rose); transform: rotate(-4deg); padding: .05em .1em .15em; margin-block: -.2em; }
+.poster .labs { grid-area: labs; display: flex; flex-wrap: wrap; gap: 1.4rem 3rem; align-self: end; padding-bottom: .6rem; }
+
+/* ---------- blocs communs ---------- */
+.sec { padding-block: clamp(4rem, 12vh, 8rem); }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem 3vw; align-items: end; margin-bottom: clamp(2rem, 6vh, 3.6rem); }
+.sec-head h2 { font: 400 clamp(2.8rem, 7vw, 6.4rem)/.9 var(--f-big); text-transform: uppercase; letter-spacing: 0; }
+.sec-head p { color: var(--grey); max-width: 28rem; justify-self: end; }
+.btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.2rem; border-radius: 99px; background: var(--olive); color: var(--creme); font-weight: 500; font-size: .95rem; line-height: 1; }
+.btn.line { background: transparent; color: var(--olive); box-shadow: inset 0 0 0 1.5px var(--olive); }
+.btn:focus-visible { outline: 2px solid var(--rose-deep); outline-offset: 3px; }
+/* zones olive : le texte change de couleur en même temps que le fond (body.inverted), comme le portfolio */
+.dark, .foot { transition: color .9s cubic-bezier(.65, 0, .35, 1); }
+.dark .btn, .dark .btn.line { transition: background-color .9s, color .9s, box-shadow .9s; }
+body.inverted .dark, body.inverted .foot { color: var(--creme); }
+body.inverted .dark .btn { background: var(--creme); color: var(--olive); }
+body.inverted .dark .btn.line { background: transparent; color: var(--creme); box-shadow: inset 0 0 0 1.5px rgba(240, 229, 219, .6); }
+body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme); }
+.dark .sec-head p, .dark .muted { color: color-mix(in srgb, currentColor 74%, transparent); }
+
+/* apparitions */
+.js .rise { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform 1s var(--out); }
+.js .rise.in { opacity: 1; transform: none; }
+
+/* ---------- pied de page ---------- */
+.foot { padding-block: 3rem 1.6rem; display: grid; gap: 2.4rem; }
+.foot .sign { font: 400 clamp(5rem, 22vw, 20rem)/1 var(--f-big); text-transform: uppercase; letter-spacing: -.01em; }
+.foot .sign span { font: 400 .3em/1 var(--f-script); color: var(--rose); text-transform: none; margin-left: .15em; vertical-align: .55em; }
+.foot .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; font-size: .9rem; }
+.foot .row a { text-decoration: none; }
+.foot .row a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rose); }
+
+@media (max-width: 860px) {
+  :root { --head: 3.8rem; }
+  .top { grid-template-columns: 1fr auto; }
+  .top nav, .top .where, .top .right .cta { display: none; }
+  .menu-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: .55rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1px currentColor; font: 500 .9rem/1 var(--f-sans); }
+  .poster { grid-template-columns: 1fr; grid-template-areas: "a" "s" "b" "txt" "labs"; padding-top: calc(var(--head) + 2rem); row-gap: 1.2rem; }
+  .big { font-size: clamp(3rem, 17vw, 6rem); }
+  .poster .b { white-space: normal; }
+  .poster .b { justify-self: start; text-align: left; }
+  .poster .txt { justify-self: start; text-align: left; max-width: none; }
+  .script { justify-self: center; }
+  .sec-head { grid-template-columns: 1fr; }
+  .sec-head p { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .rise { opacity: 1; transform: none; }
+  * { transition: none !important; animation: none !important; }
+}
+
+
+.nf .big.b { font-size: clamp(2.6rem, 10vw, 10rem); }
+.nf { min-height: 82vh; min-height: 82svh; }
+
+</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true"><canvas id="light"></canvas></div>
+<div class="tone" aria-hidden="true"></div>
+<div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
+
+<header class="top">
+  <a class="logo" href="./" data-label="Obtura" aria-label="Obtura Studio, accueil"><i></i>Obtura Studio</a>
+  <nav aria-label="Navigation principale">
+    <a href="projets.html" data-label="Projets">Projets</a>
+    <a href="services.html" data-label="Services">Services</a>
+    <a href="equipe.html" data-label="Équipe">Équipe</a>
+    <a href="contact.html" data-label="Contact">Contact</a>
+  </nav>
+  <div class="right"><span class="where">Nantes, FR</span><a class="cta" href="contact.html" data-label="Contact">Démarrer un projet <span aria-hidden="true">→</span></a><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button></div>
+</header>
+<div class="m-menu" id="m-menu" hidden>
+  <nav aria-label="Menu">
+    <a href="./" data-label="Accueil">Accueil</a>
+    <a href="projets.html" data-label="Projets">Projets</a>
+    <a href="services.html" data-label="Services">Services</a>
+    <a href="equipe.html" data-label="Équipe">Équipe</a>
+    <a href="contact.html" data-label="Contact">Contact</a>
+  </nav>
+  <div class="m-foot">
+    <a class="btn" href="contact.html" data-label="Contact">Démarrer un projet <span aria-hidden="true">→</span></a>
+    <p>Nantes, FR · contact@obturastudio.fr</p>
+  </div>
+</div>
+
+<main>
+
+  <section class="poster gut nf" aria-labelledby="t-404">
+    <h1 class="big a" id="t-404">404</h1>
+    <p class="txt"><span class="hatch" aria-hidden="true"></span>Cette page n'existe pas, ou plus. Le lien est peut-être ancien ou mal recopié.</p>
+    <p class="script" aria-hidden="true">perdu ?</p>
+    <p class="big b" aria-hidden="true">introuvable</p>
+    <div class="labs"><a class="btn" href="./" data-label="Obtura">Retour à l'accueil</a><a class="btn line" href="projets.html" data-label="Projets">Voir les projets</a></div>
+  </section>
+
+</main>
+
+<footer class="foot gut">
+  <p class="sign" aria-hidden="true">Obtura<span>studio</span></p>
+  <div class="row">
+    <span>© 2026 Obtura Studio · Nantes</span>
+    <a href="contact.html" data-label="Contact">contact@obturastudio.fr</a>
+    <a href="https://www.instagram.com/obtura.web/" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="mentions-legales.html" data-label="Mentions légales">Mentions légales</a>
+    <a href="./" data-label="Obtura">Retour à l'accueil</a>
+  </div>
+</footer>
+
+<script>
+/* Le mur d'enduit et la lumière qui passe à travers le feuillage (repris de « magasin », simplifié).
+   Dessiné en petit (1/4) puis agrandi : le flou ne coûte presque rien. Pendant le défilement, la toile
+   est seulement déplacée ; elle n'est redessinée qu'au rythme lent des feuilles. */
+(() => {
+  const cv = document.getElementById('light');
+  if (!cv) return;
+  const g = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const SC = .25, PER = 2.4, PAR = .3, MARG = .25;
+  let W = 0, H = 0, OFF = 0, d0 = 0;
+  const spots = Array.from({ length: 34 }, () => ({ x: rnd(), y: rnd() * 2.4, rx: .05 + rnd() * .12, ry: .03 + rnd() * .07, a: rnd() * 3, ph: rnd() * 9, f: .04 + rnd() * .06, amp: .004 + rnd() * .005 }));
+  const leaves = Array.from({ length: 150 }, () => ({ x: rnd() * 1.2 - .1, y: rnd() * 2.4, r: .012 + rnd() * .03, a: rnd() * 3, ph: rnd() * 9, f: .06 + rnd() * .1, amp: .002 + rnd() * .004 }));
+  const branches = [
+    { x0: -.05, y0: .25, x1: .35, y1: 1.05, w: .022 }, { x0: .78, y0: -.05, x1: 1.05, y1: .55, w: .03 },
+    { x0: .6, y0: 1.05, x1: 1.05, y1: .62, w: .016 }, { x0: -.05, y0: .8, x1: .18, y1: .55, w: .012 },
+    { x0: .55, y0: 1.5, x1: -.05, y1: 2.1, w: .02 }, { x0: 1.05, y0: 1.75, x1: .7, y1: 2.35, w: .014 }
+  ];
+  const lay1 = document.createElement('canvas'), lay2 = document.createElement('canvas'), g1 = lay1.getContext('2d'), g2 = lay2.getContext('2d');
+  const wy = y => { const o = y - scrollY * PAR / innerHeight; return ((o + .7) % PER + PER) % PER - .7; };
+  function size() {
+    W = Math.max(64, Math.round(innerWidth * SC)); H = Math.max(64, Math.round(innerHeight * SC)); OFF = Math.round(H * MARG);
+    cv.width = lay1.width = lay2.width = W; cv.height = lay1.height = lay2.height = H + 2 * OFF;
+  }
+  function draw(t) {
+    d0 = scrollY; cv.style.transform = '';
+    const HH = H + 2 * OFF, m = Math.max(W, H), wind = Math.sin(t * .09) * .6 + Math.sin(t * .031 + 2) * .4;
+    g1.clearRect(0, 0, W, HH); g2.clearRect(0, 0, W, HH);
+    g1.fillStyle = '#EADDD0';
+    for (const s of spots) {
+      const dx = (Math.sin(t * s.f + s.ph) + Math.sin(t * s.f * 1.7 + s.ph * 2) * .5 + wind * .6) * s.amp, dy = Math.cos(t * s.f * .8 + s.ph) * s.amp;
+      g1.beginPath(); g1.ellipse((s.x + dx) * W, (wy(s.y) + dy) * H + OFF, s.rx * m, s.ry * m, s.a + wind * .05, 0, 7); g1.fill();
+    }
+    g2.fillStyle = '#E3D5C6'; g2.strokeStyle = '#E3D5C6'; g2.lineCap = 'round';
+    for (const b of branches) {
+      const sway = wind * .012, sh = wy((b.y0 + b.y1) / 2) - (b.y0 + b.y1) / 2, y0 = b.y0 + sh, y1 = b.y1 + sh;
+      g2.lineWidth = b.w * m; g2.beginPath(); g2.moveTo(b.x0 * W, y0 * H + OFF);
+      g2.quadraticCurveTo(((b.x0 + b.x1) / 2 + sway) * W, ((y0 + y1) / 2 - sway) * H + OFF, (b.x1 + sway * 1.5) * W, y1 * H + OFF); g2.stroke();
+    }
+    for (const l of leaves) {
+      const dx = (Math.sin(t * l.f + l.ph) + wind) * l.amp, dy = Math.cos(t * l.f * 1.3 + l.ph) * l.amp;
+      g2.beginPath(); g2.ellipse((l.x + dx) * W, (wy(l.y) + dy) * H + OFF, l.r * m, l.r * m * .45, l.a, 0, 7); g2.fill();
+    }
+    g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#F0E5DB'; g.fillRect(0, 0, W, HH);
+    g.filter = `blur(${Math.round(m * .03)}px)`; g.drawImage(lay1, 0, 0);
+    g.filter = `blur(${Math.round(m * .014)}px)`; g.globalAlpha = .45; g.drawImage(lay2, 0, 0);
+    g.filter = 'none'; g.globalAlpha = 1;
+  }
+  size();
+  addEventListener('resize', () => { size(); draw(performance.now() / 1000); });
+  if (!('filter' in g)) cv.style.filter = 'blur(14px)';
+  if (reduce) { draw(0); return; }
+  const IDLE = matchMedia('(hover: none) and (pointer: coarse)').matches ? 100 : 66;
+  let lastDraw = 0, lastY = -1;
+  function loop(now) {
+    if (scrollY !== lastY) {
+      lastY = scrollY; const shift = (scrollY - d0) * PAR;
+      if (Math.abs(shift) > innerHeight * MARG * .8) { draw(now / 1000); lastDraw = now; }
+      else cv.style.transform = `translate3d(0, ${(-shift).toFixed(1)}px, 0)`;
+    }
+    if (now - lastDraw > IDLE && !document.hidden) { draw(now / 1000); lastDraw = now; }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Pages intérieures : rideau entre les pages, menu du téléphone, fondu vers l'olive, apparitions, copie de l'adresse. */
+(() => {
+  const html = document.documentElement; html.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+
+  /* rideau : arrivée depuis une autre page, puis départ vers une autre page */
+  const wipe = $('wipe'), wl = $('wipe-label');
+  let arrived = null;
+  try { arrived = sessionStorage.getItem('obtura-wipe'); sessionStorage.removeItem('obtura-wipe'); } catch (e) {}
+  if (arrived && !reduce) {
+    wl.textContent = arrived; wipe.className = 'wipe hold';
+    setTimeout(() => { wipe.className = 'wipe out'; setTimeout(() => wipe.className = 'wipe', 900); }, 260);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || reduce || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || a.href.startsWith('mailto:') || a.getAttribute('href').startsWith('#')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || (url.pathname === location.pathname && !url.hash)) return;
+    e.preventDefault();
+    const label = a.dataset.label || 'Obtura';
+    try { sessionStorage.setItem('obtura-wipe', label); sessionStorage.setItem('obtura-intro', '1'); } catch (err) {}
+    wl.textContent = label; wipe.className = 'wipe'; void wipe.offsetWidth; wipe.classList.add('in');
+    setTimeout(() => { location.href = url.href; }, 820);
+  });
+
+  /* menu du téléphone */
+  { const mb = $('menu-btn'), mm = $('m-menu'), bar = document.querySelector('.top');
+    const setM = o => { mm.hidden = !o; mb.setAttribute('aria-expanded', String(o)); mb.textContent = o ? 'Fermer' : 'Menu'; document.body.classList.toggle('menu-open', o); bar.classList.toggle('menu', o); if (o) mm.querySelector('a').focus({ preventScroll: true }); };
+    mb.addEventListener('click', () => setM(mm.hidden));
+    mm.addEventListener('click', e => { if (e.target.closest('a')) setM(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) { setM(false); mb.focus(); } });
+    addEventListener('resize', () => { if (innerWidth > 860 && !mm.hidden) setM(false); }); }
+
+  /* zones olive : toute la page passe à l'olive en fondu quand elles passent le milieu de l'écran (comme le portfolio) */
+  { const zones = [...document.querySelectorAll('[data-dark]')];
+    if (zones.length) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) document.body.classList.add('inverted');
+        else if (!zones.some(s => { const r = s.getBoundingClientRect(); return r.top < innerHeight * .5 && r.bottom > innerHeight * .5; })) document.body.classList.remove('inverted');
+      }), { rootMargin: '-50% 0px -50% 0px' });
+      zones.forEach(z => io.observe(z));
+    } }
+
+  /* apparitions */
+  { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = ((i % 4) * 70) + 'ms'; io.observe(el); }); }
+
+  /* copier l'adresse */
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.copy, old = b.textContent, back = () => setTimeout(() => b.textContent = old, 2000);
+    const fb = () => { const el = document.getElementById(b.dataset.target); if (el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } b.textContent = 'Adresse sélectionnée'; back(); };
+    try { navigator.clipboard.writeText(t).then(() => { b.textContent = 'Adresse copiée'; back(); }, fb); } catch (e) { fb(); }
+  }));
+
+  /* formulaire en une phrase : ouvre la messagerie avec le texte */
+  const f = $('brief');
+  if (f) f.addEventListener('submit', e => {
+    e.preventDefault();
+    const t = $('brief-text').value.trim(), note = $('note');
+    if (!t) { note.textContent = 'Écrivez une phrase sur votre projet avant d’envoyer.'; $('brief-text').focus(); return; }
+    location.href = 'mailto:contact@obturastudio.fr?subject=' + encodeURIComponent('Projet de site') + '&body=' + encodeURIComponent(t);
+    note.textContent = 'Votre messagerie s’ouvre avec ce texte. Si rien ne s’ouvre, écrivez-nous à contact@obturastudio.fr.';
+  });
+})();
+
+</script>
+</body>
+</html>

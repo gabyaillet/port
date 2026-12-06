@@ -7,7 +7,7 @@
 <meta name="description" content="Gabriel Aillet et Arthur Goubill, cofondateurs d'Obtura Studio à Nantes. Leurs parcours, leurs outils et leurs portfolios.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&&family=Anton&family=Yellowtail&display=swap">
 <style>
 /* Layout : deux grands prénoms en ouverture, puis une section par personne (photo épinglée d'un côté,
    parcours et portfolio dans une fenêtre de navigateur de l'autre), ce qu'on fait à deux, et un appel à écrire. */
@@ -266,15 +266,15 @@ main, footer { position: relative; z-index: 1; }
 
 
 /* ==========================================================================
-   Charte de couleurs (06/12/2026), règle du 60 / 30 / 10 : lin #F5EFE6 (60 %), sauge doux #A8B6A1 (30 %), terre cuite #C27A5B (10 %), texte #3B332D. Les variables gardent leurs anciens noms : --beige = surfaces (30 %), --sauge = accent (10 %). Ancienne version, comme sur le site du dépôt commun :
-   crème #F5EFE6 (60 %, le fond), beige #A8B6A1 (30 %, les grandes surfaces), vert sauge #C27A5B (10 %, les accents).
-   Texte espresso #3B332D.
+   Charte de couleurs (06/12/2026), règle du 60 / 30 / 10 : lin #F0E5DB (60 %), sauge doux #474329 (30 %), terre cuite #FC75B4 (10 %), texte #474329. Les variables gardent leurs anciens noms : --beige = surfaces (30 %), --sauge = accent (10 %). Ancienne version, comme sur le site du dépôt commun :
+   crème #F0E5DB (60 %, le fond), beige #474329 (30 %, les grandes surfaces), vert sauge #FC75B4 (10 %, les accents).
+   Texte espresso #474329.
    ========================================================================== */
 :root {
-  --creme: #F5EFE6; --beige: #A8B6A1; --sauge: #C27A5B;
-  --paper: #F5EFE6; --white: #FAF6EF; --ink: #3B332D; --grey: #6E6259; --mute: #B5AB9F; --line: rgba(59, 51, 45, .15);
-  --v1: #C27A5B; --v2: #A45D3D; --v3: #A8B6A1; --v4: #93A38C; --v5: #D99A7E;
-  --c1: #EDE6DA; --c2: #DFE5DA; --c3: #EDE6DA; --c4: #DFE5DA;
+  --creme: #F0E5DB; --beige: #474329; --sauge: #FC75B4;
+  --paper: #F0E5DB; --white: #F6EEE6; --ink: #474329; --grey: #6F6A55; --mute: #B0A893; --line: rgba(71, 67, 41, .15);
+  --v1: #FC75B4; --v2: #C2357A; --v3: #474329; --v4: #5E5938; --v5: #FD9BC9;
+  --c1: #E9DCCD; --c2: #E9DCCD; --c3: #E9DCCD; --c4: #E9DCCD;
 }
 body { background: var(--paper); color: var(--ink); }
 .wipe { background: var(--sauge); color: var(--creme); }
@@ -282,19 +282,19 @@ body { background: var(--paper); color: var(--ink); }
 .fluid { background:
     radial-gradient(55% 75% at 22% 25%, var(--a, var(--v1)), transparent 70%),
     radial-gradient(60% 70% at 82% 68%, var(--b, var(--v2)), transparent 70%),
-    radial-gradient(45% 55% at 45% 105%, var(--c, var(--v3)), transparent 70%), #3B332D; background-size: 170% 170%; }
+    radial-gradient(45% 55% at 45% 105%, var(--c, var(--v3)), transparent 70%), #474329; background-size: 170% 170%; }
 .roles li::before { background: rgba(140, 156, 123, .14); }
 .cta { background: var(--beige); color: var(--ink); }
-.cta .xs, .cta .foot { color: #2F3A2C; }
+.cta .xs, .cta .foot { color: #E8DCCF; }
 .cta .btn { background: var(--ink); color: var(--creme); }
-.cta .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(59, 51, 45, .4); }
+.cta .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(71, 67, 41, .4); }
 .cta .sign { color: var(--ink); }
 .cta .foot a:hover { color: var(--ink); }
 .tags li { background: var(--tint); }
 
 /* Charte affinée (04/12/2026) : texte espresso au lieu du vert très foncé, sauge plus clair pour les accents,
    sauge foncé seulement pour le remplissage des mots (lisible en grand), rideau en sauge avec texte espresso. */
-:root { --sauge-deep: #A45D3D; }
+:root { --sauge-deep: #C2357A; }
 .wipe { color: var(--ink); }
 .s-min h3.fh { background-image: linear-gradient(90deg, var(--sauge-deep) 50%, var(--ink) 50%); }
 
@@ -313,17 +313,17 @@ body { background: var(--paper); color: var(--ink); }
 body.menu-open { overflow: hidden; }
 .top.menu { background: var(--paper) !important; box-shadow: 0 1px 0 var(--line) !important; color: var(--ink) !important; }
 @media (max-width: 860px) {
-  .menu-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: .55rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(59, 51, 45, .28); font: 500 .9rem/1 var(--f-sans); color: inherit; }
+  .menu-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: .55rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(71, 67, 41, .28); font: 500 .9rem/1 var(--f-sans); color: inherit; }
   .menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .top .right .cta, .top .right .hbtn, .top .right .where { display: none; }
 }
 
 /* ---------- Menu du haut plein, comme sur l'accueil (plus de texte qui passe dessous) ---------- */
-.top { height: 4.4rem; padding-block: 0; mix-blend-mode: normal; color: var(--ink); background: rgba(245, 239, 230, .93); box-shadow: 0 1px 0 var(--line); font-size: var(--t-s); }
+.top { height: 4.4rem; padding-block: 0; mix-blend-mode: normal; color: var(--ink); background: rgba(240, 229, 219, .93); box-shadow: 0 1px 0 var(--line); font-size: var(--t-s); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--paper); }
 .top nav { gap: .3rem; }
 .top nav a { padding: .45rem .8rem; border-radius: 99px; transition: background-color .25s; }
-.top nav a:hover, .top nav a[aria-current] { text-decoration: none; background: rgba(59, 51, 45, .08); }
+.top nav a:hover, .top nav a[aria-current] { text-decoration: none; background: rgba(71, 67, 41, .08); }
 .top .right { align-items: center; gap: 1.2rem; }
 .top .where { color: var(--grey); }
 .top .hbtn { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem .45rem .4rem 1rem; border-radius: 99px; background: var(--ink); color: var(--paper); font-weight: 500; }
@@ -371,13 +371,35 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .tone { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--beige); opacity: 0; transition: opacity .9s cubic-bezier(.65, 0, .35, 1); }
 body.inverted .tone { opacity: 1; }
 .top { transition: background-color .9s cubic-bezier(.65, 0, .35, 1), box-shadow .4s; }
-body.inverted .top, body.inverted .top.solid { background: rgba(168, 182, 161, .95); }
+body.inverted .top, body.inverted .top.solid { background: rgba(71, 67, 41, .95); }
 @media (prefers-reduced-motion: reduce) { .tone { transition: none; } }
 .cta { background: transparent; border-radius: 0; }
 
 /* charte du 06/12/2026 : sur le sauge, les étiquettes restent foncées ; le rideau et le bouton en terre cuite ont un texte lin */
 .wipe { color: var(--ink); }
-.cta span, .top .hbtn span { color: var(--ink); }
+.top .hbtn span { color: var(--ink); }
+
+/* ==========================================================================
+   Charte du 06/12/2026 (règle du 60 / 30 / 10) : crème #F0E5DB (fond), olive #474329 (texte, titres et grandes surfaces),
+   rose #FC75B4 (accent ; #C2357A pour remplir un mot, lisible). Les surfaces olive sont foncées : le texte y passe en crème.
+   ========================================================================== */
+.wipe { background: #FC75B4; color: #474329; }
+.wipe p { font-family: "Yellowtail", cursive; font-style: normal; }
+.top .hbtn span { background: #FC75B4; color: #474329; }
+body.inverted .top, body.inverted .top.solid, .top.dark { background: rgba(71, 67, 41, .95) !important; color: #F0E5DB !important; box-shadow: 0 1px 0 rgba(240, 229, 219, .14) !important; }
+body.inverted .top .where, .top.dark .where { color: rgba(240, 229, 219, .7) !important; }
+body.inverted .top nav a:hover, body.inverted .top nav a.on, body.inverted .top nav a[aria-current] { background: rgba(240, 229, 219, .1) !important; }
+body.inverted .top .cta, body.inverted .top .hbtn, .top.dark .cta { background: #F0E5DB !important; color: #474329 !important; }
+body.inverted .menu-btn { box-shadow: inset 0 0 0 1px rgba(240, 229, 219, .5); }
+.lab-pink::after, .xs.u::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: #FC75B4; }
+
+body.inverted .cta { color: #F0E5DB !important; }
+body.inverted .cta .xs, body.inverted .cta .foot, body.inverted .cta .foot a, body.inverted .cta h2, body.inverted .cta .sign { color: #F0E5DB !important; }
+body.inverted .cta .btn { background: #F0E5DB !important; color: #474329 !important; }
+body.inverted .cta .btn.line { background: transparent !important; color: #F0E5DB !important; box-shadow: inset 0 0 0 1px rgba(240, 229, 219, .55) !important; }
+.names .amp { background: none; -webkit-text-fill-color: #FC75B4; color: #FC75B4; font-family: "Yellowtail", cursive; font-style: normal; }
+.m-menu nav a { font-family: "Anton", Impact, sans-serif; font-weight: 400; letter-spacing: 0; text-transform: uppercase; }
+.hz, .p-contact, .p-name, .p-name .foot, .cta, .cta h2, .cta .sign, .cta .foot { transition: color .9s cubic-bezier(.65, 0, .35, 1); }
 </style>
 </head>
 <body>
@@ -389,21 +411,19 @@ body.inverted .top, body.inverted .top.solid { background: rgba(168, 182, 161, .
 <header class="top">
   <a class="logo" href="./" data-label="Obtura" aria-label="Obtura Studio, accueil"><i></i>Obtura Studio</a>
   <nav aria-label="Navigation principale">
-    <a href="./#accueil" data-label="Projets">Projets</a>
-    <a href="./#services" data-label="Services">Services</a>
-    <a href="./#studio" data-label="Studio">Studio</a>
+    <a href="projets.html" data-label="Projets">Projets</a>
+    <a href="services.html" data-label="Services">Services</a>
     <a href="equipe.html" aria-current="page">Équipe</a>
-    <a href="./#contact" data-label="Contact">Contact</a>
+    <a href="contact.html" data-label="Contact">Contact</a>
   </nav>
   <div class="right"><span class="where">Nantes, FR</span><a class="hbtn" href="./#contact" data-label="Contact">Démarrer un projet <span aria-hidden="true">→</span></a><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button></div>
 </header>
 <div class="m-menu" id="m-menu" hidden>
   <nav aria-label="Menu">
-    <a href="./#accueil" data-label="Projets">Projets</a>
-    <a href="./#services" data-label="Services">Services</a>
-    <a href="./#studio" data-label="Studio">Studio</a>
+    <a href="projets.html" data-label="Projets">Projets</a>
+    <a href="services.html" data-label="Services">Services</a>
     <a href="equipe.html" data-label="Équipe">Équipe</a>
-    <a href="./#contact" data-label="Contact">Contact</a>
+    <a href="contact.html" data-label="Contact">Contact</a>
   </nav>
   <div class="m-foot">
     <a class="m-cta" href="./#contact" data-label="Contact">Démarrer un projet <span aria-hidden="true">→</span></a>
@@ -500,7 +520,7 @@ body.inverted .top, body.inverted .top.solid { background: rgba(168, 182, 161, .
       <a class="btn line" href="./#projets" data-label="Projets">Voir nos projets</a>
     </div>
     <p class="sign mark" aria-hidden="true">Obtura</p>
-    <footer class="foot"><span>© 2026 Obtura Studio</span><span>contact@obturastudio.fr</span><a href="./" data-label="Obtura">Retour à l'accueil</a></footer>
+    <footer class="foot"><span>© 2026 Obtura Studio</span><span>contact@obturastudio.fr</span><a href="mentions-legales.html" data-label="Mentions légales">Mentions légales</a><a href="./" data-label="Obtura">Retour à l'accueil</a></footer>
   </section>
 </main>
 
@@ -533,12 +553,12 @@ body.inverted .top, body.inverted .top.solid { background: rgba(168, 182, 161, .
     d0 = scrollY; cv.style.transform = '';
     const HH = H + 2 * OFF, m = Math.max(W, H), wind = Math.sin(t * .09) * .6 + Math.sin(t * .031 + 2) * .4;
     g1.clearRect(0, 0, W, HH); g2.clearRect(0, 0, W, HH);
-    g1.fillStyle = '#EEE8DC';
+    g1.fillStyle = '#EADDD0';
     for (const s of spots) {
       const dx = (Math.sin(t * s.f + s.ph) + Math.sin(t * s.f * 1.7 + s.ph * 2) * .5 + wind * .6) * s.amp, dy = Math.cos(t * s.f * .8 + s.ph) * s.amp;
       g1.beginPath(); g1.ellipse((s.x + dx) * W, (wy(s.y) + dy) * H + OFF, s.rx * m, s.ry * m, s.a + wind * .05, 0, 7); g1.fill();
     }
-    g2.fillStyle = '#E7DFD0'; g2.strokeStyle = '#E7DFD0'; g2.lineCap = 'round';
+    g2.fillStyle = '#E3D5C6'; g2.strokeStyle = '#E3D5C6'; g2.lineCap = 'round';
     for (const b of branches) {
       const sway = wind * .012, sh = wy((b.y0 + b.y1) / 2) - (b.y0 + b.y1) / 2, y0 = b.y0 + sh, y1 = b.y1 + sh;
       g2.lineWidth = b.w * m; g2.beginPath(); g2.moveTo(b.x0 * W, y0 * H + OFF);
@@ -548,7 +568,7 @@ body.inverted .top, body.inverted .top.solid { background: rgba(168, 182, 161, .
       const dx = (Math.sin(t * l.f + l.ph) + wind) * l.amp, dy = Math.cos(t * l.f * 1.3 + l.ph) * l.amp;
       g2.beginPath(); g2.ellipse((l.x + dx) * W, (wy(l.y) + dy) * H + OFF, l.r * m, l.r * m * .45, l.a, 0, 7); g2.fill();
     }
-    g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#F5EFE6'; g.fillRect(0, 0, W, HH);
+    g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#F0E5DB'; g.fillRect(0, 0, W, HH);
     g.filter = `blur(${Math.round(m * .03)}px)`; g.drawImage(lay1, 0, 0);
     g.filter = `blur(${Math.round(m * .014)}px)`; g.globalAlpha = .45; g.drawImage(lay2, 0, 0);
     g.filter = 'none'; g.globalAlpha = 1;
