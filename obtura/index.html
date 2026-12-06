@@ -277,47 +277,47 @@ label { display: block; margin-bottom: .6rem; }
 @media (prefers-reduced-motion: reduce) { .s-min h3.fh { transition: none; } .s-more { transition: none !important; } }
 
 /* ==========================================================================
-   Charte de couleurs (04/12/2026), règle du 60 / 30 / 10, comme sur le site du dépôt commun :
-   crème #F4EFE6 (60 %, le fond), beige #D6C6AB (30 %, les grandes surfaces), vert sauge #8C9C7B (10 %, les accents).
-   Texte espresso #3A312B.
+   Charte de couleurs (06/12/2026), règle du 60 / 30 / 10 : lin #F5EFE6 (60 %), sauge doux #A8B6A1 (30 %), terre cuite #C27A5B (10 %), texte #3B332D. Les variables gardent leurs anciens noms : --beige = surfaces (30 %), --sauge = accent (10 %). Ancienne version, comme sur le site du dépôt commun :
+   crème #F5EFE6 (60 %, le fond), beige #A8B6A1 (30 %, les grandes surfaces), vert sauge #C27A5B (10 %, les accents).
+   Texte espresso #3B332D.
    ========================================================================== */
 :root {
-  --creme: #F4EFE6; --beige: #D6C6AB; --sauge: #8C9C7B;
-  --paper: #F4EFE6; --white: #F8F4EC; --ink: #3A312B; --grey: #6E6259; --mute: #BDB2A2; --line: rgba(58, 49, 43, .15);
-  --v1: #8C9C7B; --v2: #6E7E5F; --v3: #D6C6AB; --v4: #C4B091; --v5: #AEBB9F;
-  --c1: #EAE2D0; --c2: #DFE3D6; --c3: #EAE2D0; --c4: #DFE3D6;
+  --creme: #F5EFE6; --beige: #A8B6A1; --sauge: #C27A5B;
+  --paper: #F5EFE6; --white: #FAF6EF; --ink: #3B332D; --grey: #6E6259; --mute: #B5AB9F; --line: rgba(59, 51, 45, .15);
+  --v1: #C27A5B; --v2: #A45D3D; --v3: #A8B6A1; --v4: #93A38C; --v5: #D99A7E;
+  --c1: #EDE6DA; --c2: #DFE5DA; --c3: #EDE6DA; --c4: #DFE5DA;
 }
 body { background: var(--paper); color: var(--ink); }
 .wipe { background: var(--sauge); color: var(--creme); }
 
-.top.solid { background: rgba(244, 239, 230, .93); }
+.top.solid { background: rgba(245, 239, 230, .93); }
 /* le bas de page en beige (30 %) : le nom, les images, le contact */
 .hz { background: var(--beige); color: var(--ink); }
-.p-name .foot { color: #4C423B; }
+.p-name .foot { color: #2F3A2C; }
 .p-name .foot p:nth-child(2) { color: var(--ink); }
 .p-name .foot .grad { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); font-family: var(--f-mark); font-style: italic; font-size: 1.25em; letter-spacing: 0; text-transform: none; }
 .p-mosaic { background: var(--beige); }
 .p-contact { color: var(--ink); }
-.p-contact .xs, .p-contact .foot { color: #4C423B; }
+.p-contact .xs, .p-contact .foot { color: #2F3A2C; }
 .p-contact .btn { background: var(--ink); color: var(--creme); }
-.p-contact .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(58, 49, 43, .4); }
+.p-contact .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(59, 51, 45, .4); }
 .p-contact .btn:focus-visible { outline-color: var(--ink); }
-.p-contact .field { border-color: rgba(58, 49, 43, .35); }
+.p-contact .field { border-color: rgba(59, 51, 45, .35); }
 .p-contact .field input { color: var(--ink); }
 .p-contact .field input::placeholder { color: #6E6259; }
-.p-contact .note { color: #4C423B; }
-.p-contact .facts div { border-color: rgba(58, 49, 43, .2); }
+.p-contact .note { color: #2F3A2C; }
+.p-contact .facts div { border-color: rgba(59, 51, 45, .2); }
 .p-contact .foot a:hover, .p-contact .facts a:hover { color: var(--ink); text-decoration: underline; }
-.top.dark { background: rgba(214, 198, 171, .95); color: var(--ink); box-shadow: 0 1px 0 rgba(58, 49, 43, .14); }
-.top.dark .where { color: #4C423B; }
-.top.dark nav a:hover, .top.dark nav a.on { background: rgba(58, 49, 43, .09); }
+.top.dark { background: rgba(168, 182, 161, .95); color: var(--ink); box-shadow: 0 1px 0 rgba(59, 51, 45, .14); }
+.top.dark .where { color: #2F3A2C; }
+.top.dark nav a:hover, .top.dark nav a.on { background: rgba(59, 51, 45, .09); }
 .top.dark .cta { background: var(--ink); color: var(--creme); }
 .cta { background: var(--ink); color: var(--creme); }
 .cta span { background: var(--sauge); color: var(--creme); }
 
 /* Charte affinée (04/12/2026) : texte espresso au lieu du vert très foncé, sauge plus clair pour les accents,
    sauge foncé seulement pour le remplissage des mots (lisible en grand), rideau en sauge avec texte espresso. */
-:root { --sauge-deep: #6E7E5F; }
+:root { --sauge-deep: #A45D3D; }
 .wipe { color: var(--ink); }
 .s-min h3.fh { background-image: linear-gradient(90deg, var(--sauge-deep) 50%, var(--ink) 50%); }
 
@@ -336,7 +336,7 @@ body { background: var(--paper); color: var(--ink); }
 body.menu-open { overflow: hidden; }
 .top.menu { background: var(--paper) !important; box-shadow: 0 1px 0 var(--line) !important; color: var(--ink) !important; }
 @media (max-width: 860px) {
-  .menu-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: .55rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(58, 49, 43, .28); font: 500 .9rem/1 var(--f-sans); color: inherit; }
+  .menu-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: .55rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(59, 51, 45, .28); font: 500 .9rem/1 var(--f-sans); color: inherit; }
   .menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .top .right .cta, .top .right .hbtn, .top .right .where { display: none; }
 }
@@ -383,9 +383,13 @@ body.menu-open { overflow: hidden; }
 .tone { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--beige); opacity: 0; transition: opacity .9s cubic-bezier(.65, 0, .35, 1); }
 body.inverted .tone { opacity: 1; }
 .top { transition: background-color .9s cubic-bezier(.65, 0, .35, 1), box-shadow .4s; }
-body.inverted .top, body.inverted .top.solid { background: rgba(214, 198, 171, .95); }
+body.inverted .top, body.inverted .top.solid { background: rgba(168, 182, 161, .95); }
 @media (prefers-reduced-motion: reduce) { .tone { transition: none; } }
 .hz, .p-mosaic { background: transparent; }
+
+/* charte du 06/12/2026 : sur le sauge, les étiquettes restent foncées ; le rideau et le bouton en terre cuite ont un texte lin */
+.wipe { color: var(--ink); }
+.cta span, .top .hbtn span { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -546,12 +550,12 @@ body.inverted .top, body.inverted .top.solid { background: rgba(214, 198, 171, .
     d0 = scrollY; cv.style.transform = '';
     const HH = H + 2 * OFF, m = Math.max(W, H), wind = Math.sin(t * .09) * .6 + Math.sin(t * .031 + 2) * .4;
     g1.clearRect(0, 0, W, HH); g2.clearRect(0, 0, W, HH);
-    g1.fillStyle = '#EDE6D8';
+    g1.fillStyle = '#EEE8DC';
     for (const s of spots) {
       const dx = (Math.sin(t * s.f + s.ph) + Math.sin(t * s.f * 1.7 + s.ph * 2) * .5 + wind * .6) * s.amp, dy = Math.cos(t * s.f * .8 + s.ph) * s.amp;
       g1.beginPath(); g1.ellipse((s.x + dx) * W, (wy(s.y) + dy) * H + OFF, s.rx * m, s.ry * m, s.a + wind * .05, 0, 7); g1.fill();
     }
-    g2.fillStyle = '#E5DBC9'; g2.strokeStyle = '#E5DBC9'; g2.lineCap = 'round';
+    g2.fillStyle = '#E7DFD0'; g2.strokeStyle = '#E7DFD0'; g2.lineCap = 'round';
     for (const b of branches) {
       const sway = wind * .012, sh = wy((b.y0 + b.y1) / 2) - (b.y0 + b.y1) / 2, y0 = b.y0 + sh, y1 = b.y1 + sh;
       g2.lineWidth = b.w * m; g2.beginPath(); g2.moveTo(b.x0 * W, y0 * H + OFF);
@@ -561,7 +565,7 @@ body.inverted .top, body.inverted .top.solid { background: rgba(214, 198, 171, .
       const dx = (Math.sin(t * l.f + l.ph) + wind) * l.amp, dy = Math.cos(t * l.f * 1.3 + l.ph) * l.amp;
       g2.beginPath(); g2.ellipse((l.x + dx) * W, (wy(l.y) + dy) * H + OFF, l.r * m, l.r * m * .45, l.a, 0, 7); g2.fill();
     }
-    g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, W, HH);
+    g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#F5EFE6'; g.fillRect(0, 0, W, HH);
     g.filter = `blur(${Math.round(m * .03)}px)`; g.drawImage(lay1, 0, 0);
     g.filter = `blur(${Math.round(m * .014)}px)`; g.globalAlpha = .45; g.drawImage(lay2, 0, 0);
     g.filter = 'none'; g.globalAlpha = 1;
@@ -590,7 +594,7 @@ body.inverted .top, body.inverted .top.solid { background: rgba(214, 198, 171, .
    Pages sombres façon portfolio éditorial (#111, typographie blanche, filets fins), avec le contenu réel d'Obtura. */
 window.ObturaScreens = (() => {
   const W = 1520, H = 800, M = 48;
-  const INK = '#111111', WHITE = '#f2f2f0', GREY = '#8a8a86', DIM = '#3a3a38', LINE = 'rgba(255,255,255,.10)', SAUGE = '#8C9C7B', BEIGE = '#D6C6AB';
+  const INK = '#111111', WHITE = '#f2f2f0', GREY = '#8a8a86', DIM = '#3a3a38', LINE = 'rgba(255,255,255,.10)', SAUGE = '#A8B6A1', BEIGE = '#D99A7E';
   const SANS = '"Inter Tight", "Helvetica Neue", Arial, sans-serif', SERIF = '"Instrument Serif", Georgia, serif', MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
 
   const PROJECTS = [
@@ -690,7 +694,7 @@ window.ObturaScreens = (() => {
       text(g, 'DÉFILER ↓', W - M, H - 78, `400 12px ${MONO}`, WHITE, 'right');
     } },
     { name: 'Maison Brioche', sub: 'Étude de cas', link: '#studio', draw(g, im) {
-      bg(g, '#F4EFE6'); chrome(g, false, 'Projets');
+      bg(g, '#F5EFE6'); chrome(g, false, 'Projets');
       text(g, 'ÉTUDE DE CAS · CONCEPT FICTIF', M, 116, `400 13px ${MONO}`, '#6b6b67');
       text(g, 'Maison Brioche', M, 196, `500 64px ${SANS}`, INK);
       wrap(g, "Un site de boulangerie de quartier : la carte du jour, les horaires et la commande à emporter, lisibles d'un coup d'œil sur téléphone.", M, 254, 470, 30, `400 20px ${SANS}`, '#3d3d3a');
