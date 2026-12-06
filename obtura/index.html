@@ -421,12 +421,41 @@ body.inverted .p-contact h2 { color: #F0E5DB; }
 .m-menu nav a { font-family: "Anton", Impact, sans-serif; font-weight: 400; letter-spacing: 0; text-transform: uppercase; }
 @media (max-width: 860px) { .p-name .script { position: static; translate: none; justify-self: center; } }
 .hz, .p-contact, .p-name, .p-name .foot, .cta, .cta h2, .cta .sign, .cta .foot { transition: color .9s cubic-bezier(.65, 0, .35, 1); }
+/*NAV-CSS*/
+/* ---------- Menu du haut, animations reprises de la page test :
+   « Pilule à surbrillance » (une pastille glisse sous le lien survolé), « Liens qui roulent » (le mot monte, son double arrive),
+   « Remplissage arrondi » sur le bouton (le rose monte du bas). La page où l'on est : pastille olive pleine et point rose. ---------- */
+html { scrollbar-gutter: stable; }
+.top nav { position: relative; gap: .2rem !important; }
+.top nav .hl { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background: rgba(71, 67, 41, .09); opacity: 0; pointer-events: none;
+  transition: transform .45s cubic-bezier(.2, .75, .2, 1), width .45s cubic-bezier(.2, .75, .2, 1), opacity .25s; }
+.top nav.hov .hl { opacity: 1; }
+.top nav a { position: relative; z-index: 1; background: none !important; box-shadow: none !important; border-radius: 99px !important; padding: .45rem .85rem !important; display: inline-flex; align-items: center; gap: .45rem; }
+.top nav a .rl { display: block; overflow: hidden; height: 1.25em; line-height: 1.25; }
+.top nav a .rl span { display: block; transition: transform .45s cubic-bezier(.7, 0, .3, 1); text-shadow: 0 1.25em 0 currentColor; }
+.top nav a:hover .rl span, .top nav a:focus-visible .rl span { transform: translateY(-1.25em); }
+.top nav a.here { background: #474329 !important; color: #F0E5DB !important; }
+.top nav a.here::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: #FC75B4; }
+body.inverted .top nav .hl { background: rgba(240, 229, 219, .12); }
+body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !important; }
+.top .cta, .top .hbtn { position: relative; overflow: hidden; isolation: isolate; }
+.top .cta::before, .top .hbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FC75B4; transform: translateY(101%); border-radius: 50% 50% 0 0;
+  transition: transform .5s cubic-bezier(.2, .75, .2, 1), border-radius .5s; }
+.top .cta:hover::before, .top .hbtn:hover::before, .top .cta:focus-visible::before { transform: none; border-radius: 0; }
+.top .cta:hover, .top .hbtn:hover { color: #474329 !important; }
+.top .cta:hover span, .top .hbtn:hover span { background: #474329 !important; color: #F0E5DB !important; transform: rotate(-45deg); }
+.m-menu nav a[aria-current]::after { content: "●"; color: #FC75B4; font-size: .9rem; }
+/* rideau : à l'arrivée sur une page, il est déjà fermé avant le premier affichage */
+.wipe.hold { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .top nav .hl, .top nav a .rl span, .top .cta::before { transition: none; } }
+/*END-NAV-CSS*/
 </style>
 </head>
 <body>
 <div class="wall" aria-hidden="true"><canvas id="light"></canvas></div>
 <div class="tone" aria-hidden="true"></div>
 <div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
+<script>/*EARLY*/(function(){try{var l=sessionStorage.getItem('obtura-wipe');if(l&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('obtura-wipe');window.__arrived=l;document.getElementById('wipe').className='wipe hold';document.getElementById('wipe-label').textContent=l;}}catch(e){}})();</script>
 <div class="intro" id="intro" aria-hidden="true">
   <div class="aura"><i></i><i></i><i></i><i></i></div>
   <p class="mark"><span>Obtura</span></p>
@@ -993,10 +1022,9 @@ window.ObturaCarousel = function (opts) {
   /* ---------- Rideau : arrivée depuis une autre page, départ, changement de section ---------- */
   const wipe = $('wipe'), wl = $('wipe-label');
   let arrived = null, wiping = false;
-  try { arrived = sessionStorage.getItem('obtura-wipe'); sessionStorage.removeItem('obtura-wipe'); } catch (e) {}
+  arrived = window.__arrived || null;
   if (arrived && !reduce) {
-    wl.textContent = arrived; wipe.className = 'wipe hold';
-    setTimeout(() => { wipe.className = 'wipe out'; setTimeout(() => wipe.className = 'wipe', 900); }, 280);
+    Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { wipe.className = 'wipe out'; setTimeout(() => wipe.className = 'wipe', 900); })));
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
@@ -1126,6 +1154,31 @@ window.ObturaCarousel = function (opts) {
 
 
 })();
+</script>
+<script>
+/*NAV-JS*/
+/* Menu du haut : la pastille suit le lien survolé, chaque mot est doublé pour rouler, la page en cours est marquée. */
+(() => {
+  const nav = document.querySelector('.top nav');
+  if (!nav) return;
+  const here = location.pathname.split('/').pop() || 'index.html';
+  const links = [...nav.querySelectorAll('a')];
+  links.forEach(a => {
+    if (!a.querySelector('.rl')) { const t = a.textContent.trim(); a.innerHTML = `<span class="rl"><span>${t}</span></span>`; a.setAttribute('aria-label', t); }
+    const target = a.getAttribute('href').split('#')[0];
+    if (target && target === here) { a.classList.add('here'); a.setAttribute('aria-current', 'page'); }
+  });
+  document.querySelectorAll('.m-menu nav a').forEach(a => { if (a.getAttribute('href').split('#')[0] === here) a.setAttribute('aria-current', 'page'); });
+  const hl = document.createElement('span'); hl.className = 'hl'; hl.setAttribute('aria-hidden', 'true'); nav.prepend(hl);
+  const move = a => { hl.style.width = a.offsetWidth + 'px'; hl.style.transform = `translateX(${a.offsetLeft}px)`; };
+  links.forEach(a => {
+    a.addEventListener('pointerenter', () => { if (!nav.classList.contains('hov')) { hl.style.transition = 'none'; move(a); void hl.offsetWidth; hl.style.transition = ''; } move(a); nav.classList.add('hov'); });
+    a.addEventListener('focus', () => { move(a); nav.classList.add('hov'); });
+  });
+  nav.addEventListener('pointerleave', () => nav.classList.remove('hov'));
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) nav.classList.remove('hov'); });
+})();
+/*END-NAV-JS*/
 </script>
 
 </body>

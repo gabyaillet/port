@@ -98,12 +98,12 @@ body.inverted .top .cta { background: var(--creme); color: var(--olive); }
 .top.menu { background: var(--paper) !important; color: var(--ink) !important; }
 
 /* ---------- l'ouverture façon affiche ---------- */
-.poster { padding-block: calc(var(--head) + clamp(2rem, 6vh, 4rem)) clamp(3rem, 8vh, 5rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "a txt" "s s" "labs b"; gap: 1.6rem 3vw; align-items: end; }
+.poster { padding-block: calc(var(--head) + clamp(2rem, 6vh, 4rem)) clamp(3rem, 8vh, 5rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "a txt" "b b" "labs s"; gap: 1.6rem 3vw; align-items: end; }
 .big { font: 400 clamp(3.6rem, 13vw, 13rem)/1 var(--f-big); text-transform: uppercase; letter-spacing: -.005em; color: var(--olive); }
 .poster .a { grid-area: a; }
 .poster .b { grid-area: b; justify-self: end; text-align: right; white-space: nowrap; }
 .poster .txt { grid-area: txt; justify-self: end; align-self: start; max-width: 24rem; font: 700 .8rem/1.35 var(--f-sans); letter-spacing: .03em; text-transform: uppercase; text-align: justify; }
-.script { grid-area: s; justify-self: center; font: 400 clamp(2.8rem, 8vw, 7.5rem)/1.2 var(--f-script); color: var(--rose); transform: rotate(-4deg); padding: .05em .1em .15em; margin-block: -.2em; }
+.script { grid-area: s; justify-self: end; font: 400 clamp(2.8rem, 8vw, 7.5rem)/1.2 var(--f-script); color: var(--rose); transform: rotate(-4deg); padding: .05em .1em .15em; margin-block: -.2em; }
 .poster .labs { grid-area: labs; display: flex; flex-wrap: wrap; gap: 1.4rem 3rem; align-self: end; padding-bottom: .6rem; }
 
 /* ---------- blocs communs ---------- */
@@ -140,12 +140,12 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
   .top { grid-template-columns: 1fr auto; }
   .top nav, .top .where, .top .right .cta { display: none; }
   .menu-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: .55rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1px currentColor; font: 500 .9rem/1 var(--f-sans); }
-  .poster { grid-template-columns: 1fr; grid-template-areas: "a" "s" "b" "txt" "labs"; padding-top: calc(var(--head) + 2rem); row-gap: 1.2rem; }
+  .poster { grid-template-columns: 1fr; grid-template-areas: "a" "b" "s" "txt" "labs"; padding-top: calc(var(--head) + 2rem); row-gap: 1.2rem; }
   .big { font-size: clamp(3rem, 17vw, 6rem); }
   .poster .b { white-space: normal; }
   .poster .b { justify-self: start; text-align: left; }
   .poster .txt { justify-self: start; text-align: left; max-width: none; }
-  .script { justify-self: center; }
+  .script { justify-self: end; }
   .sec-head { grid-template-columns: 1fr; }
   .sec-head p { justify-self: start; }
 }
@@ -171,12 +171,41 @@ form { margin-top: 2.6rem; max-width: 36rem; display: grid; gap: .7rem; }
 .facts a { text-decoration-color: var(--rose); text-underline-offset: 3px; }
 @media (max-width: 860px) { .ct { grid-template-columns: 1fr; } .facts div { grid-template-columns: 6rem minmax(0, 1fr); } }
 
+/*NAV-CSS*/
+/* ---------- Menu du haut, animations reprises de la page test :
+   « Pilule à surbrillance » (une pastille glisse sous le lien survolé), « Liens qui roulent » (le mot monte, son double arrive),
+   « Remplissage arrondi » sur le bouton (le rose monte du bas). La page où l'on est : pastille olive pleine et point rose. ---------- */
+html { scrollbar-gutter: stable; }
+.top nav { position: relative; gap: .2rem !important; }
+.top nav .hl { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background: rgba(71, 67, 41, .09); opacity: 0; pointer-events: none;
+  transition: transform .45s cubic-bezier(.2, .75, .2, 1), width .45s cubic-bezier(.2, .75, .2, 1), opacity .25s; }
+.top nav.hov .hl { opacity: 1; }
+.top nav a { position: relative; z-index: 1; background: none !important; box-shadow: none !important; border-radius: 99px !important; padding: .45rem .85rem !important; display: inline-flex; align-items: center; gap: .45rem; }
+.top nav a .rl { display: block; overflow: hidden; height: 1.25em; line-height: 1.25; }
+.top nav a .rl span { display: block; transition: transform .45s cubic-bezier(.7, 0, .3, 1); text-shadow: 0 1.25em 0 currentColor; }
+.top nav a:hover .rl span, .top nav a:focus-visible .rl span { transform: translateY(-1.25em); }
+.top nav a.here { background: #474329 !important; color: #F0E5DB !important; }
+.top nav a.here::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: #FC75B4; }
+body.inverted .top nav .hl { background: rgba(240, 229, 219, .12); }
+body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !important; }
+.top .cta, .top .hbtn { position: relative; overflow: hidden; isolation: isolate; }
+.top .cta::before, .top .hbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FC75B4; transform: translateY(101%); border-radius: 50% 50% 0 0;
+  transition: transform .5s cubic-bezier(.2, .75, .2, 1), border-radius .5s; }
+.top .cta:hover::before, .top .hbtn:hover::before, .top .cta:focus-visible::before { transform: none; border-radius: 0; }
+.top .cta:hover, .top .hbtn:hover { color: #474329 !important; }
+.top .cta:hover span, .top .hbtn:hover span { background: #474329 !important; color: #F0E5DB !important; transform: rotate(-45deg); }
+.m-menu nav a[aria-current]::after { content: "●"; color: #FC75B4; font-size: .9rem; }
+/* rideau : à l'arrivée sur une page, il est déjà fermé avant le premier affichage */
+.wipe.hold { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .top nav .hl, .top nav a .rl span, .top .cta::before { transition: none; } }
+/*END-NAV-CSS*/
 </style>
 </head>
 <body>
 <div class="wall" aria-hidden="true"><canvas id="light"></canvas></div>
 <div class="tone" aria-hidden="true"></div>
 <div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
+<script>/*EARLY*/(function(){try{var l=sessionStorage.getItem('obtura-wipe');if(l&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('obtura-wipe');window.__arrived=l;document.getElementById('wipe').className='wipe hold';document.getElementById('wipe-label').textContent=l;}}catch(e){}})();</script>
 
 <header class="top">
   <a class="logo" href="./" data-label="Obtura" aria-label="Obtura Studio, accueil"><i></i>Obtura Studio</a>
@@ -186,7 +215,7 @@ form { margin-top: 2.6rem; max-width: 36rem; display: grid; gap: .7rem; }
     <a href="equipe.html" data-label="Équipe">Équipe</a>
     <a href="contact.html" data-label="Contact" aria-current="page">Contact</a>
   </nav>
-  <div class="right"><span class="where">Nantes, FR</span><a class="cta" href="contact.html" data-label="Contact">Démarrer un projet <span aria-hidden="true">→</span></a><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button></div>
+  <div class="right"><span class="where">Nantes, FR</span><a class="cta" href="#brief">Nous écrire <span aria-hidden="true">↓</span></a><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button></div>
 </header>
 <div class="m-menu" id="m-menu" hidden>
   <nav aria-label="Menu">
@@ -207,8 +236,8 @@ form { margin-top: 2.6rem; max-width: 36rem; display: grid; gap: .7rem; }
   <section class="poster gut" aria-labelledby="t-contact">
     <h1 class="big a" id="t-contact">Parlons</h1>
     <p class="txt"><span class="hatch" aria-hidden="true"></span>Un projet de site, une question, un site à reprendre ? Écrivez-nous en quelques lignes : on vous répond, et on fixe un premier échange pour en parler.</p>
-    <p class="script" aria-hidden="true">de votre site</p>
     <p class="big b" aria-hidden="true">ensemble</p>
+    <p class="script" aria-hidden="true">de votre site</p>
     <div class="labs"><p class="lab">Nantes.<br>Et à distance</p><p class="lab">Gabriel.<br>Arthur</p></div>
   </section>
 
@@ -330,10 +359,9 @@ form { margin-top: 2.6rem; max-width: 36rem; display: grid; gap: .7rem; }
   /* rideau : arrivée depuis une autre page, puis départ vers une autre page */
   const wipe = $('wipe'), wl = $('wipe-label');
   let arrived = null;
-  try { arrived = sessionStorage.getItem('obtura-wipe'); sessionStorage.removeItem('obtura-wipe'); } catch (e) {}
+  arrived = window.__arrived || null;
   if (arrived && !reduce) {
-    wl.textContent = arrived; wipe.className = 'wipe hold';
-    setTimeout(() => { wipe.className = 'wipe out'; setTimeout(() => wipe.className = 'wipe', 900); }, 260);
+    Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { wipe.className = 'wipe out'; setTimeout(() => wipe.className = 'wipe', 900); })));
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
@@ -387,6 +415,31 @@ form { margin-top: 2.6rem; max-width: 36rem; display: grid; gap: .7rem; }
   });
 })();
 
+</script>
+<script>
+/*NAV-JS*/
+/* Menu du haut : la pastille suit le lien survolé, chaque mot est doublé pour rouler, la page en cours est marquée. */
+(() => {
+  const nav = document.querySelector('.top nav');
+  if (!nav) return;
+  const here = location.pathname.split('/').pop() || 'index.html';
+  const links = [...nav.querySelectorAll('a')];
+  links.forEach(a => {
+    if (!a.querySelector('.rl')) { const t = a.textContent.trim(); a.innerHTML = `<span class="rl"><span>${t}</span></span>`; a.setAttribute('aria-label', t); }
+    const target = a.getAttribute('href').split('#')[0];
+    if (target && target === here) { a.classList.add('here'); a.setAttribute('aria-current', 'page'); }
+  });
+  document.querySelectorAll('.m-menu nav a').forEach(a => { if (a.getAttribute('href').split('#')[0] === here) a.setAttribute('aria-current', 'page'); });
+  const hl = document.createElement('span'); hl.className = 'hl'; hl.setAttribute('aria-hidden', 'true'); nav.prepend(hl);
+  const move = a => { hl.style.width = a.offsetWidth + 'px'; hl.style.transform = `translateX(${a.offsetLeft}px)`; };
+  links.forEach(a => {
+    a.addEventListener('pointerenter', () => { if (!nav.classList.contains('hov')) { hl.style.transition = 'none'; move(a); void hl.offsetWidth; hl.style.transition = ''; } move(a); nav.classList.add('hov'); });
+    a.addEventListener('focus', () => { move(a); nav.classList.add('hov'); });
+  });
+  nav.addEventListener('pointerleave', () => nav.classList.remove('hov'));
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) nav.classList.remove('hov'); });
+})();
+/*END-NAV-JS*/
 </script>
 </body>
 </html>
