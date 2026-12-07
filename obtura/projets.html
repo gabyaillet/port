@@ -185,6 +185,8 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 .ft input, .ft button, .ft a, .ft li { pointer-events: auto; }
 .ft3 { z-index: 3; }
 .ft4 { z-index: 3; opacity: 0; visibility: hidden; color: #F0E5DB; }
+/* voile olive derrière le texte et les compteurs, pour qu'ils restent lisibles sur le mur de cartes */
+.ft4::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(27, 26, 16, .9) 0%, rgba(27, 26, 16, .7) 30%, rgba(27, 26, 16, 0) 46%, rgba(27, 26, 16, 0) 80%, rgba(27, 26, 16, .85) 100%); }
 .cue { position: absolute; left: 50%; bottom: 1.4rem; translate: -50% 0; z-index: 5; display: grid; justify-items: center; gap: .55rem; font: 400 .62rem var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--grey); }
 .cue i { width: 14px; height: 22px; border: 1.5px solid currentColor; border-radius: 8px; position: relative; }
 .cue i::after { content: ""; position: absolute; left: 50%; top: 4px; width: 2px; height: 5px; margin-left: -1px; border-radius: 2px; background: var(--rose-deep); animation: cue 1.6s ease-in-out infinite; }
@@ -288,6 +290,7 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 @media (max-width: 860px) {
   .top nav { display: none !important; }
   .fstage { --cw: 34vw; }
+  .ft4::before { background: linear-gradient(180deg, rgba(27, 26, 16, .9) 0%, rgba(27, 26, 16, .75) 34%, rgba(27, 26, 16, 0) 48%, rgba(27, 26, 16, 0) 72%, rgba(27, 26, 16, .9) 100%); }
   .s3-title { top: 16%; } .s3-bottom { top: 62%; }
   .s4-text { top: calc(var(--head) + 1.6rem); translate: none; width: auto; right: var(--gr); font-size: clamp(1.35rem, 5.8vw, 1.9rem); }
   .stats { top: auto; bottom: 1.6rem; translate: none; left: var(--gl); right: var(--gr); grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: left; gap: 1rem; }
@@ -463,7 +466,8 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
   const ft = [$('.ft3'), $('.ft4')];
   const W4 = words($('.s4-text'));
   const statsEls = [...document.querySelectorAll('.stats b')];
-  const N = 30, C = Array.from({ length: N }, (_, i) => make(deck, i));
+  // image de chaque carte : décalée de 3 à chaque anneau du tunnel, pour que deux voisines ne soient jamais identiques
+  const N = 72, IMG = i => i + 3 * Math.floor(i / 12), C = Array.from({ length: N }, (_, i) => make(deck, IMG(i)));
   const K = ['x', 'y', 'z', 'rz', 'ry', 'rx', 'rz2', 's', 'o'], DEF = { x: 0, y: 0, z: 0, rz: 0, ry: 0, rx: 0, rz2: 0, s: 1, o: 1 };
   const mx = (a, b, t) => { const o = {}; for (const k of K) o[k] = lerp(a[k] ?? DEF[k], b[k] ?? DEF[k], t); return o; };
   const put = (c, s0) => { const s = mx(s0, s0, 0); c.style.transform = `translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,${s.z.toFixed(0)}px) translate(-50%,-50%) rotateZ(${s.rz.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg) rotateX(${s.rx.toFixed(2)}deg) rotateZ(${s.rz2.toFixed(2)}deg) scale(${s.s.toFixed(3)})`; c.style.opacity = clamp(s.o).toFixed(3); };
@@ -473,16 +477,18 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
   const row = (i, u) => { const W = innerWidth, H = innerHeight, gap = cwPx() * .82 * 1.08, n = 16, span = gap * n;
     const x = ((i * gap - u * gap * 5) % span + span) % span - gap, nn = x / W - .5;
     return { x, y: H * .465, ry: nn * -34, s: (W < 860 ? .62 : .82) * (1 - Math.abs(nn) * .15), o: i < n ? 1 - ss((Math.abs(nn) - .56) / .1) : 0 }; };
-  // 2. tunnel : des anneaux de cartes qui viennent vers nous en tournant
-  const tunnel = (i, u) => { const W = innerWidth, H = innerHeight, R = Math.min(W, H) * .5, depth = 2600, rg = Math.floor(i / 6);
-    const a = (i % 6) * 60 + rg * 30 + u * 140, z = ((-rg * 420 + u * 1500) % depth + depth) % depth - depth + 650, ar = a * Math.PI / 180;
-    return { x: W * .5 - Math.sin(ar) * R, y: H * .5 + Math.cos(ar) * R, z, rz: a, rx: 90, rz2: 90, s: W < 860 ? 1.1 : 1.45, o: clamp((z + depth - 650) / 700) }; };
+  // 2. tunnel : des anneaux de cartes collées bord à bord, qui viennent vers nous en tournant
+  const RING = 12, RINGS = 6;
+  const tunnel = (i, u) => { const W = innerWidth, H = innerHeight, R = Math.min(W, H) * .5, cw = cwPx();
+    const s = 2 * Math.PI * R / RING / (cw * .625) * 1.005, step = cw * s * 1.01, depth = step * RINGS, rg = Math.floor(i / RING);
+    const a = (i % RING) * (360 / RING) + u * 140, z = ((-rg * step + u * 1500) % depth + depth) % depth - depth + 650, ar = a * Math.PI / 180;
+    return { x: W * .5 - Math.sin(ar) * R, y: H * .5 + Math.cos(ar) * R, z, rz: a, rx: 90, rz2: 90, s, o: i < RING * RINGS ? clamp((z + depth - 650) / 700) : 0 }; };
 
   // la recherche met en avant les projets qui correspondent
   const qIn = $('#q'), qCount = $('#q-count');
   let query = '';
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const match = i => { const k = proj(i); if (!query) return true; if (k < 0) return false; const d = P[k]; return norm(`${d.name} ${d.cat} ${d.st} ${d.text}`).includes(query); };
+  const match = i => { const k = proj(IMG(i)); if (!query) return true; if (k < 0) return false; const d = P[k]; return norm(`${d.name} ${d.cat} ${d.st} ${d.text}`).includes(query); };
   const doSearch = () => { query = norm(qIn.value.trim()); const n = query ? P.filter((d, k) => match(k)).length : 0;
     qCount.textContent = !query ? '' : n ? `${n} projet${n > 1 ? 's' : ''} trouvé${n > 1 ? 's' : ''}` : 'Aucun projet pour ce mot, essayez « boulangerie » ou « 3D »'; };
   qIn.addEventListener('input', doSearch);
