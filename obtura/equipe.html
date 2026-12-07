@@ -2,12 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Équipe · Obtura Studio</title>
 <meta name="description" content="Arthur Goubill et Gabriel Aillet, cofondateurs d'Obtura Studio à Nantes, et notre méthode pour créer votre site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Inter+Tight:wght@300;400;500&display=swap">
+<script>/*ARRIVE*/try{if(sessionStorage.getItem('obtura-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},3000)}}catch(e){}</script>
 <style>
 /* ==========================================================================
    Page Équipe : trois cartes qui montent en cascade (Arthur, Gabriel, Notre méthode),
@@ -44,10 +46,9 @@ a { color: inherit; text-decoration: none; }
 .side a { position: relative; display: inline-flex; align-items: center; gap: .4rem; padding: .45rem 0; }
 .side a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .2rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--out); }
 .side a:hover::after { transform: scaleX(1); transform-origin: left; }
-.side a[aria-current] { padding: .45rem .85rem; border-radius: 99px; background: var(--blue); color: var(--linen); transition: background .5s, color .5s; }
+.side a[aria-current] { padding: .45rem .85rem; border-radius: 99px; background: rgba(11, 54, 154, .08); box-shadow: inset 0 0 0 1px rgba(11, 54, 154, .28); transition: background .5s, box-shadow .5s; }
 .side a[aria-current]::after { content: none; }
-.side a[aria-current]::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: var(--terra); }
-.top.light .side a[aria-current] { background: var(--linen); color: var(--blue); }
+.top.light .side a[aria-current] { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); }
 .cta { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; padding: .62rem 1.15rem; border-radius: 99px; background: var(--blue); color: var(--linen); font-size: .86rem; font-weight: 500; transition: background .5s, color .5s; }
 .cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--terra); transform: translateY(101%); border-radius: 50% 50% 0 0; transition: transform .5s cubic-bezier(.2, .75, .2, 1), border-radius .5s; }
 .cta:hover::before, .cta:focus-visible::before { transform: none; border-radius: 0; }
@@ -65,6 +66,8 @@ a { color: inherit; text-decoration: none; }
 .wipe.in p span { transform: none; transition: transform .7s var(--out) .25s; }
 .wipe.out { transform: translateY(-101%); border-radius: 0 0 50% 50% / 0 0 14% 14%; transition: transform .9s var(--io), border-radius .9s var(--io); }
 .wipe.out p span { transform: translateY(-110%); transition: transform .4s var(--io); }
+/* arrivée : le rideau couvre la page dès le tout premier affichage */
+html.arriving .wipe { transform: none !important; border-radius: 0 !important; transition: none !important; }
 
 /* ---------- pied de page (le même que sur les autres pages) ---------- */
 .foot { position: relative; z-index: 1; background: var(--linen); padding: 3rem clamp(16px, 5vw, 72px) 1.6rem; display: grid; gap: 2.4rem; }
@@ -138,7 +141,7 @@ a { color: inherit; text-decoration: none; }
 </head>
 <body>
 <div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
-<script>(function(){try{var l=sessionStorage.getItem('obtura-wipe');if(l&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('obtura-wipe');window.__arrived=l;document.getElementById('wipe').className='wipe hold';document.getElementById('wipe-label').textContent=l;}}catch(e){}})();</script>
+<script>(function(){try{var l=sessionStorage.getItem('obtura-wipe');if(l&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('obtura-wipe');window.__arrived=l;document.getElementById('wipe').className='wipe hold';document.getElementById('wipe-label').textContent=l;}}catch(e){}document.documentElement.classList.remove('arriving');})();</script>
 <header class="top" id="top">
   <a class="home fade" href="./" data-label="Obtura" aria-label="Obtura Studio, accueil"><i></i><span>Obtura Studio</span></a>
   <nav class="side fade" aria-label="Navigation principale"><a href="projets.html" data-label="Projets">Projets</a><a href="services.html" data-label="Services">Services</a><a href="equipe.html" aria-current="page" data-label="Équipe">Équipe</a><a href="contact.html" data-label="Contact">Contact</a></nav>
@@ -213,13 +216,14 @@ a { color: inherit; text-decoration: none; }
 /* rideau : arrivée depuis une autre page, puis départ vers une autre page (comme sur les autres pages) */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, wipe = document.getElementById('wipe'), wl = document.getElementById('wipe-label');
-  if (window.__arrived && !reduce) Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { wipe.className = 'wipe out'; setTimeout(() => wipe.className = 'wipe', 900); })));
+  if (window.__arrived && !reduce) Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { wipe.className = 'wipe out'; dispatchEvent(new Event('obtura:open')); setTimeout(() => wipe.className = 'wipe', 900); })));
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
     if (!a || reduce || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || a.href.startsWith('mailto:') || a.getAttribute('href').startsWith('#')) return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || (url.pathname === location.pathname && !url.hash)) return;
     e.preventDefault();
+    if (wipe.classList.contains('in')) return;            // double clic : le rideau est déjà en route
     const label = a.dataset.label || 'Obtura';
     try { sessionStorage.setItem('obtura-wipe', label); sessionStorage.setItem('obtura-intro', '1'); } catch (err) {}
     wl.textContent = label; wipe.className = 'wipe'; void wipe.offsetWidth; wipe.classList.add('in');
@@ -282,7 +286,11 @@ a { color: inherit; text-decoration: none; }
   const T = { links: 300, cards: [700, 1050, 1400], rise: 1000, titles: [1500, 1750, 2000], end: 2300 };
   if (!introDone) { html.classList.add('lock'); scrollTo(0, 0); }
   ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { if (!introDone) skip = true; }, { passive: true }));
+  // en arrivant d'une autre page, l'apparition attend que le rideau se lève (elle démarre un peu avant la fin)
+  let waiting = !!window.__arrived && !reduce;
+  if (waiting) { addEventListener('obtura:open', () => { waiting = false; t0 = performance.now() - 250; }, { once: true }); setTimeout(() => { if (waiting) { waiting = false; t0 = performance.now(); } }, 2500); }
   function intro(now) {
+    if (waiting && !skip) { t0 = now; return; }
     let t = now - t0; if (skip) t = 1e5;
     if (t > T.links) top.classList.add('links-in');
     T.cards.forEach((d, i) => { rise[i] = ease(seg(t, d, d + T.rise)); });

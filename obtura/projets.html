@@ -8,10 +8,11 @@
 <meta property="og:title" content="Projets · Obtura Studio">
 <meta property="og:description" content="Les projets d'Obtura Studio : sites, scènes 3D et concepts de sites pour des commerces de Nantes.">
 <meta name="theme-color" content="#D9D1CA">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%230B369A' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23C34811'/%3E%3C/svg%3E">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Inter+Tight:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap">
+<script>/*ARRIVE*/try{if(sessionStorage.getItem('obtura-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},3000)}}catch(e){}</script>
 <style>
 /* ==========================================================================
    Pages intérieures d'Obtura (Projets, Services, Contact, Mentions légales, 404).
@@ -305,17 +306,17 @@ html { scrollbar-gutter: stable; }
 .top nav a .rl { display: block; overflow: hidden; height: 1.25em; line-height: 1.25; }
 .top nav a .rl span { display: block; transition: transform .45s cubic-bezier(.7, 0, .3, 1); text-shadow: 0 1.25em 0 currentColor; }
 .top nav a:hover .rl span, .top nav a:focus-visible .rl span { transform: translateY(-1.25em); }
-.top nav a.here { background: #0B369A !important; color: #D9D1CA !important; }
-.top nav a.here::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: #C34811; }
+.top nav a.here { background: rgba(11, 54, 154, .08) !important; box-shadow: inset 0 0 0 1px rgba(11, 54, 154, .28) !important; }
 body.inverted .top nav .hl { background: rgba(217, 209, 202, .12); }
-body.inverted .top nav a.here { background: #D9D1CA !important; color: #0B369A !important; }
+body.inverted .top nav a.here { background: rgba(217, 209, 202, .1) !important; box-shadow: inset 0 0 0 1px rgba(217, 209, 202, .35) !important; }
 .top .cta, .top .hbtn { position: relative; overflow: hidden; isolation: isolate; }
 .top .cta::before, .top .hbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #C34811; transform: translateY(101%); border-radius: 50% 50% 0 0;
   transition: transform .5s cubic-bezier(.2, .75, .2, 1), border-radius .5s; }
 .top .cta:hover::before, .top .hbtn:hover::before, .top .cta:focus-visible::before { transform: none; border-radius: 0; }
 .top .cta:hover, .top .hbtn:hover { color: #fff !important; }
 .top .cta:hover span, .top .hbtn:hover span { background: #0B369A !important; color: #D9D1CA !important; transform: rotate(-45deg); }
-.m-menu nav a[aria-current]::after { content: "●"; color: #C34811; font-size: .9rem; }
+/* arrivée : le rideau couvre la page dès le tout premier affichage */
+html.arriving .wipe { transform: none !important; border-radius: 0 !important; transition: none !important; }
 /* rideau : à l'arrivée sur une page, il est déjà fermé avant le premier affichage */
 .wipe.hold { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .top nav .hl, .top nav a .rl span, .top .cta::before { transition: none; } }
@@ -326,7 +327,7 @@ body.inverted .top nav a.here { background: #D9D1CA !important; color: #0B369A !
 <div class="wall" aria-hidden="true"><canvas id="light"></canvas></div>
 <div class="tone" aria-hidden="true"></div>
 <div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
-<script>/*EARLY*/(function(){try{var l=sessionStorage.getItem('obtura-wipe');if(l&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('obtura-wipe');window.__arrived=l;document.getElementById('wipe').className='wipe hold';document.getElementById('wipe-label').textContent=l;}}catch(e){}})();</script>
+<script>/*EARLY*/(function(){try{var l=sessionStorage.getItem('obtura-wipe');if(l&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('obtura-wipe');window.__arrived=l;document.getElementById('wipe').className='wipe hold';document.getElementById('wipe-label').textContent=l;}}catch(e){}document.documentElement.classList.remove('arriving');})();</script>
 
 <header class="top">
   <a class="logo" href="./" data-label="Obtura" aria-label="Obtura Studio, accueil"><i></i>Obtura Studio</a>
@@ -680,6 +681,7 @@ body.inverted .top nav a.here { background: #D9D1CA !important; color: #0B369A !
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || (url.pathname === location.pathname && !url.hash)) return;
     e.preventDefault();
+    if (wipe.classList.contains('in')) return;            // double clic : le rideau est déjà en route
     const label = a.dataset.label || 'Obtura';
     try { sessionStorage.setItem('obtura-wipe', label); sessionStorage.setItem('obtura-intro', '1'); } catch (err) {}
     wl.textContent = label; wipe.className = 'wipe'; void wipe.offsetWidth; wipe.classList.add('in');
