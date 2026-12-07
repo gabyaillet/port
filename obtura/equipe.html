@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500&display=swap">
 <style>
 /* ==========================================================================
-   Page Équipe : l'en-tête et son logo en cylindre, trois cartes qui montent
+   Page Équipe : l'en-tête, trois cartes qui montent
    en cascade (Arthur, Gabriel, Notre méthode), l'agrandissement au survol,
    puis la carte de Gabriel qui prend tout l'écran au défilement.
    Palette : Stone Linen #D9D1CA (60), Gallery Blue #0B369A (30), Burnt Terracotta #C34811 (10).
@@ -28,14 +28,14 @@ a { color: inherit; text-decoration: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--terra); outline-offset: 4px; }
 
-/* ---------- barre du haut : le menu du site, le logo en cylindre au centre ---------- */
-.top { position: fixed; inset: 0 0 auto; z-index: 20; display: grid; grid-template-columns: 1fr auto auto auto 1fr; align-items: center; column-gap: clamp(.9rem, 1.8vw, 1.8rem);
+/* ---------- barre du haut : le menu du site ---------- */
+.top { position: fixed; inset: 0 0 auto; z-index: 20; display: grid; grid-template-columns: 1fr auto auto 1fr; align-items: center; column-gap: clamp(.8rem, 1.6vw, 1.6rem);
   padding: clamp(14px, 2.6vh, 26px) clamp(16px, 3vw, 44px) 0; color: var(--blue); transition: color .5s, opacity .45s; }
 .top.hide { opacity: 0; pointer-events: none; }
 .top.light { color: #fff; }
 .fade { opacity: 0; transform: translateY(-8px); transition: opacity .6s var(--out), transform .6s var(--out); }
 .top.links-in .fade { opacity: 1; transform: none; }
-.where { justify-self: start; font-size: .8rem; }
+.where { justify-self: start; font-size: .86rem; font-weight: 500; }
 .side { display: flex; gap: clamp(.8rem, 1.8vw, 1.6rem); font: 400 clamp(.78rem, .9vw, .88rem)/1 var(--f-sans); }
 .side a { position: relative; display: inline-flex; align-items: center; gap: .4rem; padding: .45rem 0; }
 .side a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .2rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--out); }
@@ -45,10 +45,6 @@ a { color: inherit; text-decoration: none; }
 .cta i { display: grid; place-items: center; width: 1.6rem; aspect-ratio: 1; border-radius: 50%; background: var(--navy); font-style: normal; transition: transform .4s var(--out); }
 .cta:hover { background: #a63a0b; } .cta:hover i { transform: rotate(-45deg); }
 
-/* logo : les lettres sont posées sur un cylindre qui tourne (comme dans la vidéo) */
-.logo { position: relative; display: block; width: 4.4em; height: 1.05em; font: 400 clamp(1.25rem, 2.3vw, 2.1rem)/1 var(--f-big); perspective: 7em; perspective-origin: 50% 20%; }
-.drum { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-16deg); }   /* vu un peu d'en dessous : la ligne de lettres se courbe */
-.drum b { position: absolute; left: 50%; top: 0; width: .6em; margin-left: -.3em; text-align: center; font-weight: 400; line-height: 1.05; backface-visibility: hidden; will-change: transform, opacity; }
 
 /* ---------- la scène épinglée ---------- */
 .scroller { position: relative; height: 320vh; }
@@ -103,8 +99,7 @@ a { color: inherit; text-decoration: none; }
   .pres .in { grid-template-columns: 1fr; align-items: start; }
   .pres dl div, .pres ol li { grid-template-columns: 1fr; gap: .3rem; }
   .where, .cta { display: none; }
-  .top { grid-template-columns: 1fr auto auto auto 1fr; column-gap: .9rem; }
-  .top > .side:nth-of-type(1) { grid-column: 2; } .logo { grid-column: 3; } .top > .side:nth-of-type(2) { grid-column: 4; }
+  .top > .side:nth-of-type(1) { grid-column: 2; } .top > .side:nth-of-type(2) { grid-column: 3; }
   .side { gap: .8rem; }
 }
 @media (max-width: 420px) {
@@ -116,9 +111,8 @@ a { color: inherit; text-decoration: none; }
 </head>
 <body>
 <header class="top" id="top">
-  <span class="where fade">Nantes, FR</span>
+  <a class="where fade" href="./">Obtura Studio</a>
   <nav class="side fade" aria-label="Pages"><a href="projets.html">Projets</a><a href="services.html">Services</a></nav>
-  <a class="logo" id="logo" href="./" aria-label="Obtura Studio, accueil"><span class="drum" id="drum" aria-hidden="true"></span></a>
   <nav class="side fade" aria-label="Pages, suite"><a href="equipe.html" aria-current="page">Équipe</a><a href="contact.html">Contact</a></nav>
   <a class="cta fade" href="contact.html">Démarrer un projet <i aria-hidden="true">→</i></a>
 </header>
@@ -180,21 +174,10 @@ a { color: inherit; text-decoration: none; }
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const html = document.documentElement, top = document.getElementById('top'), drum = document.getElementById('drum');
+  const html = document.documentElement, top = document.getElementById('top');
   const scroller = document.getElementById('scroller'), cards = [...document.querySelectorAll('.card')];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
   const seg = (p, a, b) => clamp((p - a) / (b - a)), ease = t => 1 - Math.pow(1 - t, 3), io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-  /* ---------- logo : un cylindre de lettres ----------
-     18 cases sur le tour ; « OBTURA » occupe l'avant, le reste du tour porte « STUDIO · ». */
-  const RING = 'OBTURA · STUDIO · ', SLOT = 360 / RING.length, RAD = .54 / (2 * Math.sin(Math.PI / RING.length));   // rayon en em
-  const L = [...RING].map(ch => { const b = document.createElement('b'); b.textContent = ch; drum.appendChild(b); return b; });
-  let theta = 0;   // rotation du cylindre, en degrés
-  const drawDrum = () => L.forEach((b, k) => {
-    const a = (k - 2.5) * SLOT + theta, c = Math.cos(a * Math.PI / 180);
-    b.style.transform = `rotateY(${a.toFixed(2)}deg) translateZ(${RAD.toFixed(3)}em) scaleY(1.32)`;
-    b.style.opacity = clamp((c - .05) / .3).toFixed(3);      // seules les lettres de face se voient
-  });
 
   /* ---------- cartes : bandes empilées, agrandies au survol ---------- */
   const H = () => innerHeight, W = () => innerWidth;
@@ -211,31 +194,27 @@ a { color: inherit; text-decoration: none; }
 
   /* ---------- présentation : la carte cliquée prend toute la page ---------- */
   const pres = cards.map((c, i) => document.getElementById('pres-' + i));
-  let openI = -1, shownI = -1, op = 0, opDir = 0;            // carte ouverte, avancement 0 → 1
+  let openI = -1, shownI = -1, op = 0, opDir = 0, closing = false;            // carte ouverte, avancement 0 → 1
   function openPres(i) {
-    if (openI >= 0 || !introDone) return;
+    if (openI >= 0 || shownI >= 0 || replay >= 0 || !introDone) return;
     openI = shownI = i; opDir = 1; hover = -1; html.classList.add('lock');
     pres[i].hidden = false;
   }
   function closePres() {
     if (openI < 0) return;
-    pres[openI].classList.remove('on'); opDir = -1; openI = -1;
+    pres[openI].classList.remove('on'); opDir = -1; openI = -1; closing = true;
   }
   pres.forEach(el => el.querySelector('.back').addEventListener('click', closePres));
   addEventListener('keydown', e => { if (e.key === 'Escape') closePres(); });
 
   /* ---------- l'ouverture, minutée comme la vidéo ---------- */
   let introDone = reduce, t0 = performance.now(), skip = false;
-  const T = { links: 400, logo: [700, 1400], cards: [1500, 1700, 1900], rise: 850, titles: [2200, 2400, 2600], end: 2900 };
+  const T = { links: 300, cards: [700, 1050, 1400], rise: 1000, titles: [1500, 1750, 2000], end: 2300 };
   if (!introDone) { html.classList.add('lock'); scrollTo(0, 0); }
   ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { if (!introDone) skip = true; }, { passive: true }));
   function intro(now) {
     let t = now - t0; if (skip) t = 1e5;
     if (t > T.links) top.classList.add('links-in');
-    // le cylindre arrive de l'arrière en tournant puis se pose : « OBTURA » de face
-    const k = seg(t, ...T.logo);
-    theta = k <= 0 ? 260 : 260 * (1 - ease(k));
-    drum.style.opacity = k > 0 ? 1 : 0;
     T.cards.forEach((d, i) => { rise[i] = ease(seg(t, d, d + T.rise)); });
     T.titles.forEach((d, i) => cards[i].classList.toggle('titled', t > d));
     if (t > T.end) { introDone = true; html.classList.remove('lock'); }
@@ -243,7 +222,7 @@ a { color: inherit; text-decoration: none; }
   if (reduce) { top.classList.add('links-in'); cards.forEach(c => c.classList.add('titled')); }
 
   /* ---------- rendu : à chaque image ---------- */
-  let spin = 0, last = performance.now();
+  let last = performance.now(), replay = -1;      // replay : moment où les cartes remontent après une présentation
   function frame(now) {
     const dt = Math.min(50, now - last); last = now;
     if (!introDone) intro(now);
@@ -253,7 +232,13 @@ a { color: inherit; text-decoration: none; }
     const gut = Math.min(72, Math.max(16, w * .05)), rad = Math.min(26, Math.max(14, w * .016));
     // ouverture / fermeture d'une présentation (environ 0,9 s)
     if (opDir) { op = clamp(op + opDir * dt / (reduce ? 1 : 900)); if (op === 1 && opDir > 0) { opDir = 0; pres[shownI].classList.add('on'); pres[shownI].querySelector('.back').focus(); }
-      if (op === 0 && opDir < 0) { opDir = 0; pres[shownI].hidden = true; html.classList.remove('lock'); cards[shownI].focus({ preventScroll: true }); shownI = -1; } }
+      if (op === 0 && opDir < 0) { opDir = 0; pres[shownI].hidden = true; const back = cards[shownI]; shownI = -1; closing = false;
+        // les trois cartes réapparaissent : elles remontent du bas en cascade, puis leurs titres
+        if (!reduce) { replay = now; cards.forEach((c, i) => { rise[i] = 0; c.classList.remove('titled'); }); } else html.classList.remove('lock');
+        back.focus({ preventScroll: true }); } }
+    if (replay >= 0) { const t = now - replay;
+      cards.forEach((c, i) => { rise[i] = ease(seg(t, i * 300, i * 300 + 1000)); c.classList.toggle('titled', t > 800 + i * 250); });
+      if (t > 1600) { replay = -1; html.classList.remove('lock'); } }
     const ko = io(op);
     const hv = p < .02 && shownI < 0 ? hover : -1;
     cards.forEach((c, i) => { const target = hv === i ? big() : band(); bandH[i] += (target - bandH[i]) * (reduce ? 1 : .12); });
@@ -265,7 +250,9 @@ a { color: inherit; text-decoration: none; }
       if (i === 2) yy = lerp(y, h + 4, io(seg(p, 0, .3)));
       yy += (1 - rise[i]) * (h - yy + 40);
       if (ko > 0) {                                         // la carte ouverte remplit la page, les autres s'écartent
-        if (i === shownI) { yy = lerp(yy, 0, ko); x = lerp(x, 0, ko); ww = lerp(ww, w, ko); rr = lerp(rr, 0, ko); }
+        if (i === shownI && closing) { yy = lerp(h + 4, 0, ko); x = 0; ww = w; rr = 0; }         // en refermant : la carte pleine page descend
+        else if (i === shownI) { yy = lerp(yy, 0, ko); x = lerp(x, 0, ko); ww = lerp(ww, w, ko); rr = lerp(rr, 0, ko); }
+        else if (closing) yy = h + 4;
         else if (i < shownI) yy = lerp(yy, Math.min(yy, -h * .7), ko);
         else yy = lerp(yy, Math.max(yy, h + 4), ko);
       }
@@ -277,20 +264,12 @@ a { color: inherit; text-decoration: none; }
     });
     cards.forEach((c, i) => { const t2 = i === 1 ? seg(tr, 0, .4) : 0, t3 = i === shownI ? seg(ko, 0, .5) : 0;
       c.querySelector('h2').style.opacity = t2 || t3 ? (1 - Math.max(t2, t3)).toFixed(3) : ''; });
-    // l'en-tête s'efface pendant le passage, puis revient en blanc ; le cylindre tourne alors en continu
+    // l'en-tête s'efface pendant le passage, puis revient en blanc sur le visuel plein écran
     const full = p > .5 || ko > .6;
     top.classList.toggle('hide', introDone && p > .02 && !full || ko > 0 && ko <= .6);
     top.classList.toggle('light', full);
-    if (introDone && !reduce) {
-      if (full) spin += dt * .09;                                   // tour continu sur le visuel plein écran
-      else { const rest = (360 - spin % 360) % 360; if (rest > .01) spin += Math.min(dt * .3, rest); else spin = Math.round(spin / 360) * 360; }   // en revenant, il finit son tour et se pose
-      theta = -spin;
-    }
-    drawDrum();
     requestAnimationFrame(frame);
   }
-  if (!reduce) drum.style.opacity = 0;
-  drawDrum();
   requestAnimationFrame(frame);
 })();
 </script>
