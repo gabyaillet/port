@@ -8,7 +8,7 @@
 <meta name="description" content="Arthur Goubill et Gabriel Aillet, cofondateurs d'Obtura Studio à Nantes, et notre méthode pour créer votre site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Inter+Tight:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600&display=swap">
 <script>/*ARRIVE*/try{if(sessionStorage.getItem('obtura-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},3000)}}catch(e){}</script>
 <style>
 /* ==========================================================================
@@ -22,7 +22,7 @@
   --f-big: "Anton", Impact, "Arial Narrow", sans-serif;
   --f-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --out: cubic-bezier(.16, 1, .3, 1); --io: cubic-bezier(.76, 0, .24, 1);
-  --f-script: "Yellowtail", "Brush Script MT", cursive;
+  --f-script: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--linen); color: var(--blue); font-family: var(--f-sans); -webkit-font-smoothing: antialiased; }
@@ -39,7 +39,9 @@ a { color: inherit; text-decoration: none; }
 .fade { opacity: 0; transform: translateY(-8px); transition: opacity .6s var(--out), transform .6s var(--out); }
 .top.links-in .fade { opacity: 1; transform: none; }
 .home { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; font-size: .92rem; }
-.home i { width: .95rem; height: .95rem; border-radius: 50%; border: 1.5px solid currentColor; }
+.home .sym { width: 1.35rem; height: 1.35rem; flex: none; border: 0; border-radius: 0; }
+.home span b { font-weight: 300; margin-left: .25em; }
+.home span { font-weight: 600; letter-spacing: -.025em; }
 .right { justify-self: end; display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.6rem); }
 .where { font-size: .8rem; }
 .side { display: flex; gap: clamp(.8rem, 2vw, 1.8rem); font: 400 clamp(.78rem, .9vw, .88rem)/1 var(--f-sans); }
@@ -59,7 +61,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- rideau entre les pages (le même que sur les autres pages) ---------- */
 .wipe { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; pointer-events: none; transform: translateY(101%); background: var(--terra); color: #fff; border-radius: 50% 50% 0 0 / 14% 14% 0 0; }
-.wipe p { margin: 0; font: 400 clamp(3rem, 9vw, 7.5rem)/1 var(--f-script); overflow: hidden; padding: .1em .2em; }
+.wipe p { margin: 0; font: 400 clamp(3rem, 9vw, 7.5rem)/1 var(--f-big); text-transform: uppercase; overflow: hidden; padding: .1em .2em; }
 .wipe p span { display: block; transform: translateY(110%); }
 .wipe.hold, .wipe.hold p span { transform: none; border-radius: 0; }
 .wipe.in { transform: none; border-radius: 0; transition: transform .8s var(--io), border-radius .8s var(--io); }
@@ -72,7 +74,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 /* ---------- pied de page (le même que sur les autres pages) ---------- */
 .foot { position: relative; z-index: 1; background: var(--linen); padding: 3rem clamp(16px, 5vw, 72px) 1.6rem; display: grid; gap: 2.4rem; }
 .foot .sign { margin: 0; font: 400 clamp(5rem, 22vw, 20rem)/1 var(--f-big); text-transform: uppercase; letter-spacing: -.01em; }
-.foot .sign span { font: 400 .3em/1 var(--f-script); color: var(--terra); text-transform: none; margin-left: .15em; vertical-align: .55em; }
+.foot .sign span { font: 300 .3em/1 var(--f-sans); letter-spacing: -.02em; color: var(--terra); text-transform: none; margin-left: .15em; vertical-align: .55em; }
 .foot .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; font-size: .9rem; }
 .foot .row a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--terra); }
 
@@ -143,7 +145,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 <div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
 <script>(function(){try{var l=sessionStorage.getItem('obtura-wipe');if(l&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('obtura-wipe');window.__arrived=l;document.getElementById('wipe').className='wipe hold';document.getElementById('wipe-label').textContent=l;}}catch(e){}document.documentElement.classList.remove('arriving');})();</script>
 <header class="top" id="top">
-  <a class="home fade" href="./" data-label="Obtura" aria-label="Obtura Studio, accueil"><i></i><span>Obtura Studio</span></a>
+  <a class="home fade" href="./" data-label="Obtura" aria-label="Obtura Studio, accueil"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg><span>Obtura<b>Studio</b></span></a>
   <nav class="side fade" aria-label="Navigation principale"><a href="projets.html" data-label="Projets">Projets</a><a href="services.html" data-label="Services">Services</a><a href="equipe.html" aria-current="page" data-label="Équipe">Équipe</a><a href="contact.html" data-label="Contact">Contact</a></nav>
   <div class="right fade"><span class="where">Nantes, FR</span><a class="cta" href="contact.html" data-label="Contact">Démarrer un projet</a></div>
 </header>

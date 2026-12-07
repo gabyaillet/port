@@ -9,7 +9,7 @@
 <meta name="description" content="Obtura Studio crée et entretient des sites web sur mesure pour les entreprises, à Nantes. Design, développement et suivi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&&family=Anton&family=Yellowtail&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600&display=swap">
 <script>/*ARRIVE*/try{if(sessionStorage.getItem('obtura-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},3000)}}catch(e){}</script>
 <style>
 /* Layout : minimaliste. Le nom apparaît puis monte en haut de la page, le carrousel en tambour tourne seul en dessous ;
@@ -17,9 +17,9 @@
 :root {
   --paper: #e8e7e4; --white: #efeeeb; --ink: #141414; --grey: #5d5d5a; --mute: #a9a8a4; --line: rgba(20, 20, 20, .14);
   --v1: #2f45ff; --v2: #7a3cff; --v3: #ff4f8b; --v4: #ff8a3d; --v5: #22c1ff;
-  --f-mark: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --f-mark: "Anton", Impact, "Arial Narrow", sans-serif;
   --f-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --f-mono: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --t-s: .9rem; --t-m: 1.0625rem; --t-l: clamp(1.1rem, 1.4vw, 1.3rem);
   --gl: max(16px, env(safe-area-inset-left, 0px), 2.4vw);
   --gr: max(16px, env(safe-area-inset-right, 0px), 2.4vw);
@@ -36,9 +36,9 @@ a { color: inherit; }
 h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -.035em; line-height: 1; text-wrap: balance; }
 p { margin: 0; }
 button { font: inherit; color: inherit; }
-.xs { font: 400 .64rem/1.4 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; }
-.mark { font-family: var(--f-mark); font-style: italic; font-weight: 400; letter-spacing: -.015em; line-height: 1; }
-.serif { font-family: var(--f-mark); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+.xs { font: 500 .66rem/1.4 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; }
+.mark { font-family: var(--f-mark); font-style: normal; font-weight: 400; letter-spacing: 0; line-height: .9; text-transform: uppercase; }
+.serif { font-family: var(--f-sans); font-style: normal; font-weight: 300; letter-spacing: -.03em; }
 .grad { background: linear-gradient(90deg, var(--v1), var(--v2) 45%, var(--v3) 75%, var(--v4)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .gut { padding-left: var(--gl); padding-right: var(--gr); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -55,7 +55,9 @@ main, .site-foot { position: relative; z-index: 1; }
 .top.solid { background: rgba(232, 231, 228, .92); box-shadow: 0 1px 0 var(--line); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--paper); }
 .logo { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; text-decoration: none; letter-spacing: -.01em; }
-.logo i { width: .95rem; height: .95rem; border-radius: 50%; border: 1.5px solid currentColor; }
+.logo .sym { width: 1.35rem; height: 1.35rem; flex: none; border: 0; border-radius: 0; }
+.logo b { font-weight: 600; letter-spacing: -.025em; }
+.logo b span { font-weight: 300; margin-left: .25em; }
 .logo .mark { font-size: 1.75rem; line-height: 1; }
 .logo small { color: var(--grey); margin-left: .1rem; }
 .top nav { display: flex; gap: .3rem; }
@@ -140,7 +142,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   border-radius: calc(var(--r, 1) * 22vw) 0 0 calc(var(--r, 1) * 22vw) / 50% 0 0 50%; }
 .p-contact .in { position: absolute; inset: calc(var(--head) + 3vh) var(--gr) 2.4rem var(--gl); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: minmax(0, 1fr) auto; gap: 2rem 4vw; }
 .p-contact .xs { color: rgba(255, 255, 255, .82); }
-.p-contact h2 { font: italic 400 clamp(3.4rem, 8.4vw, 8.4rem)/.9 var(--f-mark); letter-spacing: -.02em; margin: 1rem 0 2rem; }
+.p-contact h2 { font: 400 clamp(3.2rem, 8vw, 8rem)/.9 var(--f-mark); text-transform: uppercase; letter-spacing: 0; margin: 1rem 0 2rem; }
 .mail { font-size: clamp(1.3rem, 2.4vw, 2.2rem); letter-spacing: -.03em; overflow-wrap: anywhere; user-select: all; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 .btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; font-size: var(--t-s); line-height: 1; padding: .8rem 1.05rem; border-radius: 99px; background: #fff; color: var(--ink); }
@@ -172,7 +174,7 @@ label { display: block; margin-bottom: .6rem; }
 @media (hover: none), (pointer: coarse) { .cur { display: none; } }
 .wipe { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; color: #fff; pointer-events: none; transform: translateY(101%);
   background: linear-gradient(115deg, var(--v1) 0%, var(--v2) 40%, var(--v3) 75%, var(--v4) 100%); border-radius: 50% 50% 0 0 / 14% 14% 0 0; }
-.wipe p { font: italic 400 clamp(3rem, 8vw, 7rem)/1 var(--f-mark); letter-spacing: -.02em; overflow: hidden; }
+.wipe p { font: 400 clamp(3rem, 8vw, 7rem)/1 var(--f-mark); text-transform: uppercase; letter-spacing: 0; overflow: hidden; }
 .wipe p span { display: block; transform: translateY(110%); }
 .wipe.hold, .wipe.hold p span { transform: none; border-radius: 0; }
 .wipe.in { transform: none; border-radius: 0; transition: transform .8s var(--io), border-radius .8s var(--io); }
@@ -299,7 +301,7 @@ body { background: var(--paper); color: var(--ink); }
 .hz { background: var(--beige); color: var(--ink); }
 .p-name .foot { color: #DFD8D1; }
 .p-name .foot p:nth-child(2) { color: var(--ink); }
-.p-name .foot .grad { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); font-family: var(--f-mark); font-style: italic; font-size: 1.25em; letter-spacing: 0; text-transform: none; }
+.p-name .foot .grad { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); font-family: var(--f-sans); font-weight: 300; font-style: normal; font-size: 1em; letter-spacing: -.03em; text-transform: none; }
 .p-mosaic { background: var(--beige); }
 .p-contact { color: var(--ink); }
 .p-contact .xs, .p-contact .foot { color: #DFD8D1; }
@@ -400,7 +402,7 @@ body.inverted .top, body.inverted .top.solid { background: rgba(11, 54, 154, .95
    rose #C34811 (accent ; #8F3109 pour remplir un mot, lisible). Les surfaces olive sont foncées : le texte y passe en crème.
    ========================================================================== */
 .wipe { background: #C34811; color: #fff; }
-.wipe p { font-family: "Yellowtail", cursive; font-style: normal; }
+
 .cta span, .top .hbtn span { background: #C34811; color: #0B369A; }
 body.inverted .top, body.inverted .top.solid, .top.dark { background: rgba(11, 54, 154, .95) !important; color: #D9D1CA !important; box-shadow: 0 1px 0 rgba(217, 209, 202, .14) !important; }
 body.inverted .top .where, .top.dark .where { color: rgba(217, 209, 202, .7) !important; }
@@ -410,7 +412,7 @@ body.inverted .menu-btn { box-shadow: inset 0 0 0 1px rgba(217, 209, 202, .5); }
 .lab-pink::after, .xs.u::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: #C34811; }
 
 body.inverted .hz, body.inverted .hz .p-name, body.inverted .p-name .foot, body.inverted .p-name .foot p, body.inverted .p-contact, body.inverted .p-contact .xs, body.inverted .p-contact .foot, body.inverted .p-contact .note, body.inverted .p-contact a { color: #D9D1CA !important; }
-body.inverted .p-name .foot .grad { color: #C34811 !important; -webkit-text-fill-color: #C34811; font-family: "Yellowtail", cursive; font-style: normal; font-size: 1.6em; text-transform: none; letter-spacing: 0; }
+body.inverted .p-name .foot .grad { color: #D9D1CA !important; -webkit-text-fill-color: #D9D1CA; font-family: var(--f-sans); font-weight: 300; font-style: normal; font-size: 1em; text-transform: none; letter-spacing: -.03em; }
 body.inverted .p-contact .btn { background: #D9D1CA !important; color: #0B369A !important; }
 body.inverted .p-contact .btn.line { background: transparent !important; color: #D9D1CA !important; box-shadow: inset 0 0 0 1px rgba(217, 209, 202, .55) !important; }
 body.inverted .p-contact .field { border-color: rgba(217, 209, 202, .4) !important; }
@@ -420,9 +422,10 @@ body.inverted .p-contact .field input::placeholder { color: rgba(217, 209, 202, 
 body.inverted .p-contact .facts div { border-color: rgba(217, 209, 202, .22) !important; }
 body.inverted .p-contact h2 { color: #D9D1CA; }
 /* un mot écrit en rose sur la page du nom, comme sur les maquettes */
-.p-name .script { position: absolute; left: 50%; top: calc(50% + clamp(2.6rem, 6.4vw, 6.6rem)); translate: -12% 0; transform: rotate(-6deg); font: 400 clamp(2.4rem, 5vw, 4.8rem)/1 "Yellowtail", cursive; color: #C34811; white-space: nowrap; }
+.p-name .script { position: absolute; left: 50%; top: calc(50% + clamp(2.6rem, 6.4vw, 6.6rem)); translate: -12% 0; font: 300 clamp(1.6rem, 3.2vw, 3rem)/1 var(--f-sans); letter-spacing: -.03em; color: #C34811; white-space: nowrap; }
 .s-top .xs:first-child::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: #C34811; }
 .m-menu nav a { font-family: "Anton", Impact, sans-serif; font-weight: 400; letter-spacing: 0; text-transform: uppercase; }
+body.inverted .p-name .script { color: #D9D1CA; } /* charte : pas de texte terre cuite sur le bleu */
 @media (max-width: 860px) { .p-name .script { position: static; translate: none; justify-self: center; } }
 .hz, .p-contact, .p-name, .p-name .foot, .cta, .cta h2, .cta .sign, .cta .foot { transition: color .9s cubic-bezier(.65, 0, .35, 1); }
 /*NAV-CSS*/
@@ -464,7 +467,7 @@ body.inverted .top nav a.here { background: rgba(217, 209, 202, .1) !important; 
 </div>
 
 <header class="top" id="top">
-  <a class="logo" href="#accueil" data-label="Obtura" aria-label="Obtura Studio, haut de page"><i></i>Obtura Studio</a>
+  <a class="logo" href="#accueil" data-label="Obtura" aria-label="Obtura Studio, haut de page"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg><b>Obtura<span>Studio</span></b></a>
   <nav aria-label="Navigation principale">
     <a href="projets.html" data-label="Projets">Projets</a>
     <a href="services.html" data-label="Services">Services</a>
@@ -656,7 +659,7 @@ body.inverted .top nav a.here { background: rgba(217, 209, 202, .1) !important; 
 window.ObturaScreens = (() => {
   const W = 1520, H = 800, M = 48;
   const INK = '#111111', WHITE = '#f2f2f0', GREY = '#8a8a86', DIM = '#3a3a38', LINE = 'rgba(255,255,255,.10)', SAUGE = '#0B369A', BEIGE = '#E07A4C';
-  const SANS = '"Inter Tight", "Helvetica Neue", Arial, sans-serif', SERIF = '"Instrument Serif", Georgia, serif', MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
+  const SANS = '"Inter Tight", "Helvetica Neue", Arial, sans-serif', SERIF = 'Anton, Impact, "Arial Narrow", sans-serif', MONO = '"Inter Tight", "Helvetica Neue", Arial, sans-serif';
 
   const PROJECTS = [
     ['La boutique Obtura', 'Intro en 3D', 'En ligne', 'boutique'],
@@ -693,10 +696,11 @@ window.ObturaScreens = (() => {
     const r = Math.max(w / img.naturalWidth, h / img.naturalHeight), sw = w / r, sh = h / r;
     g.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, x, y, w, h);
   };
+  const LOGO = new Path2D('M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z');
   const chrome = (g, dark = true, active = '') => {
     const c = dark ? WHITE : INK, mute = dark ? GREY : '#6b6b67';
-    g.strokeStyle = c; g.lineWidth = 2; g.beginPath(); g.arc(M + 9, 36, 8, 0, Math.PI * 2); g.stroke();
-    text(g, 'Obtura', M + 26, 43, `italic 400 26px ${SERIF}`, c);
+    g.save(); g.translate(M - 1, 25); g.scale(22 / 64, 22 / 64); g.fillStyle = c; g.fill(LOGO); g.restore();
+    text(g, 'Obtura', M + 28, 43, `600 24px ${SANS}`, c);
     let x = W - M;
     for (const n of ['Contact', 'Équipe', 'Studio', 'Projets']) { font(g, `500 15px ${SANS}`); const w = g.measureText(n).width; text(g, n, x, 42, `500 15px ${SANS}`, n === active ? c : mute, 'right'); x -= w + 28; }
     line(g, M, 66, W - M, 66, dark ? LINE : 'rgba(0,0,0,.12)');
@@ -748,9 +752,9 @@ window.ObturaScreens = (() => {
       const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(10,10,10,.55)'); gr.addColorStop(1, 'rgba(10,10,10,.82)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
       chrome(g, true);
       font(g, `500 104px ${SANS}`); const a = 'Bonjour, ici '; const wa = g.measureText(a).width;
-      font(g, `italic 400 122px ${SERIF}`); const b = 'Obtura.'; const wb = g.measureText(b).width;
+      font(g, `300 122px ${SANS}`); const b = 'Obtura.'; const wb = g.measureText(b).width;
       const x0 = (W - wa - wb) / 2;
-      text(g, a, x0, H / 2 + 34, `500 104px ${SANS}`, WHITE); text(g, b, x0 + wa, H / 2 + 34, `italic 400 122px ${SERIF}`, WHITE);
+      text(g, a, x0, H / 2 + 34, `500 104px ${SANS}`, WHITE); text(g, b, x0 + wa, H / 2 + 34, `300 122px ${SANS}`, WHITE);
       wrap(g, 'Création et maintenance de sites web pour les entreprises, à Nantes.', M, H - 104, 360, 26, `400 18px ${SANS}`, '#d6d6d2');
       text(g, 'DÉFILER ↓', W - M, H - 78, `400 12px ${MONO}`, WHITE, 'right');
     } },
@@ -786,7 +790,7 @@ window.ObturaScreens = (() => {
       bg(g, INK); chrome(g, true, 'Équipe');
       text(g, 'LE STUDIO', M, 116, `400 13px ${MONO}`, GREY);
       text(g, 'Deux étudiants,', M, 210, `500 66px ${SANS}`, WHITE);
-      text(g, 'un seul studio.', M, 286, `italic 400 78px ${SERIF}`, WHITE);
+      text(g, 'un seul studio.', M, 286, `300 78px ${SANS}`, WHITE);
       wrap(g, 'On crée et on entretient des sites web pour les entreprises, et on fait tout à deux : le design, le développement et le lien avec vous.', M, 352, 520, 30, `400 19px ${SANS}`, '#c9c9c5');
       [['Gabriel Aillet', 'Cofondateur'], ['Arthur Goubill', 'Cofondateur']].forEach((p, i) => {
         const x = M + i * 270; line(g, x, 560, x + 240, 560, 'rgba(255,255,255,.22)');
@@ -799,8 +803,8 @@ window.ObturaScreens = (() => {
     { name: 'Contact', sub: 'Parlons de votre site', link: '#contact', draw(g) {
       bg(g, INK); chrome(g, true, 'Contact');
       text(g, 'CONTACT', M, 116, `400 13px ${MONO}`, GREY);
-      text(g, 'Parlons de', M, 330, `italic 400 150px ${SERIF}`, WHITE);
-      text(g, 'votre site.', M, 470, `italic 400 150px ${SERIF}`, BEIGE);
+      text(g, 'Parlons de', M, 330, `300 150px ${SANS}`, WHITE);
+      text(g, 'votre site.', M, 470, `300 150px ${SANS}`, BEIGE);
       text(g, 'contact@obturastudio.fr', M, 580, `500 36px ${SANS}`, WHITE);
       [['Où', 'Nantes, et partout à distance'], ['Réseaux', 'Instagram et TikTok : Obtura Web']].forEach((r, i) => {
         const x = W - M - 520; const y = 500 + i * 62; line(g, x, y, W - M, y, 'rgba(255,255,255,.22)');
@@ -814,7 +818,7 @@ window.ObturaScreens = (() => {
   async function build() {
     const im = {};
     await Promise.all(Object.entries(IMAGES).map(([k, src]) => new Promise(res => { const i = new Image(); i.onload = () => { im[k] = i; res(); }; i.onerror = res; i.src = src; })));
-    try { await Promise.all([`500 40px ${SANS}`, `400 40px ${SANS}`, `italic 400 40px ${SERIF}`, `400 12px ${MONO}`].map(f => document.fonts.load(f))); } catch (e) {}
+    try { await Promise.all([`500 40px ${SANS}`, `400 40px ${SANS}`, `300 40px ${SANS}`, `400 12px ${MONO}`].map(f => document.fonts.load(f))); } catch (e) {}
     return views.map(v => { const [c, g] = canvas(); v.draw(g, im); return c; });
   }
   return { views, build, W, H };

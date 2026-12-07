@@ -11,23 +11,23 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Inter+Tight:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600&display=swap">
 <script>/*ARRIVE*/try{if(sessionStorage.getItem('obtura-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},3000)}}catch(e){}</script>
 <style>
 /* ==========================================================================
    Pages intérieures d'Obtura (Projets, Services, Contact, Mentions légales, 404).
    Charte 60 / 30 / 10 : crème #D9D1CA (fond), olive #0B369A (titres géants, texte, grandes surfaces), rose #C34811 (accent).
-   Style repris des maquettes : très grandes capitales condensées (Anton) en olive, un mot écrit à la main en rose (Yellowtail),
+   Style repris des maquettes : très grandes capitales condensées (Anton) en olive, un mot en Inter Tight fine, en terre cuite,
    petites étiquettes en capitales soulignées d'un trait rose.
    ========================================================================== */
 :root {
   --creme: #D9D1CA; --paper: #D9D1CA; --olive: #0B369A; --rose: #C34811; --rose-deep: #8F3109;
   --ink: #0B369A; --grey: #5C574F; --line: rgba(11, 54, 154, .16);
   --f-big: "Anton", Impact, "Arial Narrow", sans-serif;
-  --f-script: "Yellowtail", "Brush Script MT", cursive;
-  --f-mark: "Instrument Serif", Georgia, serif;
+  --f-script: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --f-mark: "Anton", Impact, "Arial Narrow", sans-serif;
   --f-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --f-mono: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --gl: max(16px, env(safe-area-inset-left, 0px), 2.4vw);
   --gr: max(16px, env(safe-area-inset-right, 0px), 2.4vw);
   --head: 4.4rem;
@@ -58,7 +58,7 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -.035em; line-height: 1.05; text-
 body.inverted .tone { opacity: 1; }
 main, footer { position: relative; z-index: 1; }
 .wipe { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; pointer-events: none; transform: translateY(101%); background: var(--rose); color: #fff; border-radius: 50% 50% 0 0 / 14% 14% 0 0; }
-.wipe p { font: 400 clamp(3rem, 9vw, 7.5rem)/1 var(--f-script); overflow: hidden; padding: .1em .2em; }
+.wipe p { font: 400 clamp(3rem, 9vw, 7.5rem)/1 var(--f-big); text-transform: uppercase; overflow: hidden; padding: .1em .2em; }
 .wipe p span { display: block; transform: translateY(110%); }
 .wipe.hold, .wipe.hold p span { transform: none; border-radius: 0; }
 .wipe.in { transform: none; border-radius: 0; transition: transform .8s var(--io), border-radius .8s var(--io); }
@@ -72,7 +72,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   padding-left: var(--gl); padding-right: var(--gr); font-size: .9rem; background: rgba(217, 209, 202, .93); box-shadow: 0 1px 0 var(--line); transition: background-color .9s cubic-bezier(.65, 0, .35, 1), color .9s cubic-bezier(.65, 0, .35, 1); }
 .top a { text-decoration: none; }
 .logo { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; }
-.logo i { width: .95rem; height: .95rem; border-radius: 50%; border: 1.5px solid currentColor; }
+.logo .sym { width: 1.35rem; height: 1.35rem; flex: none; border: 0; border-radius: 0; }
+.logo b { font-weight: 600; letter-spacing: -.025em; }
+.logo b span { font-weight: 300; margin-left: .25em; }
 .top nav { display: flex; gap: .3rem; }
 .top nav a { padding: .45rem .8rem; border-radius: 99px; transition: background-color .25s; }
 .top nav a:hover, .top nav a[aria-current] { background: rgba(11, 54, 154, .08); }
@@ -104,7 +106,7 @@ body.inverted .top .cta { background: var(--creme); color: var(--olive); }
 .poster .a { grid-area: a; }
 .poster .b { grid-area: b; justify-self: end; text-align: right; white-space: nowrap; }
 .poster .txt { grid-area: txt; justify-self: end; align-self: start; max-width: 24rem; font: 700 .8rem/1.35 var(--f-sans); letter-spacing: .03em; text-transform: uppercase; text-align: justify; }
-.script { grid-area: s; justify-self: end; font: 400 clamp(2.8rem, 8vw, 7.5rem)/1.2 var(--f-script); color: var(--rose); transform: rotate(-4deg); padding: .05em .1em .15em; margin-block: -.2em; }
+.script { grid-area: s; justify-self: end; font: 300 clamp(2rem, 5vw, 4.6rem)/1.2 var(--f-sans); letter-spacing: -.03em; color: var(--rose); padding: .05em .1em .15em; margin-block: -.2em; }
 .poster .labs { grid-area: labs; display: flex; flex-wrap: wrap; gap: 1.4rem 3rem; align-self: end; padding-bottom: .6rem; }
 
 /* ---------- blocs communs ---------- */
@@ -131,7 +133,7 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 /* ---------- pied de page ---------- */
 .foot { padding-block: 3rem 1.6rem; display: grid; gap: 2.4rem; }
 .foot .sign { font: 400 clamp(5rem, 22vw, 20rem)/1 var(--f-big); text-transform: uppercase; letter-spacing: -.01em; }
-.foot .sign span { font: 400 .3em/1 var(--f-script); color: var(--rose); text-transform: none; margin-left: .15em; vertical-align: .55em; }
+.foot .sign span { font: 300 .3em/1 var(--f-sans); letter-spacing: -.02em; color: var(--rose); text-transform: none; margin-left: .15em; vertical-align: .55em; }
 .foot .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; font-size: .9rem; }
 .foot .row a { text-decoration: none; }
 .foot .row a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rose); }
@@ -154,6 +156,9 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
   .js .rise { opacity: 1; transform: none; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* Charte : Anton n'a pas d'italique. Les mots mis en avant dans les grands titres restent droits ; sur le lin, ils passent en terre cuite. */
+#t-proj em { color: #C34811; }
 
 
 .nf .big.b { font-size: clamp(2.6rem, 10vw, 10rem); }
@@ -196,7 +201,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 <script>/*EARLY*/(function(){try{var l=sessionStorage.getItem('obtura-wipe');if(l&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('obtura-wipe');window.__arrived=l;document.getElementById('wipe').className='wipe hold';document.getElementById('wipe-label').textContent=l;}}catch(e){}document.documentElement.classList.remove('arriving');})();</script>
 
 <header class="top">
-  <a class="logo" href="./" data-label="Obtura" aria-label="Obtura Studio, accueil"><i></i>Obtura Studio</a>
+  <a class="logo" href="./" data-label="Obtura" aria-label="Obtura Studio, accueil"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg><b>Obtura<span>Studio</span></b></a>
   <nav aria-label="Navigation principale">
     <a href="projets.html" data-label="Projets">Projets</a>
     <a href="services.html" data-label="Services">Services</a>
