@@ -177,18 +177,14 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 .top .cta::before { background: #F0E5DB !important; }
 
 /* ---------- la scène continue ---------- */
-.flow { position: relative; height: 1180vh; }
-html.lock { overflow: hidden; }
-.disc { display: none !important; }
+.flow { position: relative; height: 640vh; }
 .fstage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; --cw: clamp(150px, 15vw, 250px); perspective: 1000px; perspective-origin: 50% 50%; }
 .tbg { position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 50%, #6c6743 0%, #474329 38%, #23210f 100%); opacity: 0; }
-.disc { position: absolute; left: 57%; top: 50%; width: 26vmin; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; opacity: 0; z-index: 1;
   background: radial-gradient(circle at 50% 50%, #6b6644 0%, #4f4a2e 45%, #474329 70%); box-shadow: 0 0 0 1px rgba(252, 117, 180, .25), 0 0 80px 10px rgba(252, 117, 180, .18), inset 0 0 60px rgba(0, 0, 0, .45); will-change: transform, opacity; }
 .deck { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; z-index: 2; }
 .ft { position: absolute; inset: 0; pointer-events: none; will-change: opacity, filter, transform; }
 .ft input, .ft button, .ft a, .ft li { pointer-events: auto; }
-.ft1 { z-index: 1; display: grid; place-content: center; text-align: center; }
-.ft2, .ft3 { z-index: 3; opacity: 0; visibility: hidden; }
+.ft3 { z-index: 3; }
 .ft4 { z-index: 3; opacity: 0; visibility: hidden; color: #F0E5DB; }
 .cue { position: absolute; left: 50%; bottom: 1.4rem; translate: -50% 0; z-index: 5; display: grid; justify-items: center; gap: .55rem; font: 400 .62rem var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--grey); }
 .cue i { width: 14px; height: 22px; border: 1.5px solid currentColor; border-radius: 8px; position: relative; }
@@ -196,26 +192,8 @@ html.lock { overflow: hidden; }
 @keyframes cue { 50% { transform: translateY(6px); opacity: .3; } }
 
 /* séquence 1 : le titre */
-.h1x { font: 400 clamp(3.2rem, 8.4vw, 9rem)/.95 var(--f-mark); letter-spacing: -.035em; color: var(--ink); }
-.h1x .l1, .h1x .l2 { display: block; }
-.h1x em { font-style: italic; }
-.h1x .sub { display: block; margin: clamp(.8rem, 2.4vh, 1.6rem) auto; font: 400 .8rem/1.45 var(--f-sans); letter-spacing: 0; color: var(--rose-deep); max-width: 19rem; }
 
 /* séquence 2 : la pile */
-.s2-meta { position: absolute; left: var(--gl); top: calc(var(--head) + 1.2rem); font: 400 .62rem/1.6 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
-.s2-text { position: absolute; left: var(--gl); top: 27%; width: min(31rem, 40vw); font: 400 clamp(2rem, 3.7vw, 3.8rem)/1.08 var(--f-mark); letter-spacing: -.02em; }
-.s2-text .w { color: color-mix(in srgb, var(--ink) 45%, transparent); padding: 0 .04em; transition: background-color .3s, color .3s; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.s2-text .w.on { color: var(--ink); background: rgba(252, 117, 180, .3); }
-.s2-text .w.it { font-style: italic; }
-.s2-cats { position: absolute; right: var(--gr); top: 32%; list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; text-align: right; }
-.s2-cats button { all: unset; cursor: pointer; font: 400 .7rem/1.9 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 42%, transparent); transition: color .25s; }
-.s2-cats button:hover, .s2-cats button.on { color: var(--ink); }
-.s2-cats button.on::before { content: "● "; color: var(--rose); font-size: .6rem; }
-.s2-cats button:focus-visible { outline: 2px solid var(--rose-deep); outline-offset: 2px; }
-.s2-cats sup { font-size: .8em; margin-left: .2em; }
-.fiche { position: absolute; left: 52%; top: calc(50% + var(--cw) * .45 + 1.6rem); z-index: 4; display: flex; gap: 1rem; align-items: baseline; font-size: .85rem; opacity: 0; transition: opacity .3s; pointer-events: none; }
-.fiche b { font-weight: 500; }
-.fiche span { font: 400 .62rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
 
 /* séquence 3 : la rangée et la recherche */
 .s3-title { position: absolute; left: 0; right: 0; top: 19%; text-align: center; font: 400 clamp(2.6rem, 5.4vw, 5.6rem)/1 var(--f-mark); letter-spacing: -.03em; }
@@ -309,13 +287,8 @@ html.lock { overflow: hidden; }
 .bform .note { font-size: .88rem; opacity: .85; min-height: 1.3em; }
 
 @media (max-width: 860px) {
-  .disc { left: 50%; }
   .top nav { display: none !important; }
   .fstage { --cw: 34vw; }
-  .h1x { font-size: clamp(2.8rem, 13vw, 4.4rem); }
-  .s2-text { top: calc(var(--head) + 3.6rem); width: auto; right: var(--gr); font-size: clamp(1.7rem, 7vw, 2.4rem); }
-  .s2-cats { top: auto; bottom: 1.6rem; left: var(--gl); right: var(--gr); display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .1rem .9rem; text-align: left; }
-  .fiche { left: var(--gl); top: auto; bottom: 8.2rem; }
   .s3-title { top: 16%; } .s3-bottom { top: 62%; }
   .s4-text { top: calc(var(--head) + 1.6rem); translate: none; width: auto; right: var(--gr); font-size: clamp(1.35rem, 5.8vw, 1.9rem); }
   .stats { top: auto; bottom: 1.6rem; translate: none; left: var(--gl); right: var(--gr); grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: left; gap: 1rem; }
@@ -392,19 +365,9 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
   <section class="flow" id="flow" aria-labelledby="t-proj">
     <div class="fstage">
       <div class="tbg" aria-hidden="true"></div>
-      <div class="disc" aria-hidden="true"></div>
       <div class="deck" aria-hidden="true"></div>
-      <div class="ft ft1">
-        <h1 class="h1x" id="t-proj"><span class="l1">On fait des <em>sites</em></span><span class="sub">Deux étudiants à Nantes, un seul studio. Design, code et suivi, livrés à deux.</span><span class="l2">qu'on retient.</span></h1>
-      </div>
-      <div class="ft ft2">
-        <p class="s2-meta" aria-hidden="true">Obtura · index<br>Projets : 10 · 2024 – 2026</p>
-        <p class="s2-text">Chaque projet part d'une pile d'idées. On en sort _celle _qui _vous _ressemble.</p>
-        <ul class="s2-cats" aria-label="Catégories de projets"><li><button type="button">Tous<sup>10</sup></button></li><li><button type="button">En ligne<sup>2</sup></button></li><li><button type="button">Projets d'IUT<sup>2</sup></button></li><li><button type="button">Concepts<sup>6</sup></button></li><li><button type="button">Commerce<sup>2</sup></button></li><li><button type="button">Restauration<sup>2</sup></button></li><li><button type="button">Services<sup>3</sup></button></li></ul>
-        <p class="fiche" aria-live="polite"></p>
-      </div>
       <div class="ft ft3">
-        <h2 class="s3-title" id="t-brief">Pensé pour votre métier.<br><em>Réglé</em> pour le clic.</h2>
+        <h1 class="s3-title" id="t-proj">Pensé pour votre métier.<br><em>Réglé</em> pour le clic.</h1>
         <div class="s3-bottom">
           <p>Vous nous parlez de votre activité. On construit la structure, les textes et le code, et on ajuste chaque page jusqu'à ce qu'elle mène vos visiteurs là où vous voulez.</p>
           <form class="search" id="qform" role="search">
@@ -471,7 +434,7 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
       </div>
     </div>
   </div>
-  <script>window.OBTURA_PROJ = [{"name": "La boutique Obtura", "cat": "Intro en 3D", "st": "En ligne", "img": "images/projets/boutique.jpg", "link": "https://gabyaillet.github.io/port/magasin/index.html", "text": "On pousse la porte d'une petite boutique dessinée en 3D, on passe derrière le comptoir et on entre dans l'écran de l'ordinateur."}, {"name": "La ville en 2CV", "cat": "Scène 3D", "st": "En ligne", "img": "images/projets/ville-2cv.jpg", "link": "https://gabyaillet.github.io/port/vitrine/", "text": "Une petite ville en 3D qu'on visite au volant d'une 2CV, devant les lettres « Bienvenue »."}, {"name": "Le Cellier", "cat": "Boutique de vins", "st": "Projet d'IUT", "img": "images/projets/vins.jpg", "link": "https://gabyaillet.github.io/port/projets.html", "text": "La maquette d'une boutique de vins en ligne, faite pendant l'IUT."}, {"name": "Générateur de particules", "cat": "Programmation", "st": "Projet d'IUT", "img": "images/projets/particules.jpg", "link": "https://gabyaillet.github.io/port/projets.html", "text": "Un moteur de particules : position, vitesse, accélération et durée de vie de chaque point."}, {"name": "Maison Brioche", "cat": "Boulangerie", "st": "Concept fictif", "img": "images/projets/concept-1.jpg", "link": "", "text": "La carte du jour, les horaires et la commande à emporter, lisibles d'un coup d'œil sur téléphone."}, {"name": "Atelier Ligne", "cat": "Cabinet d'architecte", "st": "Concept fictif", "img": "images/projets/concept-2.jpg", "link": "", "text": "Un site sobre où les projets du cabinet prennent toute la place."}, {"name": "Le Petit Comptoir", "cat": "Bistrot", "st": "Concept fictif", "img": "images/projets/concept-3.jpg", "link": "", "text": "La carte, la réservation et l'ambiance du bistrot sur une seule page."}, {"name": "Pétale", "cat": "Fleuriste", "st": "Concept fictif", "img": "images/projets/concept-4.jpg", "link": "", "text": "Les bouquets de la semaine et la livraison, pour une fleuriste de quartier."}, {"name": "Garage du Pont", "cat": "Garage", "st": "Concept fictif", "img": "images/projets/concept-5.jpg", "link": "", "text": "Les services, les tarifs affichés et la prise de rendez-vous pour un garage."}, {"name": "Élan", "cat": "Coach sportif", "st": "Concept fictif", "img": "images/projets/concept-6.jpg", "link": "", "text": "Les séances, les formules et le contact direct pour un coach sportif."}]; window.OBTURA_PHOTOS = ["images/canopee.jpg", "images/nuages.jpg", "images/ponton.jpg", "images/cretes.jpg", "images/neige.jpg", "images/lac.jpg", "images/collines.jpg", "images/ocean.jpg", "images/brume.jpg", "images/sentier.jpg"]; window.OBTURA_CATS = [{"name": "Tous", "ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}, {"name": "En ligne", "ids": [0, 1]}, {"name": "Projets d'IUT", "ids": [2, 3]}, {"name": "Concepts", "ids": [4, 5, 6, 7, 8, 9]}, {"name": "Commerce", "ids": [2, 7]}, {"name": "Restauration", "ids": [4, 6]}, {"name": "Services", "ids": [5, 8, 9]}];</script>
+  <script>window.OBTURA_PROJ = [{"name": "La boutique Obtura", "cat": "Intro en 3D", "st": "En ligne", "img": "images/projets/boutique.jpg", "link": "https://gabyaillet.github.io/port/magasin/index.html", "text": "On pousse la porte d'une petite boutique dessinée en 3D, on passe derrière le comptoir et on entre dans l'écran de l'ordinateur."}, {"name": "La ville en 2CV", "cat": "Scène 3D", "st": "En ligne", "img": "images/projets/ville-2cv.jpg", "link": "https://gabyaillet.github.io/port/vitrine/", "text": "Une petite ville en 3D qu'on visite au volant d'une 2CV, devant les lettres « Bienvenue »."}, {"name": "Le Cellier", "cat": "Boutique de vins", "st": "Projet d'IUT", "img": "images/projets/vins.jpg", "link": "https://gabyaillet.github.io/port/projets.html", "text": "La maquette d'une boutique de vins en ligne, faite pendant l'IUT."}, {"name": "Générateur de particules", "cat": "Programmation", "st": "Projet d'IUT", "img": "images/projets/particules.jpg", "link": "https://gabyaillet.github.io/port/projets.html", "text": "Un moteur de particules : position, vitesse, accélération et durée de vie de chaque point."}, {"name": "Maison Brioche", "cat": "Boulangerie", "st": "Concept fictif", "img": "images/projets/concept-1.jpg", "link": "", "text": "La carte du jour, les horaires et la commande à emporter, lisibles d'un coup d'œil sur téléphone."}, {"name": "Atelier Ligne", "cat": "Cabinet d'architecte", "st": "Concept fictif", "img": "images/projets/concept-2.jpg", "link": "", "text": "Un site sobre où les projets du cabinet prennent toute la place."}, {"name": "Le Petit Comptoir", "cat": "Bistrot", "st": "Concept fictif", "img": "images/projets/concept-3.jpg", "link": "", "text": "La carte, la réservation et l'ambiance du bistrot sur une seule page."}, {"name": "Pétale", "cat": "Fleuriste", "st": "Concept fictif", "img": "images/projets/concept-4.jpg", "link": "", "text": "Les bouquets de la semaine et la livraison, pour une fleuriste de quartier."}, {"name": "Garage du Pont", "cat": "Garage", "st": "Concept fictif", "img": "images/projets/concept-5.jpg", "link": "", "text": "Les services, les tarifs affichés et la prise de rendez-vous pour un garage."}, {"name": "Élan", "cat": "Coach sportif", "st": "Concept fictif", "img": "images/projets/concept-6.jpg", "link": "", "text": "Les séances, les formules et le contact direct pour un coach sportif."}]; window.OBTURA_PHOTOS = ["images/canopee.jpg", "images/nuages.jpg", "images/ponton.jpg", "images/cretes.jpg", "images/neige.jpg", "images/lac.jpg", "images/collines.jpg", "images/ocean.jpg", "images/brume.jpg", "images/sentier.jpg"];</script>
   <script src="vendor/lenis.min.js"></script>
   <script>
 /* Page Projets : la chorégraphie au défilement, séquence par séquence (voir proj.css). */
@@ -482,7 +445,7 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
   const lerp = (a, b, t) => a + (b - a) * t;
   const ss = t => { t = clamp(t); return t * t * (3 - 2 * t); };
   const seg = (p, a, b) => clamp((p - a) / (b - a));
-  const P = window.OBTURA_PROJ, PHOTOS = window.OBTURA_PHOTOS, CATS = window.OBTURA_CATS;
+  const P = window.OBTURA_PROJ, PHOTOS = window.OBTURA_PHOTOS;
   const IMGS = P.map(p => p.img).concat(PHOTOS);          // 0-9 : projets, 10-19 : photos
   const proj = i => { const k = i % IMGS.length; return k < P.length ? k : -1; };
   const make = (parent, i) => { const c = document.createElement('div'); c.className = 'card'; c.innerHTML = `<img src="${IMGS[i % IMGS.length]}" alt="" decoding="async">`; parent.appendChild(c); return c; };
@@ -496,125 +459,60 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
     window.__lenis = lenis;
   }
 
-  /* ================= séquences 1 à 4 : une seule scène, les mêmes cartes ================= */
-  const flow = $('#flow'), deck = $('.deck'), tbg = $('.tbg'), disc = $('.disc'), cue = $('.cue'), fiche = $('.fiche');
-  const ft = [1, 2, 3, 4].map(i => $('.ft' + i));
-  const W2 = words($('.s2-text')), W4 = words($('.s4-text'));
-  const statsEls = [...document.querySelectorAll('.stats b')], catBtns = [...document.querySelectorAll('.s2-cats button')];
+  /* ================= la scène du haut : la rangée de cartes, puis le tunnel ================= */
+  const flow = $('#flow'), deck = $('.deck'), tbg = $('.tbg'), cue = $('.cue');
+  const ft = [$('.ft3'), $('.ft4')];
+  const W4 = words($('.s4-text'));
+  const statsEls = [...document.querySelectorAll('.stats b')];
   const N = 30, C = Array.from({ length: N }, (_, i) => make(deck, i));
   const K = ['x', 'y', 'z', 'rz', 'ry', 'rx', 'rz2', 's', 'o'], DEF = { x: 0, y: 0, z: 0, rz: 0, ry: 0, rx: 0, rz2: 0, s: 1, o: 1 };
   const mx = (a, b, t) => { const o = {}; for (const k of K) o[k] = lerp(a[k] ?? DEF[k], b[k] ?? DEF[k], t); return o; };
   const put = (c, s0) => { const s = mx(s0, s0, 0); c.style.transform = `translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,${s.z.toFixed(0)}px) translate(-50%,-50%) rotateZ(${s.rz.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg) rotateX(${s.rx.toFixed(2)}deg) rotateZ(${s.rz2.toFixed(2)}deg) scale(${s.s.toFixed(3)})`; c.style.opacity = clamp(s.o).toFixed(3); };
-  const bez = (t, a, b, c, d) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
   const cwPx = () => C[0].offsetWidth || 200;
 
-  // 1a. ruban en vague : de bas-gauche vers haut-droite, il passe devant le bas du titre
-  const ribbon = (i, u) => { const W = innerWidth, H = innerHeight, t = .6 - i * .055 + u;
-    const tt = clamp(t, -.05, 1.05), X = [-.06, .3, .6, 1.08], Y = [1.06, .9, .52, .3];
-    const x = bez(tt, ...X) * W, y = bez(tt, ...Y) * H, x2 = bez(tt + .01, ...X) * W, y2 = bez(tt + .01, ...Y) * H;
-    return { x, y, rz: Math.atan2(y2 - y, x2 - x) * 180 / Math.PI * .6, ry: -24 + 30 * tt, rx: 10, s: .55 + .5 * Math.sin(Math.PI * clamp(tt)), o: i < 18 && t > -.03 && t < 1.03 ? 1 : 0 }; };
-  // 1b. le ruban se redresse en trois grandes cartes larges au centre, qui glissent de côté
-  const big = (i, u) => { const W = innerWidth, H = innerHeight, sc = W < 860 ? 1.9 : 2.25, gap = cwPx() * sc * 1.05, x = W * .5 + (i - 2.2 - u * 3) * gap, nn = (x - W * .5) / W;
-    return { x, y: H * .52, z: -Math.abs(nn) * 260, ry: nn * -32, s: sc, o: i < 9 ? 1 - ss((Math.abs(nn) - .7) / .12) : 0 }; };
-  // 1c. elles se rétractent en une bande inclinée continue, qui monte de gauche à droite et balaie le titre
-  const band = (i, u) => { const W = innerWidth, H = innerHeight, n = 20, t = ((i / n + u * .45) % 1 + 1) % 1;
-    const x = lerp(-.1, 1.1, t) * W, y = lerp(.8, .14, t) * H, ang = Math.atan2(-.66 * H, 1.2 * W) * 180 / Math.PI;
-    return { x, y, rz: ang * .9, ry: -18, rx: 6, s: W < 860 ? .8 : .95, o: i < n ? 1 - ss((Math.abs(t - .5) - .44) / .05) : 0 }; };
-  // 2. pile isométrique en diagonale, qui glisse lentement vers le haut à droite
-  const pileAt = (i, u) => { const W = innerWidth, H = innerHeight, nr = W < 860, n = 24, k = ((i - u * 6) % n + n) % n, t = k / n;
-    return { x: lerp(nr ? -.05 : .04, nr ? 1.05 : 1, t) * W, y: lerp(1.08, nr ? .45 : -.05, t) * H, rz: -20, ry: -44, rx: 14, s: .8 + .22 * Math.sin(Math.PI * t), o: i < n ? 1 : 0, k }; };
-  // 3. rangée horizontale courbée sous le titre
+  // 1. rangée horizontale courbée sous le titre (l'état de départ de la page)
   const row = (i, u) => { const W = innerWidth, H = innerHeight, gap = cwPx() * .82 * 1.08, n = 16, span = gap * n;
     const x = ((i * gap - u * gap * 5) % span + span) % span - gap, nn = x / W - .5;
     return { x, y: H * .465, ry: nn * -34, s: (W < 860 ? .62 : .82) * (1 - Math.abs(nn) * .15), o: i < n ? 1 - ss((Math.abs(nn) - .56) / .1) : 0 }; };
-  // 4. tunnel : des anneaux de cartes qui viennent vers nous en tournant (comme avant)
+  // 2. tunnel : des anneaux de cartes qui viennent vers nous en tournant
   const tunnel = (i, u) => { const W = innerWidth, H = innerHeight, R = Math.min(W, H) * .5, depth = 2600, rg = Math.floor(i / 6);
     const a = (i % 6) * 60 + rg * 30 + u * 140, z = ((-rg * 420 + u * 1500) % depth + depth) % depth - depth + 650, ar = a * Math.PI / 180;
     return { x: W * .5 - Math.sin(ar) * R, y: H * .5 + Math.cos(ar) * R, z, rz: a, rx: 90, rz2: 90, s: W < 860 ? 1.1 : 1.45, o: clamp((z + depth - 650) / 700) }; };
 
-  // séquence 2 : les catégories font sortir leurs projets de la pile (au défilement, au survol ou au clic)
-  const pa = new Float32Array(N);           // sortie de chaque carte, lissée
-  let hoverCat = -1, pinCat = -1;
-  const AUTO = [[.22, 1], [.42, 2], [.62, 3], [.82, 5]];   // [moment dans la pile, catégorie]
-  const catCards = ci => CATS[ci].ids.slice(0, 2);
-  catBtns.forEach((b, ci) => {
-    b.addEventListener('mouseenter', () => { hoverCat = ci; }); b.addEventListener('mouseleave', () => { hoverCat = -1; });
-    b.addEventListener('focus', () => { hoverCat = ci; }); b.addEventListener('blur', () => { hoverCat = -1; });
-    b.addEventListener('click', () => { pinCat = pinCat === ci ? -1 : ci; });
-  });
-
-  // séquence 3 : la recherche met en avant les projets qui correspondent
+  // la recherche met en avant les projets qui correspondent
   const qIn = $('#q'), qCount = $('#q-count');
   let query = '';
-  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const match = i => { const k = proj(i); if (!query) return true; if (k < 0) return false; const d = P[k]; return norm(`${d.name} ${d.cat} ${d.st} ${d.text}`).includes(query); };
   const doSearch = () => { query = norm(qIn.value.trim()); const n = query ? P.filter((d, k) => match(k)).length : 0;
     qCount.textContent = !query ? '' : n ? `${n} projet${n > 1 ? 's' : ''} trouvé${n > 1 ? 's' : ''}` : 'Aucun projet pour ce mot, essayez « boulangerie » ou « 3D »'; };
   qIn.addEventListener('input', doSearch);
   $('#qform').addEventListener('submit', e => { e.preventDefault(); doSearch(); });
 
-  // l'ouverture se joue toute seule jusqu'à la pile ; ensuite, c'est le défilement qui avance
-  const INTRO = .36, DUR = 7200;
-  let auto = 0, autoDone = reduce || scrollY > 10, speed = 1, tPrev = 0, tStart = 0;
-  const curP = () => autoDone ? INTRO + prog(flow) * (1 - INTRO) : auto;
-  const html = document.documentElement;
-  if (!autoDone) { html.classList.add('lock'); window.__lenis && window.__lenis.stop(); tStart = performance.now() + 700; }
-  const hurry = () => { if (!autoDone) speed = 5; };
-  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, hurry, { passive: true }));
-  function stepIntro(now) {
-    if (autoDone) return;
-    const dt = tPrev ? Math.min(50, now - tPrev) : 0; tPrev = now;
-    if (now < tStart) return;
-    auto = Math.min(INTRO, auto + dt / DUR * INTRO * speed);
-    if (auto >= INTRO) { autoDone = true; scrollTo(0, 0); html.classList.remove('lock'); window.__lenis && window.__lenis.start(); }
-  }
-
-  // les phases sur la hauteur de la scène
-  const PH = { AB: [.05, .10], BC: [.17, .22], CD: [.28, .33], D: [.33, .57], DE: [.57, .61], EF: [.71, .76], Z: [.93, 1] };
+  // p va de 0 (la rangée) à 1 (sortie du tunnel)
+  const EF = [.12, .26], Z = [.8, 1];
   function fFlow() {
-    const p = curP(), W = innerWidth, H = innerHeight, nr = W < 860;
-    const uA = p * 5, uB = seg(p, .05, .22), uC = seg(p, .17, .33), uD = seg(p, .28, .61), uE = seg(p, .57, .76), uF = seg(p, .71, 1);
-    const pb = seg(p, ...PH.D), inPile = p > PH.CD[0] && p < PH.DE[1];
-    // quelle catégorie est active dans la pile
-    let cat = pinCat >= 0 ? pinCat : hoverCat;
-    if (cat < 0 && inPile) AUTO.forEach(([m, ci]) => { if (pb > m - .07 && pb < m + .07) cat = ci; });
-    const out = cat >= 0 && inPile ? catCards(cat) : [];
-    const zoom = ss(seg(p, ...PH.Z));
+    const p = prog(flow), W = innerWidth, H = innerHeight;
+    const uE = .39 + p * 1.6, uF = seg(p, .12, 1), zoom = ss(seg(p, ...Z));
     C.forEach((c, i) => {
-      pa[i] += ((out.includes(i) ? 1 : 0) - pa[i]) * .14;
-      let pl = pileAt(i, uD);
-      if (pa[i] > .002) { const j = out.indexOf(i) >= 0 ? out.indexOf(i) : 0;
-        pl = mx(pl, { x: (nr ? .3 + j * .4 : .52 + j * .19) * W, y: (nr ? .62 : .5) * H, z: 140, s: nr ? .95 : 1.08, o: 1 }, ss(pa[i])); }
-      let rw = row(i, uE);
-      if (query && rw.o > 0) { if (match(i)) { rw.y -= 16; rw.s *= 1.1; } }
-      const seq = [[0, ribbon(i, uA * .35)], [PH.AB, big(i, uB)], [PH.BC, band(i, uC)], [PH.CD, pl], [PH.DE, rw], [PH.EF, tunnel(i, uF)]];
-      let s = seq[0][1];
-      for (let k = 1; k < seq.length; k++) { const [w] = seq[k]; if (p >= w[1]) s = seq[k][1]; else if (p > w[0]) { s = mx(seq[k - 1][1], seq[k][1], ss(seg(p, w[0], w[1]))); break; } else break; }
+      const rw = row(i, uE);
+      if (query && rw.o > 0 && match(i)) { rw.y -= 16; rw.s *= 1.1; }
+      let s = p <= EF[0] ? rw : p >= EF[1] ? tunnel(i, uF) : mx(rw, tunnel(i, uF), ss(seg(p, ...EF)));
       if (zoom > 0) { s = mx(s, s, 0); s.x = W * .5 + (s.x - W * .5) * (1 + zoom * 2.4); s.y = H * .5 + (s.y - H * .5) * (1 + zoom * 2.4); s.s *= 1 + zoom * 1.4; s.o *= 1 - zoom; }
       put(c, s);
-      c.classList.toggle('dim', !!query && p > PH.DE[0] && p < PH.EF[1] && !match(i));
-      c.style.zIndex = inPile ? (pa[i] > .05 ? 400 : 100 + Math.round(pileAt(i, uD).k)) : 100 + i;
+      c.classList.toggle('dim', !!query && p < EF[1] && !match(i));
+      c.style.zIndex = 100 + i;
     });
-    // fiche du projet sorti
-    const first = out.length && pa[out[0]] > .5 ? P[out[0]] : null;
-    if (first) fiche.innerHTML = `<b>${first.name}</b><span>${first.cat} · ${first.st}</span>`;
-    fiche.style.opacity = first ? 1 : 0;
-    catBtns.forEach((b, i) => b.classList.toggle('on', i === (cat < 0 ? 0 : cat)));
-    // les textes se dissolvent les uns dans les autres
+    // les textes se dissolvent l'un dans l'autre
     const vis = (a, b, c2, d) => ss(seg(p, a, b)) * (1 - ss(seg(p, c2, d)));
-    const O = [1 - ss(seg(p, .22, .29)), vis(.31, .36, .56, .6), vis(.62, .66, .7, .73), vis(.71, .75, .92, .95)];
+    const O = [1 - ss(seg(p, .1, .17)), vis(.13, .24, .8, .86)];
     O.forEach((o, k) => { ft[k].style.opacity = o.toFixed(3); ft[k].style.visibility = o < .01 ? 'hidden' : 'visible'; ft[k].style.filter = o > .01 && o < .99 ? `blur(${((1 - o) * 12).toFixed(1)}px)` : ''; });
-    ft[0].style.transform = `translateY(${(-ss(seg(p, .22, .29)) * 40).toFixed(1)}px)`;
-    cue.style.opacity = (1 - ss(seg(p, .27, .31))).toFixed(3);
-    const lit = Math.round(ss(seg(pb, 0, .45)) * W2.length); W2.forEach((w, i) => w.classList.toggle('on', i < lit));
-    const pf = seg(p, .71, .93), lit4 = Math.round(ss(seg(pf, 0, .4)) * W4.length); W4.forEach((w, i) => w.classList.toggle('on', i < lit4));
+    cue.style.opacity = (1 - ss(seg(p, .02, .08))).toFixed(3);
+    const pf = seg(p, .13, .8), lit4 = Math.round(ss(seg(pf, 0, .4)) * W4.length); W4.forEach((w, i) => w.classList.toggle('on', i < lit4));
     const kk = ss(seg(pf, 0, .4)); statsEls.forEach(b => { b.textContent = Math.round(+b.dataset.n * kk); });
-    // fond sombre et disque, puis plongée dans le disque jusqu'à l'olive de la grille
-    tbg.style.opacity = (ss(seg(p, ...PH.EF)) * (1 - ss(seg(p, .95, 1)))).toFixed(3);
-    const dIn = 0;
-    disc.style.opacity = (dIn * (1 - ss(seg(p, .985, 1)))).toFixed(3);
-    disc.style.transform = `scale(${(.6 + dIn * .4 + zoom * zoom * 9).toFixed(3)}) rotate(${(uF * 120).toFixed(1)}deg)`;
-    const r = flow.getBoundingClientRect(); if (r.top < H * .5 && r.bottom > H * .5) document.body.classList.toggle('inverted', p > .73);
+    // fond olive pendant le tunnel
+    tbg.style.opacity = (ss(seg(p, ...EF)) * (1 - ss(seg(p, .86, 1)))).toFixed(3);
+    const r = flow.getBoundingClientRect(); if (r.top < H * .5 && r.bottom > H * .5) document.body.classList.toggle('inverted', p > .16);
   }
 
   /* ================= séquence 6 : le téléphone ================= */
@@ -672,7 +570,7 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
   const near = el => { const r = el.getBoundingClientRect(); return r.bottom > -innerHeight * .2 && r.top < innerHeight * 1.2; };
   fFlow(); fPocket();
   if (reduce) { addEventListener('scroll', () => { fFlow(); fPocket(); }, { passive: true }); return; }
-  (function loop(now) { stepIntro(now || performance.now()); if (!document.hidden) { if (near(flow)) fFlow(); if (near(pocket)) fPocket(); } requestAnimationFrame(loop); })();
+  (function loop() { if (!document.hidden) { if (near(flow)) fFlow(); if (near(pocket)) fPocket(); } requestAnimationFrame(loop); })();
 })();
 
   </script>
