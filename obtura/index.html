@@ -56,8 +56,8 @@ main, .site-foot { position: relative; z-index: 1; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--paper); }
 .logo { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; text-decoration: none; letter-spacing: -.01em; }
 .logo .sym { width: 1.35rem; height: 1.35rem; flex: none; border: 0; border-radius: 0; }
-.logo b { font-weight: 600; letter-spacing: -.025em; }
-.logo b span { font-weight: 300; margin-left: .25em; }
+.logo b { font: 400 1.22em/1 "Anton", Impact, "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+.logo b span { font: 300 .78em/1 "Inter Tight", "Helvetica Neue", Arial, sans-serif; text-transform: none; letter-spacing: -.02em; margin-left: .3em; }
 .logo .mark { font-size: 1.75rem; line-height: 1; }
 .logo small { color: var(--grey); margin-left: .1rem; }
 .top nav { display: flex; gap: .3rem; }
@@ -700,7 +700,7 @@ window.ObturaScreens = (() => {
   const chrome = (g, dark = true, active = '') => {
     const c = dark ? WHITE : INK, mute = dark ? GREY : '#6b6b67';
     g.save(); g.translate(M - 1, 25); g.scale(22 / 64, 22 / 64); g.fillStyle = c; g.fill(LOGO); g.restore();
-    text(g, 'Obtura', M + 28, 43, `600 24px ${SANS}`, c);
+    text(g, 'OBTURA', M + 28, 44, `400 27px ${SERIF}`, c);
     let x = W - M;
     for (const n of ['Contact', 'Équipe', 'Studio', 'Projets']) { font(g, `500 15px ${SANS}`); const w = g.measureText(n).width; text(g, n, x, 42, `500 15px ${SANS}`, n === active ? c : mute, 'right'); x -= w + 28; }
     line(g, M, 66, W - M, 66, dark ? LINE : 'rgba(0,0,0,.12)');
