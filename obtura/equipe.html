@@ -2,733 +2,214 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Équipe · Obtura Studio</title>
-<meta name="description" content="Gabriel Aillet et Arthur Goubill, cofondateurs d'Obtura Studio à Nantes. Leurs parcours, leurs outils et leurs portfolios.">
+<meta name="description" content="Arthur Goubill et Gabriel Aillet, cofondateurs d'Obtura Studio à Nantes, et notre méthode pour créer votre site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&&family=Anton&family=Yellowtail&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500&display=swap">
 <style>
-/* Layout : deux grands prénoms en ouverture, puis une section par personne (photo épinglée d'un côté,
-   parcours et portfolio dans une fenêtre de navigateur de l'autre), ce qu'on fait à deux, et un appel à écrire. */
+/* ==========================================================================
+   Page Équipe : l'en-tête et son logo en cylindre, trois cartes qui montent
+   en cascade (Arthur, Gabriel, Notre méthode), l'agrandissement au survol,
+   puis la carte de Gabriel qui prend tout l'écran au défilement.
+   Palette : Stone Linen #D9D1CA (60), Gallery Blue #0B369A (30), Burnt Terracotta #C34811 (10).
+   ========================================================================== */
 :root {
-  --paper: #f2f2f0;
-  --white: #fbfbfa;
-  --ink: #0f0f0e;
-  --grey: #6b6b67;
-  --line: rgba(15, 15, 14, .14);
-  --on-ink: #f2f2f0;
-  --on-ink-mute: #8c8c87;
-  --c1: #dde6d3;
-  --c2: #dfe6ef;
-  --c3: #eee4d3;
-  --c4: #e7e0e8;
-
-  --f-mark: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
-  --f-sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --t-xs: .72rem;
-  --t-s: .9rem;
-  --t-m: 1.0625rem;
-  --t-l: clamp(1.15rem, 1.5vw, 1.4rem);
-  --t-xl: clamp(2.2rem, 5vw, 4.6rem);
-  --gl: max(16px, env(safe-area-inset-left, 0px), 2.4vw);
-  --gr: max(16px, env(safe-area-inset-right, 0px), 2.4vw);
+  --linen: #D9D1CA; --blue: #0B369A; --navy: #061A4D; --terra: #C34811;
+  --f-big: "Anton", Impact, "Arial Narrow", sans-serif;
+  --f-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --out: cubic-bezier(.16, 1, .3, 1);
-  --io: cubic-bezier(.76, 0, .24, 1);
-  color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-m)/1.5 var(--f-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-img { display: block; max-width: 100%; }
-a { color: inherit; }
-h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
-p { margin: 0; }
-.xs { font-size: var(--t-xs); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; line-height: 1.35; }
-.mark { font-family: var(--f-mark); font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
-.gut { padding-left: var(--gl); padding-right: var(--gr); }
+html, body { margin: 0; background: var(--linen); color: var(--blue); font-family: var(--f-sans); -webkit-font-smoothing: antialiased; }
+html.lock { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--terra); outline-offset: 4px; }
 
-/* éléments communs avec l'accueil */
-.cols { position: fixed; inset: 0; z-index: 30; pointer-events: none; mix-blend-mode: difference; }
-.cols i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, .085); }
-.cols i:nth-child(1) { left: 25%; } .cols i:nth-child(2) { left: 50%; } .cols i:nth-child(3) { left: 75%; }
-.cur { position: fixed; left: 0; top: 0; z-index: 90; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1px solid #fff; mix-blend-mode: difference; pointer-events: none;
-  display: grid; place-items: center; opacity: 0; transition: width .45s var(--out), height .45s var(--out), margin .45s var(--out), background-color .3s, opacity .3s; }
-.cur span { font-size: .72rem; font-weight: 500; color: #000; opacity: 0; transition: opacity .2s; white-space: nowrap; }
-.cur.show { opacity: 1; }
-.cur.link { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
-.cur.big { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: #fff; }
-.cur.big span { opacity: 1; }
-@media (hover: none), (pointer: coarse) { .cur { display: none; } }
-.wipe { position: fixed; inset: 0; z-index: 95; background: var(--ink); color: var(--on-ink); display: grid; place-items: center; transform: translateY(101%); pointer-events: none; }
-.wipe p { font-size: var(--t-xl); letter-spacing: -0.04em; overflow: hidden; }
-.wipe p span { display: block; transform: translateY(110%); }
-.wipe.hold, .wipe.hold p span { transform: none; }
-.wipe.in { transform: none; transition: transform .6s var(--io); }
-.wipe.in p span { transform: none; transition: transform .7s var(--out) .25s; }
-.wipe.out { transform: translateY(-101%); transition: transform .65s var(--io); }
-.wipe.out p span { transform: translateY(-110%); transition: transform .4s var(--io); }
-.ln { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
-.ln > span { display: inline-block; transform: translateY(110%); transition: transform 1.1s var(--out); }
-.in .ln > span { transform: none; }
-.top { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
-  padding-block: 1rem; padding-left: var(--gl); padding-right: var(--gr); color: #fff; mix-blend-mode: difference; font-size: var(--t-s); }
-.top .mark { font-size: 1.35rem; text-decoration: none; justify-self: start; }
-.top nav { display: flex; gap: 1.5rem; }
-.top a { text-decoration: none; }
-.top nav a:hover, .top .right a:hover, .top nav a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
-.top .right { justify-self: end; display: flex; gap: 1.6rem; }
+/* ---------- barre du haut : le menu du site, le logo en cylindre au centre ---------- */
+.top { position: fixed; inset: 0 0 auto; z-index: 20; display: grid; grid-template-columns: 1fr auto auto auto 1fr; align-items: center; column-gap: clamp(1rem, 2.6vw, 2.6rem);
+  padding: clamp(14px, 2.6vh, 26px) clamp(16px, 3vw, 44px) 0; color: var(--blue); transition: color .5s, opacity .45s; }
+.top.hide { opacity: 0; pointer-events: none; }
+.top.light { color: #fff; }
+.fade { opacity: 0; transform: translateY(-8px); transition: opacity .6s var(--out), transform .6s var(--out); }
+.top.links-in .fade { opacity: 1; transform: none; }
+.where { justify-self: start; font-size: .8rem; }
+.side { display: flex; gap: clamp(.8rem, 1.8vw, 1.6rem); font: 400 clamp(.78rem, .9vw, .88rem)/1 var(--f-sans); }
+.side a { position: relative; display: inline-flex; align-items: center; gap: .4rem; padding: .45rem 0; }
+.side a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .2rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--out); }
+.side a:hover::after { transform: scaleX(1); transform-origin: left; }
+.side a[aria-current]::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: var(--terra); }
+.cta { justify-self: end; display: inline-flex; align-items: center; gap: .6rem; padding: .5rem .5rem .5rem 1rem; border-radius: 99px; background: var(--terra); color: #fff; font-size: .86rem; font-weight: 500; transition: background .3s; }
+.cta i { display: grid; place-items: center; width: 1.6rem; aspect-ratio: 1; border-radius: 50%; background: var(--navy); font-style: normal; transition: transform .4s var(--out); }
+.cta:hover { background: #a63a0b; } .cta:hover i { transform: rotate(-45deg); }
+.mbtn { display: none; }
 
-/* ---------- Ouverture : les deux prénoms ---------- */
-.t-hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding-block: 6.5rem 1.8rem; overflow: hidden; }
-.names { align-self: center; display: grid; font-family: var(--f-mark); font-weight: 500; font-size: clamp(4.2rem, 15vw, 15.5rem); line-height: .86; letter-spacing: -0.045em; position: relative; z-index: 2; }
-.names .l2 { justify-self: end; }
-.names .amp { position: absolute; left: 58%; top: 50%; translate: -50% -50%; font-style: italic; font-weight: 400; font-size: .5em; color: var(--grey); }
-.float { position: absolute; z-index: 1; margin: 0; border-radius: 10px; overflow: hidden; will-change: transform; box-shadow: 0 30px 60px -30px rgba(15, 15, 14, .35); }
-.float img { width: 100%; height: 100%; object-fit: cover; }
-.f1 { width: clamp(130px, 15vw, 230px); aspect-ratio: 3 / 4; left: 54%; top: 16%; rotate: 5deg; }
-.f2 { width: clamp(120px, 13vw, 200px); aspect-ratio: 3 / 4; left: 30%; bottom: 17%; rotate: -6deg; background: var(--c2); display: grid; place-items: center; }
-.f2 span { font-family: var(--f-mark); font-size: clamp(2.4rem, 4vw, 3.6rem); letter-spacing: -0.03em; }
-.hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; position: relative; z-index: 2; }
-.hero-foot p { max-width: 30rem; font-size: var(--t-l); line-height: 1.4; }
-.hero-foot .xs { color: var(--grey); }
+/* logo : les lettres sont posées sur un cylindre qui tourne (comme dans la vidéo) */
+.logo { position: relative; display: block; width: 4.4em; height: 1.05em; font: 400 clamp(1.25rem, 2.3vw, 2.1rem)/1 var(--f-big); perspective: 7em; perspective-origin: 50% 20%; }
+.drum { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-16deg); }   /* vu un peu d'en dessous : la ligne de lettres se courbe */
+.drum b { position: absolute; left: 50%; top: 0; width: .6em; margin-left: -.3em; text-align: center; font-weight: 400; line-height: 1.05; backface-visibility: hidden; will-change: transform, opacity; }
 
-/* ---------- Une personne ---------- */
-.person { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--white); }
-.person.rev .p-media { order: 2; }
-.p-media { position: relative; }
-.p-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 5.2rem var(--gr) 1.4rem var(--gl); display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .9rem; }
-.person.rev .p-sticky { padding: 5.2rem var(--gr) 1.4rem 0; }
-.person:not(.rev) .p-sticky { padding-right: 0; }
-.portrait { position: relative; overflow: hidden; border-radius: 10px; background: var(--tint); }
-.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1.12)); transition: transform .1s linear; }
-.portrait .mono { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-mark); font-size: clamp(6rem, 16vw, 15rem); letter-spacing: -0.05em; color: var(--ink); }
-.p-media .cap { display: flex; justify-content: space-between; color: var(--grey); }
-.p-info { padding: 9rem var(--gr) 7rem 4vw; display: flex; flex-direction: column; gap: 2.6rem; min-width: 0; }
-.person.rev .p-info { padding: 9rem 4vw 7rem var(--gl); }
-.p-info .idx { color: var(--grey); }
-.p-info h2 { font-size: var(--t-xl); letter-spacing: -0.045em; margin-top: 1rem; }
-.p-info .lead { font-size: var(--t-l); line-height: 1.45; max-width: 32rem; }
-.facts { margin: 0; display: grid; border-top: 1px solid var(--line); }
-.facts div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-.facts dt { color: var(--grey); padding-top: .2rem; }
-.facts dd { margin: 0; }
-.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
-.tags li { font-size: var(--t-s); padding: .35rem .7rem; border-radius: 999px; background: var(--tint); }
+/* menu sur téléphone */
+.mmenu { position: fixed; inset: 0; z-index: 30; display: grid; align-content: center; gap: .4rem; padding: 0 24px; background: var(--blue); color: var(--linen);
+  clip-path: inset(0 0 100% 0); transition: clip-path .6s var(--out), visibility 0s .6s; visibility: hidden; }
+.mmenu.open { clip-path: inset(0); visibility: visible; transition: clip-path .6s var(--out); }
+.mmenu a { font: 400 clamp(2.4rem, 12vw, 3.6rem)/1.05 var(--f-big); text-transform: uppercase; }
+.mmenu a[aria-current] { color: #f19a72; }
+.mmenu .x { position: absolute; top: 18px; right: 16px; background: none; border: 1px solid currentColor; color: inherit; border-radius: 99px; padding: .45rem 1rem; font: 400 .85rem var(--f-sans); }
 
-/* le portfolio, montré dans une fenêtre de navigateur */
-.pf { display: grid; gap: .9rem; }
-.pf .xs { color: var(--grey); }
-.window { display: block; text-decoration: none; border-radius: 12px; overflow: hidden; background: var(--ink); box-shadow: 0 40px 80px -40px rgba(15, 15, 14, .45);
-  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--out); }
-.window .bar { display: flex; align-items: center; gap: .4rem; padding: .6rem .8rem; background: #1d1d1b; color: var(--on-ink-mute); font-size: .75rem; }
-.window .bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a3a37; }
-.window .bar span { margin-left: .6rem; padding: .2rem .7rem; border-radius: 6px; background: #2a2a27; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.window .shot { aspect-ratio: 16 / 10; overflow: hidden; }
-.window .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--out); }
-a.window:hover .shot img { transform: scale(1.04); }
-.window .soon { aspect-ratio: 16 / 10; display: grid; place-items: center; text-align: center; background: var(--tint); color: var(--ink); padding: 1.5rem; }
-.window .soon p { font-family: var(--f-mark); font-size: clamp(1.6rem, 3vw, 2.6rem); letter-spacing: -0.03em; }
-.window .soon span { display: block; margin-top: .6rem; color: var(--grey); }
-.go { justify-self: start; display: inline-flex; gap: .5rem; align-items: center; border: 1px solid var(--ink); border-radius: 999px; padding: .7rem 1.1rem; font-size: var(--t-s); text-decoration: none; transition: background .25s, color .25s; }
-.go:hover { background: var(--ink); color: var(--white); }
-
-/* ---------- À deux ---------- */
-.duo { padding-block: clamp(6rem, 16vh, 10rem); }
-.duo .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: clamp(3rem, 8vh, 5rem); }
-.duo h2 { font-size: var(--t-xl); letter-spacing: -0.045em; }
-.duo .head p { color: var(--grey); max-width: 25rem; justify-self: end; }
-.roles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-.roles li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: baseline; padding: 1.3rem 0; border-bottom: 1px solid var(--line); position: relative; }
-.roles li::before { content: ""; position: absolute; inset: 0; background: var(--tint); transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--out); z-index: -1; }
-.roles li:hover::before { transform: none; }
-.roles { position: relative; z-index: 0; }
-.roles h3 { font-size: clamp(1.8rem, 4vw, 3.6rem); letter-spacing: -0.045em; transition: translate .6s var(--out); }
-.roles li:hover h3 { translate: .6rem 0; }
-.roles p { color: var(--grey); max-width: 26rem; }
-
-/* ---------- Appel ---------- */
-.cta { background: var(--ink); color: var(--on-ink); padding-block: clamp(6rem, 16vh, 10rem) 1.4rem; overflow: hidden; }
-.cta .xs { color: var(--on-ink-mute); }
-.cta h2 { font-size: clamp(3rem, 8.4vw, 8rem); letter-spacing: -0.05em; margin: 1.2rem 0 2.4rem; }
-.cta .row { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
-.btn { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--t-s); line-height: 1; padding: .85rem 1.1rem; border-radius: 999px; background: var(--on-ink); color: var(--ink); text-decoration: none; }
-.btn:hover { background: #fff; }
-.btn.line { background: transparent; color: var(--on-ink); box-shadow: inset 0 0 0 1px rgba(242,242,240,.4); }
-.btn.line:hover { box-shadow: inset 0 0 0 1px var(--on-ink); }
-.sign { margin-top: clamp(4rem, 12vh, 8rem); font-size: 24vw; line-height: .78; text-align: center; letter-spacing: -0.04em; }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 1.6rem; color: var(--on-ink-mute); font-size: var(--t-s); }
-.foot a { text-decoration: none; } .foot a:hover { color: var(--on-ink); }
+/* ---------- la scène épinglée ---------- */
+.scroller { position: relative; height: 320vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.card { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden; border-radius: 22px 22px 0 0;
+  background: var(--navy); will-change: transform; cursor: pointer; box-shadow: 0 -10px 30px -18px rgba(6, 26, 77, .5); }
+.card:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--terra); }
+/* emplacement du média : une image ou une vidéo dans .media (flou + mouvement lent) */
+.media { position: absolute; inset: -6%; }
+.card.short .media { bottom: auto; height: 70vh; }
+.media img, .media video { width: 100%; height: 100%; object-fit: cover; display: block; filter: blur(18px) saturate(1.35); transform: scale(1.12); animation: drift 14s ease-in-out infinite alternate; }
+.card:nth-child(2) .media img { animation-duration: 17s; animation-direction: alternate-reverse; }
+.card.tint { background: var(--blue); }
+.card.tint .media { opacity: .5; mix-blend-mode: luminosity; }
+.card::after { content: ""; position: absolute; inset: 0 0 auto; height: 60vh; background: linear-gradient(180deg, rgba(6, 26, 77, .45), rgba(6, 26, 77, 0)); pointer-events: none; }
+@keyframes drift { 0% { transform: scale(1.12) translate3d(-3%, -2%, 0) rotate(-1.5deg); } 100% { transform: scale(1.22) translate3d(3%, 2%, 0) rotate(1.5deg); } }
+.card h2 { position: relative; z-index: 1; margin: 0; padding: clamp(.8rem, 2vh, 1.3rem) clamp(1.1rem, 2.6vw, 2.4rem); font: 300 clamp(1.5rem, 3vw, 3rem)/1 var(--f-sans); letter-spacing: -.02em; color: #fff;
+  opacity: 0; transform: translateY(14px); transition: opacity .7s var(--out), transform .7s var(--out); }
+.card.titled h2 { opacity: 1; transform: none; }
 
 @media (max-width: 860px) {
-  .top { grid-template-columns: 1fr auto; }
-  .top nav, .top .where { display: none; }
-  .t-hero { padding-top: 5.5rem; }
-  .f1 { left: auto; right: 6%; top: 13%; }
-  .f2 { left: 8%; bottom: 22%; }
-  .hero-foot { grid-template-columns: 1fr; gap: 1rem; }
-  .names .amp { position: static; translate: none; justify-self: center; margin: -.05em 0; }
-  .person { grid-template-columns: 1fr; }
-  .person.rev .p-media { order: 0; }
-  .p-sticky, .person.rev .p-sticky, .person:not(.rev) .p-sticky { position: relative; height: auto; padding: 4.5rem var(--gr) 0 var(--gl); }
-  .portrait { aspect-ratio: 4 / 5; }
-  .p-info, .person.rev .p-info { padding: 2.6rem var(--gr) 5rem var(--gl); }
-  .facts div { grid-template-columns: 6rem minmax(0, 1fr); }
-  .duo .head { grid-template-columns: 1fr; }
-  .duo .head p { justify-self: start; }
-  .roles li { grid-template-columns: 1fr; gap: .5rem; }
-  .cols { display: none; }
+  .top { grid-template-columns: 1fr auto 1fr; }
+  .where, .side, .cta { display: none; }
+  .mbtn { display: inline-block; justify-self: end; grid-column: 3; grid-row: 1; background: none; border: 1px solid currentColor; color: inherit; border-radius: 99px; padding: .45rem 1rem; font: 400 .85rem var(--f-sans); }
+  .logo { grid-column: 2; grid-row: 1; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ln > span { transform: none; }
-  .portrait img { transform: none; }
-  .window { transform: none; }
-  * { transition: none !important; animation: none !important; }
-}
-
-/* ==========================================================================
-   Direction artistique reprise de « magasin » (qui-sommes-nous), en version sobre :
-   le mur d'enduit gris où passe la lumière à travers le feuillage, Inter Tight, un italique à empattements
-   (Instrument Serif) pour quelques mots, des étiquettes en mono, le logo « ○ Obtura », et les couleurs vives
-   (bleu électrique, violet, rose, orange, cyan) gardées pour quelques moments seulement.
-   ========================================================================== */
-:root {
-  --paper: #e8e7e4;     /* le mur */
-  --white: #efeeeb;     /* feuilles posées sur le mur */
-  --ink: #141414;
-  --grey: #5d5d5a;
-  --mute: #b1b0ac;
-  --line: rgba(20, 20, 20, .14);
-  --v1: #2f45ff; --v2: #7a3cff; --v3: #ff4f8b; --v4: #ff8a3d; --v5: #22c1ff;
-  --c1: #dddcd8; --c2: #d8d7d3; --c3: #dddcd8; --c4: #d8d7d3;
-  --f-mark: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --f-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-}
-body { background: var(--paper); }
-.xs { font-family: var(--f-mono); font-weight: 400; font-size: .64rem; letter-spacing: .16em; }
-.mark { font-family: var(--f-mark); font-style: italic; font-weight: 400; letter-spacing: -.015em; }
-.serif { font-family: var(--f-mark); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
-.grad { background: linear-gradient(90deg, var(--v1), var(--v2) 45%, var(--v3) 75%, var(--v4)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-/* le mur : la lumière à travers le feuillage, dessinée sur une toile fixe */
-.wall { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-.wall canvas { position: absolute; left: 0; top: -25%; width: 100%; height: 150%; display: block; will-change: transform; }
-main, footer { position: relative; z-index: 1; }
-
-/* le logo, comme sur l'enseigne */
-.logo { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--f-sans); font-style: normal; font-size: .95rem; font-weight: 500; letter-spacing: -.01em; text-decoration: none; justify-self: start; }
-.logo i { width: .9em; height: .9em; border-radius: 50%; border: 1.5px solid currentColor; }
-
-/* le curseur : un petit point en dégradé */
-.cur { width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 0; mix-blend-mode: normal; background: linear-gradient(135deg, var(--v1), var(--v3)); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9); }
-.cur span { font-family: var(--f-mono); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: #fff; }
-.cur.link { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
-.cur.big { width: 80px; height: 80px; margin: -40px 0 0 -40px; background: linear-gradient(135deg, var(--v1), var(--v3)); }
-
-/* le rideau en dégradé, bord du haut arrondi qui s'aplatit en montant */
-.wipe { background: linear-gradient(115deg, var(--v1) 0%, var(--v2) 40%, var(--v3) 75%, var(--v4) 100%); color: #fff; border-radius: 50% 50% 0 0 / 14% 14% 0 0; }
-.wipe p { font-family: var(--f-mark); font-style: italic; font-weight: 400; font-size: clamp(3rem, 8vw, 7rem); letter-spacing: -.02em; }
-.wipe.hold { border-radius: 0; }
-.wipe.in { border-radius: 0; transition: transform .8s var(--io), border-radius .8s var(--io); }
-.wipe.out { border-radius: 0 0 50% 50% / 0 0 14% 14%; transition: transform .9s var(--io), border-radius .9s var(--io); }
-
-/* la grille de colonnes, plus discrète sur le mur */
-.cols i { background: rgba(255, 255, 255, .06); }
-
-/* une matière colorée qui coule doucement (cartes actives, carte d'Arthur) */
-.fluid { background:
-    radial-gradient(55% 75% at 22% 25%, var(--a, var(--v1)), transparent 70%),
-    radial-gradient(60% 70% at 82% 68%, var(--b, var(--v2)), transparent 70%),
-    radial-gradient(45% 55% at 45% 105%, var(--c, var(--v3)), transparent 70%),
-    #12121a;
-  background-size: 170% 170%; animation: flow 14s ease-in-out infinite alternate; color: #fff; }
-@keyframes flow { 0% { background-position: 0% 0%; } 50% { background-position: 100% 40%; } 100% { background-position: 30% 100%; } }
-@media (prefers-reduced-motion: reduce) { .fluid { animation: none; } }
-
-/* ---------- Équipe : réglages propres à la nouvelle direction ---------- */
-.t-hero, .person, .duo { background: transparent; }
-.names { font-family: var(--f-sans); font-weight: 500; letter-spacing: -.06em; font-size: clamp(4.2rem, 15vw, 15rem); }
-.names .amp { font-family: var(--f-mark); font-style: italic; font-weight: 400; letter-spacing: 0; font-size: .62em; color: transparent; background: linear-gradient(135deg, var(--v1), var(--v3)); -webkit-background-clip: text; background-clip: text; padding: 0 .08em; }
-.f2 span, .portrait .mono { font-style: italic; font-weight: 400; color: #fff; }
-.p-info h2 .ln:last-child > span { font-family: var(--f-mark); font-style: italic; font-weight: 400; letter-spacing: -.02em; font-size: 1.08em; }
-.roles li::before { background: linear-gradient(90deg, rgba(47, 69, 255, .1), rgba(122, 60, 255, .08), rgba(255, 79, 139, .1)); }
-.cta { color: #fff; background: linear-gradient(115deg, var(--v1) 0%, var(--v2) 40%, var(--v3) 75%, var(--v4) 100%);
-  border-radius: calc(var(--r, 1) * 50%) calc(var(--r, 1) * 50%) 0 0 / calc(var(--r, 1) * 7vw) calc(var(--r, 1) * 7vw) 0 0; }
-.cta .xs, .cta .foot { color: rgba(255, 255, 255, .82); }
-.cta h2 { font-family: var(--f-mark); font-style: italic; font-weight: 400; letter-spacing: -.02em; font-size: clamp(3.6rem, 10vw, 10rem); line-height: .9; }
-.cta .btn { background: #fff; color: var(--ink); }
-.cta .btn.line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); }
-.cta .sign { color: #fff; font-size: 26vw; }
-.cta .foot a:hover { color: #fff; }
-
-
-/* ==========================================================================
-   Charte de couleurs (06/12/2026), règle du 60 / 30 / 10 : lin #F0E5DB (60 %), sauge doux #474329 (30 %), terre cuite #FC75B4 (10 %), texte #474329. Les variables gardent leurs anciens noms : --beige = surfaces (30 %), --sauge = accent (10 %). Ancienne version, comme sur le site du dépôt commun :
-   crème #F0E5DB (60 %, le fond), beige #474329 (30 %, les grandes surfaces), vert sauge #FC75B4 (10 %, les accents).
-   Texte espresso #474329.
-   ========================================================================== */
-:root {
-  --creme: #F0E5DB; --beige: #474329; --sauge: #FC75B4;
-  --paper: #F0E5DB; --white: #F6EEE6; --ink: #474329; --grey: #6F6A55; --mute: #B0A893; --line: rgba(71, 67, 41, .15);
-  --v1: #FC75B4; --v2: #C2357A; --v3: #474329; --v4: #5E5938; --v5: #FD9BC9;
-  --c1: #E9DCCD; --c2: #E9DCCD; --c3: #E9DCCD; --c4: #E9DCCD;
-}
-body { background: var(--paper); color: var(--ink); }
-.wipe { background: var(--sauge); color: var(--creme); }
-
-.fluid { background:
-    radial-gradient(55% 75% at 22% 25%, var(--a, var(--v1)), transparent 70%),
-    radial-gradient(60% 70% at 82% 68%, var(--b, var(--v2)), transparent 70%),
-    radial-gradient(45% 55% at 45% 105%, var(--c, var(--v3)), transparent 70%), #474329; background-size: 170% 170%; }
-.roles li::before { background: rgba(140, 156, 123, .14); }
-.cta { background: var(--beige); color: var(--ink); }
-.cta .xs, .cta .foot { color: #E8DCCF; }
-.cta .btn { background: var(--ink); color: var(--creme); }
-.cta .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(71, 67, 41, .4); }
-.cta .sign { color: var(--ink); }
-.cta .foot a:hover { color: var(--ink); }
-.tags li { background: var(--tint); }
-
-/* Charte affinée (04/12/2026) : texte espresso au lieu du vert très foncé, sauge plus clair pour les accents,
-   sauge foncé seulement pour le remplissage des mots (lisible en grand), rideau en sauge avec texte espresso. */
-:root { --sauge-deep: #C2357A; }
-.wipe { color: var(--ink); }
-.s-min h3.fh { background-image: linear-gradient(90deg, var(--sauge-deep) 50%, var(--ink) 50%); }
-
-/* ---------- Menu du téléphone : un bouton « Menu » qui ouvre tous les liens en plein écran ---------- */
-.menu-btn { display: none; }
-.m-menu { position: fixed; inset: 0; z-index: 45; background: var(--paper); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
-  padding: calc(4.4rem + env(safe-area-inset-top, 0px) + 1.4rem) max(16px, env(safe-area-inset-right, 0px)) calc(1.6rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); overflow-y: auto; }
-.m-menu[hidden] { display: none; }
-.m-menu nav { display: grid; border-top: 1px solid var(--line); }
-.m-menu nav a { display: flex; justify-content: space-between; align-items: baseline; padding: .6rem 0; border-bottom: 1px solid var(--line); text-decoration: none;
-  font-family: var(--f-sans); font-size: clamp(2.1rem, 10vw, 3rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.15; color: var(--ink); }
-.m-menu nav a::after { content: "→"; font-size: .5em; color: var(--grey); }
-.m-foot { display: grid; gap: 1rem; }
-.m-foot .xs { color: var(--grey); }
-.m-cta { display: flex; justify-content: space-between; align-items: center; padding: .95rem 1.2rem; border-radius: 99px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; }
-body.menu-open { overflow: hidden; }
-.top.menu { background: var(--paper) !important; box-shadow: 0 1px 0 var(--line) !important; color: var(--ink) !important; }
-@media (max-width: 860px) {
-  .menu-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: .55rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(71, 67, 41, .28); font: 500 .9rem/1 var(--f-sans); color: inherit; }
-  .menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .top .right .cta, .top .right .hbtn, .top .right .where { display: none; }
-}
-
-/* ---------- Menu du haut plein, comme sur l'accueil (plus de texte qui passe dessous) ---------- */
-.top { height: 4.4rem; padding-block: 0; mix-blend-mode: normal; color: var(--ink); background: rgba(240, 229, 219, .93); box-shadow: 0 1px 0 var(--line); font-size: var(--t-s); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--paper); }
-.top nav { gap: .3rem; }
-.top nav a { padding: .45rem .8rem; border-radius: 99px; transition: background-color .25s; }
-.top nav a:hover, .top nav a[aria-current] { text-decoration: none; background: rgba(71, 67, 41, .08); }
-.top .right { align-items: center; gap: 1.2rem; }
-.top .where { color: var(--grey); }
-.top .hbtn { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem .45rem .4rem 1rem; border-radius: 99px; background: var(--ink); color: var(--paper); font-weight: 500; }
-.top .hbtn span { display: grid; place-items: center; width: 1.7rem; aspect-ratio: 1; border-radius: 50%; background: var(--sauge); color: var(--ink); transition: transform .4s var(--out); }
-.top .hbtn:hover { text-decoration: none; } .top .hbtn:hover span { transform: rotate(-45deg); }
-.logo { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; text-decoration: none; }
-.logo i { width: .95rem; height: .95rem; border-radius: 50%; border: 1.5px solid currentColor; }
-
-/* ---------- Sans chevauchement ---------- */
-.t-hero { padding-block: 7.2rem 1.8rem; }
-.names { line-height: .95; }
-.cta h2 { line-height: 1; margin: 1.6rem 0 2.4rem; }
-.cta .sign { line-height: .92; margin-bottom: .1em; }
-.p-info h2 { line-height: 1.02; }
-
-/* ---------- Téléphone : refait ---------- */
-@media (max-width: 860px) {
-  .t-hero { min-height: auto; padding-block: 6.4rem 3rem; gap: 2.4rem; }
-  .float { display: none; }
-  .names { font-size: clamp(3.6rem, 21vw, 6rem); line-height: 1; gap: .1rem; }
-  .names .l2 { justify-self: start; }
-  .names .amp { position: static; translate: none; justify-self: start; margin: 0; font-size: .55em; line-height: 1; }
-  .hero-foot p { font-size: 1.1rem; }
-  .p-sticky, .person.rev .p-sticky, .person:not(.rev) .p-sticky { padding-top: 2.4rem; }
-  .p-info, .person.rev .p-info { padding-top: 2rem; gap: 2rem; }
-  .p-info h2 { font-size: clamp(2.6rem, 12vw, 3.6rem); }
-  .duo { padding-block: 4.5rem; }
-  .roles h3 { font-size: clamp(2rem, 9vw, 2.8rem); }
-  .cta h2 { font-size: clamp(2.8rem, 13vw, 4rem); }
-  .cta .sign { font-size: 30vw; }
-  .cta .foot { flex-direction: column; gap: .5rem; }
-}
-
-/* l'italique à empattements a de grandes hampes : un peu plus d'interligne pour qu'aucune ligne ne touche l'autre */
-.cta .sign { margin-bottom: .24em; }
-@media (max-width: 860px) {
-  .names { line-height: 1.1; row-gap: .16em; }
-  .names .amp { font-size: .5em; line-height: 1.3; }
-  .cta h2 { line-height: 1.14; }
-  .cta h2 .ln { margin-bottom: 0; }
-}
-
-/* ---------- Passage crème → beige, repris du portfolio (noir ↔ blanc) : quand une zone beige passe le milieu de l'écran,
-   toute la page change de couleur en fondu, 0,9 s, même courbe ---------- */
-.tone { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--beige); opacity: 0; transition: opacity .9s cubic-bezier(.65, 0, .35, 1); }
-body.inverted .tone { opacity: 1; }
-.top { transition: background-color .9s cubic-bezier(.65, 0, .35, 1), box-shadow .4s; }
-body.inverted .top, body.inverted .top.solid { background: rgba(71, 67, 41, .95); }
-@media (prefers-reduced-motion: reduce) { .tone { transition: none; } }
-.cta { background: transparent; border-radius: 0; }
-
-/* charte du 06/12/2026 : sur le sauge, les étiquettes restent foncées ; le rideau et le bouton en terre cuite ont un texte lin */
-.wipe { color: var(--ink); }
-.top .hbtn span { color: var(--ink); }
-
-/* ==========================================================================
-   Charte du 06/12/2026 (règle du 60 / 30 / 10) : crème #F0E5DB (fond), olive #474329 (texte, titres et grandes surfaces),
-   rose #FC75B4 (accent ; #C2357A pour remplir un mot, lisible). Les surfaces olive sont foncées : le texte y passe en crème.
-   ========================================================================== */
-.wipe { background: #FC75B4; color: #474329; }
-.wipe p { font-family: "Yellowtail", cursive; font-style: normal; }
-.top .hbtn span { background: #FC75B4; color: #474329; }
-body.inverted .top, body.inverted .top.solid, .top.dark { background: rgba(71, 67, 41, .95) !important; color: #F0E5DB !important; box-shadow: 0 1px 0 rgba(240, 229, 219, .14) !important; }
-body.inverted .top .where, .top.dark .where { color: rgba(240, 229, 219, .7) !important; }
-body.inverted .top nav a:hover, body.inverted .top nav a.on, body.inverted .top nav a[aria-current] { background: rgba(240, 229, 219, .1) !important; }
-body.inverted .top .cta, body.inverted .top .hbtn, .top.dark .cta { background: #F0E5DB !important; color: #474329 !important; }
-body.inverted .menu-btn { box-shadow: inset 0 0 0 1px rgba(240, 229, 219, .5); }
-.lab-pink::after, .xs.u::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: #FC75B4; }
-
-body.inverted .cta { color: #F0E5DB !important; }
-body.inverted .cta .xs, body.inverted .cta .foot, body.inverted .cta .foot a, body.inverted .cta h2, body.inverted .cta .sign { color: #F0E5DB !important; }
-body.inverted .cta .btn { background: #F0E5DB !important; color: #474329 !important; }
-body.inverted .cta .btn.line { background: transparent !important; color: #F0E5DB !important; box-shadow: inset 0 0 0 1px rgba(240, 229, 219, .55) !important; }
-.names .amp { background: none; -webkit-text-fill-color: #FC75B4; color: #FC75B4; font-family: "Yellowtail", cursive; font-style: normal; }
-.m-menu nav a { font-family: "Anton", Impact, sans-serif; font-weight: 400; letter-spacing: 0; text-transform: uppercase; }
-.hz, .p-contact, .p-name, .p-name .foot, .cta, .cta h2, .cta .sign, .cta .foot { transition: color .9s cubic-bezier(.65, 0, .35, 1); }
-/*NAV-CSS*/
-/* ---------- Menu du haut, animations reprises de la page test :
-   « Pilule à surbrillance » (une pastille glisse sous le lien survolé), « Liens qui roulent » (le mot monte, son double arrive),
-   « Remplissage arrondi » sur le bouton (le rose monte du bas). La page où l'on est : pastille olive pleine et point rose. ---------- */
-html { scrollbar-gutter: stable; }
-.top nav { position: relative; gap: .2rem !important; }
-.top nav .hl { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background: rgba(71, 67, 41, .09); opacity: 0; pointer-events: none;
-  transition: transform .45s cubic-bezier(.2, .75, .2, 1), width .45s cubic-bezier(.2, .75, .2, 1), opacity .25s; }
-.top nav.hov .hl { opacity: 1; }
-.top nav a { position: relative; z-index: 1; background: none !important; box-shadow: none !important; border-radius: 99px !important; padding: .45rem .85rem !important; display: inline-flex; align-items: center; gap: .45rem; }
-.top nav a .rl { display: block; overflow: hidden; height: 1.25em; line-height: 1.25; }
-.top nav a .rl span { display: block; transition: transform .45s cubic-bezier(.7, 0, .3, 1); text-shadow: 0 1.25em 0 currentColor; }
-.top nav a:hover .rl span, .top nav a:focus-visible .rl span { transform: translateY(-1.25em); }
-.top nav a.here { background: #474329 !important; color: #F0E5DB !important; }
-.top nav a.here::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: #FC75B4; }
-body.inverted .top nav .hl { background: rgba(240, 229, 219, .12); }
-body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !important; }
-.top .cta, .top .hbtn { position: relative; overflow: hidden; isolation: isolate; }
-.top .cta::before, .top .hbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FC75B4; transform: translateY(101%); border-radius: 50% 50% 0 0;
-  transition: transform .5s cubic-bezier(.2, .75, .2, 1), border-radius .5s; }
-.top .cta:hover::before, .top .hbtn:hover::before, .top .cta:focus-visible::before { transform: none; border-radius: 0; }
-.top .cta:hover, .top .hbtn:hover { color: #474329 !important; }
-.top .cta:hover span, .top .hbtn:hover span { background: #474329 !important; color: #F0E5DB !important; transform: rotate(-45deg); }
-.m-menu nav a[aria-current]::after { content: "●"; color: #FC75B4; font-size: .9rem; }
-/* rideau : à l'arrivée sur une page, il est déjà fermé avant le premier affichage */
-.wipe.hold { transition: none !important; }
-@media (prefers-reduced-motion: reduce) { .top nav .hl, .top nav a .rl span, .top .cta::before { transition: none; } }
-/*END-NAV-CSS*/
+@media (prefers-reduced-motion: reduce) { .media img, .media video { animation: none; } }
 </style>
 </head>
 <body>
-<div class="wall" aria-hidden="true"><canvas id="light"></canvas></div>
-<div class="tone" aria-hidden="true"></div>
-<div class="cols" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
-<script>/*EARLY*/(function(){try{var l=sessionStorage.getItem('obtura-wipe');if(l&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('obtura-wipe');window.__arrived=l;document.getElementById('wipe').className='wipe hold';document.getElementById('wipe-label').textContent=l;}}catch(e){}})();</script>
-
-<header class="top">
-  <a class="logo" href="./" data-label="Obtura" aria-label="Obtura Studio, accueil"><i></i>Obtura Studio</a>
-  <nav aria-label="Navigation principale">
-    <a href="projets.html" data-label="Projets">Projets</a>
-    <a href="services.html" data-label="Services">Services</a>
-    <a href="equipe.html" aria-current="page">Équipe</a>
-    <a href="contact.html" data-label="Contact">Contact</a>
-  </nav>
-  <div class="right"><span class="where">Nantes, FR</span><a class="hbtn" href="./#contact" data-label="Contact">Démarrer un projet <span aria-hidden="true">→</span></a><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button></div>
+<header class="top" id="top">
+  <span class="where fade">Nantes, FR</span>
+  <nav class="side fade" aria-label="Pages"><a href="projets.html">Projets</a><a href="services.html">Services</a></nav>
+  <a class="logo" id="logo" href="./" aria-label="Obtura Studio, accueil"><span class="drum" id="drum" aria-hidden="true"></span></a>
+  <nav class="side fade" aria-label="Pages, suite"><a href="equipe.html" aria-current="page">Équipe</a><a href="contact.html">Contact</a></nav>
+  <a class="cta fade" href="contact.html">Démarrer un projet <i aria-hidden="true">→</i></a>
+  <button class="mbtn fade" id="mbtn" type="button" aria-expanded="false" aria-controls="mmenu">Menu</button>
 </header>
-<div class="m-menu" id="m-menu" hidden>
-  <nav aria-label="Menu">
-    <a href="projets.html" data-label="Projets">Projets</a>
-    <a href="services.html" data-label="Services">Services</a>
-    <a href="equipe.html" data-label="Équipe">Équipe</a>
-    <a href="contact.html" data-label="Contact">Contact</a>
-  </nav>
-  <div class="m-foot">
-    <a class="m-cta" href="./#contact" data-label="Contact">Démarrer un projet <span aria-hidden="true">→</span></a>
-    <p class="xs">Nantes, FR · contact@obturastudio.fr</p>
-  </div>
-</div>
-
+<nav class="mmenu" id="mmenu" aria-label="Menu">
+  <button class="x" id="mx" type="button">Fermer</button>
+  <a href="./">Accueil</a><a href="projets.html">Projets</a><a href="services.html">Services</a><a href="equipe.html" aria-current="page">Équipe</a><a href="contact.html">Contact</a>
+</nav>
 
 <main>
-  <section class="t-hero gut" aria-labelledby="t-names">
-    <h1 class="names" id="t-names"><span class="l1 lines">Gabriel</span><span class="amp" aria-hidden="true">&amp;</span><span class="l2 lines">Arthur</span><span class="sr"> et Arthur, l'équipe d'Obtura Studio</span></h1>
-    <figure class="float f1" data-d="18" aria-hidden="true"><img src="images/equipe/gabriel.jpg" alt=""></figure>
-    <figure class="float f2 fluid" data-d="-14" aria-hidden="true" style="--a:var(--v3);--b:var(--v4);--c:var(--v2)"><span>A.G</span></figure>
-    <div class="hero-foot">
-      <p>Deux étudiants à Nantes, cofondateurs d'Obtura. On crée et on entretient des sites web pour les entreprises, et on fait tout ensemble.</p>
-      <span class="xs">L'équipe · Défiler ↓</span>
+  <h1 class="sr">L'équipe d'Obtura Studio : Arthur Goubill, Gabriel Aillet et notre méthode</h1>
+  <section class="scroller" id="scroller" aria-label="L'équipe">
+    <div class="stage">
+      <!-- Pour changer un visuel : remplacez l'image dans .media (ou mettez une <video autoplay muted loop playsinline>). -->
+      <!-- À COMPLÉTER : photo d'Arthur (en attendant, une photo de nature). -->
+      <article class="card short" tabindex="0"><div class="media"><img src="images/vallee.jpg" alt="" decoding="async" style="object-position: 50% 45%"></div><h2>Arthur</h2></article>
+      <article class="card" tabindex="0"><div class="media"><img src="images/equipe/gabriel.jpg" alt="" decoding="async" style="object-position: 50% 30%"></div><h2>Gabriel</h2></article>
+      <article class="card tint short" tabindex="0"><div class="media"><img src="images/route.jpg" alt="" decoding="async"></div><h2>Notre méthode</h2></article>
     </div>
-  </section>
-
-  <section class="person" id="gabriel" style="--tint: var(--c1)" aria-labelledby="t-gabriel">
-    <div class="p-media">
-      <div class="p-sticky">
-        <div class="portrait"><img src="images/equipe/gabriel.jpg" alt="Gabriel Aillet en ski de randonnée"></div>
-        <p class="cap xs"><span>Gabriel Aillet</span><span>Cofondateur</span></p>
-      </div>
-    </div>
-    <div class="p-info">
-      <div>
-        <p class="xs idx">01 · Cofondateur</p>
-        <h2 id="t-gabriel" class="lines">Gabriel Aillet</h2>
-      </div>
-      <p class="lead">Design, développement, démarchage et relation client. C'est lui qui a imaginé l'intro en 3D de la boutique Obtura.</p>
-      <dl class="facts">
-        <div><dt class="xs">Formation</dt><dd>BUT informatique intégré à Polytech Nantes</dd></div>
-        <div><dt class="xs">Outils</dt><dd><ul class="tags"><li>HTML / CSS</li><li>JavaScript</li><li>PHP / SQL</li><li>Photoshop</li><li>Illustrator</li></ul></dd></div>
-        <div><dt class="xs">À côté</dt><dd>Triathlon et montagne</dd></div>
-      </dl>
-      <div class="pf">
-        <p class="xs">Son portfolio</p>
-        <a class="window tilt" href="https://gabyaillet.github.io/port/index.html" target="_blank" rel="noopener" data-cur="Ouvrir">
-          <div class="bar"><i></i><i></i><i></i><span>gabyaillet.github.io/port</span></div>
-          <div class="shot"><img src="images/equipe/portfolio-gabriel.jpg" alt="Page d'accueil du portfolio de Gabriel Aillet"></div>
-        </a>
-        <a class="go" href="https://gabyaillet.github.io/port/index.html" target="_blank" rel="noopener">Voir le portfolio <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="person rev" id="arthur" style="--tint: var(--c2)" aria-labelledby="t-arthur">
-    <div class="p-media">
-      <div class="p-sticky">
-        <div class="portrait fluid" style="--a:var(--v3);--b:var(--v4);--c:var(--v2)"><span class="mono" aria-hidden="true">A.G</span></div>
-        <p class="cap xs"><span>Arthur Goubill</span><span>Cofondateur</span></p>
-      </div>
-    </div>
-    <div class="p-info">
-      <div>
-        <p class="xs idx">02 · Cofondateur</p>
-        <h2 id="t-arthur" class="lines">Arthur Goubill</h2>
-      </div>
-      <p class="lead">Design, développement, démarchage et relation client. Avec Gabriel, il suit chaque projet du premier appel aux mises à jour.</p>
-      <dl class="facts">
-        <div><dt class="xs">Chez Obtura</dt><dd>Design, développement, démarchage et relation client</dd></div>
-        <div><dt class="xs">Basé à</dt><dd>Nantes</dd></div>
-      </dl>
-      <div class="pf">
-        <p class="xs">Son portfolio</p>
-        <div class="window">
-          <div class="bar"><i></i><i></i><i></i><span>Portfolio d'Arthur</span></div>
-          <div class="soon"><div><p>En préparation</p><span class="xs">Le lien arrive bientôt</span></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="duo gut" aria-labelledby="t-duo">
-    <div class="head">
-      <h2 id="t-duo" class="lines">On fait tout à deux.</h2>
-      <p>Pas de sous-traitance ni d'intermédiaire. Les deux personnes que vous rencontrez sont celles qui dessinent et construisent votre site.</p>
-    </div>
-    <ul class="roles">
-      <li style="--tint: var(--c1)"><h3>Design</h3><p>Couleurs, typographie, mise en page et animations, pensées pour vos clients.</p></li>
-      <li style="--tint: var(--c2)"><h3>Développement</h3><p>Un code propre et rapide, lisible sur téléphone comme sur ordinateur.</p></li>
-      <li style="--tint: var(--c3)"><h3>Démarchage</h3><p>On va à la rencontre des entreprises qui ont besoin d'un site.</p></li>
-      <li style="--tint: var(--c4)"><h3>Relation client</h3><p>Vous parlez toujours à l'un de nous deux, avant, pendant et après la mise en ligne.</p></li>
-    </ul>
-  </section>
-
-  <section class="cta gut" aria-labelledby="t-cta" data-dark>
-    <p class="xs">Contact</p>
-    <h2 id="t-cta" class="lines">Un projet ? Parlons-en.</h2>
-    <div class="row">
-      <a class="btn" href="./#contact" data-label="Contact">Nous écrire</a>
-      <a class="btn line" href="./#projets" data-label="Projets">Voir nos projets</a>
-    </div>
-    <p class="sign mark" aria-hidden="true">Obtura</p>
-    <footer class="foot"><span>© 2026 Obtura Studio</span><span>contact@obturastudio.fr</span><a href="mentions-legales.html" data-label="Mentions légales">Mentions légales</a><a href="./" data-label="Obtura">Retour à l'accueil</a></footer>
   </section>
 </main>
 
 <script>
-/* Le mur d'enduit et la lumière qui passe à travers le feuillage (repris de « magasin », simplifié).
-   Dessiné en petit (1/4) puis agrandi : le flou ne coûte presque rien. Pendant le défilement, la toile
-   est seulement déplacée ; elle n'est redessinée qu'au rythme lent des feuilles. */
-(() => {
-  const cv = document.getElementById('light');
-  if (!cv) return;
-  const g = cv.getContext('2d');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const SC = .25, PER = 2.4, PAR = .3, MARG = .25;
-  let W = 0, H = 0, OFF = 0, d0 = 0;
-  const spots = Array.from({ length: 34 }, () => ({ x: rnd(), y: rnd() * 2.4, rx: .05 + rnd() * .12, ry: .03 + rnd() * .07, a: rnd() * 3, ph: rnd() * 9, f: .04 + rnd() * .06, amp: .004 + rnd() * .005 }));
-  const leaves = Array.from({ length: 150 }, () => ({ x: rnd() * 1.2 - .1, y: rnd() * 2.4, r: .012 + rnd() * .03, a: rnd() * 3, ph: rnd() * 9, f: .06 + rnd() * .1, amp: .002 + rnd() * .004 }));
-  const branches = [
-    { x0: -.05, y0: .25, x1: .35, y1: 1.05, w: .022 }, { x0: .78, y0: -.05, x1: 1.05, y1: .55, w: .03 },
-    { x0: .6, y0: 1.05, x1: 1.05, y1: .62, w: .016 }, { x0: -.05, y0: .8, x1: .18, y1: .55, w: .012 },
-    { x0: .55, y0: 1.5, x1: -.05, y1: 2.1, w: .02 }, { x0: 1.05, y0: 1.75, x1: .7, y1: 2.35, w: .014 }
-  ];
-  const lay1 = document.createElement('canvas'), lay2 = document.createElement('canvas'), g1 = lay1.getContext('2d'), g2 = lay2.getContext('2d');
-  const wy = y => { const o = y - scrollY * PAR / innerHeight; return ((o + .7) % PER + PER) % PER - .7; };
-  function size() {
-    W = Math.max(64, Math.round(innerWidth * SC)); H = Math.max(64, Math.round(innerHeight * SC)); OFF = Math.round(H * MARG);
-    cv.width = lay1.width = lay2.width = W; cv.height = lay1.height = lay2.height = H + 2 * OFF;
-  }
-  function draw(t) {
-    d0 = scrollY; cv.style.transform = '';
-    const HH = H + 2 * OFF, m = Math.max(W, H), wind = Math.sin(t * .09) * .6 + Math.sin(t * .031 + 2) * .4;
-    g1.clearRect(0, 0, W, HH); g2.clearRect(0, 0, W, HH);
-    g1.fillStyle = '#EADDD0';
-    for (const s of spots) {
-      const dx = (Math.sin(t * s.f + s.ph) + Math.sin(t * s.f * 1.7 + s.ph * 2) * .5 + wind * .6) * s.amp, dy = Math.cos(t * s.f * .8 + s.ph) * s.amp;
-      g1.beginPath(); g1.ellipse((s.x + dx) * W, (wy(s.y) + dy) * H + OFF, s.rx * m, s.ry * m, s.a + wind * .05, 0, 7); g1.fill();
-    }
-    g2.fillStyle = '#E3D5C6'; g2.strokeStyle = '#E3D5C6'; g2.lineCap = 'round';
-    for (const b of branches) {
-      const sway = wind * .012, sh = wy((b.y0 + b.y1) / 2) - (b.y0 + b.y1) / 2, y0 = b.y0 + sh, y1 = b.y1 + sh;
-      g2.lineWidth = b.w * m; g2.beginPath(); g2.moveTo(b.x0 * W, y0 * H + OFF);
-      g2.quadraticCurveTo(((b.x0 + b.x1) / 2 + sway) * W, ((y0 + y1) / 2 - sway) * H + OFF, (b.x1 + sway * 1.5) * W, y1 * H + OFF); g2.stroke();
-    }
-    for (const l of leaves) {
-      const dx = (Math.sin(t * l.f + l.ph) + wind) * l.amp, dy = Math.cos(t * l.f * 1.3 + l.ph) * l.amp;
-      g2.beginPath(); g2.ellipse((l.x + dx) * W, (wy(l.y) + dy) * H + OFF, l.r * m, l.r * m * .45, l.a, 0, 7); g2.fill();
-    }
-    g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#F0E5DB'; g.fillRect(0, 0, W, HH);
-    g.filter = `blur(${Math.round(m * .03)}px)`; g.drawImage(lay1, 0, 0);
-    g.filter = `blur(${Math.round(m * .014)}px)`; g.globalAlpha = .45; g.drawImage(lay2, 0, 0);
-    g.filter = 'none'; g.globalAlpha = 1;
-  }
-  size();
-  addEventListener('resize', () => { size(); draw(performance.now() / 1000); });
-  if (!('filter' in g)) cv.style.filter = 'blur(14px)';
-  if (reduce) { draw(0); return; }
-  const IDLE = matchMedia('(hover: none) and (pointer: coarse)').matches ? 100 : 66;
-  let lastDraw = 0, lastY = -1;
-  function loop(now) {
-    if (scrollY !== lastY) {
-      lastY = scrollY; const shift = (scrollY - d0) * PAR;
-      if (Math.abs(shift) > innerHeight * MARG * .8) { draw(now / 1000); lastDraw = now; }
-      else cv.style.transform = `translate3d(0, ${(-shift).toFixed(1)}px, 0)`;
-    }
-    if (now - lastDraw > IDLE && !document.hidden) { draw(now / 1000); lastDraw = now; }
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-})();
-</script>
-<script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const $ = id => document.getElementById(id);
+  const html = document.documentElement, top = document.getElementById('top'), drum = document.getElementById('drum');
+  const scroller = document.getElementById('scroller'), cards = [...document.querySelectorAll('.card')];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+  const seg = (p, a, b) => clamp((p - a) / (b - a)), ease = t => 1 - Math.pow(1 - t, 3), io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-  /* ---------- Arrivée depuis l'autre page : le panneau sombre repart ---------- */
-  const wipe = $('wipe'), wl = $('wipe-label');
-  let arrived = null;
-  arrived = window.__arrived || null;
-  if (arrived && !reduce) {
-    Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { wipe.className = 'wipe out'; setTimeout(() => wipe.className = 'wipe', 900); })));
+  /* ---------- logo : un cylindre de lettres ----------
+     18 cases sur le tour ; « OBTURA » occupe l'avant, le reste du tour porte « STUDIO · ». */
+  const RING = 'OBTURA · STUDIO · ', SLOT = 360 / RING.length, RAD = .54 / (2 * Math.sin(Math.PI / RING.length));   // rayon en em
+  const L = [...RING].map(ch => { const b = document.createElement('b'); b.textContent = ch; drum.appendChild(b); return b; });
+  let theta = 0;   // rotation du cylindre, en degrés
+  const drawDrum = () => L.forEach((b, k) => {
+    const a = (k - 2.5) * SLOT + theta, c = Math.cos(a * Math.PI / 180);
+    b.style.transform = `rotateY(${a.toFixed(2)}deg) translateZ(${RAD.toFixed(3)}em) scaleY(1.32)`;
+    b.style.opacity = clamp((c - .05) / .3).toFixed(3);      // seules les lettres de face se voient
+  });
+
+  /* ---------- cartes : bandes empilées, agrandies au survol ---------- */
+  const H = () => innerHeight, W = () => innerWidth;
+  const base = () => H() * (W() < 700 ? .46 : .5), band = () => H() * (W() < 700 ? .14 : .13), big = () => H() * (W() < 700 ? .24 : .27);
+  let hover = -1;
+  const bandH = cards.map(() => 0), rise = cards.map(() => reduce ? 1 : 0);
+  cards.forEach((c, i) => {
+    c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = i; });
+    c.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && hover === i) hover = -1; });
+    c.addEventListener('focus', () => { hover = i; }); c.addEventListener('blur', () => { if (hover === i) hover = -1; });
+    c.addEventListener('click', e => { if (e.pointerType !== 'mouse') hover = hover === i ? -1 : i; });
+  });
+
+  /* ---------- menu sur téléphone ---------- */
+  const mm = document.getElementById('mmenu'), mb = document.getElementById('mbtn');
+  const setMenu = open => { mm.classList.toggle('open', open); mb.setAttribute('aria-expanded', open); open ? mm.querySelector('a').focus() : mb.focus(); };
+  mb.addEventListener('click', () => setMenu(true)); document.getElementById('mx').addEventListener('click', () => setMenu(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && mm.classList.contains('open')) setMenu(false); });
+
+  /* ---------- l'ouverture, minutée comme la vidéo ---------- */
+  let introDone = reduce, t0 = performance.now(), skip = false;
+  const T = { links: 500, logo: [900, 1700], cards: [3300, 3800, 4300], rise: 1100, titles: [5500, 6000, 6500], end: 7000 };
+  if (!introDone) { html.classList.add('lock'); scrollTo(0, 0); }
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { if (!introDone) skip = true; }, { passive: true }));
+  function intro(now) {
+    let t = now - t0; if (skip) t = 1e5;
+    if (t > T.links) top.classList.add('links-in');
+    // le cylindre arrive de l'arrière en tournant puis se pose : « OBTURA » de face
+    const k = seg(t, ...T.logo);
+    theta = k <= 0 ? 260 : 260 * (1 - ease(k));
+    drum.style.opacity = k > 0 ? 1 : 0;
+    T.cards.forEach((d, i) => { rise[i] = ease(seg(t, d, d + T.rise)); });
+    T.titles.forEach((d, i) => cards[i].classList.toggle('titled', t > d));
+    if (t > T.end) { introDone = true; html.classList.remove('lock'); }
   }
-  /* ---------- Départ vers une autre page : le panneau monte, puis on change de page ---------- */
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]');
-    if (!a || reduce || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
-    if (url.pathname === location.pathname && !url.hash) return;
-    e.preventDefault();
-    const label = a.dataset.label || 'Obtura';
-    try { sessionStorage.setItem('obtura-wipe', label); sessionStorage.setItem('obtura-intro', '1'); } catch (err) {}
-    wl.textContent = label; wipe.className = 'wipe'; void wipe.offsetWidth; wipe.classList.add('in');
-    setTimeout(() => { location.href = url.href; }, 720);
-  });
+  if (reduce) { top.classList.add('links-in'); cards.forEach(c => c.classList.add('titled')); }
 
-
-  /* ---------- Menu du téléphone ---------- */
-  { const mb = document.getElementById('menu-btn'), mm = document.getElementById('m-menu'), bar = document.querySelector('.top');
-    const setM = o => { mm.hidden = !o; mb.setAttribute('aria-expanded', String(o)); mb.textContent = o ? 'Fermer' : 'Menu'; document.body.classList.toggle('menu-open', o); bar.classList.toggle('menu', o); if (o) mm.querySelector('a').focus({ preventScroll: true }); };
-    mb.addEventListener('click', () => setM(mm.hidden));
-    mm.addEventListener('click', e => { if (e.target.closest('a')) setM(false); });
-    addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) { setM(false); mb.focus(); } });
-    addEventListener('resize', () => { if (innerWidth > 860 && !mm.hidden) setM(false); }); }
-
-
-  /* ---------- Sections qui passent au beige (comme le portfolio) ---------- */
-  { const zones = [...document.querySelectorAll('[data-dark]')];
-    const darkIO = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) document.body.classList.add('inverted');
-      else if (!zones.some(s => { const r = s.getBoundingClientRect(); return r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5; })) document.body.classList.remove('inverted');
-    }), { rootMargin: '-50% 0px -50% 0px' });
-    zones.forEach(s => darkIO.observe(s)); }
-
-  /* ---------- Titres : chaque mot monte ---------- */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.lines').forEach(el => {
-    const txt = el.textContent.trim();
-    el.innerHTML = txt.split(/\s+/).map((w, i) => `<span class="ln" aria-hidden="true"><span style="transition-delay:${(arrived ? 450 : 0) + i * 80}ms">${w}</span></span>`).join(' ');
-    if (!el.closest('h1')) el.setAttribute('aria-label', txt);
-    io.observe(el);
-  });
-
-  /* ---------- Ouverture : les cartes bougent un peu avec la souris ---------- */
-  const floats = [...document.querySelectorAll('.float')];
-  if (!reduce) addEventListener('pointermove', e => {
-    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    floats.forEach(f => { const d = +f.dataset.d; f.style.transform = `translate3d(${(x * d).toFixed(1)}px, ${(y * d).toFixed(1)}px, 0)`; });
-  }, { passive: true });
-
-  /* ---------- Portraits : léger dézoom au défilement ---------- */
-  const ctaEl = document.querySelector('.cta');
-  const people = [...document.querySelectorAll('.person')];
-  const onScroll = () => {
-    const H = innerHeight;
-    people.forEach(p => {
-      const r = p.getBoundingClientRect(), img = p.querySelector('.portrait img');
-      if (!img || r.bottom < 0 || r.top > H) return;
-      img.style.setProperty('--z', (1.12 - clamp(-r.top / Math.max(1, r.height - H)) * .12).toFixed(4));
+  /* ---------- rendu : à chaque image ---------- */
+  let spin = 0, last = performance.now();
+  function frame(now) {
+    const dt = Math.min(50, now - last); last = now;
+    if (!introDone) intro(now);
+    const h = H(), w = W(), r = scroller.getBoundingClientRect();
+    const p = clamp(-r.top / Math.max(1, r.height - h));
+    const tr = io(seg(p, 0, .42));
+    const gut = Math.min(72, Math.max(16, w * .05)), rad = Math.min(26, Math.max(14, w * .016));
+    const hv = p < .02 ? hover : -1;
+    cards.forEach((c, i) => { const target = hv === i ? big() : band(); bandH[i] += (target - bandH[i]) * (reduce ? 1 : .12); });
+    let y = base();
+    cards.forEach((c, i) => {
+      let yy = y, x = gut, ww = w - gut * 2, rr = rad;
+      if (i === 0) yy = lerp(y, -h * .65, tr);
+      if (i === 1) { yy = lerp(y, 0, tr); x = lerp(gut, 0, tr); ww = lerp(w - gut * 2, w, tr); rr = lerp(rad, 0, tr); }
+      if (i === 2) yy = lerp(y, h + 4, io(seg(p, 0, .3)));
+      yy += (1 - rise[i]) * (h - yy + 40);
+      c.style.transform = `translate3d(${x.toFixed(1)}px, ${yy.toFixed(1)}px, 0)`;
+      c.style.width = ww.toFixed(1) + 'px';
+      c.style.borderRadius = `${rr.toFixed(1)}px ${rr.toFixed(1)}px 0 0`;
+      c.style.zIndex = i + 1;
+      y += bandH[i];
     });
-    ctaEl.style.setProperty('--r', clamp(ctaEl.getBoundingClientRect().top / H).toFixed(3));
-    const hy = clamp(scrollY / H);
-    floats.forEach((f, i) => f.style.translate = `0 ${(-hy * (i ? 120 : 220)).toFixed(1)}px`);
-  };
-  if (!reduce) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
-
-  /* ---------- Fenêtre du portfolio : elle penche vers la souris ---------- */
-  document.querySelectorAll('.tilt').forEach(w => {
-    w.addEventListener('pointermove', e => { const r = w.getBoundingClientRect(); w.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg'); w.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 8 + 'deg'); });
-    w.addEventListener('pointerleave', () => { w.style.setProperty('--ry', '0deg'); w.style.setProperty('--rx', '0deg'); });
-  });
-
+    cards[1].querySelector('h2').style.opacity = tr > 0 ? (1 - seg(tr, 0, .4)).toFixed(3) : '';
+    // l'en-tête s'efface pendant le passage, puis revient en blanc ; le cylindre tourne alors en continu
+    const full = p > .5;
+    top.classList.toggle('hide', introDone && p > .02 && !full);
+    top.classList.toggle('light', full);
+    if (introDone && !reduce) {
+      if (full) spin += dt * .09;                                   // tour continu sur le visuel plein écran
+      else { const rest = (360 - spin % 360) % 360; if (rest > .01) spin += Math.min(dt * .3, rest); else spin = Math.round(spin / 360) * 360; }   // en revenant, il finit son tour et se pose
+      theta = -spin;
+    }
+    drawDrum();
+    requestAnimationFrame(frame);
+  }
+  if (!reduce) drum.style.opacity = 0;
+  drawDrum();
+  requestAnimationFrame(frame);
 })();
-</script>
-<script>
-/*NAV-JS*/
-/* Menu du haut : la pastille suit le lien survolé, chaque mot est doublé pour rouler, la page en cours est marquée. */
-(() => {
-  const nav = document.querySelector('.top nav');
-  if (!nav) return;
-  const here = location.pathname.split('/').pop() || 'index.html';
-  const links = [...nav.querySelectorAll('a')];
-  links.forEach(a => {
-    if (!a.querySelector('.rl')) { const t = a.textContent.trim(); a.innerHTML = `<span class="rl"><span>${t}</span></span>`; a.setAttribute('aria-label', t); }
-    const target = a.getAttribute('href').split('#')[0];
-    if (target && target === here) { a.classList.add('here'); a.setAttribute('aria-current', 'page'); }
-  });
-  document.querySelectorAll('.m-menu nav a').forEach(a => { if (a.getAttribute('href').split('#')[0] === here) a.setAttribute('aria-current', 'page'); });
-  const hl = document.createElement('span'); hl.className = 'hl'; hl.setAttribute('aria-hidden', 'true'); nav.prepend(hl);
-  const move = a => { hl.style.width = a.offsetWidth + 'px'; hl.style.transform = `translateX(${a.offsetLeft}px)`; };
-  links.forEach(a => {
-    a.addEventListener('pointerenter', () => { if (!nav.classList.contains('hov')) { hl.style.transition = 'none'; move(a); void hl.offsetWidth; hl.style.transition = ''; } move(a); nav.classList.add('hov'); });
-    a.addEventListener('focus', () => { move(a); nav.classList.add('hov'); });
-  });
-  nav.addEventListener('pointerleave', () => nav.classList.remove('hov'));
-  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) nav.classList.remove('hov'); });
-})();
-/*END-NAV-JS*/
 </script>
 </body>
 </html>
