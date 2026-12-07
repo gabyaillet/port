@@ -11,10 +11,10 @@
 /* VOICE occasion calme : la charte d'un studio de deux personnes, claire et sûre d'elle
    IDEA une page de marque : le symbole d'abord, puis chaque règle montrée sur un vrai exemple
    PICTURE le symbole, un O tracé d'un seul coup de pinceau, en très grand sur la bande bleue
-   COLOUR lin #D9D1CA (fond), bleu galerie #0B369A (encre, grands aplats), terre cuite #C34811 (accent)
+   COLOUR lin #D9D1CA (fond), bleu galerie #07155F (encre, grands aplats), ocre #AD7B25 (accent)
    TYPE Anton + Inter Tight, et rien d'autre
    LAYOUT bande bleue en tête (titre à gauche, symbole à droite) ; chaque partie : règle à gauche, exemples à droite ; une colonne sous 760px */
-:root{color-scheme:light;--lin:#D9D1CA;--lin2:#E5DFD9;--bleu:#0B369A;--nuit:#061A4D;--terre:#C34811;--terre2:#8F3109;--gris:#3F4560;--trait:rgba(11,54,154,.16);
+:root{color-scheme:light;--lin:#D9D1CA;--lin2:#E5DFD9;--bleu:#07155F;--nuit:#040B33;--terre:#AD7B25;--terre2:#6E4B14;--gris:#3F4560;--trait:rgba(7,21,95,.16);
   --big:Anton,Impact,"Arial Narrow",sans-serif;--sans:"Inter Tight","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--lin);color:var(--bleu);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -54,7 +54,7 @@ section.band{border-top:1px solid var(--trait)}
 .tile .sym.solo{width:64px;height:64px}
 .on-lin{background:var(--lin2);color:var(--bleu)}
 .on-bleu{background:var(--bleu);color:var(--lin)}
-.on-terre{background:var(--terre);color:#fff}
+.on-terre{background:var(--terre);color:var(--nuit)}
 .on-nuit{background:var(--nuit);color:var(--lin)}
 .duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
 .zone{display:grid;place-items:center;padding:28px 16px;position:relative}
@@ -104,11 +104,11 @@ section.band{border-top:1px solid var(--trait)}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn{display:inline-flex;align-items:center;min-height:40px;padding:.6rem 1.15rem;border-radius:99px;font:500 .92rem var(--sans);text-decoration:none;white-space:nowrap}
 .b1{background:var(--bleu);color:var(--lin)}
-.b2{background:var(--terre);color:#fff}
+.b2{background:var(--terre);color:var(--nuit)}
 .b3{color:var(--bleu);box-shadow:inset 0 0 0 1px var(--bleu)}
 .menu{display:flex;gap:2px;flex-wrap:wrap;font-size:.92rem}
 .menu span{padding:.45rem .85rem;border-radius:99px}
-.menu .here{background:rgba(11,54,154,.08);box-shadow:inset 0 0 0 1px rgba(11,54,154,.28)}
+.menu .here{background:rgba(7,21,95,.08);box-shadow:inset 0 0 0 1px rgba(7,21,95,.28)}
 .lab{font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 .lab::after{content:"";display:block;width:1.3rem;height:2px;margin-top:.45rem;background:var(--terre)}
 .foot{background:var(--nuit);color:var(--lin);font-size:.9rem;padding-block:26px}
@@ -130,7 +130,7 @@ section.band{border-top:1px solid var(--trait)}
       <nav aria-label="Parties"><a href="#logo">Logo</a><a href="#couleurs">Couleurs</a><a href="#typo">Typographie</a><a href="#ton">Ton</a><a href="#elements">Éléments</a></nav></div>
     <div class="hgrid">
       <div><h1>Charte graphique</h1>
-        <p>Les règles qui font qu'Obtura se reconnaît partout : le site, un devis, une publication, une carte de visite. Version de décembre 2026.</p></div>
+        <p>Les règles qui font qu'Obtura se reconnaît partout : le site, un devis, une publication, une carte de visite. Version de décembre 2026, palette mise à jour.</p></div>
       <svg class="sym big" viewBox="0 0 64 64" role="img" aria-label="Symbole Obtura"><use href="#obt"/></svg>
     </div>
   </div>
@@ -139,7 +139,7 @@ section.band{border-top:1px solid var(--trait)}
 <section class="band" id="logo"><div class="wrap sec">
   <div><h2>Le logo</h2>
     <p class="intro">Le symbole est une forme pleine et souple, d'un seul tenant : une boucle qui part d'en haut, s'arrondit à gauche, puis repart en vague vers la droite et se termine en goutte. Avec le nom pour les en-têtes et les documents ; seul pour les petits formats.</p>
-    <ul class="rules"><li>Sur le lin, le bleu, le bleu nuit ou la terre cuite.</li><li>Autour, une marge au moins égale à la moitié du symbole.</li><li class="no">Ni étiré, ni penché, ni recoloré, ni posé sur une photo chargée.</li></ul></div>
+    <ul class="rules"><li>Sur le lin, le bleu, le bleu nuit ou l'ocre.</li><li>Autour, une marge au moins égale à la moitié du symbole.</li><li class="no">Ni étiré, ni penché, ni recoloré, ni posé sur une photo chargée.</li></ul></div>
   <div class="stack">
     <div class="trio">
       <div class="tile on-lin"><span class="lock"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#obt"/></svg>Obtura<span>Studio</span></span></div>
@@ -167,10 +167,10 @@ section.band{border-top:1px solid var(--trait)}
 
 <section class="band" id="couleurs"><div class="wrap sec">
   <div><h2>Les couleurs</h2>
-    <p class="intro">Trois couleurs, toujours dans les mêmes proportions : 60 % de lin pour respirer, 30 % de bleu pour les titres et les grandes bandes, 10 % de terre cuite pour ce qui doit attirer l'œil.</p>
-    <ul class="rules"><li>Un seul accent terre cuite par écran : un bouton, un mot, un trait.</li><li>Pour du texte en terre cuite sur le lin, la version foncée.</li><li class="no">Pas de texte blanc sur le lin.</li></ul></div>
+    <p class="intro">Trois couleurs, toujours dans les mêmes proportions : 60 % de lin pour respirer, 30 % de bleu pour les titres et les grandes bandes, 10 % d'ocre pour ce qui doit attirer l'œil.</p>
+    <ul class="rules"><li>Un seul accent ocre par écran : un bouton, un mot, un trait.</li><li>Pour du texte en ocre sur le lin, la version foncée.</li><li class="no">Pas de texte blanc sur le lin.</li></ul></div>
   <div class="stack">
-    <div class="ratio" role="img" aria-label="60 % lin, 30 % bleu, 10 % terre cuite"><div style="flex:60;background:var(--lin2)">60 % lin</div><div style="flex:30;background:var(--bleu);color:var(--lin)">30 % bleu</div><div style="flex:10;background:var(--terre);color:#fff">10 %</div></div>
+    <div class="ratio" role="img" aria-label="60 % lin, 30 % bleu, 10 % ocre"><div style="flex:60;background:var(--lin2)">60 % lin</div><div style="flex:30;background:var(--bleu);color:var(--lin)">30 % bleu</div><div style="flex:10;background:var(--terre);color:var(--nuit)">10 %</div></div>
     <div class="sw" id="sw"></div>
     <div class="sw sw2" id="sw2"></div>
     <div class="pairs" id="pairs"></div>
@@ -205,7 +205,7 @@ section.band{border-top:1px solid var(--trait)}
 
 <section class="band" id="elements"><div class="wrap sec">
   <div><h2>Les éléments</h2>
-    <p class="intro">Les mêmes pièces partout : boutons en pilule, menu avec la page en cours entourée, petites étiquettes soulignées de terre cuite.</p></div>
+    <p class="intro">Les mêmes pièces partout : boutons en pilule, menu avec la page en cours entourée, petites étiquettes soulignées d'ocre.</p></div>
   <div class="card els">
     <div class="row"><a class="btn b1" href="#elements">Démarrer un projet</a><a class="btn b2" href="#elements">Nous écrire</a><a class="btn b3" href="#elements">Voir les projets</a></div>
     <div class="menu" aria-hidden="true"><span>Projets</span><span class="here">Services</span><span>Équipe</span><span>Contact</span></div>
@@ -217,17 +217,17 @@ section.band{border-top:1px solid var(--trait)}
 
 <script>
 {
-const C=[{n:'Lin',h:'#D9D1CA',r:'Fond, 60 %',t:'#0B369A'},{n:'Bleu galerie',h:'#0B369A',r:'Titres et grandes bandes, 30 %',t:'#D9D1CA'},{n:'Terre cuite',h:'#C34811',r:'Accent, 10 %',t:'#fff'}];
-const C2=[{n:'Bleu nuit',h:'#061A4D',r:'Fonds très sombres',t:'#D9D1CA'},{n:'Terre cuite foncée',h:'#8F3109',r:'Texte en terre cuite',t:'#fff'}];
+const C=[{n:'Lin',h:'#D9D1CA',r:'Fond, 60 %',t:'#07155F'},{n:'Bleu profond',h:'#07155F',r:'Titres et grandes bandes, 30 %',t:'#D9D1CA'},{n:'Ocre',h:'#AD7B25',r:'Accent, 10 %',t:'#040B33'}];
+const C2=[{n:'Bleu nuit',h:'#040B33',r:'Fonds très sombres',t:'#D9D1CA'},{n:'Ocre foncé',h:'#6E4B14',r:'Texte en ocre sur le lin',t:'#fff'}];
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const lum=h=>{const [r,g,b]=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
 const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const chip=c=>`<div class="chip"><div class="c" style="background:${c.h};color:${c.t}">${c.n}</div><div class="i"><b>${c.h}</b><span>RGB ${rgb(c.h).join(' ')}</span><span>${c.r}</span><button class="copy" type="button" data-h="${c.h}">Copier ${c.h}</button></div></div>`;
 document.getElementById('sw').innerHTML=C.map(chip).join('');
 document.getElementById('sw2').innerHTML=C2.map(chip).join('');
-const P=[['#D9D1CA','#0B369A','Bleu sur lin'],['#0B369A','#D9D1CA','Lin sur bleu'],['#C34811','#FFFFFF','Blanc sur terre cuite'],['#D9D1CA','#8F3109','Terre cuite foncée sur lin'],['#061A4D','#D9D1CA','Lin sur bleu nuit'],['#D9D1CA','#C34811','Terre cuite sur lin']];
+const P=[['#D9D1CA','#07155F','Bleu sur lin'],['#07155F','#D9D1CA','Lin sur bleu'],['#AD7B25','#040B33','Bleu nuit sur ocre'],['#AD7B25','#07155F','Bleu profond sur ocre'],['#D9D1CA','#6E4B14','Ocre foncé sur lin'],['#040B33','#D9D1CA','Lin sur bleu nuit'],['#D9D1CA','#AD7B25','Ocre sur lin']];
 document.getElementById('pairs').innerHTML=P.map(([bg,fg,n])=>{const k=ratio(bg,fg),v=k>=4.5?'texte courant et titres':k>=3?'grands titres seulement':'à éviter pour du texte';
-  return `<div class="pair" style="background:${bg};color:${fg}${bg==='#D9D1CA'?';box-shadow:inset 0 0 0 1px rgba(11,54,154,.16)':''}"><p>${n}</p><small>${k.toFixed(1).replace('.',',')} : 1, ${v}</small></div>`}).join('');
+  return `<div class="pair" style="background:${bg};color:${fg}${bg==='#D9D1CA'?';box-shadow:inset 0 0 0 1px rgba(7,21,95,.16)':''}"><p>${n}</p><small>${k.toFixed(1).replace('.',',')} : 1, ${v}</small></div>`}).join('');
 document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const h=b.dataset.h;
   try{await navigator.clipboard.writeText(h);b.textContent='Copié'}catch(_){b.textContent=h}setTimeout(()=>{b.textContent='Copier '+h},1600)});
 }
