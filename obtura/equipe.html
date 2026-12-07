@@ -68,7 +68,7 @@ a { color: inherit; text-decoration: none; }
 .card.titled h2 { opacity: 1; transform: none; }
 
 /* ---------- présentation : la carte cliquée monte, les autres restent en onglets en bas ---------- */
-.pres { position: absolute; inset: 0 0 var(--tabs, 0px) 0; z-index: 10; overflow-y: auto; overscroll-behavior: contain; color: #fff; background: rgba(6, 26, 77, .38);
+.pres { position: absolute; inset: 0 0 var(--tabs, 0px) 0; z-index: 10; overflow-y: auto; overscroll-behavior: contain; color: #fff; background: rgba(6, 26, 77, .38); box-shadow: 0 var(--tabs, 0px) 0 rgba(6, 26, 77, .38);
   padding: clamp(6.5rem, 17vh, 9rem) clamp(16px, 5vw, 72px) clamp(1.5rem, 5vh, 3rem); opacity: 0; visibility: hidden; transition: opacity .45s, visibility 0s .45s; }
 .pres.on { opacity: 1; visibility: visible; transition: opacity .45s; }
 .pres .in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; max-width: 1280px; min-height: 100%; }
