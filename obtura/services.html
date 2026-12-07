@@ -7,21 +7,21 @@
 <meta name="description" content="Création, design, développement et maintenance de sites web à Nantes, par Obtura Studio. La méthode et les questions fréquentes.">
 <meta property="og:title" content="Services · Obtura Studio">
 <meta property="og:description" content="Création, design, développement et maintenance de sites web à Nantes, par Obtura Studio. La méthode et les questions fréquentes.">
-<meta name="theme-color" content="#F0E5DB">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23474329' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23FC75B4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#D9D1CA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%230B369A' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23C34811'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Inter+Tight:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap">
 <style>
 /* ==========================================================================
    Pages intérieures d'Obtura (Projets, Services, Contact, Mentions légales, 404).
-   Charte 60 / 30 / 10 : crème #F0E5DB (fond), olive #474329 (titres géants, texte, grandes surfaces), rose #FC75B4 (accent).
+   Charte 60 / 30 / 10 : crème #D9D1CA (fond), olive #0B369A (titres géants, texte, grandes surfaces), rose #C34811 (accent).
    Style repris des maquettes : très grandes capitales condensées (Anton) en olive, un mot écrit à la main en rose (Yellowtail),
    petites étiquettes en capitales soulignées d'un trait rose.
    ========================================================================== */
 :root {
-  --creme: #F0E5DB; --paper: #F0E5DB; --olive: #474329; --rose: #FC75B4; --rose-deep: #C2357A;
-  --ink: #474329; --grey: #6F6A55; --line: rgba(71, 67, 41, .16);
+  --creme: #D9D1CA; --paper: #D9D1CA; --olive: #0B369A; --rose: #C34811; --rose-deep: #8F3109;
+  --ink: #0B369A; --grey: #5C574F; --line: rgba(11, 54, 154, .16);
   --f-big: "Anton", Impact, "Arial Narrow", sans-serif;
   --f-script: "Yellowtail", "Brush Script MT", cursive;
   --f-mark: "Instrument Serif", Georgia, serif;
@@ -56,7 +56,7 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -.035em; line-height: 1.05; text-
 .tone { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--olive); opacity: 0; transition: opacity .9s cubic-bezier(.65, 0, .35, 1); }
 body.inverted .tone { opacity: 1; }
 main, footer { position: relative; z-index: 1; }
-.wipe { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; pointer-events: none; transform: translateY(101%); background: var(--rose); color: var(--olive); border-radius: 50% 50% 0 0 / 14% 14% 0 0; }
+.wipe { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; pointer-events: none; transform: translateY(101%); background: var(--rose); color: #fff; border-radius: 50% 50% 0 0 / 14% 14% 0 0; }
 .wipe p { font: 400 clamp(3rem, 9vw, 7.5rem)/1 var(--f-script); overflow: hidden; padding: .1em .2em; }
 .wipe p span { display: block; transform: translateY(110%); }
 .wipe.hold, .wipe.hold p span { transform: none; border-radius: 0; }
@@ -68,22 +68,22 @@ main, footer { position: relative; z-index: 1; }
 /* ---------- menu du haut ---------- */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--paper); }
 .top { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50; height: var(--head); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
-  padding-left: var(--gl); padding-right: var(--gr); font-size: .9rem; background: rgba(240, 229, 219, .93); box-shadow: 0 1px 0 var(--line); transition: background-color .9s cubic-bezier(.65, 0, .35, 1), color .9s cubic-bezier(.65, 0, .35, 1); }
+  padding-left: var(--gl); padding-right: var(--gr); font-size: .9rem; background: rgba(217, 209, 202, .93); box-shadow: 0 1px 0 var(--line); transition: background-color .9s cubic-bezier(.65, 0, .35, 1), color .9s cubic-bezier(.65, 0, .35, 1); }
 .top a { text-decoration: none; }
 .logo { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; }
 .logo i { width: .95rem; height: .95rem; border-radius: 50%; border: 1.5px solid currentColor; }
 .top nav { display: flex; gap: .3rem; }
 .top nav a { padding: .45rem .8rem; border-radius: 99px; transition: background-color .25s; }
-.top nav a:hover, .top nav a[aria-current] { background: rgba(71, 67, 41, .08); }
+.top nav a:hover, .top nav a[aria-current] { background: rgba(11, 54, 154, .08); }
 .top nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--rose); border-radius: 99px 99px 4px 4px; }
 .top .right { justify-self: end; display: flex; align-items: center; gap: 1.2rem; }
 .top .where { color: var(--grey); }
 .cta { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem .45rem .4rem 1rem; border-radius: 99px; background: var(--olive); color: var(--creme); font-weight: 500; }
 .cta span { display: grid; place-items: center; width: 1.7rem; aspect-ratio: 1; border-radius: 50%; background: var(--rose); color: var(--olive); transition: transform .4s var(--out); }
 .cta:hover span { transform: rotate(-45deg); }
-body.inverted .top { background: rgba(71, 67, 41, .95); color: var(--creme); box-shadow: 0 1px 0 rgba(240, 229, 219, .14); }
-body.inverted .top .where { color: rgba(240, 229, 219, .7); }
-body.inverted .top nav a:hover, body.inverted .top nav a[aria-current] { background: rgba(240, 229, 219, .1); }
+body.inverted .top { background: rgba(11, 54, 154, .95); color: var(--creme); box-shadow: 0 1px 0 rgba(217, 209, 202, .14); }
+body.inverted .top .where { color: rgba(217, 209, 202, .7); }
+body.inverted .top nav a:hover, body.inverted .top nav a[aria-current] { background: rgba(217, 209, 202, .1); }
 body.inverted .top .cta { background: var(--creme); color: var(--olive); }
 .menu-btn { display: none; }
 .m-menu { position: fixed; inset: 0; z-index: 45; background: var(--paper); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
@@ -119,7 +119,7 @@ body.inverted .top .cta { background: var(--creme); color: var(--olive); }
 .dark .btn, .dark .btn.line { transition: background-color .9s, color .9s, box-shadow .9s; }
 body.inverted .dark, body.inverted .foot { color: var(--creme); }
 body.inverted .dark .btn { background: var(--creme); color: var(--olive); }
-body.inverted .dark .btn.line { background: transparent; color: var(--creme); box-shadow: inset 0 0 0 1.5px rgba(240, 229, 219, .6); }
+body.inverted .dark .btn.line { background: transparent; color: var(--creme); box-shadow: inset 0 0 0 1.5px rgba(217, 209, 202, .6); }
 body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme); }
 .dark .sec-head p, .dark .muted { color: color-mix(in srgb, currentColor 74%, transparent); }
 
@@ -201,24 +201,24 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
    « Remplissage arrondi » sur le bouton (le rose monte du bas). La page où l'on est : pastille olive pleine et point rose. ---------- */
 html { scrollbar-gutter: stable; }
 .top nav { position: relative; gap: .2rem !important; }
-.top nav .hl { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background: rgba(71, 67, 41, .09); opacity: 0; pointer-events: none;
+.top nav .hl { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background: rgba(11, 54, 154, .09); opacity: 0; pointer-events: none;
   transition: transform .45s cubic-bezier(.2, .75, .2, 1), width .45s cubic-bezier(.2, .75, .2, 1), opacity .25s; }
 .top nav.hov .hl { opacity: 1; }
 .top nav a { position: relative; z-index: 1; background: none !important; box-shadow: none !important; border-radius: 99px !important; padding: .45rem .85rem !important; display: inline-flex; align-items: center; gap: .45rem; }
 .top nav a .rl { display: block; overflow: hidden; height: 1.25em; line-height: 1.25; }
 .top nav a .rl span { display: block; transition: transform .45s cubic-bezier(.7, 0, .3, 1); text-shadow: 0 1.25em 0 currentColor; }
 .top nav a:hover .rl span, .top nav a:focus-visible .rl span { transform: translateY(-1.25em); }
-.top nav a.here { background: #474329 !important; color: #F0E5DB !important; }
-.top nav a.here::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: #FC75B4; }
-body.inverted .top nav .hl { background: rgba(240, 229, 219, .12); }
-body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !important; }
+.top nav a.here { background: #0B369A !important; color: #D9D1CA !important; }
+.top nav a.here::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: #C34811; }
+body.inverted .top nav .hl { background: rgba(217, 209, 202, .12); }
+body.inverted .top nav a.here { background: #D9D1CA !important; color: #0B369A !important; }
 .top .cta, .top .hbtn { position: relative; overflow: hidden; isolation: isolate; }
-.top .cta::before, .top .hbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FC75B4; transform: translateY(101%); border-radius: 50% 50% 0 0;
+.top .cta::before, .top .hbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #C34811; transform: translateY(101%); border-radius: 50% 50% 0 0;
   transition: transform .5s cubic-bezier(.2, .75, .2, 1), border-radius .5s; }
 .top .cta:hover::before, .top .hbtn:hover::before, .top .cta:focus-visible::before { transform: none; border-radius: 0; }
-.top .cta:hover, .top .hbtn:hover { color: #474329 !important; }
-.top .cta:hover span, .top .hbtn:hover span { background: #474329 !important; color: #F0E5DB !important; transform: rotate(-45deg); }
-.m-menu nav a[aria-current]::after { content: "●"; color: #FC75B4; font-size: .9rem; }
+.top .cta:hover, .top .hbtn:hover { color: #fff !important; }
+.top .cta:hover span, .top .hbtn:hover span { background: #0B369A !important; color: #D9D1CA !important; transform: rotate(-45deg); }
+.m-menu nav a[aria-current]::after { content: "●"; color: #C34811; font-size: .9rem; }
 /* rideau : à l'arrivée sur une page, il est déjà fermé avant le premier affichage */
 .wipe.hold { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .top nav .hl, .top nav a .rl span, .top .cta::before { transition: none; } }
@@ -351,12 +351,12 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
     d0 = scrollY; cv.style.transform = '';
     const HH = H + 2 * OFF, m = Math.max(W, H), wind = Math.sin(t * .09) * .6 + Math.sin(t * .031 + 2) * .4;
     g1.clearRect(0, 0, W, HH); g2.clearRect(0, 0, W, HH);
-    g1.fillStyle = '#EADDD0';
+    g1.fillStyle = '#E2DBD5';
     for (const s of spots) {
       const dx = (Math.sin(t * s.f + s.ph) + Math.sin(t * s.f * 1.7 + s.ph * 2) * .5 + wind * .6) * s.amp, dy = Math.cos(t * s.f * .8 + s.ph) * s.amp;
       g1.beginPath(); g1.ellipse((s.x + dx) * W, (wy(s.y) + dy) * H + OFF, s.rx * m, s.ry * m, s.a + wind * .05, 0, 7); g1.fill();
     }
-    g2.fillStyle = '#E3D5C6'; g2.strokeStyle = '#E3D5C6'; g2.lineCap = 'round';
+    g2.fillStyle = '#CBC2BA'; g2.strokeStyle = '#CBC2BA'; g2.lineCap = 'round';
     for (const b of branches) {
       const sway = wind * .012, sh = wy((b.y0 + b.y1) / 2) - (b.y0 + b.y1) / 2, y0 = b.y0 + sh, y1 = b.y1 + sh;
       g2.lineWidth = b.w * m; g2.beginPath(); g2.moveTo(b.x0 * W, y0 * H + OFF);
@@ -366,7 +366,7 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
       const dx = (Math.sin(t * l.f + l.ph) + wind) * l.amp, dy = Math.cos(t * l.f * 1.3 + l.ph) * l.amp;
       g2.beginPath(); g2.ellipse((l.x + dx) * W, (wy(l.y) + dy) * H + OFF, l.r * m, l.r * m * .45, l.a, 0, 7); g2.fill();
     }
-    g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#F0E5DB'; g.fillRect(0, 0, W, HH);
+    g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#D9D1CA'; g.fillRect(0, 0, W, HH);
     g.filter = `blur(${Math.round(m * .03)}px)`; g.drawImage(lay1, 0, 0);
     g.filter = `blur(${Math.round(m * .014)}px)`; g.globalAlpha = .45; g.drawImage(lay2, 0, 0);
     g.filter = 'none'; g.globalAlpha = 1;
