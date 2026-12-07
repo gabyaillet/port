@@ -78,7 +78,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .top nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--rose); border-radius: 99px 99px 4px 4px; }
 .top .right { justify-self: end; display: flex; align-items: center; gap: 1.2rem; }
 .top .where { color: var(--grey); }
-.cta { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem .45rem .4rem 1rem; border-radius: 99px; background: var(--olive); color: var(--creme); font-weight: 500; }
+.cta { display: inline-flex; align-items: center; gap: .6rem; padding: .62rem 1.15rem; border-radius: 99px; background: var(--olive); color: var(--creme); font-weight: 500; }
 .cta span { display: grid; place-items: center; width: 1.7rem; aspect-ratio: 1; border-radius: 50%; background: var(--rose); color: var(--olive); transition: transform .4s var(--out); }
 .cta:hover span { transform: rotate(-45deg); }
 body.inverted .top { background: rgba(11, 54, 154, .95); color: var(--creme); box-shadow: 0 1px 0 rgba(217, 209, 202, .14); }
@@ -92,7 +92,7 @@ body.inverted .top .cta { background: var(--creme); color: var(--olive); }
 .m-menu nav { display: grid; border-top: 1px solid var(--line); }
 .m-menu nav a { display: flex; justify-content: space-between; align-items: baseline; padding: .5rem 0; border-bottom: 1px solid var(--line); text-decoration: none;
   font: 400 clamp(2.4rem, 12vw, 3.4rem)/1.1 var(--f-big); text-transform: uppercase; color: var(--olive); }
-.m-menu nav a::after { content: "→"; font: 400 1.4rem/1 var(--f-sans); color: var(--rose-deep); }
+.m-menu nav a::after { content: none; font: 400 1.4rem/1 var(--f-sans); color: var(--rose-deep); }
 .m-foot { display: grid; gap: 1rem; }
 .m-foot p { color: var(--grey); font-size: .9rem; }
 .top.menu { background: var(--paper) !important; color: var(--ink) !important; }
@@ -202,7 +202,7 @@ body.inverted .top nav a.here { background: #D9D1CA !important; color: #0B369A !
     <a href="equipe.html" data-label="Équipe">Équipe</a>
     <a href="contact.html" data-label="Contact">Contact</a>
   </nav>
-  <div class="right"><span class="where">Nantes, FR</span><a class="cta" href="contact.html" data-label="Contact">Démarrer un projet <span aria-hidden="true">→</span></a><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button></div>
+  <div class="right"><span class="where">Nantes, FR</span><a class="cta" href="contact.html" data-label="Contact">Démarrer un projet</a><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button></div>
 </header>
 <div class="m-menu" id="m-menu" hidden>
   <nav aria-label="Menu">
@@ -213,7 +213,7 @@ body.inverted .top nav a.here { background: #D9D1CA !important; color: #0B369A !
     <a href="contact.html" data-label="Contact">Contact</a>
   </nav>
   <div class="m-foot">
-    <a class="btn" href="contact.html" data-label="Contact">Démarrer un projet <span aria-hidden="true">→</span></a>
+    <a class="btn" href="contact.html" data-label="Contact">Démarrer un projet</a>
     <p>Nantes, FR · contact@obturastudio.fr</p>
   </div>
 </div>

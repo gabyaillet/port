@@ -10,9 +10,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500&display=swap">
 <style>
 /* ==========================================================================
-   Page Équipe : l'en-tête et son logo brouillé, trois cartes qui montent
-   en cascade (Arthur, Gabriel, Notre méthode), l'agrandissement au survol,
-   puis la carte de Gabriel qui prend tout l'écran au défilement.
+   Page Équipe : trois cartes qui montent en cascade (Arthur, Gabriel, Notre méthode),
+   l'agrandissement au survol, la carte de Gabriel qui prend tout l'écran au défilement.
+   Au clic, la carte monte et affiche sa présentation ; les autres restent en onglets en bas.
    Palette : Stone Linen #D9D1CA (60), Gallery Blue #0B369A (30), Burnt Terracotta #C34811 (10).
    ========================================================================== */
 :root {
@@ -28,26 +28,24 @@ a { color: inherit; text-decoration: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--terra); outline-offset: 4px; }
 
-/* ---------- barre du haut : le menu du site, le logo haut et serré au centre ---------- */
-.top { position: fixed; inset: 0 0 auto; z-index: 20; display: grid; grid-template-columns: 1fr auto auto auto 1fr; align-items: center; column-gap: clamp(.9rem, 1.8vw, 1.8rem);
+/* ---------- barre du haut : le menu du site (logo à gauche, liens au centre, bouton à droite) ---------- */
+.top { position: fixed; inset: 0 0 auto; z-index: 30; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 1rem;
   padding: clamp(14px, 2.6vh, 26px) clamp(16px, 3vw, 44px) 0; color: var(--blue); transition: color .5s, opacity .45s; }
 .top.hide { opacity: 0; pointer-events: none; }
 .top.light { color: #fff; }
 .fade { opacity: 0; transform: translateY(-8px); transition: opacity .6s var(--out), transform .6s var(--out); }
 .top.links-in .fade { opacity: 1; transform: none; }
-.where { justify-self: start; font-size: .8rem; }
-/* logo : les lettres se brouillent puis se posent (et se brouillent en boucle sur le visuel plein écran) */
-.logo { display: block; font: 400 clamp(1.6rem, 3.4vw, 3.2rem)/.8 var(--f-big); letter-spacing: -.01em; text-transform: uppercase; transform: scaleY(1.38); transform-origin: 50% 40%; opacity: 0; white-space: nowrap; }
-.logo.on { opacity: 1; }
-.logo span { display: inline-block; width: .56em; text-align: center; }
-.side { display: flex; gap: clamp(.8rem, 1.8vw, 1.6rem); font: 400 clamp(.78rem, .9vw, .88rem)/1 var(--f-sans); }
+.home { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; font-size: .92rem; }
+.home i { width: .95rem; height: .95rem; border-radius: 50%; border: 1.5px solid currentColor; }
+.right { justify-self: end; display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.6rem); }
+.where { font-size: .8rem; }
+.side { display: flex; gap: clamp(.8rem, 2vw, 1.8rem); font: 400 clamp(.78rem, .9vw, .88rem)/1 var(--f-sans); }
 .side a { position: relative; display: inline-flex; align-items: center; gap: .4rem; padding: .45rem 0; }
 .side a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .2rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--out); }
 .side a:hover::after { transform: scaleX(1); transform-origin: left; }
 .side a[aria-current]::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: var(--terra); }
-.cta { justify-self: end; display: inline-flex; align-items: center; gap: .6rem; padding: .5rem .5rem .5rem 1rem; border-radius: 99px; background: var(--terra); color: #fff; font-size: .86rem; font-weight: 500; transition: background .3s; }
-.cta i { display: grid; place-items: center; width: 1.6rem; aspect-ratio: 1; border-radius: 50%; background: var(--navy); font-style: normal; transition: transform .4s var(--out); }
-.cta:hover { background: #a63a0b; } .cta:hover i { transform: rotate(-45deg); }
+.cta { display: inline-flex; align-items: center; padding: .62rem 1.15rem; border-radius: 99px; background: var(--terra); color: #fff; font-size: .86rem; font-weight: 500; transition: background .3s; }
+.cta:hover { background: #8F3109; }
 
 
 /* ---------- la scène épinglée ---------- */
@@ -69,9 +67,9 @@ a { color: inherit; text-decoration: none; }
   opacity: 0; transform: translateY(14px); transition: opacity .7s var(--out), transform .7s var(--out); }
 .card.titled h2 { opacity: 1; transform: none; }
 
-/* ---------- présentation : la carte cliquée prend toute la page ---------- */
-.pres { position: fixed; inset: 0; z-index: 15; overflow-y: auto; overscroll-behavior: contain; color: #fff; background: rgba(6, 26, 77, .38);
-  padding: clamp(6.5rem, 17vh, 9rem) clamp(16px, 5vw, 72px) clamp(2rem, 6vh, 4rem); opacity: 0; visibility: hidden; transition: opacity .45s, visibility 0s .45s; }
+/* ---------- présentation : la carte cliquée monte, les autres restent en onglets en bas ---------- */
+.pres { position: absolute; inset: 0 0 var(--tabs, 0px) 0; z-index: 10; overflow-y: auto; overscroll-behavior: contain; color: #fff; background: rgba(6, 26, 77, .38);
+  padding: clamp(6.5rem, 17vh, 9rem) clamp(16px, 5vw, 72px) clamp(1.5rem, 5vh, 3rem); opacity: 0; visibility: hidden; transition: opacity .45s, visibility 0s .45s; }
 .pres.on { opacity: 1; visibility: visible; transition: opacity .45s; }
 .pres .in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; max-width: 1280px; min-height: 100%; }
 .pres .k { font: 400 .72rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
@@ -87,9 +85,8 @@ a { color: inherit; text-decoration: none; }
 .pres ol b { display: block; margin-bottom: .3rem; font: 400 1.1rem/1.1 var(--f-big); letter-spacing: .02em; opacity: 1; }
 .pres dd { margin: 0; font-size: .98rem; line-height: 1.45; }
 .pres dd a, .pres .go { text-decoration: underline; text-underline-offset: .2em; }
-.pres .go { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.6rem; padding: .7rem .7rem .7rem 1.2rem; border-radius: 99px; background: var(--terra); text-decoration: none; font-weight: 500; }
-.pres .go i { display: grid; place-items: center; width: 1.6rem; aspect-ratio: 1; border-radius: 50%; background: var(--navy); font-style: normal; }
-.pres .back { position: fixed; left: clamp(16px, 5vw, 72px); top: clamp(4.6rem, 11vh, 6.2rem); z-index: 2; display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: 99px;
+.pres .go { display: inline-flex; align-items: center; margin-top: 1.6rem; padding: .8rem 1.3rem; border-radius: 99px; background: var(--terra); text-decoration: none; font-weight: 500; }
+.pres .back { position: absolute; left: clamp(16px, 5vw, 72px); top: clamp(4.6rem, 11vh, 6.2rem); z-index: 2; display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: 99px;
   border: 1px solid rgba(255, 255, 255, .7); background: rgba(6, 26, 77, .3); color: #fff; font: 400 .85rem var(--f-sans); cursor: pointer; backdrop-filter: blur(6px); }
 .pres .back:hover { background: #fff; color: var(--blue); }
 /* les lignes montent l'une après l'autre */
@@ -97,13 +94,15 @@ a { color: inherit; text-decoration: none; }
 .pres.on .rv { opacity: 1; transform: none; }
 .pres.on .rv:nth-child(2) { transition-delay: .08s; } .pres.on .rv:nth-child(3) { transition-delay: .16s; } .pres.on .rv:nth-child(4) { transition-delay: .24s; }
 .pres.on .side2.rv { transition-delay: .28s; }
+/* onglets : les autres cartes en bas, à cliquer pour changer de présentation */
+.card.tab:hover h2, .card.tab:focus-visible h2 { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
 
 @media (max-width: 860px) {
   .pres { padding-top: 8.2rem; }
   .pres .in { grid-template-columns: 1fr; align-items: start; }
   .pres dl div, .pres ol li { grid-template-columns: 1fr; gap: .3rem; }
-  .where, .cta { display: none; }
-  .top > .side:nth-of-type(1) { grid-column: 2; } .logo { grid-column: 3; } .top > .side:nth-of-type(2) { grid-column: 4; }
+  .right { display: none; }
+  .home span { display: none; }       /* sur téléphone : le rond seul, les 4 liens restent au centre */
   .side { gap: .8rem; }
 }
 @media (max-width: 420px) {
@@ -115,11 +114,9 @@ a { color: inherit; text-decoration: none; }
 </head>
 <body>
 <header class="top" id="top">
-  <span class="where fade">Nantes, FR</span>
-  <nav class="side fade" aria-label="Pages"><a href="projets.html">Projets</a><a href="services.html">Services</a></nav>
-  <a class="logo" id="logo" href="./" aria-label="Obtura Studio, accueil"></a>
-  <nav class="side fade" aria-label="Pages, suite"><a href="equipe.html" aria-current="page">Équipe</a><a href="contact.html">Contact</a></nav>
-  <a class="cta fade" href="contact.html">Démarrer un projet <i aria-hidden="true">→</i></a>
+  <a class="home fade" href="./" aria-label="Obtura Studio, accueil"><i></i><span>Obtura Studio</span></a>
+  <nav class="side fade" aria-label="Navigation principale"><a href="projets.html">Projets</a><a href="services.html">Services</a><a href="equipe.html" aria-current="page">Équipe</a><a href="contact.html">Contact</a></nav>
+  <div class="right fade"><span class="where">Nantes, FR</span><a class="cta" href="contact.html">Démarrer un projet</a></div>
 </header>
 
 <main>
@@ -131,170 +128,170 @@ a { color: inherit; text-decoration: none; }
       <article class="card short" tabindex="0" role="button" aria-label="Arthur : voir la présentation"><div class="media"><img src="images/vallee.jpg" alt="" decoding="async" style="object-position: 50% 45%"></div><h2>Arthur</h2></article>
       <article class="card" tabindex="0" role="button" aria-label="Gabriel : voir la présentation"><div class="media"><img src="images/equipe/gabriel.jpg" alt="" decoding="async" style="object-position: 50% 30%"></div><h2>Gabriel</h2></article>
       <article class="card tint short" tabindex="0" role="button" aria-label="Notre méthode : voir la présentation"><div class="media"><img src="images/route.jpg" alt="" decoding="async"></div><h2>Notre méthode</h2></article>
+      <!-- Présentations : la carte cliquée prend toute la page, puis ces textes apparaissent par-dessus -->
+      <section class="pres" id="pres-0" role="region" aria-labelledby="pn-0" hidden>
+        <button class="back" type="button">Retour aux cartes</button>
+        <div class="in">
+          <div><p class="k rv">Cofondateur</p><h2 class="rv" id="pn-0">Arthur Goubill</h2>
+            <p class="lead rv">Design, développement, démarchage et relation client. Avec Gabriel, il suit chaque projet du premier appel aux mises à jour.</p></div>
+          <dl class="side2 rv">
+            <div><dt>Chez Obtura</dt><dd>Design, développement, démarchage et relation client</dd></div>
+            <div><dt>Basé à</dt><dd>Nantes</dd></div>
+            <div><dt>Portfolio</dt><dd>En préparation, le lien arrive bientôt</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="pres" id="pres-1" role="region" aria-labelledby="pn-1" hidden>
+        <button class="back" type="button">Retour aux cartes</button>
+        <div class="in">
+          <div><p class="k rv">Cofondateur</p><h2 class="rv" id="pn-1">Gabriel Aillet</h2>
+            <p class="lead rv">Design, développement, démarchage et relation client. C'est lui qui a imaginé l'intro en 3D de la boutique Obtura.</p></div>
+          <dl class="side2 rv">
+            <div><dt>Formation</dt><dd>BUT informatique intégré à Polytech Nantes</dd></div>
+            <div><dt>Outils</dt><dd>HTML / CSS, JavaScript, PHP / SQL, Photoshop, Illustrator</dd></div>
+            <div><dt>À côté</dt><dd>Triathlon et montagne</dd></div>
+            <div><dt>Portfolio</dt><dd><a href="https://gabyaillet.github.io/port/" target="_blank" rel="noopener">gabyaillet.github.io/port ↗</a></dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="pres" id="pres-2" role="region" aria-labelledby="pn-2" hidden>
+        <button class="back" type="button">Retour aux cartes</button>
+        <div class="in">
+          <div><p class="k rv">Notre méthode</p><h2 class="rv" id="pn-2">On fait tout à deux.</h2>
+            <p class="lead rv">Pas de sous-traitance ni d'intermédiaire. Les deux personnes que vous rencontrez sont celles qui dessinent et construisent votre site.</p>
+            <a class="go rv" href="contact.html">Démarrer un projet</a></div>
+          <ol class="side2 rv">
+            <li><div><b>On en parle</b>Vous nous expliquez votre activité et ce que votre site doit faire pour vous.</div></li>
+            <li><div><b>On dessine</b>On vous montre le design avant de coder, et on l'ajuste avec vous.</div></li>
+            <li><div><b>On construit</b>On développe le site, rapide et lisible sur tous les écrans, puis on le met en ligne.</div></li>
+            <li><div><b>On l'entretient</b>On reste là après la mise en ligne : mises à jour, corrections et évolutions.</div></li>
+          </ol>
+        </div>
+      </section>
     </div>
   </section>
 </main>
 
-<!-- Présentations : la carte cliquée prend toute la page, puis ces textes apparaissent par-dessus -->
-<section class="pres" id="pres-0" role="dialog" aria-modal="true" aria-labelledby="pn-0" hidden>
-  <button class="back" type="button">← Retour aux cartes</button>
-  <div class="in">
-    <div><p class="k rv">Cofondateur</p><h2 class="rv" id="pn-0">Arthur Goubill</h2>
-      <p class="lead rv">Design, développement, démarchage et relation client. Avec Gabriel, il suit chaque projet du premier appel aux mises à jour.</p></div>
-    <dl class="side2 rv">
-      <div><dt>Chez Obtura</dt><dd>Design, développement, démarchage et relation client</dd></div>
-      <div><dt>Basé à</dt><dd>Nantes</dd></div>
-      <div><dt>Portfolio</dt><dd>En préparation, le lien arrive bientôt</dd></div>
-    </dl>
-  </div>
-</section>
-<section class="pres" id="pres-1" role="dialog" aria-modal="true" aria-labelledby="pn-1" hidden>
-  <button class="back" type="button">← Retour aux cartes</button>
-  <div class="in">
-    <div><p class="k rv">Cofondateur</p><h2 class="rv" id="pn-1">Gabriel Aillet</h2>
-      <p class="lead rv">Design, développement, démarchage et relation client. C'est lui qui a imaginé l'intro en 3D de la boutique Obtura.</p></div>
-    <dl class="side2 rv">
-      <div><dt>Formation</dt><dd>BUT informatique intégré à Polytech Nantes</dd></div>
-      <div><dt>Outils</dt><dd>HTML / CSS, JavaScript, PHP / SQL, Photoshop, Illustrator</dd></div>
-      <div><dt>À côté</dt><dd>Triathlon et montagne</dd></div>
-      <div><dt>Portfolio</dt><dd><a href="https://gabyaillet.github.io/port/" target="_blank" rel="noopener">gabyaillet.github.io/port ↗</a></dd></div>
-    </dl>
-  </div>
-</section>
-<section class="pres" id="pres-2" role="dialog" aria-modal="true" aria-labelledby="pn-2" hidden>
-  <button class="back" type="button">← Retour aux cartes</button>
-  <div class="in">
-    <div><p class="k rv">Notre méthode</p><h2 class="rv" id="pn-2">On fait tout à deux.</h2>
-      <p class="lead rv">Pas de sous-traitance ni d'intermédiaire. Les deux personnes que vous rencontrez sont celles qui dessinent et construisent votre site.</p>
-      <a class="go rv" href="contact.html">Démarrer un projet <i aria-hidden="true">→</i></a></div>
-    <ol class="side2 rv">
-      <li><div><b>On en parle</b>Vous nous expliquez votre activité et ce que votre site doit faire pour vous.</div></li>
-      <li><div><b>On dessine</b>On vous montre le design avant de coder, et on l'ajuste avec vous.</div></li>
-      <li><div><b>On construit</b>On développe le site, rapide et lisible sur tous les écrans, puis on le met en ligne.</div></li>
-      <li><div><b>On l'entretient</b>On reste là après la mise en ligne : mises à jour, corrections et évolutions.</div></li>
-    </ol>
-  </div>
-</section>
 
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const html = document.documentElement, top = document.getElementById('top'), logo = document.getElementById('logo');
-  const scroller = document.getElementById('scroller'), cards = [...document.querySelectorAll('.card')];
+  const html = document.documentElement, top = document.getElementById('top');
+  const scroller = document.getElementById('scroller'), stage = document.querySelector('.stage'), cards = [...document.querySelectorAll('.card')];
+  const pres = cards.map((c, i) => document.getElementById('pres-' + i));
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
   const seg = (p, a, b) => clamp((p - a) / (b - a)), ease = t => 1 - Math.pow(1 - t, 3), io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-  /* ---------- logo : brouillage de lettres ---------- */
-  const WORD = 'OBTURA', POOL = 'ABCDEFGHIJKLMNOPRSTUVXYZ';
-  const spans = [...WORD].map(() => { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); logo.appendChild(s); return s; });
-  const rnd = () => POOL[Math.random() * POOL.length | 0];
-  const show = f => spans.forEach((s, i) => { s.textContent = f(i); });
-  show(i => WORD[i]);
-  // entrée : les lettres défilent puis se posent de gauche à droite (en ~0,5 s)
-  function scrambleIn(dur) {
-    const t0 = performance.now();
-    (function tick(now) { const k = (now - t0) / dur;
-      show(i => k > (i + 1) / (WORD.length + 1) ? WORD[i] : rnd());
-      if (k < 1) requestAnimationFrame(tick); else show(i => WORD[i]); })(t0);
-  }
-  // en boucle sur le visuel plein écran : remplacements rapides et continus
-  let loopId = 0;
-  const loopOn = () => { if (loopId || reduce) return; let n = 0;
-    loopId = setInterval(() => { n++; const calm = n % 14 > 9; show(i => calm || Math.random() > .42 ? WORD[i] : rnd()); }, 70); };
-  const loopOff = () => { if (!loopId) return; clearInterval(loopId); loopId = 0; show(i => WORD[i]); };
-
-  /* ---------- cartes : bandes empilées, agrandies au survol ---------- */
+  /* ---------- mesures ---------- */
   const H = () => innerHeight, W = () => innerWidth;
   const base = () => H() * (W() < 700 ? .46 : .5), band = () => H() * (W() < 700 ? .14 : .13), big = () => H() * (W() < 700 ? .24 : .27);
-  let hover = -1;
+  const tabH = () => Math.max(58, H() * .085);                 // hauteur visible d'un onglet en bas
+
+  /* ---------- état ----------
+     mode « stack » : les cartes empilées (défilement, survol) ; mode « open » : la carte sel est montée, les autres sont en onglets. */
+  let mode = 'stack', sel = -1, pending = -1, anim = null, hover = -1, replay = -1;
   const bandH = cards.map(() => 0), rise = cards.map(() => reduce ? 1 : 0);
+  let cur = cards.map(() => ({ x: 0, y: 0, w: 0, r: 0 }));
+  const snap = () => cur.map(o => ({ ...o }));
+  const hideLater = i => setTimeout(() => { if (sel !== i) pres[i].hidden = true; }, 460);
+
+  // ouvrir une carte, ou passer d'une présentation à l'autre en cliquant un onglet
+  function select(i) {
+    if (!introDone || replay >= 0 || (mode === 'open' && i === sel)) return;
+    if (sel >= 0) { pres[sel].classList.remove('on'); hideLater(sel); }
+    anim = { from: snap(), t0: performance.now(), dur: reduce ? 1 : 850 };
+    mode = 'open'; sel = pending = i; hover = -1; html.classList.add('lock');
+    pres[i].hidden = false;
+  }
+  // refermer : la carte redescend, puis les trois cartes remontent en cascade
+  function closeAll() {
+    if (mode !== 'open') return;
+    const back = cards[sel];
+    pres[sel].classList.remove('on'); hideLater(sel);
+    anim = { from: snap(), t0: performance.now(), dur: reduce ? 1 : 700 };
+    mode = 'stack'; sel = pending = -1;
+    if (!reduce) { replay = performance.now() + 300; rise.fill(0); cards.forEach(c => c.classList.remove('titled')); } else html.classList.remove('lock');
+    back.focus({ preventScroll: true });
+  }
   cards.forEach((c, i) => {
     c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = i; });
     c.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && hover === i) hover = -1; });
-    c.addEventListener('focus', () => { hover = i; }); c.addEventListener('blur', () => { if (hover === i) hover = -1; });
-    c.addEventListener('click', () => openPres(i));
-    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPres(i); } });
+    c.addEventListener('focus', () => { if (mode === 'stack') hover = i; }); c.addEventListener('blur', () => { if (hover === i) hover = -1; });
+    c.addEventListener('click', () => select(i));
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(i); } });
   });
+  pres.forEach(el => el.querySelector('.back').addEventListener('click', closeAll));
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 
-  /* ---------- présentation : la carte cliquée prend toute la page ---------- */
-  const pres = cards.map((c, i) => document.getElementById('pres-' + i));
-  let openI = -1, shownI = -1, op = 0, opDir = 0, closing = false;            // carte ouverte, avancement 0 → 1
-  function openPres(i) {
-    if (openI >= 0 || shownI >= 0 || replay >= 0 || !introDone) return;
-    openI = shownI = i; opDir = 1; hover = -1; html.classList.add('lock');
-    pres[i].hidden = false;
-  }
-  function closePres() {
-    if (openI < 0) return;
-    pres[openI].classList.remove('on'); opDir = -1; openI = -1; closing = true;
-  }
-  pres.forEach(el => el.querySelector('.back').addEventListener('click', closePres));
-  addEventListener('keydown', e => { if (e.key === 'Escape') closePres(); });
-
-  /* ---------- l'ouverture, minutée comme la vidéo ---------- */
+  /* ---------- l'ouverture de la page : les cartes montent en cascade ---------- */
   let introDone = reduce, t0 = performance.now(), skip = false;
-  const T = { links: 300, logo: 450, cards: [700, 1050, 1400], rise: 1000, titles: [1500, 1750, 2000], end: 2300 };
+  const T = { links: 300, cards: [700, 1050, 1400], rise: 1000, titles: [1500, 1750, 2000], end: 2300 };
   if (!introDone) { html.classList.add('lock'); scrollTo(0, 0); }
   ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { if (!introDone) skip = true; }, { passive: true }));
-  let logoIn = false;
   function intro(now) {
     let t = now - t0; if (skip) t = 1e5;
     if (t > T.links) top.classList.add('links-in');
-    if (t > T.logo && !logoIn) { logoIn = true; logo.classList.add('on'); skip ? show(i => WORD[i]) : scrambleIn(500); }
     T.cards.forEach((d, i) => { rise[i] = ease(seg(t, d, d + T.rise)); });
     T.titles.forEach((d, i) => cards[i].classList.toggle('titled', t > d));
     if (t > T.end) { introDone = true; html.classList.remove('lock'); }
   }
-  if (reduce) { top.classList.add('links-in'); logo.classList.add('on'); cards.forEach(c => c.classList.add('titled')); }
+  if (reduce) { top.classList.add('links-in'); cards.forEach(c => c.classList.add('titled')); }
 
   /* ---------- rendu : à chaque image ---------- */
-  let last = performance.now(), replay = -1;      // replay : moment où les cartes remontent après une présentation
   function frame(now) {
-    const dt = Math.min(50, now - last); last = now;
     if (!introDone) intro(now);
+    if (replay >= 0 && now >= replay) { const t = now - replay;
+      cards.forEach((c, i) => { rise[i] = ease(seg(t, i * 300, i * 300 + 1000)); c.classList.toggle('titled', t > 800 + i * 250); });
+      if (t > 1600) { replay = -1; html.classList.remove('lock'); } }
     const h = H(), w = W(), r = scroller.getBoundingClientRect();
     const p = clamp(-r.top / Math.max(1, r.height - h));
     const tr = io(seg(p, 0, .42));
     const gut = Math.min(72, Math.max(16, w * .05)), rad = Math.min(26, Math.max(14, w * .016));
-    // ouverture / fermeture d'une présentation (environ 0,9 s)
-    if (opDir) { op = clamp(op + opDir * dt / (reduce ? 1 : 900)); if (op === 1 && opDir > 0) { opDir = 0; pres[shownI].classList.add('on'); pres[shownI].querySelector('.back').focus(); }
-      if (op === 0 && opDir < 0) { opDir = 0; pres[shownI].hidden = true; const back = cards[shownI]; shownI = -1; closing = false;
-        // les trois cartes réapparaissent : elles remontent du bas en cascade, puis leurs titres
-        if (!reduce) { replay = now; cards.forEach((c, i) => { rise[i] = 0; c.classList.remove('titled'); }); } else html.classList.remove('lock');
-        back.focus({ preventScroll: true }); } }
-    if (replay >= 0) { const t = now - replay;
-      cards.forEach((c, i) => { rise[i] = ease(seg(t, i * 300, i * 300 + 1000)); c.classList.toggle('titled', t > 800 + i * 250); });
-      if (t > 1600) { replay = -1; html.classList.remove('lock'); } }
-    const ko = io(op);
-    const hv = p < .02 && shownI < 0 ? hover : -1;
+    const hv = p < .02 && mode === 'stack' && replay < 0 ? hover : -1;
     cards.forEach((c, i) => { const target = hv === i ? big() : band(); bandH[i] += (target - bandH[i]) * (reduce ? 1 : .12); });
-    let y = base();
+
+    // positions visées
+    const tg = [];
+    if (mode === 'stack') {
+      let y = base();
+      cards.forEach((c, i) => {
+        let yy = y, x = gut, ww = w - gut * 2, rr = rad;
+        if (i === 0) yy = lerp(y, -h * .65, tr);
+        if (i === 1) { yy = lerp(y, 0, tr); x = lerp(gut, 0, tr); ww = lerp(w - gut * 2, w, tr); rr = lerp(rad, 0, tr); }
+        if (i === 2) yy = lerp(y, h + 4, io(seg(p, 0, .3)));
+        yy += (1 - rise[i]) * (h - yy + 40);
+        tg[i] = { x, y: yy, w: ww, r: rr };
+        y += bandH[i];
+      });
+    } else {
+      const th = tabH(), others = cards.map((c, i) => i).filter(i => i !== sel);
+      tg[sel] = { x: 0, y: 0, w, r: 0 };
+      others.forEach((j, k) => { tg[j] = { x: gut, y: h - (others.length - k) * th - (hover === j ? 10 : 0), w: w - gut * 2, r: rad }; });
+      stage.style.setProperty('--tabs', others.length * th + 'px');
+    }
+    // passage en douceur d'une disposition à l'autre
+    let k = 1;
+    if (anim) { k = io(seg(now - anim.t0, 0, anim.dur));
+      if (k >= 1) { anim = null; if (pending >= 0 && mode === 'open') { pres[pending].classList.add('on'); pres[pending].querySelector('.back').focus({ preventScroll: true }); pending = -1; } } }
     cards.forEach((c, i) => {
-      let yy = y, x = gut, ww = w - gut * 2, rr = rad;
-      if (i === 0) yy = lerp(y, -h * .65, tr);
-      if (i === 1) { yy = lerp(y, 0, tr); x = lerp(gut, 0, tr); ww = lerp(w - gut * 2, w, tr); rr = lerp(rad, 0, tr); }
-      if (i === 2) yy = lerp(y, h + 4, io(seg(p, 0, .3)));
-      yy += (1 - rise[i]) * (h - yy + 40);
-      if (ko > 0) {                                         // la carte ouverte remplit la page, les autres s'écartent
-        if (i === shownI && closing) { yy = lerp(h + 4, 0, ko); x = 0; ww = w; rr = 0; }         // en refermant : la carte pleine page descend
-        else if (i === shownI) { yy = lerp(yy, 0, ko); x = lerp(x, 0, ko); ww = lerp(ww, w, ko); rr = lerp(rr, 0, ko); }
-        else if (closing) yy = h + 4;
-        else if (i < shownI) yy = lerp(yy, Math.min(yy, -h * .7), ko);
-        else yy = lerp(yy, Math.max(yy, h + 4), ko);
-      }
-      c.style.transform = `translate3d(${x.toFixed(1)}px, ${yy.toFixed(1)}px, 0)`;
-      c.style.width = ww.toFixed(1) + 'px';
-      c.style.borderRadius = `${rr.toFixed(1)}px ${rr.toFixed(1)}px 0 0`;
-      c.style.zIndex = i === shownI ? 5 : i + 1;
-      y += bandH[i];
+      const f = anim ? anim.from[i] : null, t = tg[i];
+      const s = f ? { x: lerp(f.x, t.x, k), y: lerp(f.y, t.y, k), w: lerp(f.w, t.w, k), r: lerp(f.r, t.r, k) } : t;
+      cur[i] = s;
+      c.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0)`;
+      c.style.width = s.w.toFixed(1) + 'px';
+      c.style.borderRadius = `${s.r.toFixed(1)}px ${s.r.toFixed(1)}px 0 0`;
+      const isTab = mode === 'open' && i !== sel;
+      c.style.zIndex = mode === 'open' ? (i === sel ? 5 : 20 + i) : i + 1;
+      if (c.classList.contains('tab') !== isTab) { c.classList.toggle('tab', isTab);
+        c.setAttribute('aria-label', `${c.querySelector('h2').textContent} : ${isTab ? 'changer de présentation' : 'voir la présentation'}`); }
+      // titre : caché sur la carte ouverte (la présentation le reprend), visible sur les onglets
+      const t2 = i === 1 && mode === 'stack' ? seg(tr, 0, .4) : 0, t3 = mode === 'open' && i === sel ? 1 : 0;
+      c.querySelector('h2').style.opacity = t2 || t3 ? (1 - Math.max(t2, t3)).toFixed(3) : '';
     });
-    cards.forEach((c, i) => { const t2 = i === 1 ? seg(tr, 0, .4) : 0, t3 = i === shownI ? seg(ko, 0, .5) : 0;
-      c.querySelector('h2').style.opacity = t2 || t3 ? (1 - Math.max(t2, t3)).toFixed(3) : ''; });
-    // l'en-tête s'efface pendant le passage, puis revient en blanc sur le visuel plein écran, logo en brouillage continu
-    const full = p > .5 || ko > .6;
-    top.classList.toggle('hide', introDone && p > .02 && !full || ko > 0 && ko <= .6);
-    top.classList.toggle('light', full);
-    full ? loopOn() : loopOff();
+    // l'en-tête s'efface pendant le passage au plein écran, puis revient en blanc sur le visuel
+    const openShown = mode === 'open' && (!anim || k > .5);
+    top.classList.toggle('hide', introDone && mode === 'stack' && !anim && p > .02 && p <= .5);
+    top.classList.toggle('light', p > .5 && mode === 'stack' || openShown);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
