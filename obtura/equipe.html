@@ -7,7 +7,7 @@
 <meta name="description" content="Arthur Goubill et Gabriel Aillet, cofondateurs d'Obtura Studio à Nantes, et notre méthode pour créer votre site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Inter+Tight:wght@300;400;500&display=swap">
 <style>
 /* ==========================================================================
    Page Équipe : trois cartes qui montent en cascade (Arthur, Gabriel, Notre méthode),
@@ -19,7 +19,8 @@
   --linen: #D9D1CA; --blue: #0B369A; --navy: #061A4D; --terra: #C34811;
   --f-big: "Anton", Impact, "Arial Narrow", sans-serif;
   --f-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  --out: cubic-bezier(.16, 1, .3, 1);
+  --out: cubic-bezier(.16, 1, .3, 1); --io: cubic-bezier(.76, 0, .24, 1);
+  --f-script: "Yellowtail", "Brush Script MT", cursive;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--linen); color: var(--blue); font-family: var(--f-sans); -webkit-font-smoothing: antialiased; }
@@ -43,13 +44,37 @@ a { color: inherit; text-decoration: none; }
 .side a { position: relative; display: inline-flex; align-items: center; gap: .4rem; padding: .45rem 0; }
 .side a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .2rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--out); }
 .side a:hover::after { transform: scaleX(1); transform-origin: left; }
-.side a[aria-current]::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: var(--terra); }
-.cta { display: inline-flex; align-items: center; padding: .62rem 1.15rem; border-radius: 99px; background: var(--terra); color: #fff; font-size: .86rem; font-weight: 500; transition: background .3s; }
-.cta:hover { background: #8F3109; }
+.side a[aria-current] { padding: .45rem .85rem; border-radius: 99px; background: var(--blue); color: var(--linen); transition: background .5s, color .5s; }
+.side a[aria-current]::after { content: none; }
+.side a[aria-current]::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: var(--terra); }
+.top.light .side a[aria-current] { background: var(--linen); color: var(--blue); }
+.cta { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; padding: .62rem 1.15rem; border-radius: 99px; background: var(--blue); color: var(--linen); font-size: .86rem; font-weight: 500; transition: background .5s, color .5s; }
+.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--terra); transform: translateY(101%); border-radius: 50% 50% 0 0; transition: transform .5s cubic-bezier(.2, .75, .2, 1), border-radius .5s; }
+.cta:hover::before, .cta:focus-visible::before { transform: none; border-radius: 0; }
+.cta:hover { color: #fff; }
+.top.light .cta { background: var(--linen); color: var(--blue); }
+.top.light .cta:hover { color: #fff; }
 
+
+/* ---------- rideau entre les pages (le même que sur les autres pages) ---------- */
+.wipe { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; pointer-events: none; transform: translateY(101%); background: var(--terra); color: #fff; border-radius: 50% 50% 0 0 / 14% 14% 0 0; }
+.wipe p { margin: 0; font: 400 clamp(3rem, 9vw, 7.5rem)/1 var(--f-script); overflow: hidden; padding: .1em .2em; }
+.wipe p span { display: block; transform: translateY(110%); }
+.wipe.hold, .wipe.hold p span { transform: none; border-radius: 0; }
+.wipe.in { transform: none; border-radius: 0; transition: transform .8s var(--io), border-radius .8s var(--io); }
+.wipe.in p span { transform: none; transition: transform .7s var(--out) .25s; }
+.wipe.out { transform: translateY(-101%); border-radius: 0 0 50% 50% / 0 0 14% 14%; transition: transform .9s var(--io), border-radius .9s var(--io); }
+.wipe.out p span { transform: translateY(-110%); transition: transform .4s var(--io); }
+
+/* ---------- pied de page (le même que sur les autres pages) ---------- */
+.foot { position: relative; z-index: 1; background: var(--linen); padding: 3rem clamp(16px, 5vw, 72px) 1.6rem; display: grid; gap: 2.4rem; }
+.foot .sign { margin: 0; font: 400 clamp(5rem, 22vw, 20rem)/1 var(--f-big); text-transform: uppercase; letter-spacing: -.01em; }
+.foot .sign span { font: 400 .3em/1 var(--f-script); color: var(--terra); text-transform: none; margin-left: .15em; vertical-align: .55em; }
+.foot .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; font-size: .9rem; }
+.foot .row a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--terra); }
 
 /* ---------- la scène épinglée ---------- */
-.scroller { position: relative; height: 320vh; }
+.scroller { position: relative; height: 220vh; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .card { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden; border-radius: 22px 22px 0 0;
   background: var(--navy); will-change: transform; cursor: pointer; box-shadow: 0 -10px 30px -18px rgba(6, 26, 77, .5); }
@@ -57,10 +82,9 @@ a { color: inherit; text-decoration: none; }
 /* emplacement du média : une image ou une vidéo dans .media (flou + mouvement lent) */
 .media { position: absolute; inset: -6%; }
 .card.short .media { bottom: auto; height: 70vh; }
-.media img, .media video { width: 100%; height: 100%; object-fit: cover; display: block; filter: blur(18px) saturate(1.35); transform: scale(1.12); animation: drift 14s ease-in-out infinite alternate; }
+.media img, .media video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.12); animation: drift 14s ease-in-out infinite alternate; }
 .card:nth-child(2) .media img { animation-duration: 17s; animation-direction: alternate-reverse; }
 .card.tint { background: var(--blue); }
-.card.tint .media { opacity: .5; mix-blend-mode: luminosity; }
 .card::after { content: ""; position: absolute; inset: 0 0 auto; height: 60vh; background: linear-gradient(180deg, rgba(6, 26, 77, .45), rgba(6, 26, 77, 0)); pointer-events: none; }
 @keyframes drift { 0% { transform: scale(1.12) translate3d(-3%, -2%, 0) rotate(-1.5deg); } 100% { transform: scale(1.22) translate3d(3%, 2%, 0) rotate(1.5deg); } }
 .card h2 { position: relative; z-index: 1; margin: 0; padding: clamp(.8rem, 2vh, 1.3rem) clamp(1.1rem, 2.6vw, 2.4rem); font: 300 clamp(1.5rem, 3vw, 3rem)/1 var(--f-sans); letter-spacing: -.02em; color: #fff;
@@ -113,10 +137,12 @@ a { color: inherit; text-decoration: none; }
 </style>
 </head>
 <body>
+<div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
+<script>(function(){try{var l=sessionStorage.getItem('obtura-wipe');if(l&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('obtura-wipe');window.__arrived=l;document.getElementById('wipe').className='wipe hold';document.getElementById('wipe-label').textContent=l;}}catch(e){}})();</script>
 <header class="top" id="top">
-  <a class="home fade" href="./" aria-label="Obtura Studio, accueil"><i></i><span>Obtura Studio</span></a>
-  <nav class="side fade" aria-label="Navigation principale"><a href="projets.html">Projets</a><a href="services.html">Services</a><a href="equipe.html" aria-current="page">Équipe</a><a href="contact.html">Contact</a></nav>
-  <div class="right fade"><span class="where">Nantes, FR</span><a class="cta" href="contact.html">Démarrer un projet</a></div>
+  <a class="home fade" href="./" data-label="Obtura" aria-label="Obtura Studio, accueil"><i></i><span>Obtura Studio</span></a>
+  <nav class="side fade" aria-label="Navigation principale"><a href="projets.html" data-label="Projets">Projets</a><a href="services.html" data-label="Services">Services</a><a href="equipe.html" aria-current="page" data-label="Équipe">Équipe</a><a href="contact.html" data-label="Contact">Contact</a></nav>
+  <div class="right fade"><span class="where">Nantes, FR</span><a class="cta" href="contact.html" data-label="Contact">Démarrer un projet</a></div>
 </header>
 
 <main>
@@ -125,9 +151,9 @@ a { color: inherit; text-decoration: none; }
     <div class="stage">
       <!-- Pour changer un visuel : remplacez l'image dans .media (ou mettez une <video autoplay muted loop playsinline>). -->
       <!-- À COMPLÉTER : photo d'Arthur (en attendant, une photo de nature). -->
-      <article class="card short" tabindex="0" role="button" aria-label="Arthur : voir la présentation"><div class="media"><img src="images/vallee.jpg" alt="" decoding="async" style="object-position: 50% 45%"></div><h2>Arthur</h2></article>
-      <article class="card" tabindex="0" role="button" aria-label="Gabriel : voir la présentation"><div class="media"><img src="images/equipe/gabriel.jpg" alt="" decoding="async" style="object-position: 50% 30%"></div><h2>Gabriel</h2></article>
-      <article class="card tint short" tabindex="0" role="button" aria-label="Notre méthode : voir la présentation"><div class="media"><img src="images/route.jpg" alt="" decoding="async"></div><h2>Notre méthode</h2></article>
+      <article class="card short" tabindex="0" role="button" aria-label="Arthur : voir la présentation"><div class="media"><img src="images/equipe/flou-arthur.jpg" alt="" decoding="async" style="object-position: 50% 45%"></div><h2>Arthur</h2></article>
+      <article class="card" tabindex="0" role="button" aria-label="Gabriel : voir la présentation"><div class="media"><img src="images/equipe/flou-gabriel.jpg" alt="" decoding="async" style="object-position: 50% 30%"></div><h2>Gabriel</h2></article>
+      <article class="card tint short" tabindex="0" role="button" aria-label="Notre méthode : voir la présentation"><div class="media"><img src="images/equipe/flou-methode.jpg" alt="" decoding="async"></div><h2>Notre méthode</h2></article>
       <!-- Présentations : la carte cliquée prend toute la page, puis ces textes apparaissent par-dessus -->
       <section class="pres" id="pres-0" role="region" aria-labelledby="pn-0" hidden>
         <button class="back" type="button">Retour aux cartes</button>
@@ -159,7 +185,7 @@ a { color: inherit; text-decoration: none; }
         <div class="in">
           <div><p class="k rv">Notre méthode</p><h2 class="rv" id="pn-2">On fait tout à deux.</h2>
             <p class="lead rv">Pas de sous-traitance ni d'intermédiaire. Les deux personnes que vous rencontrez sont celles qui dessinent et construisent votre site.</p>
-            <a class="go rv" href="contact.html">Démarrer un projet</a></div>
+            <a class="go rv" href="contact.html" data-label="Contact">Démarrer un projet</a></div>
           <ol class="side2 rv">
             <li><div><b>On en parle</b>Vous nous expliquez votre activité et ce que votre site doit faire pour vous.</div></li>
             <li><div><b>On dessine</b>On vous montre le design avant de coder, et on l'ajuste avec vous.</div></li>
@@ -171,9 +197,36 @@ a { color: inherit; text-decoration: none; }
     </div>
   </section>
 </main>
+<footer class="foot">
+  <p class="sign" aria-hidden="true">Obtura<span>studio</span></p>
+  <div class="row">
+    <span>© 2026 Obtura Studio · Nantes</span>
+    <a href="contact.html" data-label="Contact">contact@obturastudio.fr</a>
+    <a href="https://www.instagram.com/obtura.web/" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="mentions-legales.html" data-label="Mentions légales">Mentions légales</a>
+    <a href="./" data-label="Obtura">Retour à l'accueil</a>
+  </div>
+</footer>
 
 
 <script>
+/* rideau : arrivée depuis une autre page, puis départ vers une autre page (comme sur les autres pages) */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, wipe = document.getElementById('wipe'), wl = document.getElementById('wipe-label');
+  if (window.__arrived && !reduce) Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { wipe.className = 'wipe out'; setTimeout(() => wipe.className = 'wipe', 900); })));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || reduce || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || a.href.startsWith('mailto:') || a.getAttribute('href').startsWith('#')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || (url.pathname === location.pathname && !url.hash)) return;
+    e.preventDefault();
+    const label = a.dataset.label || 'Obtura';
+    try { sessionStorage.setItem('obtura-wipe', label); sessionStorage.setItem('obtura-intro', '1'); } catch (err) {}
+    wl.textContent = label; wipe.className = 'wipe'; void wipe.offsetWidth; wipe.classList.add('in');
+    setTimeout(() => { location.href = url.href; }, 820);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) wipe.className = 'wipe'; });
+})();
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const html = document.documentElement, top = document.getElementById('top');
@@ -193,6 +246,7 @@ a { color: inherit; text-decoration: none; }
   const bandH = cards.map(() => 0), rise = cards.map(() => reduce ? 1 : 0);
   let cur = cards.map(() => ({ x: 0, y: 0, w: 0, r: 0 }));
   const snap = () => cur.map(o => ({ ...o }));
+  const written = cards.map(() => ({}));
   const hideLater = i => setTimeout(() => { if (sel !== i) pres[i].hidden = true; }, 460);
 
   // ouvrir une carte, ou passer d'une présentation à l'autre en cliquant un onglet
@@ -244,7 +298,7 @@ a { color: inherit; text-decoration: none; }
       cards.forEach((c, i) => { rise[i] = ease(seg(t, i * 300, i * 300 + 1000)); c.classList.toggle('titled', t > 800 + i * 250); });
       if (t > 1600) { replay = -1; html.classList.remove('lock'); } }
     const h = H(), w = W(), r = scroller.getBoundingClientRect();
-    const p = clamp(-r.top / Math.max(1, r.height - h));
+    const p = clamp(-r.top / (h * 2.2));
     const tr = io(seg(p, 0, .42));
     const gut = Math.min(72, Math.max(16, w * .05)), rad = Math.min(26, Math.max(14, w * .016));
     const hv = p < .02 && mode === 'stack' && replay < 0 ? hover : -1;
@@ -277,9 +331,8 @@ a { color: inherit; text-decoration: none; }
       const f = anim ? anim.from[i] : null, t = tg[i];
       const s = f ? { x: lerp(f.x, t.x, k), y: lerp(f.y, t.y, k), w: lerp(f.w, t.w, k), r: lerp(f.r, t.r, k) } : t;
       cur[i] = s;
-      c.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0)`;
-      c.style.width = s.w.toFixed(1) + 'px';
-      c.style.borderRadius = `${s.r.toFixed(1)}px ${s.r.toFixed(1)}px 0 0`;
+      const tf = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0)`, wd = s.w.toFixed(1) + 'px', rd = `${s.r.toFixed(1)}px ${s.r.toFixed(1)}px 0 0`;
+      const last = written[i]; if (last.tf !== tf) c.style.transform = last.tf = tf; if (last.wd !== wd) c.style.width = last.wd = wd; if (last.rd !== rd) c.style.borderRadius = last.rd = rd;
       const isTab = mode === 'open' && i !== sel;
       c.style.zIndex = mode === 'open' ? (i === sel ? 5 : 20 + i) : i + 1;
       if (c.classList.contains('tab') !== isTab) { c.classList.toggle('tab', isTab);
@@ -291,7 +344,7 @@ a { color: inherit; text-decoration: none; }
     // l'en-tête s'efface pendant le passage au plein écran, puis revient en blanc sur le visuel
     const openShown = mode === 'open' && (!anim || k > .5);
     top.classList.toggle('hide', introDone && mode === 'stack' && !anim && p > .02 && p <= .5);
-    top.classList.toggle('light', p > .5 && mode === 'stack' || openShown);
+    top.classList.toggle('light', p > .5 && mode === 'stack' && r.bottom > 80 || openShown);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

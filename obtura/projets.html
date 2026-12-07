@@ -565,7 +565,16 @@ body.inverted .top nav a.here { background: #D9D1CA !important; color: #0B369A !
   const near = el => { const r = el.getBoundingClientRect(); return r.bottom > -innerHeight * .2 && r.top < innerHeight * 1.2; };
   fFlow(); fPocket();
   if (reduce) { addEventListener('scroll', () => { fFlow(); fPocket(); }, { passive: true }); return; }
-  (function loop() { if (!document.hidden) { if (near(flow)) fFlow(); if (near(pocket)) fPocket(); } requestAnimationFrame(loop); })();
+  // une scène n'est recalculée que si elle a bougé (défilement, taille de fenêtre, recherche) : immobile, rien n'est réécrit
+  let kFlow = '', kPocket = '';
+  const key = el => Math.round(el.getBoundingClientRect().top) + '|' + innerWidth + '|' + innerHeight;
+  (function loop() {
+    if (!document.hidden) {
+      if (near(flow)) { const k = key(flow) + '|' + query; if (k !== kFlow) { kFlow = k; fFlow(); } }
+      if (near(pocket)) { const k = key(pocket); if (k !== kPocket) { kPocket = k; fPocket(); } }
+    }
+    requestAnimationFrame(loop);
+  })();
 })();
 
   </script>
@@ -676,6 +685,8 @@ body.inverted .top nav a.here { background: #D9D1CA !important; color: #0B369A !
     wl.textContent = label; wipe.className = 'wipe'; void wipe.offsetWidth; wipe.classList.add('in');
     setTimeout(() => { location.href = url.href; }, 820);
   });
+  // retour arrière : le navigateur peut ressortir la page telle qu'on l'a quittée, rideau fermé ; on le rouvre
+  addEventListener('pageshow', e => { if (e.persisted) wipe.className = 'wipe'; });
 
   /* menu du téléphone */
   { const mb = $('menu-btn'), mm = $('m-menu'), bar = document.querySelector('.top');

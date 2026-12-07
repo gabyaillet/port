@@ -377,6 +377,8 @@ body.inverted .top nav a.here { background: #D9D1CA !important; color: #0B369A !
     wl.textContent = label; wipe.className = 'wipe'; void wipe.offsetWidth; wipe.classList.add('in');
     setTimeout(() => { location.href = url.href; }, 820);
   });
+  // retour arrière : le navigateur peut ressortir la page telle qu'on l'a quittée, rideau fermé ; on le rouvre
+  addEventListener('pageshow', e => { if (e.persisted) wipe.className = 'wipe'; });
 
   /* menu du téléphone */
   { const mb = $('menu-btn'), mm = $('m-menu'), bar = document.querySelector('.top');

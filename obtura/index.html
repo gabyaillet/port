@@ -1044,6 +1044,8 @@ window.ObturaCarousel = function (opts) {
     wl.textContent = label; wipe.className = 'wipe'; void wipe.offsetWidth; wipe.classList.add('in');
     setTimeout(() => { location.href = url.href; }, 820);
   });
+  // retour arrière : le navigateur peut ressortir la page telle qu'on l'a quittée, rideau fermé ; on le rouvre
+  addEventListener('pageshow', e => { if (e.persisted) wipe.className = 'wipe'; });
 
   /* ---------- Intro : le nom au centre, puis il monte à sa place, et le carrousel apparaît ---------- */
   const intro = $('intro'), heroMark = $('hero-mark');
