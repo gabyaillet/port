@@ -156,8 +156,8 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 
 /* ==========================================================================
    Page Projets : la chorégraphie de la vidéo de référence, aux couleurs d'Obtura.
-   Séquences 1 à 4 (ruban, grandes cartes, bande, pile, rangée + recherche, anneau) : une seule scène épinglée,
-   les mêmes 30 cartes changent de forme au défilement. Puis la grille (zoom), le téléphone et le formulaire.
+   Le haut de page : une scène épinglée, la rangée de cartes avec la recherche, puis le tunnel de cartes.
+   Puis la grille (zoom), le téléphone et le formulaire.
    Correspondance des couleurs de la vidéo : gris-crème → crème #F0E5DB, noir → olive très foncé #1B1A10,
    bleu roi → olive #474329, bleu des accents → rose #FC75B4 (#C2357A pour du texte).
    ========================================================================== */
@@ -180,7 +180,6 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 .flow { position: relative; height: 640vh; }
 .fstage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; --cw: clamp(150px, 15vw, 250px); perspective: 1000px; perspective-origin: 50% 50%; }
 .tbg { position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 50%, #6c6743 0%, #474329 38%, #23210f 100%); opacity: 0; }
-  background: radial-gradient(circle at 50% 50%, #6b6644 0%, #4f4a2e 45%, #474329 70%); box-shadow: 0 0 0 1px rgba(252, 117, 180, .25), 0 0 80px 10px rgba(252, 117, 180, .18), inset 0 0 60px rgba(0, 0, 0, .45); will-change: transform, opacity; }
 .deck { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; z-index: 2; }
 .ft { position: absolute; inset: 0; pointer-events: none; will-change: opacity, filter, transform; }
 .ft input, .ft button, .ft a, .ft li { pointer-events: auto; }
