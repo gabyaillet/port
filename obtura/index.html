@@ -285,14 +285,14 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 @media (prefers-reduced-motion: reduce) { .s-min h3.fh { transition: none; } .s-more { transition: none !important; } }
 
 /* ==========================================================================
-   Charte de couleurs (06/12/2026), règle du 60 / 30 / 10 : lin #D9D1CA (60 %), sauge doux #0B369A (30 %), terre cuite #C34811 (10 %), texte #0B369A. Les variables gardent leurs anciens noms : --beige = surfaces (30 %), --sauge = accent (10 %). Ancienne version, comme sur le site du dépôt commun :
-   crème #D9D1CA (60 %, le fond), beige #0B369A (30 %, les grandes surfaces), vert sauge #C34811 (10 %, les accents).
-   Texte espresso #0B369A.
+   Charte de couleurs (06/12/2026), règle du 60 / 30 / 10 : lin #D9D1CA (60 %), sauge doux #07155F (30 %), terre cuite #AD7B25 (10 %), texte #07155F. Les variables gardent leurs anciens noms : --beige = surfaces (30 %), --sauge = accent (10 %). Ancienne version, comme sur le site du dépôt commun :
+   crème #D9D1CA (60 %, le fond), beige #07155F (30 %, les grandes surfaces), vert sauge #AD7B25 (10 %, les accents).
+   Texte espresso #07155F.
    ========================================================================== */
 :root {
-  --creme: #D9D1CA; --beige: #0B369A; --sauge: #C34811;
-  --paper: #D9D1CA; --white: #E9E4DF; --ink: #0B369A; --grey: #5C574F; --mute: #A39A90; --line: rgba(11, 54, 154, .15);
-  --v1: #C34811; --v2: #8F3109; --v3: #0B369A; --v4: #2A4FA8; --v5: #E07A4C;
+  --creme: #D9D1CA; --beige: #07155F; --sauge: #AD7B25;
+  --paper: #D9D1CA; --white: #E9E4DF; --ink: #07155F; --grey: #5C574F; --mute: #A39A90; --line: rgba(7, 21, 95, .15);
+  --v1: #AD7B25; --v2: #6E4B14; --v3: #07155F; --v4: #23317A; --v5: #D4A24A;
   --c1: #E0D9D2; --c2: #E0D9D2; --c3: #E0D9D2; --c4: #E0D9D2;
 }
 body { background: var(--paper); color: var(--ink); }
@@ -308,24 +308,24 @@ body { background: var(--paper); color: var(--ink); }
 .p-contact { color: var(--ink); }
 .p-contact .xs, .p-contact .foot { color: #DFD8D1; }
 .p-contact .btn { background: var(--ink); color: var(--creme); }
-.p-contact .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(11, 54, 154, .4); }
+.p-contact .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(7, 21, 95, .4); }
 .p-contact .btn:focus-visible { outline-color: var(--ink); }
-.p-contact .field { border-color: rgba(11, 54, 154, .35); }
+.p-contact .field { border-color: rgba(7, 21, 95, .35); }
 .p-contact .field input { color: var(--ink); }
 .p-contact .field input::placeholder { color: #5C574F; }
 .p-contact .note { color: #DFD8D1; }
-.p-contact .facts div { border-color: rgba(11, 54, 154, .2); }
+.p-contact .facts div { border-color: rgba(7, 21, 95, .2); }
 .p-contact .foot a:hover, .p-contact .facts a:hover { color: var(--ink); text-decoration: underline; }
-.top.dark { background: rgba(11, 54, 154, .95); color: var(--ink); box-shadow: 0 1px 0 rgba(11, 54, 154, .14); }
+.top.dark { background: rgba(7, 21, 95, .95); color: var(--ink); box-shadow: 0 1px 0 rgba(7, 21, 95, .14); }
 .top.dark .where { color: #DFD8D1; }
-.top.dark nav a:hover, .top.dark nav a.on { background: rgba(11, 54, 154, .09); }
+.top.dark nav a:hover, .top.dark nav a.on { background: rgba(7, 21, 95, .09); }
 .top.dark .cta { background: var(--ink); color: var(--creme); }
 .cta { background: var(--ink); color: var(--creme); }
 .cta span { background: var(--sauge); color: var(--creme); }
 
 /* Charte affinée (04/12/2026) : texte espresso au lieu du vert très foncé, sauge plus clair pour les accents,
    sauge foncé seulement pour le remplissage des mots (lisible en grand), rideau en sauge avec texte espresso. */
-:root { --sauge-deep: #8F3109; }
+:root { --sauge-deep: #6E4B14; }
 .wipe { color: var(--ink); }
 .s-min h3.fh { background-image: linear-gradient(90deg, var(--sauge-deep) 50%, var(--ink) 50%); }
 
@@ -344,7 +344,7 @@ body { background: var(--paper); color: var(--ink); }
 body.menu-open { overflow: hidden; }
 .top.menu { background: var(--paper) !important; box-shadow: 0 1px 0 var(--line) !important; color: var(--ink) !important; }
 @media (max-width: 860px) {
-  .menu-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: .55rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(11, 54, 154, .28); font: 500 .9rem/1 var(--f-sans); color: inherit; }
+  .menu-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: .55rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(7, 21, 95, .28); font: 500 .9rem/1 var(--f-sans); color: inherit; }
   .menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .top .right .cta, .top .right .hbtn, .top .right .where { display: none; }
 }
@@ -391,7 +391,7 @@ body.menu-open { overflow: hidden; }
 .tone { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--beige); opacity: 0; transition: opacity .9s cubic-bezier(.65, 0, .35, 1); }
 body.inverted .tone { opacity: 1; }
 .top { transition: background-color .9s cubic-bezier(.65, 0, .35, 1), box-shadow .4s; }
-body.inverted .top, body.inverted .top.solid { background: rgba(11, 54, 154, .95); }
+body.inverted .top, body.inverted .top.solid { background: rgba(7, 21, 95, .95); }
 @media (prefers-reduced-motion: reduce) { .tone { transition: none; } }
 .hz, .p-mosaic { background: transparent; }
 
@@ -400,32 +400,32 @@ body.inverted .top, body.inverted .top.solid { background: rgba(11, 54, 154, .95
 .cta span, .top .hbtn span { color: var(--ink); }
 
 /* ==========================================================================
-   Charte du 06/12/2026 (règle du 60 / 30 / 10) : crème #D9D1CA (fond), olive #0B369A (texte, titres et grandes surfaces),
-   rose #C34811 (accent ; #8F3109 pour remplir un mot, lisible). Les surfaces olive sont foncées : le texte y passe en crème.
+   Charte du 06/12/2026 (règle du 60 / 30 / 10) : crème #D9D1CA (fond), olive #07155F (texte, titres et grandes surfaces),
+   rose #AD7B25 (accent ; #6E4B14 pour remplir un mot, lisible). Les surfaces olive sont foncées : le texte y passe en crème.
    ========================================================================== */
-.wipe { background: #C34811; color: #fff; }
+.wipe { background: #AD7B25; color: #fff; }
 
-.cta span, .top .hbtn span { background: #C34811; color: #0B369A; }
-body.inverted .top, body.inverted .top.solid, .top.dark { background: rgba(11, 54, 154, .95) !important; color: #D9D1CA !important; box-shadow: 0 1px 0 rgba(217, 209, 202, .14) !important; }
+.cta span, .top .hbtn span { background: #AD7B25; color: #040B33; }
+body.inverted .top, body.inverted .top.solid, .top.dark { background: rgba(7, 21, 95, .95) !important; color: #D9D1CA !important; box-shadow: 0 1px 0 rgba(217, 209, 202, .14) !important; }
 body.inverted .top .where, .top.dark .where { color: rgba(217, 209, 202, .7) !important; }
 body.inverted .top nav a:hover, body.inverted .top nav a.on, body.inverted .top nav a[aria-current] { background: rgba(217, 209, 202, .1) !important; }
-body.inverted .top .cta, body.inverted .top .hbtn, .top.dark .cta { background: #D9D1CA !important; color: #0B369A !important; }
+body.inverted .top .cta, body.inverted .top .hbtn, .top.dark .cta { background: #D9D1CA !important; color: #07155F !important; }
 body.inverted .menu-btn { box-shadow: inset 0 0 0 1px rgba(217, 209, 202, .5); }
-.lab-pink::after, .xs.u::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: #C34811; }
+.lab-pink::after, .xs.u::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: #AD7B25; }
 
 body.inverted .hz, body.inverted .hz .p-name, body.inverted .p-name .foot, body.inverted .p-name .foot p, body.inverted .p-contact, body.inverted .p-contact .xs, body.inverted .p-contact .foot, body.inverted .p-contact .note, body.inverted .p-contact a { color: #D9D1CA !important; }
 body.inverted .p-name .foot .grad { color: #D9D1CA !important; -webkit-text-fill-color: #D9D1CA; font-family: var(--f-sans); font-weight: 300; font-style: normal; font-size: 1em; text-transform: none; letter-spacing: -.03em; }
-body.inverted .p-contact .btn { background: #D9D1CA !important; color: #0B369A !important; }
+body.inverted .p-contact .btn { background: #D9D1CA !important; color: #07155F !important; }
 body.inverted .p-contact .btn.line { background: transparent !important; color: #D9D1CA !important; box-shadow: inset 0 0 0 1px rgba(217, 209, 202, .55) !important; }
 body.inverted .p-contact .field { border-color: rgba(217, 209, 202, .4) !important; }
-body.inverted .p-contact .field:focus-within { border-color: #C34811 !important; }
+body.inverted .p-contact .field:focus-within { border-color: #AD7B25 !important; }
 body.inverted .p-contact .field input { color: #D9D1CA !important; }
 body.inverted .p-contact .field input::placeholder { color: rgba(217, 209, 202, .6) !important; }
 body.inverted .p-contact .facts div { border-color: rgba(217, 209, 202, .22) !important; }
 body.inverted .p-contact h2 { color: #D9D1CA; }
 /* un mot écrit en rose sur la page du nom, comme sur les maquettes */
-.p-name .script { position: absolute; left: 50%; top: calc(50% + clamp(2.6rem, 6.4vw, 6.6rem)); translate: -12% 0; font: 300 clamp(1.6rem, 3.2vw, 3rem)/1 var(--f-sans); letter-spacing: -.03em; color: #C34811; white-space: nowrap; }
-.s-top .xs:first-child::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: #C34811; }
+.p-name .script { position: absolute; left: 50%; top: calc(50% + clamp(2.6rem, 6.4vw, 6.6rem)); translate: -12% 0; font: 300 clamp(1.6rem, 3.2vw, 3rem)/1 var(--f-sans); letter-spacing: -.03em; color: #6E4B14; white-space: nowrap; }
+.s-top .xs:first-child::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: #AD7B25; }
 .m-menu nav a { font-family: "Anton", Impact, sans-serif; font-weight: 400; letter-spacing: 0; text-transform: uppercase; }
 body.inverted .p-name .script { color: #D9D1CA; } /* charte : pas de texte terre cuite sur le bleu */
 @media (max-width: 860px) { .p-name .script { position: static; translate: none; justify-self: center; } }
@@ -436,22 +436,22 @@ body.inverted .p-name .script { color: #D9D1CA; } /* charte : pas de texte terre
    « Remplissage arrondi » sur le bouton (le rose monte du bas). La page où l'on est : pastille olive pleine et point rose. ---------- */
 html { scrollbar-gutter: stable; }
 .top nav { position: relative; gap: .2rem !important; }
-.top nav .hl { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background: rgba(11, 54, 154, .09); opacity: 0; pointer-events: none;
+.top nav .hl { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background: rgba(7, 21, 95, .09); opacity: 0; pointer-events: none;
   transition: transform .45s cubic-bezier(.2, .75, .2, 1), width .45s cubic-bezier(.2, .75, .2, 1), opacity .25s; }
 .top nav.hov .hl { opacity: 1; }
 .top nav a { position: relative; z-index: 1; background: none !important; box-shadow: none !important; border-radius: 99px !important; padding: .45rem .85rem !important; display: inline-flex; align-items: center; gap: .45rem; }
 .top nav a .rl { display: block; overflow: hidden; height: 1.25em; line-height: 1.25; }
 .top nav a .rl span { display: block; transition: transform .45s cubic-bezier(.7, 0, .3, 1); text-shadow: 0 1.25em 0 currentColor; }
 .top nav a:hover .rl span, .top nav a:focus-visible .rl span { transform: translateY(-1.25em); }
-.top nav a.here { background: rgba(11, 54, 154, .08) !important; box-shadow: inset 0 0 0 1px rgba(11, 54, 154, .28) !important; }
+.top nav a.here { background: rgba(7, 21, 95, .08) !important; box-shadow: inset 0 0 0 1px rgba(7, 21, 95, .28) !important; }
 body.inverted .top nav .hl { background: rgba(217, 209, 202, .12); }
 body.inverted .top nav a.here { background: rgba(217, 209, 202, .1) !important; box-shadow: inset 0 0 0 1px rgba(217, 209, 202, .35) !important; }
 .top .cta, .top .hbtn { position: relative; overflow: hidden; isolation: isolate; }
-.top .cta::before, .top .hbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #C34811; transform: translateY(101%); border-radius: 50% 50% 0 0;
+.top .cta::before, .top .hbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #AD7B25; transform: translateY(101%); border-radius: 50% 50% 0 0;
   transition: transform .5s cubic-bezier(.2, .75, .2, 1), border-radius .5s; }
 .top .cta:hover::before, .top .hbtn:hover::before, .top .cta:focus-visible::before { transform: none; border-radius: 0; }
-.top .cta:hover, .top .hbtn:hover { color: #0B369A !important; }
-.top .cta:hover span, .top .hbtn:hover span { background: #0B369A !important; color: #D9D1CA !important; transform: rotate(-45deg); }
+.top .cta:hover, .top .hbtn:hover { color: #07155F !important; }
+.top .cta:hover span, .top .hbtn:hover span { background: #07155F !important; color: #D9D1CA !important; transform: rotate(-45deg); }
 /* rideau : à l'arrivée sur une page, il est déjà fermé avant le premier affichage */
 .wipe.hold { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .top nav .hl, .top nav a .rl span, .top .cta::before { transition: none; } }
@@ -660,7 +660,7 @@ body.inverted .top nav a.here { background: rgba(217, 209, 202, .1) !important; 
    Pages sombres façon portfolio éditorial (#111, typographie blanche, filets fins), avec le contenu réel d'Obtura. */
 window.ObturaScreens = (() => {
   const W = 1520, H = 800, M = 48;
-  const INK = '#111111', WHITE = '#f2f2f0', GREY = '#8a8a86', DIM = '#3a3a38', LINE = 'rgba(255,255,255,.10)', SAUGE = '#0B369A', BEIGE = '#E07A4C';
+  const INK = '#111111', WHITE = '#f2f2f0', GREY = '#8a8a86', DIM = '#3a3a38', LINE = 'rgba(255,255,255,.10)', SAUGE = '#07155F', BEIGE = '#D4A24A';
   const SANS = '"Inter Tight", "Helvetica Neue", Arial, sans-serif', SERIF = 'Anton, Impact, "Arial Narrow", sans-serif', MONO = '"Inter Tight", "Helvetica Neue", Arial, sans-serif';
 
   const PROJECTS = [
