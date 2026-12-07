@@ -177,9 +177,11 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 .top .cta::before { background: #F0E5DB !important; }
 
 /* ---------- la scène continue ---------- */
-.flow { position: relative; height: 1800vh; }
-.fstage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; --cw: clamp(150px, 15vw, 250px); perspective: 1100px; perspective-origin: 50% 50%; }
-.tbg { position: absolute; inset: 0; background: radial-gradient(70% 70% at 50% 50%, #2a2816 0%, #1B1A10 55%, #121108 100%); opacity: 0; }
+.flow { position: relative; height: 1180vh; }
+html.lock { overflow: hidden; }
+.disc { display: none !important; }
+.fstage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; --cw: clamp(150px, 15vw, 250px); perspective: 1000px; perspective-origin: 50% 50%; }
+.tbg { position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 50%, #6c6743 0%, #474329 38%, #23210f 100%); opacity: 0; }
 .disc { position: absolute; left: 57%; top: 50%; width: 26vmin; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; opacity: 0; z-index: 1;
   background: radial-gradient(circle at 50% 50%, #6b6644 0%, #4f4a2e 45%, #474329 70%); box-shadow: 0 0 0 1px rgba(252, 117, 180, .25), 0 0 80px 10px rgba(252, 117, 180, .18), inset 0 0 60px rgba(0, 0, 0, .45); will-change: transform, opacity; }
 .deck { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; z-index: 2; }
@@ -500,9 +502,9 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
   const W2 = words($('.s2-text')), W4 = words($('.s4-text'));
   const statsEls = [...document.querySelectorAll('.stats b')], catBtns = [...document.querySelectorAll('.s2-cats button')];
   const N = 30, C = Array.from({ length: N }, (_, i) => make(deck, i));
-  const K = ['x', 'y', 'z', 'rz', 'ry', 'rx', 's', 'o'], DEF = { x: 0, y: 0, z: 0, rz: 0, ry: 0, rx: 0, s: 1, o: 1 };
+  const K = ['x', 'y', 'z', 'rz', 'ry', 'rx', 'rz2', 's', 'o'], DEF = { x: 0, y: 0, z: 0, rz: 0, ry: 0, rx: 0, rz2: 0, s: 1, o: 1 };
   const mx = (a, b, t) => { const o = {}; for (const k of K) o[k] = lerp(a[k] ?? DEF[k], b[k] ?? DEF[k], t); return o; };
-  const put = (c, s0) => { const s = mx(s0, s0, 0); c.style.transform = `translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,${s.z.toFixed(0)}px) translate(-50%,-50%) rotateZ(${s.rz.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg) rotateX(${s.rx.toFixed(2)}deg) scale(${s.s.toFixed(3)})`; c.style.opacity = clamp(s.o).toFixed(3); };
+  const put = (c, s0) => { const s = mx(s0, s0, 0); c.style.transform = `translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,${s.z.toFixed(0)}px) translate(-50%,-50%) rotateZ(${s.rz.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg) rotateX(${s.rx.toFixed(2)}deg) rotateZ(${s.rz2.toFixed(2)}deg) scale(${s.s.toFixed(3)})`; c.style.opacity = clamp(s.o).toFixed(3); };
   const bez = (t, a, b, c, d) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
   const cwPx = () => C[0].offsetWidth || 200;
 
@@ -525,10 +527,10 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
   const row = (i, u) => { const W = innerWidth, H = innerHeight, gap = cwPx() * .82 * 1.08, n = 16, span = gap * n;
     const x = ((i * gap - u * gap * 5) % span + span) % span - gap, nn = x / W - .5;
     return { x, y: H * .465, ry: nn * -34, s: (W < 860 ? .62 : .82) * (1 - Math.abs(nn) * .15), o: i < n ? 1 - ss((Math.abs(nn) - .56) / .1) : 0 }; };
-  // 4. anneau : deux couronnes de vignettes autour du disque, qui tournent en sens contraire
-  const ring = (i, u) => { const W = innerWidth, H = innerHeight, m = Math.min(W, H), outer = i < 18, n = outer ? 18 : 12, j = outer ? i : i - 18;
-    const a = j * 360 / n + (outer ? 1 : -1) * u * 170, R = m * (outer ? (W < 860 ? .4 : .36) : .22), ar = a * Math.PI / 180, cx = W < 860 ? .5 : .57;
-    return { x: W * cx + Math.cos(ar) * R, y: H * .5 + Math.sin(ar) * R, z: outer ? 0 : -160, rz: a, ry: 0, rx: outer ? 18 : 10, s: (W < 860 ? .5 : .7) * (outer ? 1 : .7), o: 1 }; };
+  // 4. tunnel : des anneaux de cartes qui viennent vers nous en tournant (comme avant)
+  const tunnel = (i, u) => { const W = innerWidth, H = innerHeight, R = Math.min(W, H) * .5, depth = 2600, rg = Math.floor(i / 6);
+    const a = (i % 6) * 60 + rg * 30 + u * 140, z = ((-rg * 420 + u * 1500) % depth + depth) % depth - depth + 650, ar = a * Math.PI / 180;
+    return { x: W * .5 - Math.sin(ar) * R, y: H * .5 + Math.cos(ar) * R, z, rz: a, rx: 90, rz2: 90, s: W < 860 ? 1.1 : 1.45, o: clamp((z + depth - 650) / 700) }; };
 
   // séquence 2 : les catégories font sortir leurs projets de la pile (au défilement, au survol ou au clic)
   const pa = new Float32Array(N);           // sortie de chaque carte, lissée
@@ -551,10 +553,26 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
   qIn.addEventListener('input', doSearch);
   $('#qform').addEventListener('submit', e => { e.preventDefault(); doSearch(); });
 
+  // l'ouverture se joue toute seule jusqu'à la pile ; ensuite, c'est le défilement qui avance
+  const INTRO = .36, DUR = 7200;
+  let auto = 0, autoDone = reduce || scrollY > 10, speed = 1, tPrev = 0, tStart = 0;
+  const curP = () => autoDone ? INTRO + prog(flow) * (1 - INTRO) : auto;
+  const html = document.documentElement;
+  if (!autoDone) { html.classList.add('lock'); window.__lenis && window.__lenis.stop(); tStart = performance.now() + 700; }
+  const hurry = () => { if (!autoDone) speed = 5; };
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, hurry, { passive: true }));
+  function stepIntro(now) {
+    if (autoDone) return;
+    const dt = tPrev ? Math.min(50, now - tPrev) : 0; tPrev = now;
+    if (now < tStart) return;
+    auto = Math.min(INTRO, auto + dt / DUR * INTRO * speed);
+    if (auto >= INTRO) { autoDone = true; scrollTo(0, 0); html.classList.remove('lock'); window.__lenis && window.__lenis.start(); }
+  }
+
   // les phases sur la hauteur de la scène
   const PH = { AB: [.05, .10], BC: [.17, .22], CD: [.28, .33], D: [.33, .57], DE: [.57, .61], EF: [.71, .76], Z: [.93, 1] };
   function fFlow() {
-    const p = prog(flow), W = innerWidth, H = innerHeight, nr = W < 860;
+    const p = curP(), W = innerWidth, H = innerHeight, nr = W < 860;
     const uA = p * 5, uB = seg(p, .05, .22), uC = seg(p, .17, .33), uD = seg(p, .28, .61), uE = seg(p, .57, .76), uF = seg(p, .71, 1);
     const pb = seg(p, ...PH.D), inPile = p > PH.CD[0] && p < PH.DE[1];
     // quelle catégorie est active dans la pile
@@ -569,7 +587,7 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
         pl = mx(pl, { x: (nr ? .3 + j * .4 : .52 + j * .19) * W, y: (nr ? .62 : .5) * H, z: 140, s: nr ? .95 : 1.08, o: 1 }, ss(pa[i])); }
       let rw = row(i, uE);
       if (query && rw.o > 0) { if (match(i)) { rw.y -= 16; rw.s *= 1.1; } }
-      const seq = [[0, ribbon(i, uA * .35)], [PH.AB, big(i, uB)], [PH.BC, band(i, uC)], [PH.CD, pl], [PH.DE, rw], [PH.EF, ring(i, uF)]];
+      const seq = [[0, ribbon(i, uA * .35)], [PH.AB, big(i, uB)], [PH.BC, band(i, uC)], [PH.CD, pl], [PH.DE, rw], [PH.EF, tunnel(i, uF)]];
       let s = seq[0][1];
       for (let k = 1; k < seq.length; k++) { const [w] = seq[k]; if (p >= w[1]) s = seq[k][1]; else if (p > w[0]) { s = mx(seq[k - 1][1], seq[k][1], ss(seg(p, w[0], w[1]))); break; } else break; }
       if (zoom > 0) { s = mx(s, s, 0); s.x = W * .5 + (s.x - W * .5) * (1 + zoom * 2.4); s.y = H * .5 + (s.y - H * .5) * (1 + zoom * 2.4); s.s *= 1 + zoom * 1.4; s.o *= 1 - zoom; }
@@ -584,16 +602,16 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
     catBtns.forEach((b, i) => b.classList.toggle('on', i === (cat < 0 ? 0 : cat)));
     // les textes se dissolvent les uns dans les autres
     const vis = (a, b, c2, d) => ss(seg(p, a, b)) * (1 - ss(seg(p, c2, d)));
-    const O = [1 - ss(seg(p, .22, .29)), vis(.31, .36, .56, .6), vis(.62, .66, .7, .73), vis(.76, .8, .92, .95)];
+    const O = [1 - ss(seg(p, .22, .29)), vis(.31, .36, .56, .6), vis(.62, .66, .7, .73), vis(.71, .75, .92, .95)];
     O.forEach((o, k) => { ft[k].style.opacity = o.toFixed(3); ft[k].style.visibility = o < .01 ? 'hidden' : 'visible'; ft[k].style.filter = o > .01 && o < .99 ? `blur(${((1 - o) * 12).toFixed(1)}px)` : ''; });
     ft[0].style.transform = `translateY(${(-ss(seg(p, .22, .29)) * 40).toFixed(1)}px)`;
     cue.style.opacity = (1 - ss(seg(p, .27, .31))).toFixed(3);
     const lit = Math.round(ss(seg(pb, 0, .45)) * W2.length); W2.forEach((w, i) => w.classList.toggle('on', i < lit));
-    const pf = seg(p, .76, .93), lit4 = Math.round(ss(seg(pf, 0, .55)) * W4.length); W4.forEach((w, i) => w.classList.toggle('on', i < lit4));
-    const kk = ss(seg(pf, .05, .5)); statsEls.forEach(b => { b.textContent = Math.round(+b.dataset.n * kk); });
+    const pf = seg(p, .71, .93), lit4 = Math.round(ss(seg(pf, 0, .4)) * W4.length); W4.forEach((w, i) => w.classList.toggle('on', i < lit4));
+    const kk = ss(seg(pf, 0, .4)); statsEls.forEach(b => { b.textContent = Math.round(+b.dataset.n * kk); });
     // fond sombre et disque, puis plongée dans le disque jusqu'à l'olive de la grille
     tbg.style.opacity = (ss(seg(p, ...PH.EF)) * (1 - ss(seg(p, .95, 1)))).toFixed(3);
-    const dIn = ss(seg(p, .73, .79));
+    const dIn = 0;
     disc.style.opacity = (dIn * (1 - ss(seg(p, .985, 1)))).toFixed(3);
     disc.style.transform = `scale(${(.6 + dIn * .4 + zoom * zoom * 9).toFixed(3)}) rotate(${(uF * 120).toFixed(1)}deg)`;
     const r = flow.getBoundingClientRect(); if (r.top < H * .5 && r.bottom > H * .5) document.body.classList.toggle('inverted', p > .73);
@@ -654,7 +672,7 @@ body.inverted .top nav a.here { background: #F0E5DB !important; color: #474329 !
   const near = el => { const r = el.getBoundingClientRect(); return r.bottom > -innerHeight * .2 && r.top < innerHeight * 1.2; };
   fFlow(); fPocket();
   if (reduce) { addEventListener('scroll', () => { fFlow(); fPocket(); }, { passive: true }); return; }
-  (function loop() { if (!document.hidden) { if (near(flow)) fFlow(); if (near(pocket)) fPocket(); } requestAnimationFrame(loop); })();
+  (function loop(now) { stepIntro(now || performance.now()); if (!document.hidden) { if (near(flow)) fFlow(); if (near(pocket)) fPocket(); } requestAnimationFrame(loop); })();
 })();
 
   </script>
