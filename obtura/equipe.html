@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500&display=swap">
 <style>
 /* ==========================================================================
-   Page Équipe : l'en-tête, trois cartes qui montent
+   Page Équipe : l'en-tête et son logo brouillé, trois cartes qui montent
    en cascade (Arthur, Gabriel, Notre méthode), l'agrandissement au survol,
    puis la carte de Gabriel qui prend tout l'écran au défilement.
    Palette : Stone Linen #D9D1CA (60), Gallery Blue #0B369A (30), Burnt Terracotta #C34811 (10).
@@ -28,14 +28,18 @@ a { color: inherit; text-decoration: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--terra); outline-offset: 4px; }
 
-/* ---------- barre du haut : le menu du site ---------- */
-.top { position: fixed; inset: 0 0 auto; z-index: 20; display: grid; grid-template-columns: 1fr auto auto 1fr; align-items: center; column-gap: clamp(.8rem, 1.6vw, 1.6rem);
+/* ---------- barre du haut : le menu du site, le logo haut et serré au centre ---------- */
+.top { position: fixed; inset: 0 0 auto; z-index: 20; display: grid; grid-template-columns: 1fr auto auto auto 1fr; align-items: center; column-gap: clamp(.9rem, 1.8vw, 1.8rem);
   padding: clamp(14px, 2.6vh, 26px) clamp(16px, 3vw, 44px) 0; color: var(--blue); transition: color .5s, opacity .45s; }
 .top.hide { opacity: 0; pointer-events: none; }
 .top.light { color: #fff; }
 .fade { opacity: 0; transform: translateY(-8px); transition: opacity .6s var(--out), transform .6s var(--out); }
 .top.links-in .fade { opacity: 1; transform: none; }
-.where { justify-self: start; font-size: .86rem; font-weight: 500; }
+.where { justify-self: start; font-size: .8rem; }
+/* logo : les lettres se brouillent puis se posent (et se brouillent en boucle sur le visuel plein écran) */
+.logo { display: block; font: 400 clamp(1.6rem, 3.4vw, 3.2rem)/.8 var(--f-big); letter-spacing: -.01em; text-transform: uppercase; transform: scaleY(1.38); transform-origin: 50% 40%; opacity: 0; white-space: nowrap; }
+.logo.on { opacity: 1; }
+.logo span { display: inline-block; width: .56em; text-align: center; }
 .side { display: flex; gap: clamp(.8rem, 1.8vw, 1.6rem); font: 400 clamp(.78rem, .9vw, .88rem)/1 var(--f-sans); }
 .side a { position: relative; display: inline-flex; align-items: center; gap: .4rem; padding: .45rem 0; }
 .side a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .2rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--out); }
@@ -99,7 +103,7 @@ a { color: inherit; text-decoration: none; }
   .pres .in { grid-template-columns: 1fr; align-items: start; }
   .pres dl div, .pres ol li { grid-template-columns: 1fr; gap: .3rem; }
   .where, .cta { display: none; }
-  .top > .side:nth-of-type(1) { grid-column: 2; } .top > .side:nth-of-type(2) { grid-column: 3; }
+  .top > .side:nth-of-type(1) { grid-column: 2; } .logo { grid-column: 3; } .top > .side:nth-of-type(2) { grid-column: 4; }
   .side { gap: .8rem; }
 }
 @media (max-width: 420px) {
@@ -111,8 +115,9 @@ a { color: inherit; text-decoration: none; }
 </head>
 <body>
 <header class="top" id="top">
-  <a class="where fade" href="./">Obtura Studio</a>
+  <span class="where fade">Nantes, FR</span>
   <nav class="side fade" aria-label="Pages"><a href="projets.html">Projets</a><a href="services.html">Services</a></nav>
+  <a class="logo" id="logo" href="./" aria-label="Obtura Studio, accueil"></a>
   <nav class="side fade" aria-label="Pages, suite"><a href="equipe.html" aria-current="page">Équipe</a><a href="contact.html">Contact</a></nav>
   <a class="cta fade" href="contact.html">Démarrer un projet <i aria-hidden="true">→</i></a>
 </header>
@@ -174,10 +179,29 @@ a { color: inherit; text-decoration: none; }
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const html = document.documentElement, top = document.getElementById('top');
+  const html = document.documentElement, top = document.getElementById('top'), logo = document.getElementById('logo');
   const scroller = document.getElementById('scroller'), cards = [...document.querySelectorAll('.card')];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
   const seg = (p, a, b) => clamp((p - a) / (b - a)), ease = t => 1 - Math.pow(1 - t, 3), io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  /* ---------- logo : brouillage de lettres ---------- */
+  const WORD = 'OBTURA', POOL = 'ABCDEFGHIJKLMNOPRSTUVXYZ';
+  const spans = [...WORD].map(() => { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); logo.appendChild(s); return s; });
+  const rnd = () => POOL[Math.random() * POOL.length | 0];
+  const show = f => spans.forEach((s, i) => { s.textContent = f(i); });
+  show(i => WORD[i]);
+  // entrée : les lettres défilent puis se posent de gauche à droite (en ~0,5 s)
+  function scrambleIn(dur) {
+    const t0 = performance.now();
+    (function tick(now) { const k = (now - t0) / dur;
+      show(i => k > (i + 1) / (WORD.length + 1) ? WORD[i] : rnd());
+      if (k < 1) requestAnimationFrame(tick); else show(i => WORD[i]); })(t0);
+  }
+  // en boucle sur le visuel plein écran : remplacements rapides et continus
+  let loopId = 0;
+  const loopOn = () => { if (loopId || reduce) return; let n = 0;
+    loopId = setInterval(() => { n++; const calm = n % 14 > 9; show(i => calm || Math.random() > .42 ? WORD[i] : rnd()); }, 70); };
+  const loopOff = () => { if (!loopId) return; clearInterval(loopId); loopId = 0; show(i => WORD[i]); };
 
   /* ---------- cartes : bandes empilées, agrandies au survol ---------- */
   const H = () => innerHeight, W = () => innerWidth;
@@ -209,17 +233,19 @@ a { color: inherit; text-decoration: none; }
 
   /* ---------- l'ouverture, minutée comme la vidéo ---------- */
   let introDone = reduce, t0 = performance.now(), skip = false;
-  const T = { links: 300, cards: [700, 1050, 1400], rise: 1000, titles: [1500, 1750, 2000], end: 2300 };
+  const T = { links: 300, logo: 450, cards: [700, 1050, 1400], rise: 1000, titles: [1500, 1750, 2000], end: 2300 };
   if (!introDone) { html.classList.add('lock'); scrollTo(0, 0); }
   ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { if (!introDone) skip = true; }, { passive: true }));
+  let logoIn = false;
   function intro(now) {
     let t = now - t0; if (skip) t = 1e5;
     if (t > T.links) top.classList.add('links-in');
+    if (t > T.logo && !logoIn) { logoIn = true; logo.classList.add('on'); skip ? show(i => WORD[i]) : scrambleIn(500); }
     T.cards.forEach((d, i) => { rise[i] = ease(seg(t, d, d + T.rise)); });
     T.titles.forEach((d, i) => cards[i].classList.toggle('titled', t > d));
     if (t > T.end) { introDone = true; html.classList.remove('lock'); }
   }
-  if (reduce) { top.classList.add('links-in'); cards.forEach(c => c.classList.add('titled')); }
+  if (reduce) { top.classList.add('links-in'); logo.classList.add('on'); cards.forEach(c => c.classList.add('titled')); }
 
   /* ---------- rendu : à chaque image ---------- */
   let last = performance.now(), replay = -1;      // replay : moment où les cartes remontent après une présentation
@@ -264,10 +290,11 @@ a { color: inherit; text-decoration: none; }
     });
     cards.forEach((c, i) => { const t2 = i === 1 ? seg(tr, 0, .4) : 0, t3 = i === shownI ? seg(ko, 0, .5) : 0;
       c.querySelector('h2').style.opacity = t2 || t3 ? (1 - Math.max(t2, t3)).toFixed(3) : ''; });
-    // l'en-tête s'efface pendant le passage, puis revient en blanc sur le visuel plein écran
+    // l'en-tête s'efface pendant le passage, puis revient en blanc sur le visuel plein écran, logo en brouillage continu
     const full = p > .5 || ko > .6;
     top.classList.toggle('hide', introDone && p > .02 && !full || ko > 0 && ko <= .6);
     top.classList.toggle('light', full);
+    full ? loopOn() : loopOff();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
