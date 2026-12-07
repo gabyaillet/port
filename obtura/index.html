@@ -9,7 +9,7 @@
 <meta name="description" content="Obtura Studio crée et entretient des sites web sur mesure pour les entreprises, à Nantes. Design, développement et suivi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@1&display=swap">
 <script>/*ARRIVE*/try{if(sessionStorage.getItem('obtura-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},3000)}}catch(e){}</script>
 <style>
 /* Layout : minimaliste. Le nom apparaît puis monte en haut de la page, le carrousel en tambour tourne seul en dessous ;
@@ -58,6 +58,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .logo .sym { width: 1.35rem; height: 1.35rem; flex: none; border: 0; border-radius: 0; }
 .logo b { font: 400 1.22em/1 "Anton", Impact, "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .01em; }
 .logo b span { font: 300 .78em/1 "Inter Tight", "Helvetica Neue", Arial, sans-serif; text-transform: none; letter-spacing: -.02em; margin-left: .3em; }
+/* Exception voulue par Gabriel : le « Obtura » de l'animation d'ouverture et du titre au-dessus du carrousel garde sa typo d'origine. */
+.intro .mark, .hero .title { font-family: "Instrument Serif", Georgia, "Times New Roman", serif; font-style: italic; text-transform: none; letter-spacing: -.015em; line-height: 1; }
 .logo .mark { font-size: 1.75rem; line-height: 1; }
 .logo small { color: var(--grey); margin-left: .1rem; }
 .top nav { display: flex; gap: .3rem; }
