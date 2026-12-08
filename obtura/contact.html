@@ -205,6 +205,32 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 .wipe.hold { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .top nav .hl, .top nav a .rl span, .top .cta::before { transition: none; } }
 /*END-NAV-CSS*/
+/*MIN-CSS*/
+/* ---------- Version minimaliste (08/12/2026, demande de Gabriel) ----------
+   On garde tous les grands effets (intro, carrousel, page qui défile vers la droite, tunnel, cartes de l'équipe,
+   téléphone, rideau, grand OBTURA du pied de page) et on retire le décor autour : fond uni, pas de petites étiquettes,
+   pas de traits ou hachures d'ocre, pas de cadres vides, pas d'indications « défiler ». */
+.wall { display: none !important; }
+.top.solid { box-shadow: none !important; }
+.top .where { display: none !important; }
+/* page en cours : un simple soulignement au lieu de la pastille */
+.top nav a.here, .side a[aria-current] { background: none !important; box-shadow: none !important; }
+.top nav a.here::after { content: ""; position: absolute; left: .85rem; right: .85rem; bottom: .3rem; height: 1px; background: currentColor; }
+.side a[aria-current] { padding: .45rem 0 !important; }
+.side a[aria-current]::after { content: "" !important; transform: scaleX(1) !important; }
+/* accueil */
+.hero .cap > :first-child, .hero .cap > :last-child, .hero #p-type { visibility: hidden; }
+.s-top, .p-name .foot, .p-name .script, .p-contact > .in > div > .xs:first-child, .p-contact .facts { display: none !important; }
+.p-contact form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* pages : étiquettes, hachures, traits d'ocre */
+.hatch, .lab::after, .poster .labs .lab, .cue, .dh-more, .dh-wind, .dh-ground, .sv-n, .steps .lab, .pres .k::before { display: none !important; }
+.sv ul li::before { display: none !important; }
+/* services : les cadres d'images vides (À COMPLÉTER) sont masqués, le texte prend toute la ligne */
+.sv-img { display: none !important; }
+.sv, .sv.flip { grid-template-columns: 1fr !important; grid-template-areas: "t" !important; }
+.poster .txt { font: 400 .95rem/1.5 var(--f-sans) !important; letter-spacing: 0 !important; text-transform: none !important; text-align: left !important; color: var(--grey); }
+@media (max-width: 560px) { .ct-main .mail, .mail { font-size: clamp(1.5rem, 7.6vw, 2.2rem) !important; overflow-wrap: normal !important; } }
+/*END-MIN-CSS*/
 </style>
 </head>
 <body>
@@ -293,7 +319,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
    est seulement déplacée ; elle n'est redessinée qu'au rythme lent des feuilles. */
 (() => {
   const cv = document.getElementById('light');
-  if (!cv) return;
+  if (!cv || !cv.offsetParent && getComputedStyle(cv.parentNode).display === 'none') return; // fond uni (version minimaliste) : rien à dessiner
   const g = cv.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
