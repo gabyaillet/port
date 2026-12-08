@@ -87,6 +87,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 /* emplacement du média : une image ou une vidéo dans .media (flou + mouvement lent) */
 .media { position: absolute; inset: -6%; }
 .card.short .media { bottom: auto; height: 70vh; }
+.card.short.sel .media { bottom: -6%; height: auto; }   /* carte ouverte : l'image couvre toute la carte */
 .media img, .media video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.12); animation: drift 14s ease-in-out infinite alternate; }
 .card:nth-child(2) .media img { animation-duration: 17s; animation-direction: alternate-reverse; }
 .card.tint { background: var(--blue); }
@@ -97,13 +98,13 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 .card.titled h2 { opacity: 1; transform: none; }
 
 /* ---------- présentation : la carte cliquée monte, les autres restent en onglets en bas ---------- */
-.pres { position: absolute; inset: 0 0 var(--tabs, 0px) 0; z-index: 10; overflow-y: auto; overscroll-behavior: contain; color: #fff; background: rgba(4, 11, 51, .38); box-shadow: 0 var(--tabs, 0px) 0 rgba(4, 11, 51, .38);
-  padding: clamp(6.5rem, 17vh, 9rem) clamp(16px, 5vw, 72px) clamp(1.5rem, 5vh, 3rem); opacity: 0; visibility: hidden; transition: opacity .45s, visibility 0s .45s; }
+.pres { position: absolute; inset: var(--gap-top, 0px) var(--gut, 0px) var(--tabs, 0px) var(--gut, 0px); border-radius: var(--rad, 0px) var(--rad, 0px) 0 0; z-index: 10; overflow-y: auto; overscroll-behavior: contain; color: #fff; background: rgba(4, 11, 51, .38); box-shadow: 0 var(--tabs, 0px) 0 rgba(4, 11, 51, .38);
+  padding: clamp(4.4rem, 11vh, 6rem) clamp(16px, 4vw, 56px) clamp(1.5rem, 5vh, 3rem); opacity: 0; visibility: hidden; transition: opacity .45s, visibility 0s .45s; }
 .pres.on { opacity: 1; visibility: visible; transition: opacity .45s; }
 .pres .in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; max-width: 1280px; min-height: 100%; }
 .pres .k { font: 400 .72rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
 .pres .k::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-right: .6rem; border-radius: 50%; background: var(--terra); vertical-align: .05rem; }
-.pres h2 { margin: .9rem 0 1.2rem; font: 400 clamp(3rem, 10vw, 9rem)/.86 var(--f-big); text-transform: uppercase; letter-spacing: -.01em; }
+.pres h2 { margin: .9rem 0 1.2rem; font: 400 clamp(3rem, 7.4vw, 6.8rem)/.86 var(--f-big); text-transform: uppercase; letter-spacing: -.01em; }
 .pres .lead { max-width: 34rem; margin: 0; font: 300 clamp(1.05rem, 1.6vw, 1.4rem)/1.4 var(--f-sans); }
 .pres dl, .pres ol { margin: 0; padding: 0; display: grid; gap: 1.1rem; }
 .pres dl div, .pres ol li { border-top: 1px solid rgba(255, 255, 255, .35); padding-top: .8rem; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; }
@@ -115,7 +116,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 .pres dd { margin: 0; font-size: .98rem; line-height: 1.45; }
 .pres dd a, .pres .go { text-decoration: underline; text-underline-offset: .2em; }
 .pres .go { display: inline-flex; align-items: center; margin-top: 1.6rem; padding: .8rem 1.3rem; border-radius: 99px; background: var(--terra); color: #040B33; text-decoration: none; font-weight: 500; }
-.pres .back { position: absolute; left: clamp(16px, 5vw, 72px); top: clamp(4.6rem, 11vh, 6.2rem); z-index: 2; display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: 99px;
+.pres .back { position: absolute; left: clamp(16px, 4vw, 56px); top: clamp(1rem, 3vh, 1.6rem); z-index: 2; display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: 99px;
   border: 1px solid rgba(255, 255, 255, .7); background: rgba(4, 11, 51, .3); color: #fff; font: 400 .85rem var(--f-sans); cursor: pointer; backdrop-filter: blur(6px); }
 .pres .back:hover { background: #fff; color: var(--blue); }
 /* les lignes montent l'une après l'autre */
@@ -127,7 +128,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 .card.tab:hover h2, .card.tab:focus-visible h2 { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
 
 @media (max-width: 860px) {
-  .pres { padding-top: 8.2rem; }
+  .pres { padding-top: 4.4rem; }
   .pres .in { grid-template-columns: 1fr; align-items: start; }
   .pres dl div, .pres ol li { grid-template-columns: 1fr; gap: .3rem; }
   .right { display: none; }
@@ -160,7 +161,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
       <article class="card" tabindex="0" role="button" aria-label="Gabriel : voir la présentation"><div class="media"><img src="images/equipe/flou-gabriel.jpg" alt="" decoding="async" style="object-position: 50% 30%"></div><h2>Gabriel</h2></article>
       <article class="card tint short" tabindex="0" role="button" aria-label="Notre méthode : voir la présentation"><div class="media"><img src="images/equipe/flou-methode.jpg" alt="" decoding="async"></div><h2>Notre méthode</h2></article>
       <!-- Présentations : la carte cliquée prend toute la page, puis ces textes apparaissent par-dessus -->
-      <section class="pres" id="pres-0" role="region" aria-labelledby="pn-0" hidden>
+      <section class="pres" id="pres-0" role="region" aria-labelledby="pn-0">
         <button class="back" type="button">Retour aux cartes</button>
         <div class="in">
           <div><p class="k rv">Cofondateur</p><h2 class="rv" id="pn-0">Arthur Goubill</h2>
@@ -248,7 +249,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 
   /* ---------- état ----------
      mode « stack » : les cartes empilées (défilement, survol) ; mode « open » : la carte sel est montée, les autres sont en onglets. */
-  let mode = 'stack', sel = -1, pending = -1, anim = null, hover = -1, replay = -1;
+  let mode = 'open', sel = 0, pending = 0, anim = null, hover = -1, replay = -1;   // à l'arrivée, la carte d'Arthur est déjà montée
   const bandH = cards.map(() => 0), rise = cards.map(() => reduce ? 1 : 0);
   let cur = cards.map(() => ({ x: 0, y: 0, w: 0, r: 0 }));
   const snap = () => cur.map(o => ({ ...o }));
@@ -297,7 +298,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
     if (t > T.links) top.classList.add('links-in');
     T.cards.forEach((d, i) => { rise[i] = ease(seg(t, d, d + T.rise)); });
     T.titles.forEach((d, i) => cards[i].classList.toggle('titled', t > d));
-    if (t > T.end) { introDone = true; html.classList.remove('lock'); }
+    if (t > T.end) { introDone = true; if (mode === 'stack') html.classList.remove('lock'); }
   }
   if (reduce) { top.classList.add('links-in'); cards.forEach(c => c.classList.add('titled')); }
 
@@ -329,14 +330,19 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
       });
     } else {
       const th = tabH(), others = cards.map((c, i) => i).filter(i => i !== sel);
-      tg[sel] = { x: 0, y: 0, w, r: 0 };
+      const gapTop = top.offsetHeight + Math.max(10, h * .015);
+      tg[sel] = { x: gut, y: gapTop, w: w - gut * 2, r: rad };
       others.forEach((j, k) => { tg[j] = { x: gut, y: h - (others.length - k) * th - (hover === j ? 10 : 0), w: w - gut * 2, r: rad }; });
-      stage.style.setProperty('--tabs', others.length * th + 'px');
+      if (!introDone || replay >= 0) cards.forEach((c, i) => { tg[i].y += (1 - rise[i]) * (h - tg[i].y + 40); });
+      const vars = { '--tabs': others.length * th + 'px', '--gap-top': gapTop.toFixed(1) + 'px', '--gut': gut.toFixed(1) + 'px', '--rad': rad.toFixed(1) + 'px' };
+      for (const v in vars) if (stage.style.getPropertyValue(v) !== vars[v]) stage.style.setProperty(v, vars[v]);
     }
     // passage en douceur d'une disposition à l'autre
     let k = 1;
     if (anim) { k = io(seg(now - anim.t0, 0, anim.dur));
-      if (k >= 1) { anim = null; if (pending >= 0 && mode === 'open') { pres[pending].classList.add('on'); pres[pending].querySelector('.back').focus({ preventScroll: true }); pending = -1; } } }
+      if (k >= 1) anim = null; }
+    // la présentation apparaît quand la carte a fini de monter
+    if (!anim && pending >= 0 && mode === 'open' && rise[pending] > .99) { pres[pending].classList.add('on'); if (introDone) pres[pending].querySelector('.back').focus({ preventScroll: true }); pending = -1; }
     cards.forEach((c, i) => {
       const f = anim ? anim.from[i] : null, t = tg[i];
       const s = f ? { x: lerp(f.x, t.x, k), y: lerp(f.y, t.y, k), w: lerp(f.w, t.w, k), r: lerp(f.r, t.r, k) } : t;
@@ -344,6 +350,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
       const tf = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0)`, wd = s.w.toFixed(1) + 'px', rd = `${s.r.toFixed(1)}px ${s.r.toFixed(1)}px 0 0`;
       const last = written[i]; if (last.tf !== tf) c.style.transform = last.tf = tf; if (last.wd !== wd) c.style.width = last.wd = wd; if (last.rd !== rd) c.style.borderRadius = last.rd = rd;
       const isTab = mode === 'open' && i !== sel;
+      const isSel = mode === 'open' && i === sel; if (c.classList.contains('sel') !== isSel) c.classList.toggle('sel', isSel);
       c.style.zIndex = mode === 'open' ? (i === sel ? 5 : 20 + i) : i + 1;
       if (c.classList.contains('tab') !== isTab) { c.classList.toggle('tab', isTab);
         c.setAttribute('aria-label', `${c.querySelector('h2').textContent} : ${isTab ? 'changer de présentation' : 'voir la présentation'}`); }
@@ -352,9 +359,8 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
       c.querySelector('h2').style.opacity = t2 || t3 ? (1 - Math.max(t2, t3)).toFixed(3) : '';
     });
     // l'en-tête s'efface pendant le passage au plein écran, puis revient en blanc sur le visuel
-    const openShown = mode === 'open' && (!anim || k > .5);
     top.classList.toggle('hide', introDone && mode === 'stack' && !anim && p > .02 && p <= .5);
-    top.classList.toggle('light', p > .5 && mode === 'stack' && r.bottom > 80 || openShown);
+    top.classList.toggle('light', p > .5 && mode === 'stack' && r.bottom > 80);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
