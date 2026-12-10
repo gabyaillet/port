@@ -187,6 +187,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .aura i:nth-child(3) { left: 30%; bottom: 0; width: 44%; height: 52%; background: radial-gradient(closest-side, var(--v4), transparent); opacity: .55; animation: drift3 13s ease-in-out infinite alternate; }
 .aura i:nth-child(4) { left: 34%; top: 0; width: 34%; height: 46%; background: radial-gradient(closest-side, var(--v2), transparent); opacity: .5; animation: drift2 21s ease-in-out infinite alternate-reverse; }
 .intro.out .aura { opacity: 0; }
+/* taches de l'intro en couleur (demande de Gabriel, 11/12/2026) : les couleurs vives de la toute première DA */
+.intro .aura i:nth-child(1) { background: radial-gradient(closest-side, #2F45FF, transparent); opacity: .55; }
+.intro .aura i:nth-child(2) { background: radial-gradient(closest-side, #FF4F8B, transparent); opacity: .5; }
+.intro .aura i:nth-child(3) { background: radial-gradient(closest-side, #FF8A3D, transparent); opacity: .5; }
+.intro .aura i:nth-child(4) { background: radial-gradient(closest-side, #7A3CFF, transparent); opacity: .5; }
 @keyframes up { to { transform: none; } }
 @keyframes drift1 { to { transform: translate(12%, 10%) scale(1.12); } }
 @keyframes drift2 { to { transform: translate(-14%, 12%) scale(.9); } }

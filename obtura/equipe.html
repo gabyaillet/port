@@ -163,6 +163,8 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 .media img, .media video { filter: none !important; opacity: .34; }   /* photos déjà en gris (fichiers -nb) : aucun filtre recalculé, sans mode de fusion */   /* sans mode de fusion : bien plus fluide */
 .card::after { background: linear-gradient(180deg, rgba(4, 5, 8, .28), rgba(4, 5, 8, 0)) !important; }
 .card h2, .pres { color: #FFFFFF !important; }
+/* titres des cartes repliées en Anton (demande de Gabriel, 11/12/2026) ; une fois dépliée, la présentation reste en Instrument Serif */
+.card > h2 { font: 400 clamp(1.5rem, 2.7vw, 2.5rem)/.95 "Anton", Impact, sans-serif !important; text-transform: uppercase; letter-spacing: .005em !important; }
 .pres { background: rgba(4, 5, 8, .12) !important; }
 .pres dl div, .pres ol li { border-top-color: rgba(255, 255, 255, .35) !important; }
 .pres a.go, .pres a.go:hover { background: #FFFFFF !important; color: #212121 !important; }
