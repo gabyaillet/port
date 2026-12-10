@@ -239,11 +239,29 @@ h1 em, h2 em, .nf .big.a, #t-404 {
 
 /* noirs adoucis sur les captures de projets (11/12/2026) : les fonds noirs purs deviennent anthracite (~#272727, comme Trionn) */
 .ring canvas { filter: none !important; }   /* captures de projets : noirs adoucis directement dans les fichiers images/nb/projets */
-.deck .card, .gi { background: #2A2A2A !important; }
+.deck .card, .gi .ph { background: #2A2A2A !important; }
 
 /* finitions (11/12/2026) : contour net au clavier, pied de page rendu seulement quand il approche */
 :where(a, button, input, textarea, summary, [tabindex]):focus-visible { outline: 2px solid #212121; outline-offset: 3px; border-radius: 4px; }
 .foot { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+
+/* mouvement inspiré des studios (Cuberto, Obys, Basement) : caches de titres, soulignés qui entrent et sortent */
+.mo .mo-l { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.mo .mo-i { display: inline-block; transform: translateY(110%); transition: transform 1.3s cubic-bezier(.16, 1, .3, 1); }
+.mo .mo-in .mo-i { transform: none; }
+.mo .foot .sign { overflow: hidden; }
+.mo .foot .sign .mo-w { display: inline-block; }
+.foot .sign .mo-w, .foot .sign .ch { font: inherit !important; letter-spacing: inherit !important; color: inherit !important; text-transform: inherit !important; margin: 0 !important; vertical-align: baseline !important; }
+.mo .foot .sign .ch { display: inline-block; transform: translateY(105%); transition: transform 1.4s cubic-bezier(.16, 1, .3, 1) calc(var(--d) * 70ms); }
+.mo .foot .sign > span:not(.mo-w) { display: inline-block; opacity: 0; transform: translateY(.6em); transition: opacity 1s ease .55s, transform 1.2s cubic-bezier(.16, 1, .3, 1) .5s; }
+.mo .foot .sign.mo-in .ch, .mo .foot .sign.mo-in > span:not(.mo-w) { opacity: 1; transform: none; }
+.top nav a { position: relative; }
+.top nav a:not(.here)::after { content: ""; position: absolute; left: .85rem; right: .85rem; bottom: .3rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+.foot .row a { text-decoration: none !important; background: linear-gradient(currentColor, currentColor) right bottom / 0 1px no-repeat; padding-bottom: 2px; transition: background-size .6s cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) {
+  .top nav a:not(.here):hover::after { transform: scaleX(1); transform-origin: left; }
+  .foot .row a:hover { background-size: 100% 1px; background-position: left bottom; }
+}
 /*END-MIN-CSS*/
 </style>
 </head>
@@ -467,6 +485,24 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+})();
+</script>
+<script>/*MOTION*/
+/* mouvement : titres qui montent derrière un cache, grandes lettres du pied de page (comme les studios de référence, en plus doux) */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('mo');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('mo-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('main h2').forEach(h => {
+    if (h.closest('.tend, .work-head, .card, .pres, .zoom, .slit, [data-nomo]') || h.querySelector('.mo-l')) return;
+    h.innerHTML = '<span class="mo-l"><span class="mo-i">' + h.innerHTML + '</span></span>'; io.observe(h);
+  });
+  const s = document.querySelector('.foot .sign');
+  if (s && s.firstChild && s.firstChild.nodeType === 3) {
+    const t = s.firstChild.textContent, w = document.createElement('span'); w.className = 'mo-w';
+    [...t].forEach((c, i) => { const ch = document.createElement('span'); ch.className = 'ch'; ch.style.setProperty('--d', i); ch.textContent = c; w.appendChild(ch); });
+    s.replaceChild(w, s.firstChild); io.observe(s);
+  }
 })();
 </script>
 </body>

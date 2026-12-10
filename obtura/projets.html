@@ -262,18 +262,24 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 .work-head h2 { font: 400 clamp(2rem, 3.6vw, 3.4rem)/1 var(--f-mark); letter-spacing: 0; }
 .pill { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem .9rem; border-radius: 99px; background: #FFFFFF; color: #040508; text-decoration: none; font-size: .85rem; font-weight: 500; }
 .pill:hover { background: #9C9C9C; }
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-.gi { all: unset; cursor: pointer; position: relative; display: block; aspect-ratio: 16 / 11; border-radius: 8px; overflow: hidden; background: #272727; }
-.gi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--out); }
-.gi::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(20, 19, 10, .45), transparent 30%, transparent 60%, rgba(20, 19, 10, .7)); }
-.gi .cat, .gi .nm, .gi .plus { position: absolute; z-index: 1; }
-.gi .cat { left: .7rem; top: .6rem; font: 400 .6rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
-.gi .nm { left: .7rem; bottom: .65rem; right: 3rem; font-size: .9rem; font-weight: 500; color: #FFFFFF; }
-.gi .plus { right: .55rem; bottom: .55rem; width: 1.9rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: #FFFFFF; color: #040508; font-size: 1.1rem; transition: transform .4s var(--out), background-color .3s; }
-.gi:hover img { transform: scale(1.05); }
-.gi:hover .plus { background: #9C9C9C; transform: rotate(90deg); }
-.gi:focus-visible { outline: 2px solid #9C9C9C; outline-offset: 3px; }
-.js .gi { opacity: 0; transform: translateY(50px); transition: opacity .8s ease, transform 1s var(--out); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.6rem 1rem; }
+.gi { all: unset; cursor: pointer; position: relative; display: block; }
+.gi .ph { position: relative; display: block; aspect-ratio: 16 / 11; border-radius: 8px; overflow: hidden; background: #2A2A2A; }
+.gi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--out); }
+.gi .cap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: .7rem; row-gap: .15rem; margin-top: .75rem; padding-top: .7rem; border-top: 1px solid rgba(33, 33, 33, .14); position: relative; }
+.gi .cap::before { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 100%; background: #212121; transform: scaleX(0); transform-origin: right; transition: transform .9s var(--out); }
+.gi .no { font: 400 .68rem/1 var(--f-mono); letter-spacing: .06em; color: #434343; }
+.gi .nm { font-size: .95rem; font-weight: 500; letter-spacing: -.01em; color: #212121; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gi .cat { grid-column: 2; grid-row: 2; font: 400 .6rem/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #6E6E6E; }
+.gi .plus { grid-column: 3; grid-row: 1 / span 2; width: 1.9rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: #FFFFFF; color: #040508; font-size: 1.1rem; transition: transform .6s var(--out); }
+@media (hover: hover) { .gi:hover img { transform: scale(1.06); } .gi:hover .cap::before { transform: scaleX(1); transform-origin: left; } .gi:hover .plus { transform: rotate(90deg); } }
+.gi:focus-visible { outline: 2px solid #9C9C9C; outline-offset: 3px; border-radius: 8px; }
+.js .gi { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform 1.2s var(--out); }
+.js .gi .ph { clip-path: inset(14% 0 0 0 round 8px); transition: clip-path 1.3s var(--out); }
+.js .gi img { transform: scale(1.14); }
+.js .gi.in .ph, .tend .gi .ph { clip-path: inset(0 0 0 0 round 8px); }
+.js .gi.in img, .tend .gi img { transform: none; }
+@media (hover: hover) { .js .gi.in:hover img { transform: scale(1.06); } }
 .js .gi.in { opacity: 1; transform: none; }
 
 /* zoom d'un projet */
@@ -335,7 +341,7 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
   .pstage { --cw: 30vw; }
 }
 @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .js .gi { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .js .gi { opacity: 1; transform: none; } .js .gi .ph { clip-path: none; } .js .gi img { transform: none; } }
 
 /* ---------- chemin de dalles (11/12/2026) : plus de rangée ni de tunnel, une seule ligne de cartes au sol ---------- */
 .flow { height: 640vh; }
@@ -470,11 +476,29 @@ h1 em, h2 em, .nf .big.a, #t-404 {
 
 /* noirs adoucis sur les captures de projets (11/12/2026) : les fonds noirs purs deviennent anthracite (~#272727, comme Trionn) */
 .ring canvas { filter: none !important; }   /* captures de projets : noirs adoucis directement dans les fichiers images/nb/projets */
-.deck .card, .gi { background: #2A2A2A !important; }
+.deck .card, .gi .ph { background: #2A2A2A !important; }
 
 /* finitions (11/12/2026) : contour net au clavier, pied de page rendu seulement quand il approche */
 :where(a, button, input, textarea, summary, [tabindex]):focus-visible { outline: 2px solid #212121; outline-offset: 3px; border-radius: 4px; }
 .foot { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+
+/* mouvement inspiré des studios (Cuberto, Obys, Basement) : caches de titres, soulignés qui entrent et sortent */
+.mo .mo-l { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.mo .mo-i { display: inline-block; transform: translateY(110%); transition: transform 1.3s cubic-bezier(.16, 1, .3, 1); }
+.mo .mo-in .mo-i { transform: none; }
+.mo .foot .sign { overflow: hidden; }
+.mo .foot .sign .mo-w { display: inline-block; }
+.foot .sign .mo-w, .foot .sign .ch { font: inherit !important; letter-spacing: inherit !important; color: inherit !important; text-transform: inherit !important; margin: 0 !important; vertical-align: baseline !important; }
+.mo .foot .sign .ch { display: inline-block; transform: translateY(105%); transition: transform 1.4s cubic-bezier(.16, 1, .3, 1) calc(var(--d) * 70ms); }
+.mo .foot .sign > span:not(.mo-w) { display: inline-block; opacity: 0; transform: translateY(.6em); transition: opacity 1s ease .55s, transform 1.2s cubic-bezier(.16, 1, .3, 1) .5s; }
+.mo .foot .sign.mo-in .ch, .mo .foot .sign.mo-in > span:not(.mo-w) { opacity: 1; transform: none; }
+.top nav a { position: relative; }
+.top nav a:not(.here)::after { content: ""; position: absolute; left: .85rem; right: .85rem; bottom: .3rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+.foot .row a { text-decoration: none !important; background: linear-gradient(currentColor, currentColor) right bottom / 0 1px no-repeat; padding-bottom: 2px; transition: background-size .6s cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) {
+  .top nav a:not(.here):hover::after { transform: scaleX(1); transform-origin: left; }
+  .foot .row a:hover { background-size: 100% 1px; background-position: left bottom; }
+}
 /*END-MIN-CSS*/
 </style>
 </head>
@@ -535,16 +559,16 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   <section class="work gut" aria-labelledby="t-work">
     <div class="work-head"><h2 id="t-work">Nos projets, 2024 – 2026</h2><a class="pill" href="contact.html" data-label="Contact">Nous écrire</a></div>
     <div class="grid">
-      <button class="gi" type="button" data-i="0" aria-label="Voir le projet La boutique Obtura"><img src="images/nb/projets/boutique.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Intro en 3D</span><span class="nm">La boutique Obtura</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="1" aria-label="Voir le projet La ville en 2CV"><img src="images/nb/projets/ville-2cv.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Scène 3D</span><span class="nm">La ville en 2CV</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="2" aria-label="Voir le projet Le Cellier"><img src="images/nb/projets/vins.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Boutique de vins</span><span class="nm">Le Cellier</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="3" aria-label="Voir le projet Générateur de particules"><img src="images/nb/projets/particules.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Programmation</span><span class="nm">Générateur de particules</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="4" aria-label="Voir le projet Maison Brioche"><img src="images/nb/projets/concept-1.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Boulangerie</span><span class="nm">Maison Brioche</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="5" aria-label="Voir le projet Atelier Ligne"><img src="images/nb/projets/concept-2.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Cabinet d'architecte</span><span class="nm">Atelier Ligne</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="6" aria-label="Voir le projet Le Petit Comptoir"><img src="images/nb/projets/concept-3.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Bistrot</span><span class="nm">Le Petit Comptoir</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="7" aria-label="Voir le projet Pétale"><img src="images/nb/projets/concept-4.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Fleuriste</span><span class="nm">Pétale</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="8" aria-label="Voir le projet Garage du Pont"><img src="images/nb/projets/concept-5.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Garage</span><span class="nm">Garage du Pont</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="9" aria-label="Voir le projet Élan"><img src="images/nb/projets/concept-6.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Coach sportif</span><span class="nm">Élan</span><span class="plus" aria-hidden="true">+</span></button>
+      <button class="gi" type="button" data-i="0" aria-label="Voir le projet La boutique Obtura"><span class="ph"><img src="images/nb/projets/boutique.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(01)</span><span class="nm">La boutique Obtura</span><span class="cat">Intro en 3D</span><span class="plus" aria-hidden="true">+</span></span></button>
+      <button class="gi" type="button" data-i="1" aria-label="Voir le projet La ville en 2CV"><span class="ph"><img src="images/nb/projets/ville-2cv.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(02)</span><span class="nm">La ville en 2CV</span><span class="cat">Scène 3D</span><span class="plus" aria-hidden="true">+</span></span></button>
+      <button class="gi" type="button" data-i="2" aria-label="Voir le projet Le Cellier"><span class="ph"><img src="images/nb/projets/vins.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(03)</span><span class="nm">Le Cellier</span><span class="cat">Boutique de vins</span><span class="plus" aria-hidden="true">+</span></span></button>
+      <button class="gi" type="button" data-i="3" aria-label="Voir le projet Générateur de particules"><span class="ph"><img src="images/nb/projets/particules.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(04)</span><span class="nm">Générateur de particules</span><span class="cat">Programmation</span><span class="plus" aria-hidden="true">+</span></span></button>
+      <button class="gi" type="button" data-i="4" aria-label="Voir le projet Maison Brioche"><span class="ph"><img src="images/nb/projets/concept-1.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(05)</span><span class="nm">Maison Brioche</span><span class="cat">Boulangerie</span><span class="plus" aria-hidden="true">+</span></span></button>
+      <button class="gi" type="button" data-i="5" aria-label="Voir le projet Atelier Ligne"><span class="ph"><img src="images/nb/projets/concept-2.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(06)</span><span class="nm">Atelier Ligne</span><span class="cat">Cabinet d'architecte</span><span class="plus" aria-hidden="true">+</span></span></button>
+      <button class="gi" type="button" data-i="6" aria-label="Voir le projet Le Petit Comptoir"><span class="ph"><img src="images/nb/projets/concept-3.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(07)</span><span class="nm">Le Petit Comptoir</span><span class="cat">Bistrot</span><span class="plus" aria-hidden="true">+</span></span></button>
+      <button class="gi" type="button" data-i="7" aria-label="Voir le projet Pétale"><span class="ph"><img src="images/nb/projets/concept-4.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(08)</span><span class="nm">Pétale</span><span class="cat">Fleuriste</span><span class="plus" aria-hidden="true">+</span></span></button>
+      <button class="gi" type="button" data-i="8" aria-label="Voir le projet Garage du Pont"><span class="ph"><img src="images/nb/projets/concept-5.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(09)</span><span class="nm">Garage du Pont</span><span class="cat">Garage</span><span class="plus" aria-hidden="true">+</span></span></button>
+      <button class="gi" type="button" data-i="9" aria-label="Voir le projet Élan"><span class="ph"><img src="images/nb/projets/concept-6.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(10)</span><span class="nm">Élan</span><span class="cat">Coach sportif</span><span class="plus" aria-hidden="true">+</span></span></button>
     </div>
   </section>
 
@@ -663,18 +687,18 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     return zCard.animate(back ? kf.reverse() : kf, { duration: reduce ? 1 : 820, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'both' }); };
   function openZoom(btn) {
     if (zBusy) return; zBusy = true; const d = P[+btn.dataset.i]; zLast = btn;
-    const r = btn.getBoundingClientRect(); zFrom = { x: r.left, y: r.top, w: r.width, h: r.height }; const t = zTarget();
+    const ph = btn.querySelector('.ph') || btn, r = ph.getBoundingClientRect(); zFrom = { x: r.left, y: r.top, w: r.width, h: r.height }; const t = zTarget();
     Object.assign(zCard.style, { left: t.x + 'px', top: t.y + 'px', width: t.w + 'px', height: t.h + 'px' });
     zImg.src = d.img; zImg.alt = 'Capture du projet ' + d.name; zName.textContent = d.name; zText.textContent = d.text;
     if (d.link) { zLink.hidden = false; zLink.href = d.link; } else zLink.hidden = true;
-    btn.style.visibility = 'hidden'; zoomEl.hidden = false; zoomEl.classList.add('open'); document.body.classList.add('menu-open'); window.__lenis && window.__lenis.stop();
+    ph.style.visibility = 'hidden'; zoomEl.hidden = false; zoomEl.classList.add('open'); document.body.classList.add('menu-open'); window.__lenis && window.__lenis.stop();
     flight(zFrom, t, false).onfinish = () => { zoomEl.classList.add('ready'); zClose.focus(); zBusy = false; };
   }
   function closeZoom() {
     if (zBusy || !zoomEl.classList.contains('open')) return; zBusy = true; zoomEl.classList.remove('ready');
-    const r = zLast.getBoundingClientRect(), from = { x: r.left, y: r.top, w: r.width, h: r.height };
+    const ph = zLast.querySelector('.ph') || zLast, r = ph.getBoundingClientRect(), from = { x: r.left, y: r.top, w: r.width, h: r.height };
     zoomEl.classList.remove('open');
-    flight(from, zTarget(), true).onfinish = () => { zoomEl.hidden = true; zLast.style.visibility = ''; zLast.focus(); document.body.classList.remove('menu-open'); window.__lenis && window.__lenis.start(); zBusy = false; };
+    flight(from, zTarget(), true).onfinish = () => { zoomEl.hidden = true; ph.style.visibility = ''; zLast.focus(); document.body.classList.remove('menu-open'); window.__lenis && window.__lenis.start(); zBusy = false; };
   }
   document.querySelectorAll('.gi').forEach(b => b.addEventListener('click', () => openZoom(b)));
   zClose.addEventListener('click', closeZoom);
@@ -855,6 +879,23 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     location.href = 'mailto:contact@obturastudio.fr?subject=' + encodeURIComponent('Projet de site') + '&body=' + encodeURIComponent(t);
     note.textContent = 'Votre messagerie s’ouvre avec ce texte. Si rien ne s’ouvre, écrivez-nous à contact@obturastudio.fr.';
   });
+})();
+
+/* mouvement : titres qui montent derrière un cache, grandes lettres du pied de page (comme les studios de référence, en plus doux) */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('mo');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('mo-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('main h2').forEach(h => {
+    if (h.closest('.tend, .work-head, .card, .pres, .zoom, .slit, [data-nomo]') || h.querySelector('.mo-l')) return;
+    h.innerHTML = '<span class="mo-l"><span class="mo-i">' + h.innerHTML + '</span></span>'; io.observe(h);
+  });
+  const s = document.querySelector('.foot .sign');
+  if (s && s.firstChild && s.firstChild.nodeType === 3) {
+    const t = s.firstChild.textContent, w = document.createElement('span'); w.className = 'mo-w';
+    [...t].forEach((c, i) => { const ch = document.createElement('span'); ch.className = 'ch'; ch.style.setProperty('--d', i); ch.textContent = c; w.appendChild(ch); });
+    s.replaceChild(w, s.firstChild); io.observe(s);
+  }
 })();
 
 </script>
