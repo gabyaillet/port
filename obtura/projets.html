@@ -330,6 +330,21 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .js .gi { opacity: 1; transform: none; } }
 
+/* ---------- chemin de dalles (11/12/2026) : plus de rangée ni de tunnel, une seule ligne de cartes au sol ---------- */
+.flow { height: 640vh; }
+.tx { position: absolute; top: 50%; margin-top: -7rem; z-index: 6; width: min(25rem, 30vw); display: grid; gap: 1rem; opacity: 0; visibility: hidden; pointer-events: none; }
+.tx-l { left: var(--gl, 16px); }
+.tx-r { right: var(--gr, 16px); text-align: right; justify-items: end; }
+.tx-k { margin: 0; font: 500 .72rem/1 var(--f-sans); color: #434343; }
+.tx-k span { color: #9C9C9C; }
+.tx-t { margin: 0; font: 500 clamp(1.7rem, 2.7vw, 2.7rem)/1.06 var(--f-sans, "Inter Tight"), sans-serif; letter-spacing: -.035em; color: #212121; }
+.tx-t em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+.tx-p { margin: 0; max-width: 22rem; font-size: .9rem; line-height: 1.5; color: #434343; }
+@media (max-width: 860px) {
+  .tx { top: 5.4rem; margin-top: 0; width: auto; left: var(--gl, 16px); right: var(--gr, 16px); }
+  .tx-t { font-size: clamp(1.5rem, 6.4vw, 2rem); }
+}
+
 html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 /*NAV-CSS*/
@@ -404,6 +419,15 @@ img, video, .ring canvas { filter: grayscale(1); }
 .bform input::placeholder, .bform textarea::placeholder { color: #9C9C9C !important; }
 .bform .send { background: #212121 !important; color: #FFFFFF !important; }
 .phone { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .35) !important; }
+
+/* ---------- un peu de couleur (11/12/2026) : les dégradés de la toute première DA (02/12),
+   seulement sur les boutons importants et les cartes de présentation de la page Équipe ---------- */
+:root { --fan: linear-gradient(115deg, #2F45FF 0%, #7A3CFF 38%, #FF4F8B 72%, #FF8A3D 100%); }
+.top .cta, .m-menu .cta, .pill, .bform .send, .pres .go, form .btn[type="submit"], .ct-main .actions .btn:not(.line) {
+  background: var(--fan) !important; background-size: 160% 100% !important; background-position: 0 0 !important;
+  color: #FFFFFF !important; border-color: transparent !important; transition: background-position .6s cubic-bezier(.16, 1, .3, 1), transform .3s !important; }
+.top .cta:hover, .m-menu .cta:hover, .pill:hover, .bform .send:hover, .pres .go:hover, form .btn[type="submit"]:hover, .ct-main .actions .btn:not(.line):hover { background-position: 100% 0 !important; color: #FFFFFF !important; }
+.top .cta::before { display: none !important; }
 /*END-MIN-CSS*/
 </style>
 </head>
@@ -443,25 +467,14 @@ img, video, .ring canvas { filter: grayscale(1); }
     <div class="fstage">
       <div class="tbg" aria-hidden="true"></div>
       <div class="deck" aria-hidden="true"></div>
-      <div class="ft ft3">
-        <div class="s3-top">
-          <p class="s3-k">Projets <span>(10)</span></p>
-          <h1 class="s3-title" id="t-proj">Pensé pour votre métier, <em>réglé pour le clic.</em></h1>
-        </div>
-        <div class="s3-bottom">
-          <p>Vous nous parlez de votre activité. On construit la structure, les textes et le code, puis on ajuste chaque page.</p>
-          <form class="search" id="qform" role="search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-            <label class="sr" for="q">Chercher un projet</label>
-            <input id="q" type="search" placeholder="Chercher : boulangerie, 3D…" autocomplete="off">
-            <button type="submit" aria-label="Chercher">→</button>
-          </form>
-          <p class="s3-count" id="q-count" role="status"></p>
-        </div>
+      <div class="tx tx-l">
+        <p class="tx-k">Projets <span>(10)</span></p>
+        <h1 class="tx-t" id="t-proj">Pensé pour votre métier, <em>réglé pour le clic.</em></h1>
+        <p class="tx-p">Vous nous parlez de votre activité. On construit la structure, les textes et le code, puis on ajuste chaque page.</p>
       </div>
-      <div class="ft ft4">
-        <p class="s4-text">Un site *rapide garde ses visiteurs. Le design, le code et le suivi avancent ensemble, dans une seule direction : vos *clients.</p>
-        <div class="stats"><div><b data-n="10">10</b><span>Projets</span></div><div><b data-n="6">6</b><span>Concepts</span></div><div><b data-n="2">2</b><span>Fondateurs</span></div></div>
+      <div class="tx tx-r">
+        <p class="tx-t">Un site rapide <em>garde ses visiteurs.</em></p>
+        <p class="tx-p">Le design, le code et le suivi avancent ensemble, dans une seule direction : vos clients.</p>
       </div>
       <div class="tend" aria-hidden="true"></div>
       <div class="cue" aria-hidden="true">Défiler pour explorer<i></i></div>
@@ -531,72 +544,40 @@ img, video, .ring canvas { filter: grayscale(1); }
     window.__lenis = lenis;
   }
 
-  /* ================= la scène du haut : la rangée de cartes, puis le tunnel ================= */
-  const flow = $('#flow'), deck = $('.deck'), tbg = $('.tbg'), cue = $('.cue'), tend = $('.tend');
-  const ft = [$('.ft3'), $('.ft4')];
-  const W4 = words($('.s4-text'));
-  const statsEls = [...document.querySelectorAll('.stats b')];
-  // image de chaque carte : décalée de 3 à chaque anneau du tunnel, pour que deux voisines ne soient jamais identiques
-  const N = 72, IMG = i => i + 3 * Math.floor(i / 12), C = Array.from({ length: N }, (_, i) => make(deck, IMG(i)));
+  /* ================= la scène du haut : un chemin de cartes posées au sol, comme des dalles japonaises ================= */
+  const flow = $('#flow'), deck = $('.deck'), cue = $('.cue'), tend = $('.tend');
+  const TX = [$('.tx-l'), $('.tx-r')];
+  const NP = 34, C = Array.from({ length: NP }, (_, i) => make(deck, i));
   const K = ['x', 'y', 'z', 'rz', 'ry', 'rx', 'rz2', 's', 'o'], DEF = { x: 0, y: 0, z: 0, rz: 0, ry: 0, rx: 0, rz2: 0, s: 1, o: 1 };
   const mx = (a, b, t) => { const o = {}; for (const k of K) o[k] = lerp(a[k] ?? DEF[k], b[k] ?? DEF[k], t); return o; };
   const put = (c, s0) => { const s = mx(s0, s0, 0); c.style.transform = `translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,${s.z.toFixed(0)}px) translate(-50%,-50%) rotateZ(${s.rz.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg) rotateX(${s.rx.toFixed(2)}deg) rotateZ(${s.rz2.toFixed(2)}deg) scale(${s.s.toFixed(3)})`; c.style.opacity = clamp(s.o).toFixed(3); };
   const cwPx = () => C[0].offsetWidth || 200;
+  // dalle k : posée au sol, légèrement décalée à gauche puis à droite ; elle se pose quand le chemin arrive jusqu'à elle
+  const SIDE = [-.12, .1, -.06, .13, -.1, .05, -.13, .08];
+  const ROT = [-4, 3, -2, 5, -3, 2, -5, 3];
+  const slab = (k, walked, ahead) => { const W = innerWidth, H = innerHeight, S = Math.min(W, H) * .46, cw = cwPx();
+    const sc = S * 1.05 / cw, L = cw * sc, step = L * 1.12, near = 520;
+    const z = near - 260 - (k - walked) * step;
+    const r = ss(clamp(walked + ahead - k));                       // 0 : pas encore posée, 1 : posée
+    const o = r * (1 - ss(seg(z, near - 140, near + 40)));
+    return { x: W * .5 + SIDE[k % 8] * L, y: H * .5 + S - (1 - r) * S * .9, z, rx: 90, rz2: ROT[k % 8] + (1 - r) * 12, s: sc, o }; };
 
-  // 1. rangée horizontale courbée sous le titre (l'état de départ de la page)
-  const row = (i, u) => { const W = innerWidth, H = innerHeight, gap = cwPx() * .82 * 1.08, n = 16, span = gap * n;
-    const x = ((i * gap - u * gap * 5) % span + span) % span - gap, nn = x / W - .5;
-    return { x, y: H * .465, ry: nn * -34, s: (W < 860 ? .62 : .82) * (1 - Math.abs(nn) * .15), o: i < n ? 1 - ss((Math.abs(nn) - .56) / .1) : 0 }; };
-  // 2. tunnel carré : 4 lignes de cartes espacées (sol, plafond, gauche, droite) qui viennent vers nous dans la profondeur
-  const PER = 10, WALLS = 4, NT = PER * WALLS;
-  const tunnel = (i, u) => { const W = innerWidth, H = innerHeight, S = Math.min(W, H) * .46, cw = cwPx();
-    if (i >= NT) return { x: W * .5, y: H * .5, z: -4000, o: 0 };
-    const wall = i % WALLS, k = Math.floor(i / WALLS);
-    const sc = S * 1.05 / cw, L = cw * sc, step = L * 1.45, depth = step * PER, near = 520;
-    const z = ((-k * step - (wall % 2) * step * .5 + u) % depth + depth) % depth - depth + near;
-    const o = clamp((z + depth - near) / (step * 1.3)) * (1 - ss(seg(z, near - 120, near + 60)));
-    const cx = W * .5, cy = H * .5;
-    if (wall === 0) return { x: cx, y: cy + S, z, rx: 90, s: sc, o };            // sol
-    if (wall === 1) return { x: cx, y: cy - S, z, rx: -90, s: sc, o };           // plafond
-    if (wall === 2) return { x: cx - S, y: cy, z, ry: 90, s: sc, o };            // mur gauche
-    return { x: cx + S, y: cy, z, ry: -90, s: sc, o };                           // mur droit
-  };
-
-  // la recherche met en avant les projets qui correspondent
-  const qIn = $('#q'), qCount = $('#q-count');
-  let query = '';
-  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const match = i => { const k = proj(IMG(i)); if (!query) return true; if (k < 0) return false; const d = P[k]; return norm(`${d.name} ${d.cat} ${d.st} ${d.text}`).includes(query); };
-  const doSearch = () => { query = norm(qIn.value.trim()); const n = query ? P.filter((d, k) => match(k)).length : 0;
-    qCount.textContent = !query ? '' : n ? `${n} projet${n > 1 ? 's' : ''} trouvé${n > 1 ? 's' : ''}` : 'Aucun projet pour ce mot, essayez « boulangerie » ou « 3D »'; };
-  qIn.addEventListener('input', doSearch);
-  $('#qform').addEventListener('submit', e => { e.preventDefault(); doSearch(); });
-
-  // p va de 0 (la rangée) à 1 (sortie du tunnel) ; dans le tunnel l'avance accélère avec le défilement
-  const EF = [.12, .26];
-  const adv = q => { const S = Math.min(innerWidth, innerHeight) * .46; return S * (q * 7.5 + Math.pow(q, 3) * 30); };
+  // p va de 0 (début du chemin) à 1 (sortie vers la grille)
   function fFlow() {
     const p = prog(flow), W = innerWidth, H = innerHeight;
-    const uE = .39 + p * 1.6, uF = adv(seg(p, .12, 1));
-    C.forEach((c, i) => {
-      const rw = row(i, uE);
-      if (query && rw.o > 0 && match(i)) { rw.y -= 16; rw.s *= 1.1; }
-      const s = p <= EF[0] ? rw : p >= EF[1] ? tunnel(i, uF) : mx(rw, tunnel(i, uF), ss(seg(p, ...EF)));
-      put(c, s);
-      c.classList.toggle('dim', !!query && p < EF[1] && !match(i));
-      c.style.zIndex = Math.round(5000 + (s.z || 0));
-    });
-    // les textes se dissolvent l'un dans l'autre
+    const walked = Math.pow(seg(p, .04, .9), 1.25) * (NP - 13);
+    const ahead = 4.2 + 6.5 * ss(seg(p, 0, .22));
+    C.forEach((c, i) => { const s = slab(i, walked, ahead); put(c, s); c.style.zIndex = Math.round(5000 + s.z); });
+    // les textes : d'abord à gauche, puis à droite
     const vis = (a, b, c2, d) => ss(seg(p, a, b)) * (1 - ss(seg(p, c2, d)));
-    const O = [1 - ss(seg(p, .1, .17)), vis(.2, .3, .62, .7)];
-    O.forEach((o, k) => { ft[k].style.opacity = o.toFixed(3); ft[k].style.visibility = o < .01 ? 'hidden' : 'visible'; ft[k].style.filter = o > .01 && o < .99 ? `blur(${((1 - o) * 12).toFixed(1)}px)` : ''; });
+    [vis(.03, .1, .34, .42), vis(.44, .52, .7, .78)].forEach((o, k) => { const el = TX[k];
+      el.style.opacity = o.toFixed(3); el.style.visibility = o < .01 ? 'hidden' : 'visible';
+      el.style.transform = `translateY(${((1 - o) * 24).toFixed(1)}px)`; });
     cue.style.opacity = (1 - ss(seg(p, .02, .08))).toFixed(3);
-    const pf = seg(p, .13, .8), lit4 = Math.round(ss(seg(pf, 0, .4)) * W4.length); W4.forEach((w, i) => w.classList.toggle('on', i < lit4));
-    const kk = ss(seg(pf, 0, .4)); statsEls.forEach(b => { b.textContent = Math.round(+b.dataset.n * kk); });
-    // sortie du tunnel : la lumière du fond (un carré blanc) grandit jusqu'à couvrir l'écran
-    const e = ss(seg(p, .78, .9)), sq = Math.min(W, H) * .92 * 2;
+    // sortie : la lumière du fond (un carré blanc) grandit jusqu'à couvrir l'écran
+    const e = ss(seg(p, .8, .92)), sq = Math.min(W, H) * .92 * 2;
     tend.style.transform = `translate(-50%,-50%) scale(${(.02 + e * (Math.hypot(W, H) / sq * 1.02)).toFixed(4)})`;
-    tend.style.opacity = (ss(seg(p, .76, .8))).toFixed(3);
+    tend.style.opacity = (ss(seg(p, .78, .82))).toFixed(3);
   }
 
   /* ================= séquence 5 : la grille et le zoom ================= */
@@ -646,7 +627,7 @@ img, video, .ring canvas { filter: grayscale(1); }
   const key = el => Math.round(el.getBoundingClientRect().top) + '|' + innerWidth + '|' + innerHeight;
   (function loop() {
     if (!document.hidden) {
-      if (near(flow)) { const k = key(flow) + '|' + query; if (k !== kFlow) { kFlow = k; fFlow(); } }
+      if (near(flow)) { const k = key(flow); if (k !== kFlow) { kFlow = k; fFlow(); } }
     }
     requestAnimationFrame(loop);
   })();
