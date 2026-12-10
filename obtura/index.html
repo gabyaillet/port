@@ -7,9 +7,95 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="data:,">
 <meta name="description" content="Obtura Studio crée et entretient des sites web sur mesure pour les entreprises, à Nantes. Design, développement et suivi.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* polices hébergées sur le site (licence SIL OFL, fichiers dans fonts/) : plus d'appel à Google Fonts */
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/inter-tight-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+/*MIN-CSS*/
+/* ---------- Version minimaliste (08/12/2026, demande de Gabriel) ----------
+   On garde tous les grands effets (intro, carrousel, page qui défile vers la droite, tunnel, cartes de l'équipe,
+   téléphone, rideau, grand OBTURA du pied de page) et on retire le décor autour : fond uni, pas de petites étiquettes,
+   pas de traits ou hachures d'ocre, pas de cadres vides, pas d'indications « défiler ». */
+.wall { display: none !important; }
+.top.solid { box-shadow: none !important; }
+.top .where { display: none !important; }
+/* page en cours : un simple soulignement au lieu de la pastille */
+.top nav a.here, .side a[aria-current] { background: none !important; box-shadow: none !important; }
+.top nav a.here::after { content: ""; position: absolute; left: .85rem; right: .85rem; bottom: .3rem; height: 1px; background: currentColor; }
+.side a[aria-current] { padding: .45rem 0 !important; }
+.side a[aria-current]::after { content: "" !important; transform: scaleX(1) !important; }
+/* accueil */
+.hero .cap > :first-child, .hero .cap > :last-child, .hero #p-type { visibility: hidden; }
+.s-top, .p-name .foot, .p-name .script, .p-contact > .in > div > .xs:first-child, .p-contact .facts { display: none !important; }
+.p-contact form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* pages : étiquettes, hachures, traits d'ocre */
+.hatch, .lab::after, .poster .labs .lab, .cue, .dh-more, .dh-wind, .dh-ground, .sv-n, .steps .lab, .pres .k::before { display: none !important; }
+.sv ul li::before { display: none !important; }
+/* services : les cadres d'images vides (À COMPLÉTER) sont masqués, le texte prend toute la ligne */
+.sv-img { display: none !important; }
+.sv, .sv.flip { grid-template-columns: 1fr !important; grid-template-areas: "t" !important; }
+.poster .txt { font: 400 .95rem/1.5 var(--f-sans) !important; letter-spacing: 0 !important; text-transform: none !important; text-align: left !important; color: var(--grey); }
+@media (max-width: 560px) { .ct-main .mail, .mail { font-size: clamp(1.5rem, 7.6vw, 2.2rem) !important; overflow-wrap: normal !important; } }
+/* noir et blanc (10/12/2026) : toutes les photos et captures passent en niveaux de gris */
+video { filter: grayscale(1); }   /* les images sont déjà en noir et blanc (images/nb, 11/12/2026) : plus de filtre recalculé */
+/* blanc dominant (10/12/2026) : plus de grandes zones noires, le noir reste pour le texte et les détails */
+.tone { display: none !important; }
+.p-mosaic { background: transparent !important; }
+.p-contact { background: transparent !important; color: var(--ink) !important; border-radius: 0 !important; }
+.p-contact .foot, .p-contact .xs { color: var(--grey) !important; }
+.p-contact .btn { background: var(--ink) !important; color: var(--paper) !important; }
+.p-contact .btn.line { background: transparent !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px currentColor !important; }
+.p-contact .field { border-color: currentColor !important; }
+.p-contact .field input { color: var(--ink) !important; }
+.p-contact .field input::placeholder { color: var(--grey) !important; }
+.p-contact .note { color: var(--grey) !important; }
+.work, .pocket, .build, .p-note { color: var(--ink, #212121) !important; }
+.pill { background: #212121 !important; color: #FFFFFF !important; }
+.bform input, .bform textarea { color: #212121 !important; background: transparent !important; border: 1px solid rgba(33, 33, 33, .3) !important; backdrop-filter: none !important; }
+.bform input::placeholder, .bform textarea::placeholder { color: #9C9C9C !important; }
+.bform .send { background: #212121 !important; color: #FFFFFF !important; }
+.phone { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .35) !important; }
+
+/* ---------- un peu de couleur (11/12/2026) : les dégradés de la toute première DA (02/12),
+   seulement sur les boutons importants et les cartes de présentation de la page Équipe ---------- */
+:root { --fan: linear-gradient(115deg, #2F45FF 0%, #7A3CFF 38%, #FF4F8B 72%, #FF8A3D 100%); }
+.top .cta, .m-menu .cta, .pill, .bform .send, .pres .go, form .btn[type="submit"], .ct-main .actions .btn:not(.line), .nf .labs .btn:not(.line) {
+  background: var(--fan) !important; background-size: 160% 100% !important; background-position: 0 0 !important;
+  color: #FFFFFF !important; border-color: transparent !important; transition: background-position .6s cubic-bezier(.16, 1, .3, 1), transform .3s !important; }
+.top .cta:hover, .m-menu .cta:hover, .pill:hover, .bform .send:hover, .pres .go:hover, form .btn[type="submit"]:hover, .ct-main .actions .btn:not(.line):hover { background-position: 100% 0 !important; color: #FFFFFF !important; }
+.top .cta::before { display: none !important; }
+
+/* ---------- un peu de couleur sur chaque page (11/12/2026), seulement sur l'essentiel ---------- */
+/* les mots mis en avant dans les grands titres */
+h1 em, h2 em, .nf .big.a, #t-404 {
+  background: linear-gradient(100deg, #2F45FF 0%, #7A3CFF 35%, #FF4F8B 70%, #FF8A3D 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent; padding-right: .06em; }
+.sl-big em { font-style: normal; background: linear-gradient(100deg, #7FA0FF 0%, #B48CFF 35%, #FF8DB4 70%, #FFB27A 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; }
+/* la page en cours dans le menu */
+.top nav a.here::after { height: 2px !important; background: var(--fan) !important; }
+/* page Projets : les textes restent en noir */
+.build h2 em, .tx-t em { background: none !important; color: inherit !important; -webkit-text-fill-color: currentColor; }
+/* le + des projets et le lien e-mail */
+.gi .plus { background: var(--fan) !important; color: #FFFFFF !important; border: 0 !important; }
+.mail { background: var(--fan) no-repeat 0 100% / 0 2px; transition: background-size .6s cubic-bezier(.16, 1, .3, 1); }
+.mail:hover { background-size: 100% 2px; }
+
+/* noirs adoucis sur les captures de projets (11/12/2026) : les fonds noirs purs deviennent anthracite (~#272727, comme Trionn) */
+.ring canvas { filter: none !important; }   /* captures de projets : noirs adoucis directement dans les fichiers images/nb/projets */
+.deck .card, .gi { background: #2A2A2A !important; }
+
+/* finitions (11/12/2026) : contour net au clavier, pied de page rendu seulement quand il approche */
+:where(a, button, input, textarea, summary, [tabindex]):focus-visible { outline: 2px solid #212121; outline-offset: 3px; border-radius: 4px; }
+.foot { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+/*END-MIN-CSS*/
+</style>
+</head>
+<body>
 <script>/*ARRIVE*/try{if(sessionStorage.getItem('obtura-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},3000)}}catch(e){}</script>
 <style>
 /* Layout : minimaliste. Le nom apparaît puis monte en haut de la page, le carrousel en tambour tourne seul en dessous ;
@@ -456,82 +542,8 @@ body.inverted .top nav a.here { background: rgba(255, 255, 255, .1) !important; 
 .wipe.hold { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .top nav .hl, .top nav a .rl span, .top .cta::before { transition: none; } }
 /*END-NAV-CSS*/
-/*MIN-CSS*/
-/* ---------- Version minimaliste (08/12/2026, demande de Gabriel) ----------
-   On garde tous les grands effets (intro, carrousel, page qui défile vers la droite, tunnel, cartes de l'équipe,
-   téléphone, rideau, grand OBTURA du pied de page) et on retire le décor autour : fond uni, pas de petites étiquettes,
-   pas de traits ou hachures d'ocre, pas de cadres vides, pas d'indications « défiler ». */
-.wall { display: none !important; }
-.top.solid { box-shadow: none !important; }
-.top .where { display: none !important; }
-/* page en cours : un simple soulignement au lieu de la pastille */
-.top nav a.here, .side a[aria-current] { background: none !important; box-shadow: none !important; }
-.top nav a.here::after { content: ""; position: absolute; left: .85rem; right: .85rem; bottom: .3rem; height: 1px; background: currentColor; }
-.side a[aria-current] { padding: .45rem 0 !important; }
-.side a[aria-current]::after { content: "" !important; transform: scaleX(1) !important; }
-/* accueil */
-.hero .cap > :first-child, .hero .cap > :last-child, .hero #p-type { visibility: hidden; }
-.s-top, .p-name .foot, .p-name .script, .p-contact > .in > div > .xs:first-child, .p-contact .facts { display: none !important; }
-.p-contact form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* pages : étiquettes, hachures, traits d'ocre */
-.hatch, .lab::after, .poster .labs .lab, .cue, .dh-more, .dh-wind, .dh-ground, .sv-n, .steps .lab, .pres .k::before { display: none !important; }
-.sv ul li::before { display: none !important; }
-/* services : les cadres d'images vides (À COMPLÉTER) sont masqués, le texte prend toute la ligne */
-.sv-img { display: none !important; }
-.sv, .sv.flip { grid-template-columns: 1fr !important; grid-template-areas: "t" !important; }
-.poster .txt { font: 400 .95rem/1.5 var(--f-sans) !important; letter-spacing: 0 !important; text-transform: none !important; text-align: left !important; color: var(--grey); }
-@media (max-width: 560px) { .ct-main .mail, .mail { font-size: clamp(1.5rem, 7.6vw, 2.2rem) !important; overflow-wrap: normal !important; } }
-/* noir et blanc (10/12/2026) : toutes les photos et captures passent en niveaux de gris */
-img, video, .ring canvas { filter: grayscale(1); }
-/* blanc dominant (10/12/2026) : plus de grandes zones noires, le noir reste pour le texte et les détails */
-.tone { display: none !important; }
-.p-mosaic { background: transparent !important; }
-.p-contact { background: transparent !important; color: var(--ink) !important; border-radius: 0 !important; }
-.p-contact .foot, .p-contact .xs { color: var(--grey) !important; }
-.p-contact .btn { background: var(--ink) !important; color: var(--paper) !important; }
-.p-contact .btn.line { background: transparent !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px currentColor !important; }
-.p-contact .field { border-color: currentColor !important; }
-.p-contact .field input { color: var(--ink) !important; }
-.p-contact .field input::placeholder { color: var(--grey) !important; }
-.p-contact .note { color: var(--grey) !important; }
-.work, .pocket, .build, .p-note { color: var(--ink, #212121) !important; }
-.pill { background: #212121 !important; color: #FFFFFF !important; }
-.bform input, .bform textarea { color: #212121 !important; background: transparent !important; border: 1px solid rgba(33, 33, 33, .3) !important; backdrop-filter: none !important; }
-.bform input::placeholder, .bform textarea::placeholder { color: #9C9C9C !important; }
-.bform .send { background: #212121 !important; color: #FFFFFF !important; }
-.phone { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .35) !important; }
-
-/* ---------- un peu de couleur (11/12/2026) : les dégradés de la toute première DA (02/12),
-   seulement sur les boutons importants et les cartes de présentation de la page Équipe ---------- */
-:root { --fan: linear-gradient(115deg, #2F45FF 0%, #7A3CFF 38%, #FF4F8B 72%, #FF8A3D 100%); }
-.top .cta, .m-menu .cta, .pill, .bform .send, .pres .go, form .btn[type="submit"], .ct-main .actions .btn:not(.line), .nf .labs .btn:not(.line) {
-  background: var(--fan) !important; background-size: 160% 100% !important; background-position: 0 0 !important;
-  color: #FFFFFF !important; border-color: transparent !important; transition: background-position .6s cubic-bezier(.16, 1, .3, 1), transform .3s !important; }
-.top .cta:hover, .m-menu .cta:hover, .pill:hover, .bform .send:hover, .pres .go:hover, form .btn[type="submit"]:hover, .ct-main .actions .btn:not(.line):hover { background-position: 100% 0 !important; color: #FFFFFF !important; }
-.top .cta::before { display: none !important; }
-
-/* ---------- un peu de couleur sur chaque page (11/12/2026), seulement sur l'essentiel ---------- */
-/* les mots mis en avant dans les grands titres */
-h1 em, h2 em, .nf .big.a, #t-404 {
-  background: linear-gradient(100deg, #2F45FF 0%, #7A3CFF 35%, #FF4F8B 70%, #FF8A3D 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent; padding-right: .06em; }
-.sl-big em { font-style: normal; background: linear-gradient(100deg, #7FA0FF 0%, #B48CFF 35%, #FF8DB4 70%, #FFB27A 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; }
-/* la page en cours dans le menu */
-.top nav a.here::after { height: 2px !important; background: var(--fan) !important; }
-/* page Projets : les textes restent en noir */
-.build h2 em, .tx-t em { background: none !important; color: inherit !important; -webkit-text-fill-color: currentColor; }
-/* le + des projets et le lien e-mail */
-.gi .plus { background: var(--fan) !important; color: #FFFFFF !important; border: 0 !important; }
-.mail { background: var(--fan) no-repeat 0 100% / 0 2px; transition: background-size .6s cubic-bezier(.16, 1, .3, 1); }
-.mail:hover { background-size: 100% 2px; }
-
-/* noirs adoucis sur les captures de projets (11/12/2026) : les fonds noirs purs deviennent anthracite (~#272727, comme Trionn) */
-.deck .card img, .gi img, .ring canvas, #zoom-img, .tend .gi img { filter: grayscale(1) contrast(.74) brightness(1.1) !important; }
-.deck .card, .gi { background: #2A2A2A !important; }
-/*END-MIN-CSS*/
 </style>
-</head>
-<body>
+
 <div class="wall" aria-hidden="true"><canvas id="light"></canvas></div>
 <div class="tone" aria-hidden="true"></div>
 <div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
@@ -571,7 +583,7 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     <h1 class="mark title" id="hero-mark">Obtura<span class="sr"> Studio, création et maintenance de sites web à Nantes</span></h1>
     <div class="ring" id="ring" role="region" aria-roledescription="carrousel" aria-label="Pages du studio, flèches gauche et droite pour tourner">
       <canvas id="ring-gl"></canvas>
-      <div class="fallback"><img id="ring-fallback" src="images/projets/boutique.jpg" alt=""></div>
+      <div class="fallback"><img id="ring-fallback" src="images/nb/projets/boutique.webp" alt=""></div>
     </div>
     <div class="cap">
       <p class="xs">Studio web · Nantes</p>
@@ -616,16 +628,16 @@ h1 em, h2 em, .nf .big.a, #t-404 {
         </div>
 
         <div class="p-mosaic" id="mosaic" aria-hidden="true">
-          <figure class="tile" style="grid-column:1/2;grid-row:1/2"><img src="images/canopee.jpg" alt=""></figure>
-          <figure class="tile tall" style="grid-column:1/2;grid-row:2/4"><img src="images/cascade-xl.jpg" alt=""></figure>
-          <figure class="tile" style="grid-column:2/4;grid-row:1/2"><img src="images/nuages.jpg" alt=""></figure>
-          <figure class="tile" style="grid-column:2/3;grid-row:2/3"><img src="images/ponton.jpg" alt=""></figure>
-          <figure class="tile tall" style="grid-column:3/4;grid-row:2/4"><img src="images/cretes.jpg" alt=""></figure>
-          <figure class="tile" style="grid-column:2/3;grid-row:3/4"><img src="images/neige.jpg" alt=""></figure>
-          <figure class="tile tall" style="grid-column:4/6;grid-row:1/3"><img src="images/brume-xl.jpg" alt=""></figure>
-          <figure class="tile" style="grid-column:4/5;grid-row:3/4"><img src="images/lac.jpg" alt=""></figure>
-          <figure class="tile" style="grid-column:5/6;grid-row:3/4"><img src="images/collines.jpg" alt=""></figure>
-          <figure class="tile tall" style="grid-column:6/7;grid-row:1/4"><img src="images/ocean.jpg" alt=""></figure>
+          <figure class="tile" style="grid-column:1/2;grid-row:1/2"><img loading="lazy" decoding="async" src="images/nb/canopee.webp" alt=""></figure>
+          <figure class="tile tall" style="grid-column:1/2;grid-row:2/4"><img loading="lazy" decoding="async" src="images/nb/cascade-xl.webp" alt=""></figure>
+          <figure class="tile" style="grid-column:2/4;grid-row:1/2"><img loading="lazy" decoding="async" src="images/nb/nuages.webp" alt=""></figure>
+          <figure class="tile" style="grid-column:2/3;grid-row:2/3"><img loading="lazy" decoding="async" src="images/nb/ponton.webp" alt=""></figure>
+          <figure class="tile tall" style="grid-column:3/4;grid-row:2/4"><img loading="lazy" decoding="async" src="images/nb/cretes.webp" alt=""></figure>
+          <figure class="tile" style="grid-column:2/3;grid-row:3/4"><img loading="lazy" decoding="async" src="images/nb/neige.webp" alt=""></figure>
+          <figure class="tile tall" style="grid-column:4/6;grid-row:1/3"><img loading="lazy" decoding="async" src="images/nb/brume-xl.webp" alt=""></figure>
+          <figure class="tile" style="grid-column:4/5;grid-row:3/4"><img loading="lazy" decoding="async" src="images/nb/lac.webp" alt=""></figure>
+          <figure class="tile" style="grid-column:5/6;grid-row:3/4"><img loading="lazy" decoding="async" src="images/nb/collines.webp" alt=""></figure>
+          <figure class="tile tall" style="grid-column:6/7;grid-row:1/4"><img loading="lazy" decoding="async" src="images/nb/ocean.webp" alt=""></figure>
         </div>
 
         <section class="p-contact" id="contact" aria-labelledby="t-contact">
@@ -750,9 +762,9 @@ window.ObturaScreens = (() => {
   ];
 
   const IMAGES = {
-    boutique: 'images/projets/boutique.jpg', 'ville-2cv': 'images/projets/ville-2cv.jpg', vins: 'images/projets/vins.jpg', particules: 'images/projets/particules.jpg',
-    'concept-1': 'images/projets/concept-1.jpg', 'concept-2': 'images/projets/concept-2.jpg', 'concept-3': 'images/projets/concept-3.jpg', 'concept-4': 'images/projets/concept-4.jpg',
-    'concept-5': 'images/projets/concept-5.jpg', 'concept-6': 'images/projets/concept-6.jpg', sentier: 'images/sentier-xl.jpg', gabriel: 'images/equipe/gabriel.jpg'
+    boutique: 'images/nb/brut/projets/boutique.webp', 'ville-2cv': 'images/nb/brut/projets/ville-2cv.webp', vins: 'images/nb/brut/projets/vins.webp', particules: 'images/nb/brut/projets/particules.webp',
+    'concept-1': 'images/nb/brut/projets/concept-1.webp', 'concept-2': 'images/nb/brut/projets/concept-2.webp', 'concept-3': 'images/nb/brut/projets/concept-3.webp', 'concept-4': 'images/nb/brut/projets/concept-4.webp',
+    'concept-5': 'images/nb/brut/projets/concept-5.webp', 'concept-6': 'images/nb/brut/projets/concept-6.webp', sentier: 'images/nb/brut/sentier-xl.webp', gabriel: 'images/nb/brut/gabriel.webp'
   };
 
   /* ---------- petits outils de dessin ---------- */
@@ -784,7 +796,7 @@ window.ObturaScreens = (() => {
     text(g, l, M, H - 30, `400 12px ${MONO}`, dark ? GREY : '#5C5C5C');
     text(g, r, W - M, H - 30, `400 12px ${MONO}`, dark ? GREY : '#5C5C5C', 'right');
   };
-  const canvas = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); return [c, g]; };
+  const canvas = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); return [c, g]; };
   const bg = (g, col) => { g.fillStyle = col; g.fillRect(0, 0, W, H); };
 
   /* ---------- les vues ---------- */
@@ -894,7 +906,12 @@ window.ObturaScreens = (() => {
     const im = {};
     await Promise.all(Object.entries(IMAGES).map(([k, src]) => new Promise(res => { const i = new Image(); i.onload = () => { im[k] = i; res(); }; i.onerror = res; i.src = src; })));
     try { await Promise.all([`500 40px ${SANS}`, `400 40px ${SANS}`, `300 40px ${SANS}`, `400 12px ${MONO}`].map(f => document.fonts.load(f))); } catch (e) {}
-    return views.map(v => { const [c, g] = canvas(); v.draw(g, im); return c; });
+    // noir et blanc et noirs adoucis appliqués une seule fois ici (avant : un filtre CSS recalculé à chaque image sur le tambour)
+    const LUT = new Uint8ClampedArray(256); for (let v = 0; v < 256; v++) LUT[v] = Math.round(((v / 255 - .5) * .74 + .5) * 1.1 * 255);
+    const tone = (c, g) => { const d = g.getImageData(0, 0, W, H), a = d.data;
+      for (let i = 0; i < a.length; i += 4) { const l = LUT[(a[i] * 77 + a[i + 1] * 151 + a[i + 2] * 28) >> 8]; a[i] = a[i + 1] = a[i + 2] = l; }
+      g.putImageData(d, 0, 0); };
+    return views.map(v => { const [c, g] = canvas(); v.draw(g, im); tone(c, g); return c; });
   }
   return { views, build, W, H };
 })();
@@ -926,6 +943,7 @@ window.ObturaCarousel = function (opts) {
 
   /* ---------- scène WebGL ---------- */
   let draw = () => {}, fRef = 1, aspRef = 1;
+  let qual = 1, slowN = 0;   // définition de la toile (baisse si l'appareil peine)
   const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
   const tex = [];
   if (!gl) el.classList.add('nogl');
@@ -962,7 +980,7 @@ window.ObturaCarousel = function (opts) {
         tex.push(t);
       }
       draw = (blur) => {
-        const dpr = Math.min(2, devicePixelRatio || 1), w = el.clientWidth, h = el.clientHeight;
+        const dpr = Math.min(devicePixelRatio || 1, innerWidth < 820 ? 1.5 : 1.75) * qual, w = el.clientWidth, h = el.clientHeight;
         if (!w || !h) return;
         if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
         gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -1053,8 +1071,10 @@ window.ObturaCarousel = function (opts) {
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(el);
 
   /* ---------- boucle ---------- */
+  // définition adaptée : si l'appareil peine (images trop longues), la toile baisse un peu sa définition, jamais sous 0,6
   function frame(now) {
     const dt = lastNow ? Math.min(.05, (now - lastNow) / 1000) : 0; lastNow = now;
+    if (visible && !document.hidden && dt) { slowN = dt > .026 ? slowN + 1 : Math.max(0, slowN - 1); if (slowN > 40 && qual > .6) { qual = Math.max(.6, qual * .85); slowN = 0; } }
     const prev = pos;
     const running = visible && !document.hidden && active();
     if (mode === 'auto') {

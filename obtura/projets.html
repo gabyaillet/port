@@ -9,10 +9,17 @@
 <meta property="og:description" content="Les projets d'Obtura Studio : sites, scènes 3D et concepts de sites pour des commerces de Nantes.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600&display=swap">
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>/*ARRIVE*/try{if(sessionStorage.getItem('obtura-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},3000)}}catch(e){}</script>
+<style>/* polices hébergées sur le site (licence SIL OFL, fichiers dans fonts/) : plus d'appel à Google Fonts */
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/inter-tight-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+</style>
 <style>
 /* ==========================================================================
    Pages intérieures d'Obtura (Projets, Services, Contact, Mentions légales, 404).
@@ -418,7 +425,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 .poster .txt { font: 400 .95rem/1.5 var(--f-sans) !important; letter-spacing: 0 !important; text-transform: none !important; text-align: left !important; color: var(--grey); }
 @media (max-width: 560px) { .ct-main .mail, .mail { font-size: clamp(1.5rem, 7.6vw, 2.2rem) !important; overflow-wrap: normal !important; } }
 /* noir et blanc (10/12/2026) : toutes les photos et captures passent en niveaux de gris */
-img, video, .ring canvas { filter: grayscale(1); }
+video { filter: grayscale(1); }   /* les images sont déjà en noir et blanc (images/nb, 11/12/2026) : plus de filtre recalculé */
 /* blanc dominant (10/12/2026) : plus de grandes zones noires, le noir reste pour le texte et les détails */
 .tone { display: none !important; }
 .p-mosaic { background: transparent !important; }
@@ -462,8 +469,12 @@ h1 em, h2 em, .nf .big.a, #t-404 {
 .mail:hover { background-size: 100% 2px; }
 
 /* noirs adoucis sur les captures de projets (11/12/2026) : les fonds noirs purs deviennent anthracite (~#272727, comme Trionn) */
-.deck .card img, .gi img, .ring canvas, #zoom-img, .tend .gi img { filter: grayscale(1) contrast(.74) brightness(1.1) !important; }
+.ring canvas { filter: none !important; }   /* captures de projets : noirs adoucis directement dans les fichiers images/nb/projets */
 .deck .card, .gi { background: #2A2A2A !important; }
+
+/* finitions (11/12/2026) : contour net au clavier, pied de page rendu seulement quand il approche */
+:where(a, button, input, textarea, summary, [tabindex]):focus-visible { outline: 2px solid #212121; outline-offset: 3px; border-radius: 4px; }
+.foot { content-visibility: auto; contain-intrinsic-size: auto 640px; }
 /*END-MIN-CSS*/
 </style>
 </head>
@@ -524,16 +535,16 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   <section class="work gut" aria-labelledby="t-work">
     <div class="work-head"><h2 id="t-work">Nos projets, 2024 – 2026</h2><a class="pill" href="contact.html" data-label="Contact">Nous écrire</a></div>
     <div class="grid">
-      <button class="gi" type="button" data-i="0" aria-label="Voir le projet La boutique Obtura"><img src="images/projets/boutique.jpg" alt="" loading="lazy" width="1024" height="640"><span class="cat">Intro en 3D</span><span class="nm">La boutique Obtura</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="1" aria-label="Voir le projet La ville en 2CV"><img src="images/projets/ville-2cv.jpg" alt="" loading="lazy" width="1024" height="640"><span class="cat">Scène 3D</span><span class="nm">La ville en 2CV</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="2" aria-label="Voir le projet Le Cellier"><img src="images/projets/vins.jpg" alt="" loading="lazy" width="1024" height="640"><span class="cat">Boutique de vins</span><span class="nm">Le Cellier</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="3" aria-label="Voir le projet Générateur de particules"><img src="images/projets/particules.jpg" alt="" loading="lazy" width="1024" height="640"><span class="cat">Programmation</span><span class="nm">Générateur de particules</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="4" aria-label="Voir le projet Maison Brioche"><img src="images/projets/concept-1.jpg" alt="" loading="lazy" width="1024" height="640"><span class="cat">Boulangerie</span><span class="nm">Maison Brioche</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="5" aria-label="Voir le projet Atelier Ligne"><img src="images/projets/concept-2.jpg" alt="" loading="lazy" width="1024" height="640"><span class="cat">Cabinet d'architecte</span><span class="nm">Atelier Ligne</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="6" aria-label="Voir le projet Le Petit Comptoir"><img src="images/projets/concept-3.jpg" alt="" loading="lazy" width="1024" height="640"><span class="cat">Bistrot</span><span class="nm">Le Petit Comptoir</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="7" aria-label="Voir le projet Pétale"><img src="images/projets/concept-4.jpg" alt="" loading="lazy" width="1024" height="640"><span class="cat">Fleuriste</span><span class="nm">Pétale</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="8" aria-label="Voir le projet Garage du Pont"><img src="images/projets/concept-5.jpg" alt="" loading="lazy" width="1024" height="640"><span class="cat">Garage</span><span class="nm">Garage du Pont</span><span class="plus" aria-hidden="true">+</span></button>
-      <button class="gi" type="button" data-i="9" aria-label="Voir le projet Élan"><img src="images/projets/concept-6.jpg" alt="" loading="lazy" width="1024" height="640"><span class="cat">Coach sportif</span><span class="nm">Élan</span><span class="plus" aria-hidden="true">+</span></button>
+      <button class="gi" type="button" data-i="0" aria-label="Voir le projet La boutique Obtura"><img src="images/nb/projets/boutique.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Intro en 3D</span><span class="nm">La boutique Obtura</span><span class="plus" aria-hidden="true">+</span></button>
+      <button class="gi" type="button" data-i="1" aria-label="Voir le projet La ville en 2CV"><img src="images/nb/projets/ville-2cv.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Scène 3D</span><span class="nm">La ville en 2CV</span><span class="plus" aria-hidden="true">+</span></button>
+      <button class="gi" type="button" data-i="2" aria-label="Voir le projet Le Cellier"><img src="images/nb/projets/vins.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Boutique de vins</span><span class="nm">Le Cellier</span><span class="plus" aria-hidden="true">+</span></button>
+      <button class="gi" type="button" data-i="3" aria-label="Voir le projet Générateur de particules"><img src="images/nb/projets/particules.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Programmation</span><span class="nm">Générateur de particules</span><span class="plus" aria-hidden="true">+</span></button>
+      <button class="gi" type="button" data-i="4" aria-label="Voir le projet Maison Brioche"><img src="images/nb/projets/concept-1.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Boulangerie</span><span class="nm">Maison Brioche</span><span class="plus" aria-hidden="true">+</span></button>
+      <button class="gi" type="button" data-i="5" aria-label="Voir le projet Atelier Ligne"><img src="images/nb/projets/concept-2.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Cabinet d'architecte</span><span class="nm">Atelier Ligne</span><span class="plus" aria-hidden="true">+</span></button>
+      <button class="gi" type="button" data-i="6" aria-label="Voir le projet Le Petit Comptoir"><img src="images/nb/projets/concept-3.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Bistrot</span><span class="nm">Le Petit Comptoir</span><span class="plus" aria-hidden="true">+</span></button>
+      <button class="gi" type="button" data-i="7" aria-label="Voir le projet Pétale"><img src="images/nb/projets/concept-4.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Fleuriste</span><span class="nm">Pétale</span><span class="plus" aria-hidden="true">+</span></button>
+      <button class="gi" type="button" data-i="8" aria-label="Voir le projet Garage du Pont"><img src="images/nb/projets/concept-5.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Garage</span><span class="nm">Garage du Pont</span><span class="plus" aria-hidden="true">+</span></button>
+      <button class="gi" type="button" data-i="9" aria-label="Voir le projet Élan"><img src="images/nb/projets/concept-6.webp" alt="" loading="lazy" width="1024" height="640"><span class="cat">Coach sportif</span><span class="nm">Élan</span><span class="plus" aria-hidden="true">+</span></button>
     </div>
   </section>
 
@@ -552,14 +563,14 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   <div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-labelledby="zoom-name">
     <div class="zoom-back"></div>
     <div class="zoom-card" id="zoom-card">
-      <img id="zoom-img" src="images/projets/boutique.jpg" alt="">
+      <img id="zoom-img" src="images/nb/projets/boutique.webp" alt="">
       <div class="zoom-info">
         <div><h3 id="zoom-name">Projet</h3><p id="zoom-text"></p></div>
         <div class="acts"><a class="btn" id="zoom-link" href="#" target="_blank" rel="noopener">Voir le projet</a><button class="zoom-x" id="zoom-x" type="button">Fermer</button></div>
       </div>
     </div>
   </div>
-  <script>window.OBTURA_PROJ = [{"name": "La boutique Obtura", "cat": "Intro en 3D", "st": "En ligne", "img": "images/projets/boutique.jpg", "link": "https://gabyaillet.github.io/port/magasin/index.html", "text": "On pousse la porte d'une petite boutique dessinée en 3D, on passe derrière le comptoir et on entre dans l'écran de l'ordinateur."}, {"name": "La ville en 2CV", "cat": "Scène 3D", "st": "En ligne", "img": "images/projets/ville-2cv.jpg", "link": "https://gabyaillet.github.io/port/vitrine/", "text": "Une petite ville en 3D qu'on visite au volant d'une 2CV, devant les lettres « Bienvenue »."}, {"name": "Le Cellier", "cat": "Boutique de vins", "st": "Projet d'IUT", "img": "images/projets/vins.jpg", "link": "https://gabyaillet.github.io/port/projets.html", "text": "La maquette d'une boutique de vins en ligne, faite pendant l'IUT."}, {"name": "Générateur de particules", "cat": "Programmation", "st": "Projet d'IUT", "img": "images/projets/particules.jpg", "link": "https://gabyaillet.github.io/port/projets.html", "text": "Un moteur de particules : position, vitesse, accélération et durée de vie de chaque point."}, {"name": "Maison Brioche", "cat": "Boulangerie", "st": "Concept fictif", "img": "images/projets/concept-1.jpg", "link": "", "text": "La carte du jour, les horaires et la commande à emporter, lisibles d'un coup d'œil sur téléphone."}, {"name": "Atelier Ligne", "cat": "Cabinet d'architecte", "st": "Concept fictif", "img": "images/projets/concept-2.jpg", "link": "", "text": "Un site sobre où les projets du cabinet prennent toute la place."}, {"name": "Le Petit Comptoir", "cat": "Bistrot", "st": "Concept fictif", "img": "images/projets/concept-3.jpg", "link": "", "text": "La carte, la réservation et l'ambiance du bistrot sur une seule page."}, {"name": "Pétale", "cat": "Fleuriste", "st": "Concept fictif", "img": "images/projets/concept-4.jpg", "link": "", "text": "Les bouquets de la semaine et la livraison, pour une fleuriste de quartier."}, {"name": "Garage du Pont", "cat": "Garage", "st": "Concept fictif", "img": "images/projets/concept-5.jpg", "link": "", "text": "Les services, les tarifs affichés et la prise de rendez-vous pour un garage."}, {"name": "Élan", "cat": "Coach sportif", "st": "Concept fictif", "img": "images/projets/concept-6.jpg", "link": "", "text": "Les séances, les formules et le contact direct pour un coach sportif."}]; window.OBTURA_PHOTOS = ["images/canopee.jpg", "images/nuages.jpg", "images/ponton.jpg", "images/cretes.jpg", "images/neige.jpg", "images/lac.jpg", "images/collines.jpg", "images/ocean.jpg", "images/brume.jpg", "images/sentier.jpg"];</script>
+  <script>window.OBTURA_PROJ = [{"name": "La boutique Obtura", "cat": "Intro en 3D", "st": "En ligne", "img": "images/nb/projets/boutique.webp", "link": "https://gabyaillet.github.io/port/magasin/index.html", "text": "On pousse la porte d'une petite boutique dessinée en 3D, on passe derrière le comptoir et on entre dans l'écran de l'ordinateur."}, {"name": "La ville en 2CV", "cat": "Scène 3D", "st": "En ligne", "img": "images/nb/projets/ville-2cv.webp", "link": "https://gabyaillet.github.io/port/vitrine/", "text": "Une petite ville en 3D qu'on visite au volant d'une 2CV, devant les lettres « Bienvenue »."}, {"name": "Le Cellier", "cat": "Boutique de vins", "st": "Projet d'IUT", "img": "images/nb/projets/vins.webp", "link": "https://gabyaillet.github.io/port/projets.html", "text": "La maquette d'une boutique de vins en ligne, faite pendant l'IUT."}, {"name": "Générateur de particules", "cat": "Programmation", "st": "Projet d'IUT", "img": "images/nb/projets/particules.webp", "link": "https://gabyaillet.github.io/port/projets.html", "text": "Un moteur de particules : position, vitesse, accélération et durée de vie de chaque point."}, {"name": "Maison Brioche", "cat": "Boulangerie", "st": "Concept fictif", "img": "images/nb/projets/concept-1.webp", "link": "", "text": "La carte du jour, les horaires et la commande à emporter, lisibles d'un coup d'œil sur téléphone."}, {"name": "Atelier Ligne", "cat": "Cabinet d'architecte", "st": "Concept fictif", "img": "images/nb/projets/concept-2.webp", "link": "", "text": "Un site sobre où les projets du cabinet prennent toute la place."}, {"name": "Le Petit Comptoir", "cat": "Bistrot", "st": "Concept fictif", "img": "images/nb/projets/concept-3.webp", "link": "", "text": "La carte, la réservation et l'ambiance du bistrot sur une seule page."}, {"name": "Pétale", "cat": "Fleuriste", "st": "Concept fictif", "img": "images/nb/projets/concept-4.webp", "link": "", "text": "Les bouquets de la semaine et la livraison, pour une fleuriste de quartier."}, {"name": "Garage du Pont", "cat": "Garage", "st": "Concept fictif", "img": "images/nb/projets/concept-5.webp", "link": "", "text": "Les services, les tarifs affichés et la prise de rendez-vous pour un garage."}, {"name": "Élan", "cat": "Coach sportif", "st": "Concept fictif", "img": "images/nb/projets/concept-6.webp", "link": "", "text": "Les séances, les formules et le contact direct pour un coach sportif."}]; window.OBTURA_PHOTOS = ["images/nb/canopee.webp", "images/nb/nuages.webp", "images/nb/ponton.webp", "images/nb/cretes.webp", "images/nb/neige.webp", "images/nb/lac.webp", "images/nb/collines.webp", "images/nb/ocean.webp", "images/nb/brume.webp", "images/nb/sentier.webp"];</script>
   <script src="vendor/lenis.min.js"></script>
   <script>
 /* Page Projets : la chorégraphie au défilement, séquence par séquence (voir proj.css). */
@@ -622,7 +633,9 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     const walked = Math.pow(seg(p, .02, .9), 1.2) * (NP - 14);
     // les cartes ont leur vraie taille (pas d'agrandissement) : l'image reste nette
     const Lpx = Math.round(geo().L) + 'px'; if (deck.style.getPropertyValue('--cw') !== Lpx) deck.style.setProperty('--cw', Lpx);
-    C.forEach((c, i) => { const s = slab(i, walked); put(c, s); c.style.zIndex = Math.round(5000 + s.z); });
+    C.forEach((c, i) => { const s = slab(i, walked); put(c, s);
+      // la profondeur 3D range déjà les cartes : pas de z-index à changer ; une carte invisible sort du rendu
+      const hid = s.o < .005 ? 'hidden' : 'visible'; if (c.style.visibility !== hid) c.style.visibility = hid; });
     TX.forEach((el, k) => placeText(el, TXK[k], walked, k === 1 ? 1 : -1));
     cue.style.opacity = (1 - ss(seg(p, .02, .08))).toFixed(3);
     // sortie : on pousse dans le chemin, qui s'efface dans un flou, et la grille des projets se pose à sa place

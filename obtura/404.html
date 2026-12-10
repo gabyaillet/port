@@ -9,10 +9,17 @@
 <meta property="og:description" content="Cette page n'existe pas, ou plus.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600&display=swap">
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>/*ARRIVE*/try{if(sessionStorage.getItem('obtura-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},3000)}}catch(e){}</script>
+<style>/* polices hébergées sur le site (licence SIL OFL, fichiers dans fonts/) : plus d'appel à Google Fonts */
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/inter-tight-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+</style>
 <style>
 /* ==========================================================================
    Pages intérieures d'Obtura (Projets, Services, Contact, Mentions légales, 404).
@@ -218,7 +225,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 .poster .txt { font: 400 .95rem/1.5 var(--f-sans) !important; letter-spacing: 0 !important; text-transform: none !important; text-align: left !important; color: var(--grey); }
 @media (max-width: 560px) { .ct-main .mail, .mail { font-size: clamp(1.5rem, 7.6vw, 2.2rem) !important; overflow-wrap: normal !important; } }
 /* noir et blanc (10/12/2026) : toutes les photos et captures passent en niveaux de gris */
-img, video, .ring canvas { filter: grayscale(1); }
+video { filter: grayscale(1); }   /* les images sont déjà en noir et blanc (images/nb, 11/12/2026) : plus de filtre recalculé */
 /* blanc dominant (10/12/2026) : plus de grandes zones noires, le noir reste pour le texte et les détails */
 .tone { display: none !important; }
 .p-mosaic { background: transparent !important; }
@@ -262,8 +269,12 @@ h1 em, h2 em, .nf .big.a, #t-404 {
 .mail:hover { background-size: 100% 2px; }
 
 /* noirs adoucis sur les captures de projets (11/12/2026) : les fonds noirs purs deviennent anthracite (~#272727, comme Trionn) */
-.deck .card img, .gi img, .ring canvas, #zoom-img, .tend .gi img { filter: grayscale(1) contrast(.74) brightness(1.1) !important; }
+.ring canvas { filter: none !important; }   /* captures de projets : noirs adoucis directement dans les fichiers images/nb/projets */
 .deck .card, .gi { background: #2A2A2A !important; }
+
+/* finitions (11/12/2026) : contour net au clavier, pied de page rendu seulement quand il approche */
+:where(a, button, input, textarea, summary, [tabindex]):focus-visible { outline: 2px solid #212121; outline-offset: 3px; border-radius: 4px; }
+.foot { content-visibility: auto; contain-intrinsic-size: auto 640px; }
 /*END-MIN-CSS*/
 </style>
 </head>

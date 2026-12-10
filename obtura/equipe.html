@@ -6,9 +6,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Équipe · Obtura Studio</title>
 <meta name="description" content="Arthur Goubill et Gabriel Aillet, cofondateurs d'Obtura Studio à Nantes, et notre méthode pour créer votre site.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* polices hébergées sur le site (licence SIL OFL, fichiers dans fonts/) : plus d'appel à Google Fonts */
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/inter-tight-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+</style>
 <script>/*ARRIVE*/try{if(sessionStorage.getItem('obtura-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},3000)}}catch(e){}</script>
 <style>
 /* ==========================================================================
@@ -153,7 +160,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 .card:nth-child(1) { background: linear-gradient(150deg, #2F45FF, #7A3CFF) !important; }
 .card:nth-child(2) { background: linear-gradient(150deg, #FF4F8B, #FF8A3D) !important; }
 .card:nth-child(3) { background: linear-gradient(150deg, #22C1FF, #2F45FF) !important; }
-.media img, .media video { filter: grayscale(1) contrast(1.1) !important; opacity: .42; mix-blend-mode: luminosity; }
+.media img, .media video { filter: none !important; opacity: .34; }   /* photos déjà en gris (fichiers -nb) : aucun filtre recalculé, sans mode de fusion */   /* sans mode de fusion : bien plus fluide */
 .card::after { background: linear-gradient(180deg, rgba(4, 5, 8, .28), rgba(4, 5, 8, 0)) !important; }
 .card h2, .pres { color: #FFFFFF !important; }
 .pres { background: rgba(4, 5, 8, .12) !important; }
@@ -187,7 +194,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 .poster .txt { font: 400 .95rem/1.5 var(--f-sans) !important; letter-spacing: 0 !important; text-transform: none !important; text-align: left !important; color: var(--grey); }
 @media (max-width: 560px) { .ct-main .mail, .mail { font-size: clamp(1.5rem, 7.6vw, 2.2rem) !important; overflow-wrap: normal !important; } }
 /* noir et blanc (10/12/2026) : toutes les photos et captures passent en niveaux de gris */
-img, video, .ring canvas { filter: grayscale(1); }
+video { filter: grayscale(1); }   /* les images sont déjà en noir et blanc (images/nb, 11/12/2026) : plus de filtre recalculé */
 /* blanc dominant (10/12/2026) : plus de grandes zones noires, le noir reste pour le texte et les détails */
 .tone { display: none !important; }
 .p-mosaic { background: transparent !important; }
@@ -231,8 +238,12 @@ h1 em, h2 em, .nf .big.a, #t-404 {
 .mail:hover { background-size: 100% 2px; }
 
 /* noirs adoucis sur les captures de projets (11/12/2026) : les fonds noirs purs deviennent anthracite (~#272727, comme Trionn) */
-.deck .card img, .gi img, .ring canvas, #zoom-img, .tend .gi img { filter: grayscale(1) contrast(.74) brightness(1.1) !important; }
+.ring canvas { filter: none !important; }   /* captures de projets : noirs adoucis directement dans les fichiers images/nb/projets */
 .deck .card, .gi { background: #2A2A2A !important; }
+
+/* finitions (11/12/2026) : contour net au clavier, pied de page rendu seulement quand il approche */
+:where(a, button, input, textarea, summary, [tabindex]):focus-visible { outline: 2px solid #212121; outline-offset: 3px; border-radius: 4px; }
+.foot { content-visibility: auto; contain-intrinsic-size: auto 640px; }
 /*END-MIN-CSS*/
 </style>
 </head>
@@ -251,9 +262,9 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     <div class="stage">
       <!-- Pour changer un visuel : remplacez l'image dans .media (ou mettez une <video autoplay muted loop playsinline>). -->
       <!-- À COMPLÉTER : photo d'Arthur (en attendant, une photo de nature). -->
-      <article class="card short" tabindex="0" role="button" aria-label="Arthur : voir la présentation"><div class="media"><img src="images/equipe/flou-arthur.jpg" alt="" decoding="async" style="object-position: 50% 45%"></div><h2>Arthur</h2></article>
-      <article class="card" tabindex="0" role="button" aria-label="Gabriel : voir la présentation"><div class="media"><img src="images/equipe/flou-gabriel.jpg" alt="" decoding="async" style="object-position: 50% 30%"></div><h2>Gabriel</h2></article>
-      <article class="card tint short" tabindex="0" role="button" aria-label="Notre méthode : voir la présentation"><div class="media"><img src="images/equipe/flou-methode.jpg" alt="" decoding="async"></div><h2>Notre méthode</h2></article>
+      <article class="card short" tabindex="0" role="button" aria-label="Arthur : voir la présentation"><div class="media"><img src="images/equipe/flou-arthur-nb.jpg" alt="" decoding="async" style="object-position: 50% 45%"></div><h2>Arthur</h2></article>
+      <article class="card" tabindex="0" role="button" aria-label="Gabriel : voir la présentation"><div class="media"><img src="images/equipe/flou-gabriel-nb.jpg" alt="" decoding="async" style="object-position: 50% 30%"></div><h2>Gabriel</h2></article>
+      <article class="card tint short" tabindex="0" role="button" aria-label="Notre méthode : voir la présentation"><div class="media"><img src="images/equipe/flou-methode-nb.jpg" alt="" decoding="async"></div><h2>Notre méthode</h2></article>
       <!-- Présentations : la carte cliquée prend toute la page, puis ces textes apparaissent par-dessus -->
       <section class="pres" id="pres-0" role="region" tabindex="-1" aria-labelledby="pn-0">
         <div class="in">
