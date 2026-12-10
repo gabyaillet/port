@@ -232,7 +232,7 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 .tend { position: absolute; left: 50%; top: 50%; width: calc(min(100vw, 100vh) * 1.84); aspect-ratio: 1; z-index: 4; background: #FFFFFF; opacity: 0; transform: translate(-50%, -50%) scale(.02); pointer-events: none; box-shadow: 0 0 0 1px #D8D8D8; will-change: transform; }
 
 /* la grille arrive juste après la sortie du tunnel, sans chevaucher les cartes */
-.work { margin-top: -60vh; }
+.work { margin-top: -100vh; margin-top: -100svh; }
 
 /* ---------- intro Projets, petite et éditoriale (10/12/2026) ---------- */
 .s3-top { position: absolute; left: var(--gl, 16px); right: var(--gr, 16px); top: clamp(5.5rem, 15vh, 9rem); display: grid; gap: .9rem; justify-items: center; text-align: center; }
@@ -348,6 +348,10 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 /* textes plantés au bord du chemin (11/12/2026) : placés par proj.js, ils grandissent quand on avance */
 .tx { left: 0 !important; right: auto !important; top: 0 !important; margin: 0 !important; width: min(25rem, 30vw); transform-origin: 50% 50%; will-change: transform, opacity; }
 @media (max-width: 860px) { .tx { width: min(21rem, 84vw); } }
+
+/* fin du chemin (11/12/2026) : la page du dessous s'ouvre dans un carré, plus de carré blanc */
+.tend { left: 0; top: 0; inset: 0; width: auto; aspect-ratio: auto; opacity: 1; transform: none; box-shadow: none; background: #FFFFFF; overflow: hidden; visibility: hidden; clip-path: inset(50% 50% 50% 50%); will-change: clip-path; }
+.tend .ghost { margin: 0 !important; visibility: visible !important; }
 
 html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
@@ -562,7 +566,11 @@ h1 em, h2 em, .tx-t em, #hero-mark, .nf .big.a, #t-404 {
   }
 
   /* ================= la scène du haut : un chemin de cartes posées au sol, comme des dalles japonaises ================= */
-  const flow = $('#flow'), deck = $('.deck'), cue = $('.cue'), tend = $('.tend');
+  const flow = $('#flow'), deck = $('.deck'), cue = $('.cue'), tend = $('.tend'), work = $('.work');
+  // la fin du chemin s'ouvre sur la page du dessous : une copie de son haut grandit depuis le fond, puis la vraie page prend le relais
+  const ghost = work.cloneNode(true); ghost.removeAttribute('aria-labelledby'); ghost.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  ghost.querySelectorAll('a, button').forEach(n => n.setAttribute('tabindex', '-1')); ghost.querySelectorAll('.gi').forEach(n => n.classList.add('in'));
+  ghost.querySelectorAll('img').forEach(n => n.loading = 'eager'); ghost.classList.add('ghost'); ghost.inert = true; tend.appendChild(ghost);
   const TX = [$('.tx-l'), $('.tx-r')];
   const NP = 34, C = Array.from({ length: NP }, (_, i) => make(deck, i));
   const K = ['x', 'y', 'z', 'rz', 'ry', 'rx', 'rz2', 's', 'o'], DEF = { x: 0, y: 0, z: 0, rz: 0, ry: 0, rx: 0, rz2: 0, s: 1, o: 1 };
@@ -594,10 +602,12 @@ h1 em, h2 em, .tx-t em, #hero-mark, .nf .big.a, #t-404 {
     C.forEach((c, i) => { const s = slab(i, walked); put(c, s); c.style.zIndex = Math.round(5000 + s.z); });
     TX.forEach((el, k) => placeText(el, TXK[k], walked, k ? 1 : -1));
     cue.style.opacity = (1 - ss(seg(p, .02, .08))).toFixed(3);
-    // sortie : la lumière du fond (un carré blanc) grandit jusqu'à couvrir l'écran
-    const e = ss(seg(p, .8, .92)), sq = Math.min(W, H) * .92 * 2;
-    tend.style.transform = `translate(-50%,-50%) scale(${(.02 + e * (Math.hypot(W, H) / sq * 1.02)).toFixed(4)})`;
-    tend.style.opacity = (ss(seg(p, .78, .82))).toFixed(3);
+    // sortie : la page du dessous s'ouvre dans un carré qui part du fond du chemin et grandit jusqu'à tout l'écran
+    const e = ss(seg(p, .8, .985)), side = lerp(Math.min(W, H) * .03, Math.max(W, H), e);
+    const ix = Math.max(0, (W - side) / 2), iy = Math.max(0, (H - side) / 2);
+    tend.style.clipPath = `inset(${iy.toFixed(1)}px ${ix.toFixed(1)}px ${iy.toFixed(1)}px ${ix.toFixed(1)}px)`;
+    tend.style.visibility = p < .79 ? 'hidden' : 'visible';
+    work.style.visibility = p < .999 ? 'hidden' : 'visible';
   }
 
   /* ================= séquence 5 : la grille et le zoom ================= */
