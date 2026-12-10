@@ -353,6 +353,11 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 .tend { left: 0; top: 0; inset: 0; width: auto; aspect-ratio: auto; opacity: 1; transform: none; box-shadow: none; background: #FFFFFF; overflow: hidden; visibility: hidden; clip-path: inset(50% 50% 50% 50%); will-change: clip-path; }
 .tend .ghost { margin: 0 !important; visibility: visible !important; }
 
+/* sortie du chemin (11/12/2026) : le chemin s'efface dans un flou, la grille se pose à sa place */
+.dkw { position: absolute; inset: 0; z-index: 2; perspective: 900px; perspective-origin: 50% 50%; will-change: opacity, transform, filter; }
+.fstage { perspective: none; }
+.tend { clip-path: none !important; opacity: 0; background: transparent; }
+
 html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 /*NAV-CSS*/
@@ -439,12 +444,14 @@ img, video, .ring canvas { filter: grayscale(1); }
 
 /* ---------- un peu de couleur sur chaque page (11/12/2026), seulement sur l'essentiel ---------- */
 /* les mots mis en avant dans les grands titres */
-h1 em, h2 em, .tx-t em, #hero-mark, .nf .big.a, #t-404 {
+h1 em, h2 em, .nf .big.a, #t-404 {
   background: linear-gradient(100deg, #2F45FF 0%, #7A3CFF 35%, #FF4F8B 70%, #FF8A3D 100%) !important;
   -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent; padding-right: .06em; }
 .sl-big em { font-style: normal; background: linear-gradient(100deg, #7FA0FF 0%, #B48CFF 35%, #FF8DB4 70%, #FFB27A 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; }
 /* la page en cours dans le menu */
 .top nav a.here::after { height: 2px !important; background: var(--fan) !important; }
+/* page Projets : les textes restent en noir */
+.build h2 em, .tx-t em { background: none !important; color: inherit !important; -webkit-text-fill-color: currentColor; }
 /* le + des projets et le lien e-mail */
 .gi .plus { background: var(--fan) !important; color: #FFFFFF !important; border: 0 !important; }
 .mail { background: var(--fan) no-repeat 0 100% / 0 2px; transition: background-size .6s cubic-bezier(.16, 1, .3, 1); }
@@ -487,7 +494,7 @@ h1 em, h2 em, .tx-t em, #hero-mark, .nf .big.a, #t-404 {
   <section class="flow" id="flow" aria-labelledby="t-proj">
     <div class="fstage">
       <div class="tbg" aria-hidden="true"></div>
-      <div class="deck" aria-hidden="true"></div>
+      <div class="dkw"><div class="deck" aria-hidden="true"></div></div>
       <div class="tx tx-l">
         <p class="tx-k">Projets <span>(10)</span></p>
         <h1 class="tx-t" id="t-proj">Pensé pour votre métier, <em>réglé pour le clic.</em></h1>
@@ -566,11 +573,12 @@ h1 em, h2 em, .tx-t em, #hero-mark, .nf .big.a, #t-404 {
   }
 
   /* ================= la scène du haut : un chemin de cartes posées au sol, comme des dalles japonaises ================= */
-  const flow = $('#flow'), deck = $('.deck'), cue = $('.cue'), tend = $('.tend'), work = $('.work');
+  const flow = $('#flow'), deck = $('.deck'), dkw = $('.dkw'), cue = $('.cue'), tend = $('.tend'), work = $('.work');
   // la fin du chemin s'ouvre sur la page du dessous : une copie de son haut grandit depuis le fond, puis la vraie page prend le relais
   const ghost = work.cloneNode(true); ghost.removeAttribute('aria-labelledby'); ghost.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
   ghost.querySelectorAll('a, button').forEach(n => n.setAttribute('tabindex', '-1')); ghost.querySelectorAll('.gi').forEach(n => n.classList.add('in'));
   ghost.querySelectorAll('img').forEach(n => n.loading = 'eager'); ghost.classList.add('ghost'); ghost.inert = true; tend.appendChild(ghost);
+  const GI = [...ghost.querySelectorAll('.gi')], GH = ghost.querySelector('.work-head'); GI.forEach(n => { n.style.transition = 'none'; });
   const TX = [$('.tx-l'), $('.tx-r')];
   const NP = 34, C = Array.from({ length: NP }, (_, i) => make(deck, i));
   const K = ['x', 'y', 'z', 'rz', 'ry', 'rx', 'rz2', 's', 'o'], DEF = { x: 0, y: 0, z: 0, rz: 0, ry: 0, rx: 0, rz2: 0, s: 1, o: 1 };
@@ -580,11 +588,11 @@ h1 em, h2 em, .tx-t em, #hero-mark, .nf .big.a, #t-404 {
   // dalle k : posée au sol, à peine décalée ; les plus lointaines apparaissent doucement dans le fond
   const SIDE = [-.035, .03, -.015, .04, -.03, .015, -.04, .025];
   const ROT = [-1.2, 1, -.6, 1.4, -1, .6, -1.4, .8];
-  const geo = () => { const W = innerWidth, H = innerHeight, S = Math.min(W, H) * .46, L = S * 1.05; return { W, H, S, L, step: L * 1.12, near: 520, per: 900 }; };
+  const geo = () => { const W = innerWidth, H = innerHeight, S = Math.min(W, H) * .46, L = Math.min(S * 2.2, W * .62); return { W, H, S, L, step: L * .95, near: 520, per: 900 }; };
   const slab = (k, walked) => { const { W, H, S, L, step, near } = geo(), sc = L / cwPx();
     const z = near - 260 - (k - walked) * step;
     const o = ss(seg(z, -step * 13, -step * 10)) * (1 - ss(seg(z, near - 140, near + 40)));
-    return { x: W * .5 + SIDE[k % 8] * L, y: H * .5 + S, z, rx: 90, rz2: ROT[k % 8], s: sc, o }; };
+    return { x: W * .5 + SIDE[k % 8] * L, y: H * .5 + S * .62, z, rx: 90, rz2: ROT[k % 8], s: sc, o }; };
   // les textes sont plantés au bord du chemin : on les voit de loin, ils grandissent quand on avance vers eux
   const TXK = [5, 12];
   const placeText = (el, k, walked, side) => { const { W, H, step, near, per } = geo(), mob = W < 860;
@@ -602,11 +610,17 @@ h1 em, h2 em, .tx-t em, #hero-mark, .nf .big.a, #t-404 {
     C.forEach((c, i) => { const s = slab(i, walked); put(c, s); c.style.zIndex = Math.round(5000 + s.z); });
     TX.forEach((el, k) => placeText(el, TXK[k], walked, k ? 1 : -1));
     cue.style.opacity = (1 - ss(seg(p, .02, .08))).toFixed(3);
-    // sortie : la page du dessous s'ouvre dans un carré qui part du fond du chemin et grandit jusqu'à tout l'écran
-    const e = ss(seg(p, .8, .985)), side = lerp(Math.min(W, H) * .03, Math.max(W, H), e);
-    const ix = Math.max(0, (W - side) / 2), iy = Math.max(0, (H - side) / 2);
-    tend.style.clipPath = `inset(${iy.toFixed(1)}px ${ix.toFixed(1)}px ${iy.toFixed(1)}px ${ix.toFixed(1)}px)`;
-    tend.style.visibility = p < .79 ? 'hidden' : 'visible';
+    // sortie : on pousse dans le chemin, qui s'efface dans un flou, et la grille des projets se pose à sa place
+    const e = ss(seg(p, .8, .9));
+    dkw.style.opacity = (1 - e).toFixed(3);
+    dkw.style.transform = e > 0 ? `scale(${(1 + e * .22).toFixed(3)})` : '';
+    dkw.style.filter = e > .01 ? `blur(${(e * 10).toFixed(1)}px)` : '';
+    const g = ss(seg(p, .88, .97));
+    tend.style.visibility = g < .005 ? 'hidden' : 'visible';
+    tend.style.opacity = g.toFixed(3);
+    GH.style.transform = `translateY(${((1 - g) * 40).toFixed(1)}px)`;
+    GI.forEach((n, i) => { const t = ss(seg(p, .885 + (i % 4) * .014 + Math.floor(i / 4) * .01, .955 + (i % 4) * .008 + Math.floor(i / 4) * .008));
+      n.style.opacity = t.toFixed(3); n.style.transform = `translateY(${((1 - t) * 70).toFixed(1)}px)`; });
     work.style.visibility = p < .999 ? 'hidden' : 'visible';
   }
 
