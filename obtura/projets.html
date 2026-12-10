@@ -590,8 +590,8 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   const put = (c, s0) => { const s = mx(s0, s0, 0); c.style.transform = `translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,${s.z.toFixed(0)}px) translate(-50%,-50%) rotateZ(${s.rz.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg) rotateX(${s.rx.toFixed(2)}deg) rotateZ(${s.rz2.toFixed(2)}deg) scale(${s.s.toFixed(3)})`; c.style.opacity = clamp(s.o).toFixed(3); };
   const cwPx = () => C[0].offsetWidth || 200;
   // dalle k : posée au sol, à peine décalée ; les plus lointaines apparaissent doucement dans le fond
-  const SIDE = [-.035, .03, -.015, .04, -.03, .015, -.04, .025];
-  const ROT = [-1.2, 1, -.6, 1.4, -1, .6, -1.4, .8];
+  const SIDE = [0, 0, 0, 0, 0, 0, 0, 0];   // cartes alignées (essai 11/12) ; ancien décalage : [-.035, .03, -.015, .04, -.03, .015, -.04, .025]
+  const ROT = [0, 0, 0, 0, 0, 0, 0, 0];      // ancienne rotation : [-1.2, 1, -.6, 1.4, -1, .6, -1.4, .8]
   const geo = () => { const W = innerWidth, H = innerHeight, S = Math.min(W, H) * .46, L = Math.min(S * 1.55, W * .46); return { W, H, S, L, step: L * .95, near: 520, per: 900 }; };
   const slab = (k, walked) => { const { W, H, S, L, step, near } = geo(), sc = 1;
     const z = near - 260 - (k - walked) * step;
