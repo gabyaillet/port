@@ -592,7 +592,7 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   // dalle k : posée au sol, à peine décalée ; les plus lointaines apparaissent doucement dans le fond
   const SIDE = [-.035, .03, -.015, .04, -.03, .015, -.04, .025];
   const ROT = [-1.2, 1, -.6, 1.4, -1, .6, -1.4, .8];
-  const geo = () => { const W = innerWidth, H = innerHeight, S = Math.min(W, H) * .46, L = Math.min(S * 1.75, W * .52); return { W, H, S, L, step: L * .95, near: 520, per: 900 }; };
+  const geo = () => { const W = innerWidth, H = innerHeight, S = Math.min(W, H) * .46, L = Math.min(S * 1.55, W * .46); return { W, H, S, L, step: L * .95, near: 520, per: 900 }; };
   const slab = (k, walked) => { const { W, H, S, L, step, near } = geo(), sc = 1;
     const z = near - 260 - (k - walked) * step;
     const yFar = H * .5 + S * .62 * 900 / Math.max(60, 900 - (z - L * .3125));   // bord lointain de la carte à l'écran
