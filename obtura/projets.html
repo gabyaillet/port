@@ -508,6 +508,10 @@ h1 em, h2 em, .nf .big.a, #t-404 {
         <p class="tx-t">Un site rapide <em>garde ses visiteurs.</em></p>
         <p class="tx-p">Le design, le code et le suivi avancent ensemble, dans une seule direction : vos clients.</p>
       </div>
+      <div class="tx tx-l tx-l2">
+        <p class="tx-t">Nos projets, <em>un par un.</em></p>
+        <p class="tx-p">Sites en ligne, projets d'IUT et concepts : voici ce qu'on a construit.</p>
+      </div>
       <div class="tend" aria-hidden="true"></div>
       <div class="cue" aria-hidden="true">Défiler pour explorer<i></i></div>
     </div>
@@ -583,7 +587,7 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   ghost.querySelectorAll('a, button').forEach(n => n.setAttribute('tabindex', '-1')); ghost.querySelectorAll('.gi').forEach(n => n.classList.add('in'));
   ghost.querySelectorAll('img').forEach(n => n.loading = 'eager'); ghost.classList.add('ghost'); ghost.inert = true; tend.appendChild(ghost);
   const GI = [...ghost.querySelectorAll('.gi')], GH = ghost.querySelector('.work-head'); GI.forEach(n => { n.style.transition = 'none'; });
-  const TX = [$('.tx-l'), $('.tx-r')];
+  const TX = [$('.tx-l'), $('.tx-r'), $('.tx-l2')];
   const NP = 34, C = Array.from({ length: NP }, (_, i) => make(deck, i));
   const K = ['x', 'y', 'z', 'rz', 'ry', 'rx', 'rz2', 's', 'o'], DEF = { x: 0, y: 0, z: 0, rz: 0, ry: 0, rx: 0, rz2: 0, s: 1, o: 1 };
   const mx = (a, b, t) => { const o = {}; for (const k of K) o[k] = lerp(a[k] ?? DEF[k], b[k] ?? DEF[k], t); return o; };
@@ -599,7 +603,7 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     const o = ss(seg(z, -step * 13, -step * 10)) * (1 - ss((yFar - H) / (H * .06))) * (z < 820 ? 1 : 0);
     return { x: W * .5 + SIDE[k % 8] * L, y: H * .5 + S * .62, z, rx: 90, rz2: ROT[k % 8], s: sc, o }; };
   // les textes sont plantés au bord du chemin : on les voit de loin, ils grandissent quand on avance vers eux
-  const TXK = [5, 12];
+  const TXK = [5, 12, 17];
   const placeText = (el, k, walked, side) => { const { W, H, step, near, per } = geo(), mob = W < 860;
     const z = near - 260 - (k - walked) * step, f = per / (per - Math.min(z, per - 60));
     const X = mob ? W * .5 : W * (side < 0 ? .23 : .77), Y = mob ? H * .26 : H * .44;
@@ -615,7 +619,7 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     // les cartes ont leur vraie taille (pas d'agrandissement) : l'image reste nette
     const Lpx = Math.round(geo().L) + 'px'; if (deck.style.getPropertyValue('--cw') !== Lpx) deck.style.setProperty('--cw', Lpx);
     C.forEach((c, i) => { const s = slab(i, walked); put(c, s); c.style.zIndex = Math.round(5000 + s.z); });
-    TX.forEach((el, k) => placeText(el, TXK[k], walked, k ? 1 : -1));
+    TX.forEach((el, k) => placeText(el, TXK[k], walked, k === 1 ? 1 : -1));
     cue.style.opacity = (1 - ss(seg(p, .02, .08))).toFixed(3);
     // sortie : on pousse dans le chemin, qui s'efface dans un flou, et la grille des projets se pose à sa place
     const e = ss(seg(p, .8, .9));
