@@ -15,10 +15,10 @@
    Page Équipe : trois cartes qui montent en cascade (Arthur, Gabriel, Notre méthode),
    l'agrandissement au survol, la carte de Gabriel qui prend tout l'écran au défilement.
    Au clic, la carte monte et affiche sa présentation ; les autres restent en onglets en bas.
-   Palette : Stone Linen #F2F2F0 (60), Gallery Blue #0C0C0C (30), Burnt Terracotta #8C8C8C (10).
+   Palette : Stone Linen #FFFFFF (60), Gallery Blue #212121 (30), Burnt Terracotta #9C9C9C (10).
    ========================================================================== */
 :root {
-  --linen: #F2F2F0; --blue: #0C0C0C; --navy: #050505; --terra: #8C8C8C;
+  --linen: #FFFFFF; --blue: #212121; --navy: #040508; --terra: #9C9C9C;
   --f-big: "Anton", Impact, "Arial Narrow", sans-serif;
   --f-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --out: cubic-bezier(.16, 1, .3, 1); --io: cubic-bezier(.76, 0, .24, 1);
@@ -48,7 +48,7 @@ a { color: inherit; text-decoration: none; }
 .side a { position: relative; display: inline-flex; align-items: center; gap: .4rem; padding: .45rem 0; }
 .side a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .2rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--out); }
 .side a:hover::after { transform: scaleX(1); transform-origin: left; }
-.side a[aria-current] { padding: .45rem .85rem; border-radius: 99px; background: rgba(12, 12, 12, .08); box-shadow: inset 0 0 0 1px rgba(12, 12, 12, .28); transition: background .5s, box-shadow .5s; }
+.side a[aria-current] { padding: .45rem .85rem; border-radius: 99px; background: rgba(33, 33, 33, .08); box-shadow: inset 0 0 0 1px rgba(33, 33, 33, .28); transition: background .5s, box-shadow .5s; }
 .side a[aria-current]::after { content: none; }
 .top.light .side a[aria-current] { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); }
 .cta { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; padding: .62rem 1.15rem; border-radius: 99px; background: var(--blue); color: var(--linen); font-size: .86rem; font-weight: 500; transition: background .5s, color .5s; }
@@ -74,7 +74,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 /* ---------- pied de page (le même que sur les autres pages) ---------- */
 .foot { position: relative; z-index: 1; background: var(--linen); padding: 3rem clamp(16px, 5vw, 72px) 1.6rem; display: grid; gap: 2.4rem; }
 .foot .sign { margin: 0; font: 400 clamp(5rem, 22vw, 20rem)/1 var(--f-big); text-transform: uppercase; letter-spacing: -.01em; }
-.foot .sign span { font: 300 .3em/1 var(--f-sans); letter-spacing: -.02em; color: #5E5E5E; text-transform: none; margin-left: .15em; vertical-align: .55em; }
+.foot .sign span { font: 300 .3em/1 var(--f-sans); letter-spacing: -.02em; color: #434343; text-transform: none; margin-left: .15em; vertical-align: .55em; }
 .foot .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; font-size: .9rem; }
 .foot .row a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--terra); }
 
@@ -82,7 +82,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 .scroller { position: relative; height: 220vh; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .card { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden; border-radius: 22px 22px 0 0;
-  background: var(--navy); will-change: transform; cursor: pointer; box-shadow: 0 -10px 30px -18px rgba(5, 5, 5, .5); }
+  background: var(--navy); will-change: transform; cursor: pointer; box-shadow: 0 -10px 30px -18px rgba(4, 5, 8, .5); }
 .pres:focus { outline: none; }
 .card:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--terra); }
 /* emplacement du média : une image ou une vidéo dans .media (flou + mouvement lent) */
@@ -92,14 +92,14 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 .media img, .media video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.12); animation: drift 14s ease-in-out infinite alternate; }
 .card:nth-child(2) .media img { animation-duration: 17s; animation-direction: alternate-reverse; }
 .card.tint { background: var(--blue); }
-.card::after { content: ""; position: absolute; inset: 0 0 auto; height: 60vh; background: linear-gradient(180deg, rgba(5, 5, 5, .45), rgba(5, 5, 5, 0)); pointer-events: none; }
+.card::after { content: ""; position: absolute; inset: 0 0 auto; height: 60vh; background: linear-gradient(180deg, rgba(4, 5, 8, .45), rgba(4, 5, 8, 0)); pointer-events: none; }
 @keyframes drift { 0% { transform: scale(1.12) translate3d(-3%, -2%, 0) rotate(-1.5deg); } 100% { transform: scale(1.22) translate3d(3%, 2%, 0) rotate(1.5deg); } }
 .card h2 { position: relative; z-index: 1; margin: 0; padding: clamp(.8rem, 2vh, 1.3rem) clamp(1.1rem, 2.6vw, 2.4rem); font: 300 clamp(1.5rem, 3vw, 3rem)/1 var(--f-sans); letter-spacing: -.02em; color: #fff;
   opacity: 0; transform: translateY(14px); transition: opacity .7s var(--out), transform .7s var(--out); }
 .card.titled h2 { opacity: 1; transform: none; }
 
 /* ---------- présentation : la carte cliquée monte, les autres restent en onglets en bas ---------- */
-.pres { position: absolute; inset: var(--gap-top, 0px) var(--gut, 0px) var(--tabs, 0px) var(--gut, 0px); border-radius: var(--rad, 0px) var(--rad, 0px) 0 0; z-index: 10; overflow-y: auto; overscroll-behavior: contain; color: #fff; background: rgba(5, 5, 5, .38); box-shadow: 0 var(--tabs, 0px) 0 rgba(5, 5, 5, .38);
+.pres { position: absolute; inset: var(--gap-top, 0px) var(--gut, 0px) var(--tabs, 0px) var(--gut, 0px); border-radius: var(--rad, 0px) var(--rad, 0px) 0 0; z-index: 10; overflow-y: auto; overscroll-behavior: contain; color: #fff; background: rgba(4, 5, 8, .38); box-shadow: 0 var(--tabs, 0px) 0 rgba(4, 5, 8, .38);
   padding: clamp(1.6rem, 5vh, 3rem) clamp(16px, 4vw, 56px) clamp(1.5rem, 5vh, 3rem); opacity: 0; visibility: hidden; transition: opacity .45s, visibility 0s .45s; }
 .pres.on { opacity: 1; visibility: visible; transition: opacity .45s; }
 .pres .in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; max-width: 1280px; min-height: 100%; }
@@ -116,7 +116,7 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 .pres ol b { display: block; margin-bottom: .3rem; font: 400 1.1rem/1.1 var(--f-big); letter-spacing: .02em; opacity: 1; }
 .pres dd { margin: 0; font-size: .98rem; line-height: 1.45; }
 .pres dd a, .pres .go { text-decoration: underline; text-underline-offset: .2em; }
-.pres .go { display: inline-flex; align-items: center; margin-top: 1.6rem; padding: .8rem 1.3rem; border-radius: 99px; background: var(--terra); color: #050505; text-decoration: none; font-weight: 500; }
+.pres .go { display: inline-flex; align-items: center; margin-top: 1.6rem; padding: .8rem 1.3rem; border-radius: 99px; background: var(--terra); color: #040508; text-decoration: none; font-weight: 500; }
 /* les lignes montent l'une après l'autre */
 .pres .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--out), transform .8s var(--out); }
 .pres.on .rv { opacity: 1; transform: none; }
@@ -139,16 +139,16 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 }
 @media (prefers-reduced-motion: reduce) { .media img, .media video { animation: none; } }
 /* blanc dominant (10/12/2026) : cartes claires, photos éclaircies, texte noir */
-.card, .card.tint { background: #E6E6E4 !important; box-shadow: 0 -1px 0 rgba(12, 12, 12, .12), 0 -14px 30px -24px rgba(0, 0, 0, .25) !important; }
-.card:nth-child(2) { background: #DCDCDA !important; } .card:nth-child(3) { background: #D2D2D0 !important; }
+.card, .card.tint { background: #E6E4E2 !important; box-shadow: 0 -1px 0 rgba(33, 33, 33, .12), 0 -14px 30px -24px rgba(0, 0, 0, .25) !important; }
+.card:nth-child(2) { background: #DCDAD8 !important; } .card:nth-child(3) { background: #D2D0CE !important; }
 .media img, .media video { filter: grayscale(1) brightness(1.55) contrast(.55) !important; opacity: .55; }
-.card::after { background: linear-gradient(180deg, rgba(242, 242, 240, .6), rgba(242, 242, 240, 0)) !important; }
-.card h2, .pres { color: #0C0C0C !important; }
-.pres { background: rgba(242, 242, 240, .35) !important; }
-.pres dl div, .pres ol li { border-top-color: rgba(12, 12, 12, .25) !important; }
-.pres .go { background: #0C0C0C !important; color: #F2F2F0 !important; }
+.card::after { background: linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0)) !important; }
+.card h2, .pres { color: #212121 !important; }
+.pres { background: rgba(255, 255, 255, .35) !important; }
+.pres dl div, .pres ol li { border-top-color: rgba(33, 33, 33, .25) !important; }
+.pres .go { background: #212121 !important; color: #FFFFFF !important; }
 .top.light { color: inherit !important; }
-.top.light .cta { background: #0C0C0C !important; color: #F2F2F0 !important; }
+.top.light .cta { background: #212121 !important; color: #FFFFFF !important; }
 /*MIN-CSS*/
 /* ---------- Version minimaliste (08/12/2026, demande de Gabriel) ----------
    On garde tous les grands effets (intro, carrousel, page qui défile vers la droite, tunnel, cartes de l'équipe,
@@ -187,11 +187,11 @@ img, video, .ring canvas { filter: grayscale(1); }
 .p-contact .field input { color: var(--ink) !important; }
 .p-contact .field input::placeholder { color: var(--grey) !important; }
 .p-contact .note { color: var(--grey) !important; }
-.work, .pocket, .build, .p-note { color: var(--ink, #0C0C0C) !important; }
-.pill { background: #0C0C0C !important; color: #F2F2F0 !important; }
-.bform input, .bform textarea { color: #0C0C0C !important; background: transparent !important; border: 1px solid rgba(12, 12, 12, .3) !important; backdrop-filter: none !important; }
-.bform input::placeholder, .bform textarea::placeholder { color: #8C8C8C !important; }
-.bform .send { background: #0C0C0C !important; color: #F2F2F0 !important; }
+.work, .pocket, .build, .p-note { color: var(--ink, #212121) !important; }
+.pill { background: #212121 !important; color: #FFFFFF !important; }
+.bform input, .bform textarea { color: #212121 !important; background: transparent !important; border: 1px solid rgba(33, 33, 33, .3) !important; backdrop-filter: none !important; }
+.bform input::placeholder, .bform textarea::placeholder { color: #9C9C9C !important; }
+.bform .send { background: #212121 !important; color: #FFFFFF !important; }
 .phone { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .35) !important; }
 /*END-MIN-CSS*/
 </style>

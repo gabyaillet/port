@@ -15,7 +15,7 @@
 /* Layout : minimaliste. Le nom apparaît puis monte en haut de la page, le carrousel en tambour tourne seul en dessous ;
    puis les services en liste, une longue page qui défile vers la droite (le nom, les images, et le contact en pleine page). */
 :root {
-  --paper: #e8e7e4; --white: #efeeeb; --ink: #141414; --grey: #5d5d5a; --mute: #a9a8a4; --line: rgba(20, 20, 20, .14);
+  --paper: #E6E4E2; --white: #EFEFEF; --ink: #1C1C1C; --grey: #5C5C5C; --mute: #a9a8a4; --line: rgba(20, 20, 20, .14);
   --v1: #2f45ff; --v2: #7a3cff; --v3: #ff4f8b; --v4: #ff8a3d; --v5: #22c1ff;
   --f-mark: "Anton", Impact, "Arial Narrow", sans-serif;
   --f-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
@@ -251,25 +251,25 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 @media (prefers-reduced-motion: reduce) { .js .s-min li { opacity: 1; transform: none; } }
 
 /* ---------- Le bas de page en noir : le nom, les images et le contact enchaînent sans rupture ---------- */
-.hz { background: #111; color: #f2f2f0; }
-.p-name .foot { color: #8a8a86; }
-.p-name .foot p:nth-child(2) { color: #f2f2f0; }
+.hz { background: #111; color: #FFFFFF; }
+.p-name .foot { color: #8A8A8A; }
+.p-name .foot p:nth-child(2) { color: #FFFFFF; }
 .p-mosaic { background: #111; }
-.p-contact { color: #f2f2f0; }
-.p-contact .xs, .p-contact .foot { color: #8a8a86; }
-.p-contact .btn { background: #f2f2f0; color: #111; }
-.p-contact .btn.line { background: transparent; color: #f2f2f0; box-shadow: inset 0 0 0 1px rgba(242, 242, 240, .35); }
-.p-contact .btn:focus-visible { outline-color: #f2f2f0; }
-.p-contact .field { border-color: rgba(242, 242, 240, .3); }
-.p-contact .field input { color: #f2f2f0; }
-.p-contact .field input::placeholder { color: #6b6b67; }
-.p-contact .note { color: #8a8a86; }
-.p-contact .facts div { border-color: rgba(242, 242, 240, .14); }
+.p-contact { color: #FFFFFF; }
+.p-contact .xs, .p-contact .foot { color: #8A8A8A; }
+.p-contact .btn { background: #FFFFFF; color: #111; }
+.p-contact .btn.line { background: transparent; color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+.p-contact .btn:focus-visible { outline-color: #FFFFFF; }
+.p-contact .field { border-color: rgba(255, 255, 255, .3); }
+.p-contact .field input { color: #FFFFFF; }
+.p-contact .field input::placeholder { color: #5C5C5C; }
+.p-contact .note { color: #8A8A8A; }
+.p-contact .facts div { border-color: rgba(255, 255, 255, .14); }
 .p-contact .foot a:hover, .p-contact .facts a:hover { color: #fff; }
-.top.dark { background: rgba(17, 17, 17, .92); color: #f2f2f0; box-shadow: 0 1px 0 rgba(255, 255, 255, .1); }
-.top.dark .where { color: #8a8a86; }
+.top.dark { background: rgba(17, 17, 17, .92); color: #FFFFFF; box-shadow: 0 1px 0 rgba(255, 255, 255, .1); }
+.top.dark .where { color: #8A8A8A; }
 .top.dark nav a:hover, .top.dark nav a.on { background: rgba(255, 255, 255, .1); }
-.top.dark .cta { background: #f2f2f0; color: #111; }
+.top.dark .cta { background: #FFFFFF; color: #111; }
 
 /* ---------- Services : remplissage au survol (repris de la page test, n° 016), puis un petit texte apparaît ---------- */
 .s-min li { cursor: default; }
@@ -285,47 +285,47 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 @media (prefers-reduced-motion: reduce) { .s-min h3.fh { transition: none; } .s-more { transition: none !important; } }
 
 /* ==========================================================================
-   Charte de couleurs (06/12/2026), règle du 60 / 30 / 10 : lin #F2F2F0 (60 %), sauge doux #0C0C0C (30 %), terre cuite #8C8C8C (10 %), texte #0C0C0C. Les variables gardent leurs anciens noms : --beige = surfaces (30 %), --sauge = accent (10 %). Ancienne version, comme sur le site du dépôt commun :
-   crème #F2F2F0 (60 %, le fond), beige #0C0C0C (30 %, les grandes surfaces), vert sauge #8C8C8C (10 %, les accents).
-   Texte espresso #0C0C0C.
+   Charte de couleurs (06/12/2026), règle du 60 / 30 / 10 : lin #FFFFFF (60 %), sauge doux #212121 (30 %), terre cuite #9C9C9C (10 %), texte #212121. Les variables gardent leurs anciens noms : --beige = surfaces (30 %), --sauge = accent (10 %). Ancienne version, comme sur le site du dépôt commun :
+   crème #FFFFFF (60 %, le fond), beige #212121 (30 %, les grandes surfaces), vert sauge #9C9C9C (10 %, les accents).
+   Texte espresso #212121.
    ========================================================================== */
 :root {
-  --creme: #F2F2F0; --beige: #0C0C0C; --sauge: #8C8C8C;
-  --paper: #F2F2F0; --white: #F8F8F6; --ink: #0C0C0C; --grey: #5A5A5A; --mute: #9A9A9A; --line: rgba(12, 12, 12, .15);
-  --v1: #8C8C8C; --v2: #5E5E5E; --v3: #0C0C0C; --v4: #262626; --v5: #BDBDBD;
-  --c1: #E6E6E4; --c2: #E6E6E4; --c3: #E6E6E4; --c4: #E6E6E4;
+  --creme: #FFFFFF; --beige: #212121; --sauge: #9C9C9C;
+  --paper: #FFFFFF; --white: #F4F3F2; --ink: #212121; --grey: #434343; --mute: #9C9C9C; --line: rgba(33, 33, 33, .15);
+  --v1: #9C9C9C; --v2: #434343; --v3: #212121; --v4: #2E2E2E; --v5: #C8C8C8;
+  --c1: #E6E4E2; --c2: #E6E4E2; --c3: #E6E4E2; --c4: #E6E4E2;
 }
 body { background: var(--paper); color: var(--ink); }
 .wipe { background: var(--sauge); color: var(--creme); }
 
-.top.solid { background: rgba(242, 242, 240, .93); }
+.top.solid { background: rgba(255, 255, 255, .93); }
 /* le bas de page en beige (30 %) : le nom, les images, le contact */
 .hz { background: var(--beige); color: var(--ink); }
-.p-name .foot { color: #E6E6E4; }
+.p-name .foot { color: #E6E4E2; }
 .p-name .foot p:nth-child(2) { color: var(--ink); }
 .p-name .foot .grad { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); font-family: var(--f-sans); font-weight: 300; font-style: normal; font-size: 1em; letter-spacing: -.03em; text-transform: none; }
 .p-mosaic { background: var(--beige); }
 .p-contact { color: var(--ink); }
-.p-contact .xs, .p-contact .foot { color: #E6E6E4; }
+.p-contact .xs, .p-contact .foot { color: #E6E4E2; }
 .p-contact .btn { background: var(--ink); color: var(--creme); }
-.p-contact .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(12, 12, 12, .4); }
+.p-contact .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(33, 33, 33, .4); }
 .p-contact .btn:focus-visible { outline-color: var(--ink); }
-.p-contact .field { border-color: rgba(12, 12, 12, .35); }
+.p-contact .field { border-color: rgba(33, 33, 33, .35); }
 .p-contact .field input { color: var(--ink); }
-.p-contact .field input::placeholder { color: #5A5A5A; }
-.p-contact .note { color: #E6E6E4; }
-.p-contact .facts div { border-color: rgba(12, 12, 12, .2); }
+.p-contact .field input::placeholder { color: #434343; }
+.p-contact .note { color: #E6E4E2; }
+.p-contact .facts div { border-color: rgba(33, 33, 33, .2); }
 .p-contact .foot a:hover, .p-contact .facts a:hover { color: var(--ink); text-decoration: underline; }
-.top.dark { background: rgba(12, 12, 12, .95); color: var(--ink); box-shadow: 0 1px 0 rgba(12, 12, 12, .14); }
-.top.dark .where { color: #E6E6E4; }
-.top.dark nav a:hover, .top.dark nav a.on { background: rgba(12, 12, 12, .09); }
+.top.dark { background: rgba(33, 33, 33, .95); color: var(--ink); box-shadow: 0 1px 0 rgba(33, 33, 33, .14); }
+.top.dark .where { color: #E6E4E2; }
+.top.dark nav a:hover, .top.dark nav a.on { background: rgba(33, 33, 33, .09); }
 .top.dark .cta { background: var(--ink); color: var(--creme); }
 .cta { background: var(--ink); color: var(--creme); }
 .cta span { background: var(--sauge); color: var(--creme); }
 
 /* Charte affinée (04/12/2026) : texte espresso au lieu du vert très foncé, sauge plus clair pour les accents,
    sauge foncé seulement pour le remplissage des mots (lisible en grand), rideau en sauge avec texte espresso. */
-:root { --sauge-deep: #5E5E5E; }
+:root { --sauge-deep: #434343; }
 .wipe { color: var(--ink); }
 .s-min h3.fh { background-image: linear-gradient(90deg, var(--sauge-deep) 50%, var(--ink) 50%); }
 
@@ -344,7 +344,7 @@ body { background: var(--paper); color: var(--ink); }
 body.menu-open { overflow: hidden; }
 .top.menu { background: var(--paper) !important; box-shadow: 0 1px 0 var(--line) !important; color: var(--ink) !important; }
 @media (max-width: 860px) {
-  .menu-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: .55rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(12, 12, 12, .28); font: 500 .9rem/1 var(--f-sans); color: inherit; }
+  .menu-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: .55rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(33, 33, 33, .28); font: 500 .9rem/1 var(--f-sans); color: inherit; }
   .menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .top .right .cta, .top .right .hbtn, .top .right .where { display: none; }
 }
@@ -391,7 +391,7 @@ body.menu-open { overflow: hidden; }
 .tone { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--beige); opacity: 0; transition: opacity .9s cubic-bezier(.65, 0, .35, 1); }
 body.inverted .tone { opacity: 1; }
 .top { transition: background-color .9s cubic-bezier(.65, 0, .35, 1), box-shadow .4s; }
-body.inverted .top, body.inverted .top.solid { background: rgba(12, 12, 12, .95); }
+body.inverted .top, body.inverted .top.solid { background: rgba(33, 33, 33, .95); }
 @media (prefers-reduced-motion: reduce) { .tone { transition: none; } }
 .hz, .p-mosaic { background: transparent; }
 
@@ -400,34 +400,34 @@ body.inverted .top, body.inverted .top.solid { background: rgba(12, 12, 12, .95)
 .cta span, .top .hbtn span { color: var(--ink); }
 
 /* ==========================================================================
-   Charte du 06/12/2026 (règle du 60 / 30 / 10) : crème #F2F2F0 (fond), olive #0C0C0C (texte, titres et grandes surfaces),
-   rose #8C8C8C (accent ; #5E5E5E pour remplir un mot, lisible). Les surfaces olive sont foncées : le texte y passe en crème.
+   Charte du 06/12/2026 (règle du 60 / 30 / 10) : crème #FFFFFF (fond), olive #212121 (texte, titres et grandes surfaces),
+   rose #9C9C9C (accent ; #434343 pour remplir un mot, lisible). Les surfaces olive sont foncées : le texte y passe en crème.
    ========================================================================== */
-.wipe { background: #8C8C8C; color: #fff; }
+.wipe { background: #9C9C9C; color: #fff; }
 
-.cta span, .top .hbtn span { background: #8C8C8C; color: #050505; }
-body.inverted .top, body.inverted .top.solid, .top.dark { background: rgba(12, 12, 12, .95) !important; color: #F2F2F0 !important; box-shadow: 0 1px 0 rgba(242, 242, 240, .14) !important; }
-body.inverted .top .where, .top.dark .where { color: rgba(242, 242, 240, .7) !important; }
-body.inverted .top nav a:hover, body.inverted .top nav a.on, body.inverted .top nav a[aria-current] { background: rgba(242, 242, 240, .1) !important; }
-body.inverted .top .cta, body.inverted .top .hbtn, .top.dark .cta { background: #F2F2F0 !important; color: #0C0C0C !important; }
-body.inverted .menu-btn { box-shadow: inset 0 0 0 1px rgba(242, 242, 240, .5); }
-.lab-pink::after, .xs.u::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: #8C8C8C; }
+.cta span, .top .hbtn span { background: #9C9C9C; color: #040508; }
+body.inverted .top, body.inverted .top.solid, .top.dark { background: rgba(33, 33, 33, .95) !important; color: #FFFFFF !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .14) !important; }
+body.inverted .top .where, .top.dark .where { color: rgba(255, 255, 255, .7) !important; }
+body.inverted .top nav a:hover, body.inverted .top nav a.on, body.inverted .top nav a[aria-current] { background: rgba(255, 255, 255, .1) !important; }
+body.inverted .top .cta, body.inverted .top .hbtn, .top.dark .cta { background: #FFFFFF !important; color: #212121 !important; }
+body.inverted .menu-btn { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
+.lab-pink::after, .xs.u::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: #9C9C9C; }
 
-body.inverted .hz, body.inverted .hz .p-name, body.inverted .p-name .foot, body.inverted .p-name .foot p, body.inverted .p-contact, body.inverted .p-contact .xs, body.inverted .p-contact .foot, body.inverted .p-contact .note, body.inverted .p-contact a { color: #F2F2F0 !important; }
-body.inverted .p-name .foot .grad { color: #F2F2F0 !important; -webkit-text-fill-color: #F2F2F0; font-family: var(--f-sans); font-weight: 300; font-style: normal; font-size: 1em; text-transform: none; letter-spacing: -.03em; }
-body.inverted .p-contact .btn { background: #F2F2F0 !important; color: #0C0C0C !important; }
-body.inverted .p-contact .btn.line { background: transparent !important; color: #F2F2F0 !important; box-shadow: inset 0 0 0 1px rgba(242, 242, 240, .55) !important; }
-body.inverted .p-contact .field { border-color: rgba(242, 242, 240, .4) !important; }
-body.inverted .p-contact .field:focus-within { border-color: #8C8C8C !important; }
-body.inverted .p-contact .field input { color: #F2F2F0 !important; }
-body.inverted .p-contact .field input::placeholder { color: rgba(242, 242, 240, .6) !important; }
-body.inverted .p-contact .facts div { border-color: rgba(242, 242, 240, .22) !important; }
-body.inverted .p-contact h2 { color: #F2F2F0; }
+body.inverted .hz, body.inverted .hz .p-name, body.inverted .p-name .foot, body.inverted .p-name .foot p, body.inverted .p-contact, body.inverted .p-contact .xs, body.inverted .p-contact .foot, body.inverted .p-contact .note, body.inverted .p-contact a { color: #FFFFFF !important; }
+body.inverted .p-name .foot .grad { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF; font-family: var(--f-sans); font-weight: 300; font-style: normal; font-size: 1em; text-transform: none; letter-spacing: -.03em; }
+body.inverted .p-contact .btn { background: #FFFFFF !important; color: #212121 !important; }
+body.inverted .p-contact .btn.line { background: transparent !important; color: #FFFFFF !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55) !important; }
+body.inverted .p-contact .field { border-color: rgba(255, 255, 255, .4) !important; }
+body.inverted .p-contact .field:focus-within { border-color: #9C9C9C !important; }
+body.inverted .p-contact .field input { color: #FFFFFF !important; }
+body.inverted .p-contact .field input::placeholder { color: rgba(255, 255, 255, .6) !important; }
+body.inverted .p-contact .facts div { border-color: rgba(255, 255, 255, .22) !important; }
+body.inverted .p-contact h2 { color: #FFFFFF; }
 /* un mot écrit en rose sur la page du nom, comme sur les maquettes */
-.p-name .script { position: absolute; left: 50%; top: calc(50% + clamp(2.6rem, 6.4vw, 6.6rem)); translate: -12% 0; font: 300 clamp(1.6rem, 3.2vw, 3rem)/1 var(--f-sans); letter-spacing: -.03em; color: #5E5E5E; white-space: nowrap; }
-.s-top .xs:first-child::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: #8C8C8C; }
+.p-name .script { position: absolute; left: 50%; top: calc(50% + clamp(2.6rem, 6.4vw, 6.6rem)); translate: -12% 0; font: 300 clamp(1.6rem, 3.2vw, 3rem)/1 var(--f-sans); letter-spacing: -.03em; color: #434343; white-space: nowrap; }
+.s-top .xs:first-child::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: #9C9C9C; }
 .m-menu nav a { font-family: "Anton", Impact, sans-serif; font-weight: 400; letter-spacing: 0; text-transform: uppercase; }
-body.inverted .p-name .script { color: #F2F2F0; } /* charte : pas de texte terre cuite sur le bleu */
+body.inverted .p-name .script { color: #FFFFFF; } /* charte : pas de texte terre cuite sur le bleu */
 @media (max-width: 860px) { .p-name .script { position: static; translate: none; justify-self: center; } }
 .hz, .p-contact, .p-name, .p-name .foot, .cta, .cta h2, .cta .sign, .cta .foot { transition: color .9s cubic-bezier(.65, 0, .35, 1); }
 /*NAV-CSS*/
@@ -436,22 +436,22 @@ body.inverted .p-name .script { color: #F2F2F0; } /* charte : pas de texte terre
    « Remplissage arrondi » sur le bouton (le rose monte du bas). La page où l'on est : pastille olive pleine et point rose. ---------- */
 html { scrollbar-gutter: stable; }
 .top nav { position: relative; gap: .2rem !important; }
-.top nav .hl { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background: rgba(12, 12, 12, .09); opacity: 0; pointer-events: none;
+.top nav .hl { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background: rgba(33, 33, 33, .09); opacity: 0; pointer-events: none;
   transition: transform .45s cubic-bezier(.2, .75, .2, 1), width .45s cubic-bezier(.2, .75, .2, 1), opacity .25s; }
 .top nav.hov .hl { opacity: 1; }
 .top nav a { position: relative; z-index: 1; background: none !important; box-shadow: none !important; border-radius: 99px !important; padding: .45rem .85rem !important; display: inline-flex; align-items: center; gap: .45rem; }
 .top nav a .rl { display: block; overflow: hidden; height: 1.25em; line-height: 1.25; }
 .top nav a .rl span { display: block; transition: transform .45s cubic-bezier(.7, 0, .3, 1); text-shadow: 0 1.25em 0 currentColor; }
 .top nav a:hover .rl span, .top nav a:focus-visible .rl span { transform: translateY(-1.25em); }
-.top nav a.here { background: rgba(12, 12, 12, .08) !important; box-shadow: inset 0 0 0 1px rgba(12, 12, 12, .28) !important; }
-body.inverted .top nav .hl { background: rgba(242, 242, 240, .12); }
-body.inverted .top nav a.here { background: rgba(242, 242, 240, .1) !important; box-shadow: inset 0 0 0 1px rgba(242, 242, 240, .35) !important; }
+.top nav a.here { background: rgba(33, 33, 33, .08) !important; box-shadow: inset 0 0 0 1px rgba(33, 33, 33, .28) !important; }
+body.inverted .top nav .hl { background: rgba(255, 255, 255, .12); }
+body.inverted .top nav a.here { background: rgba(255, 255, 255, .1) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35) !important; }
 .top .cta, .top .hbtn { position: relative; overflow: hidden; isolation: isolate; }
-.top .cta::before, .top .hbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #8C8C8C; transform: translateY(101%); border-radius: 50% 50% 0 0;
+.top .cta::before, .top .hbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #9C9C9C; transform: translateY(101%); border-radius: 50% 50% 0 0;
   transition: transform .5s cubic-bezier(.2, .75, .2, 1), border-radius .5s; }
 .top .cta:hover::before, .top .hbtn:hover::before, .top .cta:focus-visible::before { transform: none; border-radius: 0; }
-.top .cta:hover, .top .hbtn:hover { color: #0C0C0C !important; }
-.top .cta:hover span, .top .hbtn:hover span { background: #0C0C0C !important; color: #F2F2F0 !important; transform: rotate(-45deg); }
+.top .cta:hover, .top .hbtn:hover { color: #212121 !important; }
+.top .cta:hover span, .top .hbtn:hover span { background: #212121 !important; color: #FFFFFF !important; transform: rotate(-45deg); }
 /* rideau : à l'arrivée sur une page, il est déjà fermé avant le premier affichage */
 .wipe.hold { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .top nav .hl, .top nav a .rl span, .top .cta::before { transition: none; } }
@@ -494,11 +494,11 @@ img, video, .ring canvas { filter: grayscale(1); }
 .p-contact .field input { color: var(--ink) !important; }
 .p-contact .field input::placeholder { color: var(--grey) !important; }
 .p-contact .note { color: var(--grey) !important; }
-.work, .pocket, .build, .p-note { color: var(--ink, #0C0C0C) !important; }
-.pill { background: #0C0C0C !important; color: #F2F2F0 !important; }
-.bform input, .bform textarea { color: #0C0C0C !important; background: transparent !important; border: 1px solid rgba(12, 12, 12, .3) !important; backdrop-filter: none !important; }
-.bform input::placeholder, .bform textarea::placeholder { color: #8C8C8C !important; }
-.bform .send { background: #0C0C0C !important; color: #F2F2F0 !important; }
+.work, .pocket, .build, .p-note { color: var(--ink, #212121) !important; }
+.pill { background: #212121 !important; color: #FFFFFF !important; }
+.bform input, .bform textarea { color: #212121 !important; background: transparent !important; border: 1px solid rgba(33, 33, 33, .3) !important; backdrop-filter: none !important; }
+.bform input::placeholder, .bform textarea::placeholder { color: #9C9C9C !important; }
+.bform .send { background: #212121 !important; color: #FFFFFF !important; }
 .phone { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .35) !important; }
 /*END-MIN-CSS*/
 </style>
@@ -661,12 +661,12 @@ img, video, .ring canvas { filter: grayscale(1); }
     d0 = scrollY; cv.style.transform = '';
     const HH = H + 2 * OFF, m = Math.max(W, H), wind = Math.sin(t * .09) * .6 + Math.sin(t * .031 + 2) * .4;
     g1.clearRect(0, 0, W, HH); g2.clearRect(0, 0, W, HH);
-    g1.fillStyle = '#E6E6E4';
+    g1.fillStyle = '#E6E4E2';
     for (const s of spots) {
       const dx = (Math.sin(t * s.f + s.ph) + Math.sin(t * s.f * 1.7 + s.ph * 2) * .5 + wind * .6) * s.amp, dy = Math.cos(t * s.f * .8 + s.ph) * s.amp;
       g1.beginPath(); g1.ellipse((s.x + dx) * W, (wy(s.y) + dy) * H + OFF, s.rx * m, s.ry * m, s.a + wind * .05, 0, 7); g1.fill();
     }
-    g2.fillStyle = '#C8C8C6'; g2.strokeStyle = '#C8C8C6'; g2.lineCap = 'round';
+    g2.fillStyle = '#D8D8D8'; g2.strokeStyle = '#D8D8D8'; g2.lineCap = 'round';
     for (const b of branches) {
       const sway = wind * .012, sh = wy((b.y0 + b.y1) / 2) - (b.y0 + b.y1) / 2, y0 = b.y0 + sh, y1 = b.y1 + sh;
       g2.lineWidth = b.w * m; g2.beginPath(); g2.moveTo(b.x0 * W, y0 * H + OFF);
@@ -676,7 +676,7 @@ img, video, .ring canvas { filter: grayscale(1); }
       const dx = (Math.sin(t * l.f + l.ph) + wind) * l.amp, dy = Math.cos(t * l.f * 1.3 + l.ph) * l.amp;
       g2.beginPath(); g2.ellipse((l.x + dx) * W, (wy(l.y) + dy) * H + OFF, l.r * m, l.r * m * .45, l.a, 0, 7); g2.fill();
     }
-    g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#F2F2F0'; g.fillRect(0, 0, W, HH);
+    g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, HH);
     g.filter = `blur(${Math.round(m * .03)}px)`; g.drawImage(lay1, 0, 0);
     g.filter = `blur(${Math.round(m * .014)}px)`; g.globalAlpha = .45; g.drawImage(lay2, 0, 0);
     g.filter = 'none'; g.globalAlpha = 1;
@@ -705,7 +705,7 @@ img, video, .ring canvas { filter: grayscale(1); }
    Pages sombres façon portfolio éditorial (#111, typographie blanche, filets fins), avec le contenu réel d'Obtura. */
 window.ObturaScreens = (() => {
   const W = 1520, H = 800, M = 48;
-  const INK = '#111111', WHITE = '#f2f2f0', GREY = '#8a8a86', DIM = '#3a3a38', LINE = 'rgba(255,255,255,.10)', SAUGE = '#0C0C0C', BEIGE = '#BDBDBD';
+  const INK = '#111111', WHITE = '#FFFFFF', GREY = '#8A8A8A', DIM = '#3a3a38', LINE = 'rgba(255,255,255,.10)', SAUGE = '#212121', BEIGE = '#C8C8C8';
   const SANS = '"Inter Tight", "Helvetica Neue", Arial, sans-serif', SERIF = 'Anton, Impact, "Arial Narrow", sans-serif', MONO = '"Inter Tight", "Helvetica Neue", Arial, sans-serif';
 
   const PROJECTS = [
@@ -745,7 +745,7 @@ window.ObturaScreens = (() => {
   };
   const LOGO = new Path2D('M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z');
   const chrome = (g, dark = true, active = '') => {
-    const c = dark ? WHITE : INK, mute = dark ? GREY : '#6b6b67';
+    const c = dark ? WHITE : INK, mute = dark ? GREY : '#5C5C5C';
     g.save(); g.translate(M - 1, 25); g.scale(22 / 64, 22 / 64); g.fillStyle = c; g.fill(LOGO); g.restore();
     text(g, 'OBTURA', M + 28, 44, `400 27px ${SERIF}`, c);
     let x = W - M;
@@ -753,8 +753,8 @@ window.ObturaScreens = (() => {
     line(g, M, 66, W - M, 66, dark ? LINE : 'rgba(0,0,0,.12)');
   };
   const foot = (g, l, r, dark = true) => {
-    text(g, l, M, H - 30, `400 12px ${MONO}`, dark ? GREY : '#6b6b67');
-    text(g, r, W - M, H - 30, `400 12px ${MONO}`, dark ? GREY : '#6b6b67', 'right');
+    text(g, l, M, H - 30, `400 12px ${MONO}`, dark ? GREY : '#5C5C5C');
+    text(g, r, W - M, H - 30, `400 12px ${MONO}`, dark ? GREY : '#5C5C5C', 'right');
   };
   const canvas = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); return [c, g]; };
   const bg = (g, col) => { g.fillStyle = col; g.fillRect(0, 0, W, H); };
@@ -782,7 +782,7 @@ window.ObturaScreens = (() => {
       PROJECTS.forEach((p, i) => text(g, p[0], M, 172 + i * 54, `500 44px ${SANS}`, i === on ? BEIGE : DIM));
       const rx = W - M - 520; cover(g, im['concept-1'], rx, 132, 520, 326);
       text(g, '05 / 10', rx, 500, `400 13px ${MONO}`, GREY);
-      wrap(g, 'Concept de site pour une boulangerie de quartier : la carte du jour, les horaires et la commande à emporter.', rx, 538, 480, 28, `400 19px ${SANS}`, '#c9c9c5');
+      wrap(g, 'Concept de site pour une boulangerie de quartier : la carte du jour, les horaires et la commande à emporter.', rx, 538, 480, 28, `400 19px ${SANS}`, '#D8D8D8');
       text(g, 'CONCEPT FICTIF', rx, 672, `400 12px ${MONO}`, GREY);
       foot(g, 'SURVOLEZ UN NOM', '02 / 08');
     } },
@@ -806,13 +806,13 @@ window.ObturaScreens = (() => {
       text(g, 'DÉFILER ↓', W - M, H - 78, `400 12px ${MONO}`, WHITE, 'right');
     } },
     { name: 'Maison Brioche', sub: 'Étude de cas', link: '#studio', draw(g, im) {
-      bg(g, '#F2F2F0'); chrome(g, false, 'Projets');
-      text(g, 'ÉTUDE DE CAS · CONCEPT FICTIF', M, 116, `400 13px ${MONO}`, '#6b6b67');
+      bg(g, '#FFFFFF'); chrome(g, false, 'Projets');
+      text(g, 'ÉTUDE DE CAS · CONCEPT FICTIF', M, 116, `400 13px ${MONO}`, '#5C5C5C');
       text(g, 'Maison Brioche', M, 196, `500 64px ${SANS}`, INK);
       wrap(g, "Un site de boulangerie de quartier : la carte du jour, les horaires et la commande à emporter, lisibles d'un coup d'œil sur téléphone.", M, 254, 470, 30, `400 20px ${SANS}`, '#3d3d3a');
       [['Secteur', 'Boulangerie'], ['Statut', 'Concept fictif'], ['Livré', 'Maquette'], ['Studio', 'Obtura']].forEach((r, i) => {
         const y = 470 + i * 52; line(g, M, y, M + 480, y, 'rgba(0,0,0,.14)');
-        text(g, r[0].toUpperCase(), M, y + 32, `400 12px ${MONO}`, '#6b6b67'); text(g, r[1], M + 180, y + 32, `400 18px ${SANS}`, INK);
+        text(g, r[0].toUpperCase(), M, y + 32, `400 12px ${MONO}`, '#5C5C5C'); text(g, r[1], M + 180, y + 32, `400 18px ${SANS}`, INK);
       });
       cover(g, im['concept-1'], 640, 96, W - M - 640, H - 96 - M);
       foot(g, '', '', false);
@@ -826,7 +826,7 @@ window.ObturaScreens = (() => {
       [600, 1020].forEach(x => line(g, x - 24, 136, x - 24, 136 + PROJECTS.length * 56, LINE));
       PROJECTS.forEach((p, i) => {
         const y = 136 + i * 56;
-        text(g, p[0], cols[0], y + 36, `500 20px ${SANS}`, WHITE); text(g, p[1], cols[1], y + 36, `400 18px ${SANS}`, '#c9c9c5');
+        text(g, p[0], cols[0], y + 36, `500 20px ${SANS}`, WHITE); text(g, p[1], cols[1], y + 36, `400 18px ${SANS}`, '#D8D8D8');
         text(g, p[2], cols[2], y + 36, `400 18px ${SANS}`, p[2] === 'En ligne' ? WHITE : GREY);
         text(g, p[2] === 'Concept fictif' ? '—' : '↗', cols[3], y + 36, `400 18px ${SANS}`, WHITE, 'right');
         line(g, M, y + 56, W - M, y + 56);
@@ -838,7 +838,7 @@ window.ObturaScreens = (() => {
       text(g, 'LE STUDIO', M, 116, `400 13px ${MONO}`, GREY);
       text(g, 'Deux étudiants,', M, 210, `500 66px ${SANS}`, WHITE);
       text(g, 'un seul studio.', M, 286, `300 78px ${SANS}`, WHITE);
-      wrap(g, 'On crée et on entretient des sites web pour les entreprises, et on fait tout à deux : le design, le développement et le lien avec vous.', M, 352, 520, 30, `400 19px ${SANS}`, '#c9c9c5');
+      wrap(g, 'On crée et on entretient des sites web pour les entreprises, et on fait tout à deux : le design, le développement et le lien avec vous.', M, 352, 520, 30, `400 19px ${SANS}`, '#D8D8D8');
       [['Gabriel Aillet', 'Cofondateur'], ['Arthur Goubill', 'Cofondateur']].forEach((p, i) => {
         const x = M + i * 270; line(g, x, 560, x + 240, 560, 'rgba(255,255,255,.22)');
         text(g, p[1].toUpperCase(), x, 592, `400 12px ${MONO}`, GREY); text(g, p[0], x, 624, `500 22px ${SANS}`, WHITE);
