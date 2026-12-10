@@ -286,14 +286,14 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 
 /* zoom d'un projet */
 .zoom { position: fixed; inset: 0; z-index: 85; pointer-events: none; }
-.zoom-card { border-radius: 14px; }
+.zoom-card { border-radius: 14px; box-shadow: none !important; }   /* pas d'ombre qui apparaît d'un coup à la fin du dépliage */
 .zoom-gl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
-.zoom-info { transform: translateY(16px); transition: opacity .5s ease, transform .9s cubic-bezier(.16, 1, .3, 1) !important; }
+.zoom-info { transform: translateY(16px); transition: opacity .8s ease-out, transform 1.1s cubic-bezier(.16, 1, .3, 1) !important; }
 .zoom.open.ready .zoom-info { transform: none; }
 .zoom.open { pointer-events: auto; }
 .zoom-back { position: absolute; inset: 0; background: rgba(14, 13, 7, .78); opacity: 0; transition: opacity .5s; }
 .zoom.open .zoom-back { opacity: 1; }
-.zoom-card { position: absolute; left: 0; top: 0; border-radius: 10px; overflow: hidden; background: #272727; transform-origin: 0 0; will-change: transform; box-shadow: 0 60px 120px -40px rgba(0, 0, 0, .8); }
+.zoom-card { position: absolute; left: 0; top: 0; border-radius: 14px; overflow: hidden; background: #272727; transform-origin: 0 0; }
 .zoom-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .zoom-info { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(1rem, 2.6vw, 2rem); display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; background: linear-gradient(transparent, rgba(16, 15, 8, .88)); color: #FFFFFF; opacity: 0; transition: opacity .35s; }
 .zoom.open.ready .zoom-info { opacity: 1; }
@@ -373,7 +373,7 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 .tend .ghost { margin: 0 !important; visibility: visible !important; }
 
 /* sortie du chemin (11/12/2026) : le chemin s'efface dans un flou, la grille se pose à sa place */
-.dkw { position: absolute; inset: 0; z-index: 2; perspective: 900px; perspective-origin: 50% 50%; will-change: opacity, transform, filter; }
+.dkw { position: absolute; inset: 0; z-index: 2; pointer-events: none; perspective: 900px; perspective-origin: 50% 50%; will-change: opacity, transform, filter; }
 .fstage { perspective: none; }
 .tend { clip-path: none !important; opacity: 0; background: transparent; }
 
@@ -633,7 +633,7 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   // la fin du chemin s'ouvre sur la page du dessous : une copie de son haut grandit depuis le fond, puis la vraie page prend le relais
   const ghost = work.cloneNode(true); ghost.removeAttribute('aria-labelledby'); ghost.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
   ghost.querySelectorAll('a, button').forEach(n => n.setAttribute('tabindex', '-1')); ghost.querySelectorAll('.gi').forEach(n => n.classList.add('in'));
-  ghost.querySelectorAll('img').forEach(n => n.loading = 'eager'); ghost.classList.add('ghost'); ghost.inert = true; tend.appendChild(ghost);
+  ghost.querySelectorAll('img').forEach(n => n.loading = 'eager'); ghost.classList.add('ghost'); ghost.setAttribute('aria-hidden', 'true'); tend.appendChild(ghost);   // la copie reste cliquable : c'est elle qu'on voit tant que la vraie grille n'est pas en place
   const GI = [...ghost.querySelectorAll('.gi')], GH = ghost.querySelector('.work-head'); GI.forEach(n => { n.style.transition = 'none'; });
   const TX = [$('.tx-l'), $('.tx-r'), $('.tx-l2')];
   const NP = 34, C = Array.from({ length: NP }, (_, i) => make(deck, i));
@@ -683,14 +683,16 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     GI.forEach((n, i) => { const t = ss(seg(p, .885 + (i % 4) * .014 + Math.floor(i / 4) * .01, .955 + (i % 4) * .008 + Math.floor(i / 4) * .008));
       n.style.opacity = t.toFixed(3); n.style.transform = `translateY(${((1 - t) * 70).toFixed(1)}px)`; });
     work.style.visibility = p < .999 ? 'hidden' : 'visible';
-    ghost.style.opacity = p < .999 ? '' : '0';   // une fois la vraie grille en place, sa copie s'efface : la carte qui s'avance est la vraie
+    ghost.style.opacity = p < .999 ? '' : '0';
+    tend.style.pointerEvents = g > .9 && p < .999 ? 'auto' : 'none';   // on peut cliquer sur une carte dès qu'elle est visible   // une fois la vraie grille en place, sa copie s'efface : la carte qui s'avance est la vraie
   }
 
   /* ================= séquence 5 : la grille et le zoom ================= */
   const zoomEl = $('#zoom'), zCard = $('#zoom-card'), zImg = $('#zoom-img'), zName = $('#zoom-name'), zText = $('#zoom-text'), zLink = $('#zoom-link'), zClose = $('#zoom-x');
   let zFrom = null, zLast = null, zBusy = false;
   // la carte s'agrandit dans la zone sous la barre du menu, jamais dessous
-  const zTarget = () => { const W = innerWidth, H = innerHeight, bar = document.querySelector('.top'), top = (bar ? bar.getBoundingClientRect().bottom : 70) + 18, avail = H - top - 22;
+  const zTarget = () => { const W = zoomEl.clientWidth || innerWidth, H = zoomEl.clientHeight || innerHeight,   // la vraie largeur de la couche (sans la barre de défilement)
+    bar = document.querySelector('.top'), top = (bar ? bar.getBoundingClientRect().bottom : 70) + 18, avail = H - top - 22;
     const w = Math.min(1180, W * .92, avail * 1.6), h = W < 700 ? Math.min(avail, w * 1.35) : w / 1.6; return { w, h, x: (W - w) / 2, y: top + (avail - h) / 2 }; };
   // ouverture : la carte s'étire depuis l'image (sans bascule 3D), l'image à l'intérieur se dézoome, coins qui s'adoucissent
   const flight = (from, to, back) => {
@@ -702,6 +704,10 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     return zCard.animate(back ? kf.reverse() : kf, opt); };
   /* ouverture « mouchoir » (demande de Gabriel) : l'image est une toile souple tirée depuis le point où l'on clique.
      Les zones proches du doigt partent tout de suite, le reste suit en retard et pend un peu, puis tout se pose à sa place. */
+  const ease = (() => { const x1 = .33, y1 = .75, x2 = .25, y2 = 1,   /* famille de la charte, un peu plus étalée pour que le tissu se voie */ B = (t, a, b) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+    return x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x; for (let i = 0; i < 22; i++) { t = (lo + hi) / 2; if (B(t, x1, x2) < x) lo = t; else hi = t; } return B(t, y1, y2); }; })();
+  // pendant le dépliage la page ne doit pas défiler sous la carte (sans toucher au body : pas de recalcul de toute la page au clic)
+  zoomEl.addEventListener('wheel', e => e.preventDefault(), { passive: false }); zoomEl.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
   const cloth = (() => {
     /* Toile v2 (12/2026), d'après l'étude de 10+ sites (Codrops Grid-to-Fullscreen, Design Embraced, Bulge, Gooey, Framer WebGL Image FX…) :
        - chaque point part avec un retard qui dépend de sa distance au doigt, et démarre/s'arrête en douceur (smoothstep) : jamais de pli retourné ;
@@ -710,10 +716,12 @@ h1 em, h2 em, .nf .big.a, #t-404 {
        - tout s'annule exactement au départ et à l'arrivée : la carte reste nette et plate. */
     if (reduce) return null;
     const cv = document.createElement('canvas'); cv.className = 'zoom-gl'; cv.setAttribute('aria-hidden', 'true');
-    let gl = null; try { gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: true }); } catch (e) {}
+    // WebGL 2 quand il existe : l'image est envoyée à sa vraie taille, sans étirement, avec mipmaps (plus nette)
+    let gl = null, gl2 = false; const opt = { alpha: true, premultipliedAlpha: false, antialias: true, powerPreference: 'high-performance' };
+    try { gl = cv.getContext('webgl2', opt); gl2 = !!gl; if (!gl) gl = cv.getContext('webgl', opt); } catch (e) {}
     if (!gl) return null;
     zoomEl.insertBefore(cv, zCard);
-    const N = 56, uv = [], ix = [];
+    const N = 48, uv = [], ix = [];
     for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) uv.push(i / N, j / N);
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, b = a + 1, c = a + N + 1, d = c + 1; ix.push(a, b, c, b, d, c); }
     const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
@@ -736,13 +744,18 @@ h1 em, h2 em, .nf .big.a, #t-404 {
         vec3 n = normalize(cross(px - p, py - p)); if (n.z < 0.0) n = -n;
         vec3 L = normalize(vec3(-0.35, -0.55, 1.0));
         float diff = dot(n, L), spec = pow(max(dot(reflect(-L, n), vec3(0.0, 0.0, 1.0)), 0.0), 24.0);
-        l = 0.72 + 0.28 * diff + 0.22 * spec;
+        l = 0.9 + 0.1 * diff + 0.1 * spec;              /* lumière discrète : les couleurs restent celles de l'image */
         vec2 c = V * 0.5; float f = 1300.0 / (1300.0 - p.z);          /* perspective */
         vec2 sp = c + (p.xy - c) * f;
         u = a; gl_Position = vec4(sp.x / V.x * 2.0 - 1.0, 1.0 - sp.y / V.y * 2.0, 0.0, 1.0); }`));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float; uniform sampler2D x; uniform vec4 C; uniform vec2 S; uniform float g; varying vec2 u; varying float l;
-      void main() { vec2 q = abs(u * S - S * 0.5) - S * 0.5 + 12.0; float r = length(max(q, 0.0)) - 12.0;
-        vec4 c = texture2D(x, C.xy + u * C.zw); float m = sin(g * 3.14159);
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
+      precision mediump float;
+      #endif
+      uniform sampler2D x; uniform vec4 C; uniform vec2 S; uniform float g; varying vec2 u; varying float l;
+      void main() { vec2 q = abs(u * S - S * 0.5) - S * 0.5 + 14.0; float r = length(max(q, 0.0)) - 14.0;   /* mêmes coins que la carte finale */
+        vec4 c = texture2D(x, C.xy + u * C.zw, -0.6);   /* un cran plus net que le filtrage par défaut */ float m = sin(g * 3.14159);
         c.rgb = c.rgb * mix(1.0, l, m);
         gl_FragColor = vec4(c.rgb, clamp(0.5 - r, 0.0, 1.0)); }`));
     gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return null; }
@@ -751,33 +764,53 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     const la = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
     const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
     const U = n => gl.getUniformLocation(pr, n), uF = U('F'), uT = U('T'), uV = U('V'), uP = U('P'), uD = U('D'), ut = U('t'), utm = U('tm'), uC = U('C'), uS = U('S'), uX = U('x'), ug = U('g'), uamp = U('amp');
-    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic'), maxAn = aniso ? Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)) : 0;
+    const texs = new Map();   // une texture par image, préparée à l'avance (au survol, ou au calme) : rien à calculer au moment du clic
+    const prep = img => {
+      if (!img || !img.complete || !img.naturalWidth) return null; if (texs.has(img.src)) return texs.get(img.src);
+      const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      try {
+        if (gl2) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        else { const pc = document.createElement('canvas'); pc.width = 2048; pc.height = 1024; const cx = pc.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(img, 0, 0, 2048, 1024); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pc); }
+        gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        if (maxAn) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, maxAn);
+      } catch (e) { return null; }
+      texs.set(img.src, t); return t; };
+    const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round((cv.clientWidth || innerWidth) * dpr), h = Math.round((cv.clientHeight || innerHeight) * dpr); if (cv.width !== w) cv.width = w; if (cv.height !== h) cv.height = h; };
+    size(); addEventListener('resize', size);
+    const warm = e => { const g = e.target.closest && e.target.closest('.gi'); if (g) prep(g.querySelector('img')); };
+    document.addEventListener('pointerover', warm, { passive: true }); document.addEventListener('focusin', warm);
+    const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
+    // premier dessin invisible : le programme de dessin est prêt avant le premier clic (sinon petit à-coup au départ)
+    const warmDraw = () => { gl.viewport(0, 0, 1, 1); gl.uniform4f(uF, 0, 0, 1, 1); gl.uniform4f(uT, 0, 0, 1, 1); gl.uniform2f(uV, 1, 1); gl.uniform1f(ut, .5); gl.uniform1f(ug, .5); gl.uniform1f(uamp, 1); gl.uniform4f(uC, 0, 0, 1, 1); gl.uniform2f(uS, 1, 1);
+      gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); };
+    const warmAll = () => { const imgs = [...document.querySelectorAll('.work .gi img')]; let i = 0; const step = () => { if (i < imgs.length) { const t = prep(imgs[i++]); if (i === 1 && t) { gl.bindTexture(gl.TEXTURE_2D, t); warmDraw(); } idle(step); } }; idle(step); };
+    if (document.readyState === 'complete') setTimeout(warmAll, 1200); else addEventListener('load', () => setTimeout(warmAll, 1200));
+    const tex0 = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex0);
     [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     let raf = 0;
     return (img, from, to, P, back, done) => {
-      if (!img.complete || !img.naturalWidth) return false;
-      // texture en puissance de 2 avec mipmaps : l'image reste nette et sans scintillement quand la carte est petite
-      try { const pc = document.createElement('canvas'); pc.width = 2048; pc.height = 1024; const cx = pc.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(img, 0, 0, 2048, 1024);
-        gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pc); gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); } catch (e) { return false; }
-      const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight, ia = img.naturalWidth / img.naturalHeight;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
+      const tx = prep(img); if (!tx) return false; gl.bindTexture(gl.TEXTURE_2D, tx);
+      size(); const W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight, ia = img.naturalWidth / img.naturalHeight;   // mêmes mesures que la carte : aucun décalage au relais
+      gl.viewport(0, 0, cv.width, cv.height);
       gl.uniform4f(uF, from.x, from.y, from.w, from.h); gl.uniform4f(uT, to.x, to.y, to.w, to.h); gl.uniform2f(uV, W, H); gl.uniform1i(uX, 0);
       gl.uniform2f(uP, P[0], P[1]); gl.uniform1f(uamp, back ? .3 : 1);
       // direction du trajet (de la petite carte vers la grande) : la traîne part dans l'autre sens
       const dx = (from.x + from.w / 2) - (to.x + to.w / 2), dy = (from.y + from.h / 2) - (to.y + to.h / 2), dl = Math.hypot(dx, dy) || 1;
       gl.uniform2f(uD, dx / dl, dy / dl);
-      const dur = back ? 950 : 1500, t0 = performance.now(); cv.style.opacity = '1'; cancelAnimationFrame(raf);
+      const dur = back ? 850 : 1200, t0 = performance.now();  cv.style.opacity = '1'; cancelAnimationFrame(raf);
       const frame = now => {
         const lin = Math.min(1, (now - t0) / dur);
-        const e = back ? 1 - (lin * lin * (3 - 2 * lin)) : 1 - Math.pow(1 - lin, 1.7);   // ouverture : départ vif, pose lente ; fermeture : douce aux deux bouts
+        const e = back ? 1 - (lin * lin * (3 - 2 * lin)) : ease(lin);   // ouverture : courbe douce (.33,.75,.25,1), sans longue traîne ; fermeture : douce aux deux bouts
         const ew = lerp(from.w, to.w, e), eh = lerp(from.h, to.h, e), ra = ew / eh;      // recadrage « cover » comme l'image
         if (ra > ia) { const ch = ia / ra; gl.uniform4f(uC, 0, (1 - ch) / 2, 1, ch); } else { const cw = ra / ia; gl.uniform4f(uC, (1 - cw) / 2, 0, cw, 1); }
         gl.uniform2f(uS, ew, eh); gl.uniform1f(ut, e); gl.uniform1f(ug, e); gl.uniform1f(utm, (now - t0) / 1000);
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0);
-        if (lin < 1) raf = requestAnimationFrame(frame); else { done(); requestAnimationFrame(() => { cv.style.opacity = '0'; }); }
+        if (lin < 1) raf = requestAnimationFrame(frame); else Promise.resolve(done()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { cv.style.opacity = '0'; })));   // la toile reste dessous tant que la vraie carte n'est pas affichée
       };
       raf = requestAnimationFrame(frame); return true;
     };
@@ -787,12 +820,14 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   const twins = b => [...document.querySelectorAll(`.gi[data-i="${b.dataset.i}"] .ph`)];
   function openZoom(btn) {
     if (zBusy) return; zBusy = true; const d = P[+btn.dataset.i]; zLast = btn;
-    const ph = btn.querySelector('.ph') || btn, r = ph.getBoundingClientRect(); zFrom = { x: r.left, y: r.top, w: r.width, h: r.height }; const t = zTarget();
+    const ph = btn.querySelector('.ph') || btn, r = ph.getBoundingClientRect(); zFrom = { x: r.left, y: r.top, w: r.width, h: r.height }; zCard.style.opacity = '0'; zoomEl.hidden = false; const t = zTarget();
     Object.assign(zCard.style, { left: t.x + 'px', top: t.y + 'px', width: t.w + 'px', height: t.h + 'px' });
     zImg.src = d.img; zImg.alt = 'Capture du projet ' + d.name; zName.textContent = d.name; zText.textContent = d.text;
     if (d.link) { zLink.hidden = false; zLink.href = d.link; } else zLink.hidden = true;
-    twins(btn).forEach(x => x.style.visibility = 'hidden'); zoomEl.hidden = false; zoomEl.classList.add('open'); document.body.classList.add('menu-open'); window.__lenis && window.__lenis.stop();
-    const fin = () => { zCard.style.opacity = ''; zoomEl.classList.add('ready'); zClose.focus(); zBusy = false; };
+    twins(btn).forEach(x => x.style.visibility = 'hidden'); zoomEl.hidden = false; zoomEl.classList.add('open'); window.__lenis && window.__lenis.stop();
+    // l'image de la grande carte est décodée pendant le geste : à l'arrivée elle s'affiche d'un coup, sans à-coup
+    const dec = zImg.decode ? zImg.decode().catch(() => {}) : Promise.resolve();
+    const fin = () => dec.then(() => { zCard.style.opacity = ''; requestAnimationFrame(() => zoomEl.classList.add('ready')); document.body.classList.add('menu-open'); zClose.focus({ preventScroll: true }); zBusy = false; });
     zCard.style.opacity = '0';
     if (!(cloth && cloth(ph.querySelector('img'), zFrom, t, zPull, false, fin))) { zCard.style.opacity = ''; flight(zFrom, t, false).onfinish = fin; }
     zPull = [.5, .5];
