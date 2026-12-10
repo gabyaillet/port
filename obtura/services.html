@@ -336,6 +336,9 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   .top nav a:not(.here):hover::after { transform: scaleX(1); transform-origin: left; }
   .foot .row a:hover { background-size: 100% 1px; background-position: left bottom; }
 }
+/* Équipe : le lien de la page en cours est souligné du même trait dégradé que sur les autres pages */
+.side a[aria-current] { padding: .45rem 0 !important; }
+.side a[aria-current]::after { content: "" !important; left: 0 !important; right: 0 !important; bottom: .15rem !important; height: 2px; background: var(--fan) !important; transform: none !important; }
 /*END-MIN-CSS*/
 </style>
 </head>
@@ -540,6 +543,7 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     if (!a || reduce || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || a.href.startsWith('mailto:') || a.getAttribute('href').startsWith('#')) return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || (url.pathname === location.pathname && !url.hash)) return;
+    if (/contact\.html$/.test(url.pathname)) return;   // vers Contact : pas de rideau, l'ouverture de la page suffit (demande de Gabriel)
     e.preventDefault();
     if (wipe.classList.contains('in')) return;            // double clic : le rideau est déjà en route
     const label = a.dataset.label || 'Obtura';

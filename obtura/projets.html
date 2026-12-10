@@ -266,13 +266,13 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 .gi { all: unset; cursor: pointer; position: relative; display: block; }
 .gi .ph { position: relative; display: block; aspect-ratio: 16 / 11; border-radius: 8px; overflow: hidden; background: #2A2A2A; }
 .gi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--out); }
-.gi .cap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: .7rem; row-gap: .15rem; margin-top: .75rem; padding-top: .7rem; border-top: 1px solid rgba(33, 33, 33, .14); position: relative; }
+.gi .cap { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: .7rem; row-gap: .15rem; margin-top: .75rem; padding-top: .7rem; border-top: 1px solid rgba(33, 33, 33, .14); position: relative; }
 .gi .cap::before { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 100%; background: #212121; transform: scaleX(0); transform-origin: right; transition: transform .9s var(--out); }
 .gi .no { font: 400 .68rem/1 var(--f-mono); letter-spacing: .06em; color: #434343; }
 .gi .nm { font-size: .95rem; font-weight: 500; letter-spacing: -.01em; color: #212121; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gi .cat { grid-column: 2; grid-row: 2; font: 400 .6rem/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #6E6E6E; }
 .gi .plus { grid-column: 3; grid-row: 1 / span 2; width: 1.9rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: #FFFFFF; color: #040508; font-size: 1.1rem; transition: transform .6s var(--out); }
-@media (hover: hover) { .gi:hover img { transform: scale(1.06); } .gi:hover .cap::before { transform: scaleX(1); transform-origin: left; } .gi:hover .plus { transform: rotate(90deg); } }
+@media (hover: hover) { .gi:hover img { transform: scale(1.06); } .gi:hover .cap::before { transform: scaleX(1); transform-origin: left; } }
 .gi:focus-visible { outline: 2px solid #9C9C9C; outline-offset: 3px; border-radius: 8px; }
 .js .gi { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform 1.2s var(--out); }
 .js .gi .ph { clip-path: inset(14% 0 0 0 round 8px); transition: clip-path 1.3s var(--out); }
@@ -285,6 +285,7 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 /* zoom d'un projet */
 .zoom { position: fixed; inset: 0; z-index: 85; pointer-events: none; }
 .zoom-card { border-radius: 14px; }
+.zoom-gl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
 .zoom-info { transform: translateY(16px); transition: opacity .5s ease, transform .9s cubic-bezier(.16, 1, .3, 1) !important; }
 .zoom.open.ready .zoom-info { transform: none; }
 .zoom.open { pointer-events: auto; }
@@ -502,6 +503,9 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   .top nav a:not(.here):hover::after { transform: scaleX(1); transform-origin: left; }
   .foot .row a:hover { background-size: 100% 1px; background-position: left bottom; }
 }
+/* Équipe : le lien de la page en cours est souligné du même trait dégradé que sur les autres pages */
+.side a[aria-current] { padding: .45rem 0 !important; }
+.side a[aria-current]::after { content: "" !important; left: 0 !important; right: 0 !important; bottom: .15rem !important; height: 2px; background: var(--fan) !important; transform: none !important; }
 /*END-MIN-CSS*/
 </style>
 </head>
@@ -562,16 +566,16 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   <section class="work gut" aria-labelledby="t-work">
     <div class="work-head"><h2 id="t-work">Nos projets, 2024 – 2026</h2><a class="pill" href="contact.html" data-label="Contact">Nous écrire</a></div>
     <div class="grid">
-      <button class="gi" type="button" data-i="0" aria-label="Voir le projet La boutique Obtura"><span class="ph"><img src="images/col/projets/boutique.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(01)</span><span class="nm">La boutique Obtura</span><span class="cat">Intro en 3D</span><span class="plus" aria-hidden="true">+</span></span></button>
-      <button class="gi" type="button" data-i="1" aria-label="Voir le projet La ville en 2CV"><span class="ph"><img src="images/col/projets/ville-2cv.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(02)</span><span class="nm">La ville en 2CV</span><span class="cat">Scène 3D</span><span class="plus" aria-hidden="true">+</span></span></button>
-      <button class="gi" type="button" data-i="2" aria-label="Voir le projet Le Cellier"><span class="ph"><img src="images/col/projets/vins.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(03)</span><span class="nm">Le Cellier</span><span class="cat">Boutique de vins</span><span class="plus" aria-hidden="true">+</span></span></button>
-      <button class="gi" type="button" data-i="3" aria-label="Voir le projet Générateur de particules"><span class="ph"><img src="images/col/projets/particules.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(04)</span><span class="nm">Générateur de particules</span><span class="cat">Programmation</span><span class="plus" aria-hidden="true">+</span></span></button>
-      <button class="gi" type="button" data-i="4" aria-label="Voir le projet Maison Brioche"><span class="ph"><img src="images/col/projets/concept-1.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(05)</span><span class="nm">Maison Brioche</span><span class="cat">Boulangerie</span><span class="plus" aria-hidden="true">+</span></span></button>
-      <button class="gi" type="button" data-i="5" aria-label="Voir le projet Atelier Ligne"><span class="ph"><img src="images/col/projets/concept-2.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(06)</span><span class="nm">Atelier Ligne</span><span class="cat">Cabinet d'architecte</span><span class="plus" aria-hidden="true">+</span></span></button>
-      <button class="gi" type="button" data-i="6" aria-label="Voir le projet Le Petit Comptoir"><span class="ph"><img src="images/col/projets/concept-3.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(07)</span><span class="nm">Le Petit Comptoir</span><span class="cat">Bistrot</span><span class="plus" aria-hidden="true">+</span></span></button>
-      <button class="gi" type="button" data-i="7" aria-label="Voir le projet Pétale"><span class="ph"><img src="images/col/projets/concept-4.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(08)</span><span class="nm">Pétale</span><span class="cat">Fleuriste</span><span class="plus" aria-hidden="true">+</span></span></button>
-      <button class="gi" type="button" data-i="8" aria-label="Voir le projet Garage du Pont"><span class="ph"><img src="images/col/projets/concept-5.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(09)</span><span class="nm">Garage du Pont</span><span class="cat">Garage</span><span class="plus" aria-hidden="true">+</span></span></button>
-      <button class="gi" type="button" data-i="9" aria-label="Voir le projet Élan"><span class="ph"><img src="images/col/projets/concept-6.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(10)</span><span class="nm">Élan</span><span class="cat">Coach sportif</span><span class="plus" aria-hidden="true">+</span></span></button>
+      <button class="gi" type="button" data-i="0" aria-label="Voir le projet La boutique Obtura"><span class="ph"><img src="images/col/projets/boutique.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(01)</span><span class="nm">La boutique Obtura</span><span class="cat">Intro en 3D</span></span></button>
+      <button class="gi" type="button" data-i="1" aria-label="Voir le projet La ville en 2CV"><span class="ph"><img src="images/col/projets/ville-2cv.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(02)</span><span class="nm">La ville en 2CV</span><span class="cat">Scène 3D</span></span></button>
+      <button class="gi" type="button" data-i="2" aria-label="Voir le projet Le Cellier"><span class="ph"><img src="images/col/projets/vins.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(03)</span><span class="nm">Le Cellier</span><span class="cat">Boutique de vins</span></span></button>
+      <button class="gi" type="button" data-i="3" aria-label="Voir le projet Générateur de particules"><span class="ph"><img src="images/col/projets/particules.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(04)</span><span class="nm">Générateur de particules</span><span class="cat">Programmation</span></span></button>
+      <button class="gi" type="button" data-i="4" aria-label="Voir le projet Maison Brioche"><span class="ph"><img src="images/col/projets/concept-1.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(05)</span><span class="nm">Maison Brioche</span><span class="cat">Boulangerie</span></span></button>
+      <button class="gi" type="button" data-i="5" aria-label="Voir le projet Atelier Ligne"><span class="ph"><img src="images/col/projets/concept-2.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(06)</span><span class="nm">Atelier Ligne</span><span class="cat">Cabinet d'architecte</span></span></button>
+      <button class="gi" type="button" data-i="6" aria-label="Voir le projet Le Petit Comptoir"><span class="ph"><img src="images/col/projets/concept-3.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(07)</span><span class="nm">Le Petit Comptoir</span><span class="cat">Bistrot</span></span></button>
+      <button class="gi" type="button" data-i="7" aria-label="Voir le projet Pétale"><span class="ph"><img src="images/col/projets/concept-4.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(08)</span><span class="nm">Pétale</span><span class="cat">Fleuriste</span></span></button>
+      <button class="gi" type="button" data-i="8" aria-label="Voir le projet Garage du Pont"><span class="ph"><img src="images/col/projets/concept-5.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(09)</span><span class="nm">Garage du Pont</span><span class="cat">Garage</span></span></button>
+      <button class="gi" type="button" data-i="9" aria-label="Voir le projet Élan"><span class="ph"><img src="images/col/projets/concept-6.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"></span><span class="cap"><span class="no" aria-hidden="true">(10)</span><span class="nm">Élan</span><span class="cat">Coach sportif</span></span></button>
     </div>
   </section>
 
@@ -693,6 +697,62 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     const opt = { duration: reduce ? 1 : (back ? 700 : 1000), easing: back ? 'cubic-bezier(.7,0,.84,0)' : 'cubic-bezier(.16,1,.3,1)', fill: 'both' };
     zImg.animate(back ? [{ transform: 'none' }, { transform: 'scale(1.12)' }] : [{ transform: 'scale(1.12)' }, { transform: 'none' }], { ...opt, duration: opt.duration + (back ? 0 : 300) });
     return zCard.animate(back ? kf.reverse() : kf, opt); };
+  /* ouverture « mouchoir » (demande de Gabriel) : l'image est une toile souple tirée depuis le point où l'on clique.
+     Les zones proches du doigt partent tout de suite, le reste suit en retard et pend un peu, puis tout se pose à sa place. */
+  const cloth = (() => {
+    if (reduce) return null;
+    const cv = document.createElement('canvas'); cv.className = 'zoom-gl'; cv.setAttribute('aria-hidden', 'true');
+    let gl = null; try { gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: true }); } catch (e) {}
+    if (!gl) return null;
+    zoomEl.insertBefore(cv, zCard);
+    const N = 36, uv = [], ix = [];
+    for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) uv.push(i / N, j / N);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, b = a + 1, c = a + N + 1, d = c + 1; ix.push(a, b, c, b, d, c); }
+    const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, `attribute vec2 a; uniform vec4 F, T; uniform vec2 V, P; uniform float t, lag;
+      varying vec2 u; varying float s;
+      void main() { float d = distance(a, P) / 1.4142;
+        float k = clamp((t - d * lag) / (1.0 - lag), 0.0, 1.0); k = 1.0 - pow(1.0 - k, 3.0);
+        vec2 p = mix(F.xy + a * F.zw, T.xy + a * T.zw, k);
+        float w = sin(k * 3.14159); p.y += w * d * T.w * 0.07; p.x += w * d * (a.x - 0.5) * T.z * -0.04;
+        u = a; s = w * d; gl_Position = vec4(p.x / V.x * 2.0 - 1.0, 1.0 - p.y / V.y * 2.0, 0.0, 1.0); }`));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float; uniform sampler2D x; uniform vec4 C; uniform vec2 S; varying vec2 u; varying float s;
+      void main() { vec2 q = abs(u * S - S * 0.5) - S * 0.5 + 12.0; float r = length(max(q, 0.0)) - 12.0;
+        vec4 c = texture2D(x, C.xy + u * C.zw); c.rgb *= 1.0 - s * 0.35 + (1.0 - u.y) * s * 0.12;
+        gl_FragColor = vec4(c.rgb, c.a * clamp(0.5 - r, 0.0, 1.0)); }`));
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uv), gl.STATIC_DRAW);
+    const la = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+    const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
+    const U = n => gl.getUniformLocation(pr, n), uF = U('F'), uT = U('T'), uV = U('V'), uP = U('P'), ut = U('t'), ulag = U('lag'), uC = U('C'), uS = U('S');
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    let raf = 0;
+    return (img, from, to, P, back, done) => {
+      if (!img.complete || !img.naturalWidth) return false;
+      try { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); } catch (e) { return false; }
+      const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight, ia = img.naturalWidth / img.naturalHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
+      gl.uniform4f(uF, from.x, from.y, from.w, from.h); gl.uniform4f(uT, to.x, to.y, to.w, to.h); gl.uniform2f(uV, W, H);
+      gl.uniform2f(uP, P[0], P[1]); gl.uniform1f(ulag, .36);
+      const dur = back ? 850 : 1250, t0 = performance.now(); cv.style.opacity = '1'; cancelAnimationFrame(raf);
+      const frame = now => {
+        const lin = Math.min(1, (now - t0) / dur), t = back ? 1 - lin : lin, e = 1 - Math.pow(1 - t, 3);
+        const w = lerp(from.w, to.w, e), h = lerp(from.h, to.h, e), ra = w / h;   // recadrage « cover » comme l'image
+        if (ra > ia) { const ch = ia / ra; gl.uniform4f(uC, 0, (1 - ch) / 2, 1, ch); } else { const cw = ra / ia; gl.uniform4f(uC, (1 - cw) / 2, 0, cw, 1); }
+        gl.uniform2f(uS, w, h); gl.uniform1f(ut, t);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0);
+        if (lin < 1) raf = requestAnimationFrame(frame); else { done(); requestAnimationFrame(() => { cv.style.opacity = '0'; }); }
+      };
+      raf = requestAnimationFrame(frame); return true;
+    };
+  })();
+  let zPull = [.5, .5];
+  document.addEventListener('pointerdown', e => { const ph = e.target.closest && e.target.closest('.gi .ph'); if (!ph) return; const r = ph.getBoundingClientRect(); zPull = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }, true);
   function openZoom(btn) {
     if (zBusy) return; zBusy = true; const d = P[+btn.dataset.i]; zLast = btn;
     const ph = btn.querySelector('.ph') || btn, r = ph.getBoundingClientRect(); zFrom = { x: r.left, y: r.top, w: r.width, h: r.height }; const t = zTarget();
@@ -700,13 +760,18 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     zImg.src = d.img; zImg.alt = 'Capture du projet ' + d.name; zName.textContent = d.name; zText.textContent = d.text;
     if (d.link) { zLink.hidden = false; zLink.href = d.link; } else zLink.hidden = true;
     ph.style.visibility = 'hidden'; zoomEl.hidden = false; zoomEl.classList.add('open'); document.body.classList.add('menu-open'); window.__lenis && window.__lenis.stop();
-    flight(zFrom, t, false).onfinish = () => { zoomEl.classList.add('ready'); zClose.focus(); zBusy = false; };
+    const fin = () => { zCard.style.opacity = ''; zoomEl.classList.add('ready'); zClose.focus(); zBusy = false; };
+    zCard.style.opacity = '0';
+    if (!(cloth && cloth(ph.querySelector('img'), zFrom, t, zPull, false, fin))) { zCard.style.opacity = ''; flight(zFrom, t, false).onfinish = fin; }
+    zPull = [.5, .5];
   }
   function closeZoom() {
     if (zBusy || !zoomEl.classList.contains('open')) return; zBusy = true; zoomEl.classList.remove('ready');
     const ph = zLast.querySelector('.ph') || zLast, r = ph.getBoundingClientRect(), from = { x: r.left, y: r.top, w: r.width, h: r.height };
     zoomEl.classList.remove('open');
-    flight(from, zTarget(), true).onfinish = () => { zoomEl.hidden = true; ph.style.visibility = ''; zLast.focus(); document.body.classList.remove('menu-open'); window.__lenis && window.__lenis.start(); zBusy = false; };
+    const fin = () => { zCard.style.opacity = ''; zoomEl.hidden = true; ph.style.visibility = ''; zLast.focus(); document.body.classList.remove('menu-open'); window.__lenis && window.__lenis.start(); zBusy = false; };
+    zCard.style.opacity = '0';
+    if (!(cloth && cloth(ph.querySelector('img'), from, zTarget(), [.5, .5], true, fin))) { zCard.style.opacity = ''; flight(from, zTarget(), true).onfinish = fin; }
   }
   document.querySelectorAll('.gi').forEach(b => b.addEventListener('click', () => openZoom(b)));
   zClose.addEventListener('click', closeZoom);
@@ -839,6 +904,7 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     if (!a || reduce || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || a.href.startsWith('mailto:') || a.getAttribute('href').startsWith('#')) return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || (url.pathname === location.pathname && !url.hash)) return;
+    if (/contact\.html$/.test(url.pathname)) return;   // vers Contact : pas de rideau, l'ouverture de la page suffit (demande de Gabriel)
     e.preventDefault();
     if (wipe.classList.contains('in')) return;            // double clic : le rideau est déjà en route
     const label = a.dataset.label || 'Obtura';
