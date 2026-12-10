@@ -358,6 +358,10 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
 .fstage { perspective: none; }
 .tend { clip-path: none !important; opacity: 0; background: transparent; }
 
+/* cartes nettes (11/12/2026) : bords lissés et image à sa vraie taille */
+.deck .card { outline: 1px solid transparent; backface-visibility: hidden; }
+.deck .card img { image-rendering: auto; }
+
 html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 /*NAV-CSS*/
@@ -589,9 +593,10 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   const SIDE = [-.035, .03, -.015, .04, -.03, .015, -.04, .025];
   const ROT = [-1.2, 1, -.6, 1.4, -1, .6, -1.4, .8];
   const geo = () => { const W = innerWidth, H = innerHeight, S = Math.min(W, H) * .46, L = Math.min(S * 1.75, W * .52); return { W, H, S, L, step: L * .95, near: 520, per: 900 }; };
-  const slab = (k, walked) => { const { W, H, S, L, step, near } = geo(), sc = L / cwPx();
+  const slab = (k, walked) => { const { W, H, S, L, step, near } = geo(), sc = 1;
     const z = near - 260 - (k - walked) * step;
-    const o = ss(seg(z, -step * 13, -step * 10)) * (1 - ss(seg(z, near - 140, near + 40)));
+    const yFar = H * .5 + S * .62 * 900 / Math.max(60, 900 - (z - L * .3125));   // bord lointain de la carte à l'écran
+    const o = ss(seg(z, -step * 13, -step * 10)) * (1 - ss((yFar - H) / (H * .06))) * (z < 820 ? 1 : 0);
     return { x: W * .5 + SIDE[k % 8] * L, y: H * .5 + S * .62, z, rx: 90, rz2: ROT[k % 8], s: sc, o }; };
   // les textes sont plantés au bord du chemin : on les voit de loin, ils grandissent quand on avance vers eux
   const TXK = [5, 12];
@@ -607,6 +612,8 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   function fFlow() {
     const p = prog(flow), W = innerWidth, H = innerHeight;
     const walked = Math.pow(seg(p, .02, .9), 1.2) * (NP - 14);
+    // les cartes ont leur vraie taille (pas d'agrandissement) : l'image reste nette
+    const Lpx = Math.round(geo().L) + 'px'; if (deck.style.getPropertyValue('--cw') !== Lpx) deck.style.setProperty('--cw', Lpx);
     C.forEach((c, i) => { const s = slab(i, walked); put(c, s); c.style.zIndex = Math.round(5000 + s.z); });
     TX.forEach((el, k) => placeText(el, TXK[k], walked, k ? 1 : -1));
     cue.style.opacity = (1 - ss(seg(p, .02, .08))).toFixed(3);
