@@ -345,6 +345,10 @@ body.inverted .dark .big, body.inverted .dark .sec-head h2 { color: var(--creme)
   .tx-t { font-size: clamp(1.5rem, 6.4vw, 2rem); }
 }
 
+/* textes plantés au bord du chemin (11/12/2026) : placés par proj.js, ils grandissent quand on avance */
+.tx { left: 0 !important; right: auto !important; top: 0 !important; margin: 0 !important; width: min(25rem, 30vw); transform-origin: 50% 50%; will-change: transform, opacity; }
+@media (max-width: 860px) { .tx { width: min(21rem, 84vw); } }
+
 html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 /*NAV-CSS*/
@@ -552,27 +556,30 @@ img, video, .ring canvas { filter: grayscale(1); }
   const mx = (a, b, t) => { const o = {}; for (const k of K) o[k] = lerp(a[k] ?? DEF[k], b[k] ?? DEF[k], t); return o; };
   const put = (c, s0) => { const s = mx(s0, s0, 0); c.style.transform = `translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,${s.z.toFixed(0)}px) translate(-50%,-50%) rotateZ(${s.rz.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg) rotateX(${s.rx.toFixed(2)}deg) rotateZ(${s.rz2.toFixed(2)}deg) scale(${s.s.toFixed(3)})`; c.style.opacity = clamp(s.o).toFixed(3); };
   const cwPx = () => C[0].offsetWidth || 200;
-  // dalle k : posée au sol, légèrement décalée à gauche puis à droite ; elle se pose quand le chemin arrive jusqu'à elle
-  const SIDE = [-.12, .1, -.06, .13, -.1, .05, -.13, .08];
-  const ROT = [-4, 3, -2, 5, -3, 2, -5, 3];
-  const slab = (k, walked, ahead) => { const W = innerWidth, H = innerHeight, S = Math.min(W, H) * .46, cw = cwPx();
-    const sc = S * 1.05 / cw, L = cw * sc, step = L * 1.12, near = 520;
+  // dalle k : posée au sol, à peine décalée ; les plus lointaines apparaissent doucement dans le fond
+  const SIDE = [-.035, .03, -.015, .04, -.03, .015, -.04, .025];
+  const ROT = [-1.2, 1, -.6, 1.4, -1, .6, -1.4, .8];
+  const geo = () => { const W = innerWidth, H = innerHeight, S = Math.min(W, H) * .46, L = S * 1.05; return { W, H, S, L, step: L * 1.12, near: 520, per: 900 }; };
+  const slab = (k, walked) => { const { W, H, S, L, step, near } = geo(), sc = L / cwPx();
     const z = near - 260 - (k - walked) * step;
-    const r = ss(clamp(walked + ahead - k));                       // 0 : pas encore posée, 1 : posée
-    const o = r * (1 - ss(seg(z, near - 140, near + 40)));
-    return { x: W * .5 + SIDE[k % 8] * L, y: H * .5 + S - (1 - r) * S * .9, z, rx: 90, rz2: ROT[k % 8] + (1 - r) * 12, s: sc, o }; };
+    const o = ss(seg(z, -step * 13, -step * 10)) * (1 - ss(seg(z, near - 140, near + 40)));
+    return { x: W * .5 + SIDE[k % 8] * L, y: H * .5 + S, z, rx: 90, rz2: ROT[k % 8], s: sc, o }; };
+  // les textes sont plantés au bord du chemin : on les voit de loin, ils grandissent quand on avance vers eux
+  const TXK = [5, 12];
+  const placeText = (el, k, walked, side) => { const { W, H, step, near, per } = geo(), mob = W < 860;
+    const z = near - 260 - (k - walked) * step, f = per / (per - Math.min(z, per - 60));
+    const X = mob ? W * .5 : W * (side < 0 ? .23 : .77), Y = mob ? H * .26 : H * .44;
+    const x = W * .5 + (X - W * .5) * f, y = H * .5 + (Y - H * .5) * f;
+    const o = mob ? ss(seg(z, -step * 5, -step * 3)) * (1 - ss(seg(z, -60, 100))) : ss(seg(z, -step * 11, -step * 8)) * (1 - ss(seg(z, 60, 300)));
+    el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) scale(${f.toFixed(3)})`;
+    el.style.opacity = o.toFixed(3); el.style.visibility = o < .01 ? 'hidden' : 'visible'; };
 
   // p va de 0 (début du chemin) à 1 (sortie vers la grille)
   function fFlow() {
     const p = prog(flow), W = innerWidth, H = innerHeight;
-    const walked = Math.pow(seg(p, .04, .9), 1.25) * (NP - 13);
-    const ahead = 4.2 + 6.5 * ss(seg(p, 0, .22));
-    C.forEach((c, i) => { const s = slab(i, walked, ahead); put(c, s); c.style.zIndex = Math.round(5000 + s.z); });
-    // les textes : d'abord à gauche, puis à droite
-    const vis = (a, b, c2, d) => ss(seg(p, a, b)) * (1 - ss(seg(p, c2, d)));
-    [vis(.03, .1, .34, .42), vis(.44, .52, .7, .78)].forEach((o, k) => { const el = TX[k];
-      el.style.opacity = o.toFixed(3); el.style.visibility = o < .01 ? 'hidden' : 'visible';
-      el.style.transform = `translateY(${((1 - o) * 24).toFixed(1)}px)`; });
+    const walked = Math.pow(seg(p, .02, .9), 1.2) * (NP - 14);
+    C.forEach((c, i) => { const s = slab(i, walked); put(c, s); c.style.zIndex = Math.round(5000 + s.z); });
+    TX.forEach((el, k) => placeText(el, TXK[k], walked, k ? 1 : -1));
     cue.style.opacity = (1 - ss(seg(p, .02, .08))).toFixed(3);
     // sortie : la lumière du fond (un carré blanc) grandit jusqu'à couvrir l'écran
     const e = ss(seg(p, .8, .92)), sq = Math.min(W, H) * .92 * 2;
