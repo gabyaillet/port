@@ -170,6 +170,83 @@ html.arriving .wipe { transform: none !important; border-radius: 0 !important; t
 .pres a.go, .pres a.go:hover { background: #FFFFFF !important; color: #212121 !important; }
 /* titre des cartes dépliées : Instrument Serif italique, comme le titre de l'accueil */
 .pres h2 { font: 400 clamp(3.2rem, 8vw, 7.4rem)/.92 "Instrument Serif", Georgia, serif !important; font-style: italic !important; text-transform: none !important; letter-spacing: -.02em !important; }
+/*HEAD-SYNC*/
+/* Barre du menu identique aux autres pages (11/12/2026) : même hauteur, mêmes marges, mêmes liens, bouton Menu sur téléphone.
+   Avant, Équipe avait sa propre barre (plus basse, liens plus petits, sans réserve pour la barre de défilement) : tout sautait au changement de page. */
+html { scrollbar-gutter: stable; }
+:root { --gl: max(16px, env(safe-area-inset-left, 0px), 2.4vw); --gr: max(16px, env(safe-area-inset-right, 0px), 2.4vw); --head: 4.4rem; --paper: #FFFFFF; --olive: #212121; --creme: #FFFFFF; --ink: #212121; --grey: #434343; --line: rgba(33, 33, 33, .16); --rose: #9C9C9C; --rose-deep: #434343; }
+.top { inset: auto; padding-top: 0; padding-bottom: 0; column-gap: 1rem; color: var(--ink); }
+.top .fade, .top.links-in .fade { opacity: 1; transform: none; }
+/* ---------- menu du haut ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--paper); }
+.top { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50; height: var(--head); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
+  padding-left: var(--gl); padding-right: var(--gr); font-size: .9rem; background: rgba(255, 255, 255, .93); box-shadow: 0 1px 0 var(--line); transition: background-color .9s cubic-bezier(.65, 0, .35, 1), color .9s cubic-bezier(.65, 0, .35, 1); }
+.top a { text-decoration: none; }
+.logo { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; }
+.logo .sym { width: 1.35rem; height: 1.35rem; flex: none; border: 0; border-radius: 0; }
+.logo b { font: 400 1.22em/1 "Anton", Impact, "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+.logo b span { font: 300 .78em/1 "Inter Tight", "Helvetica Neue", Arial, sans-serif; text-transform: none; letter-spacing: -.02em; margin-left: .3em; }
+.top nav { display: flex; gap: .3rem; }
+.top nav a { padding: .45rem .8rem; border-radius: 99px; transition: background-color .25s; }
+.top nav a:hover, .top nav a[aria-current] { background: rgba(33, 33, 33, .08); }
+.top nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--rose); border-radius: 99px 99px 4px 4px; }
+.top .right { justify-self: end; display: flex; align-items: center; gap: 1.2rem; }
+.top .where { color: var(--grey); }
+.cta { display: inline-flex; align-items: center; gap: .6rem; padding: .62rem 1.15rem; border-radius: 99px; background: var(--olive); color: var(--creme); font-weight: 500; }
+.cta span { display: grid; place-items: center; width: 1.7rem; aspect-ratio: 1; border-radius: 50%; background: var(--rose); color: var(--olive); transition: transform .4s var(--out); }
+.cta:hover span { transform: rotate(-45deg); }
+body.inverted .top { background: rgba(33, 33, 33, .95); color: var(--creme); box-shadow: 0 1px 0 rgba(255, 255, 255, .14); }
+body.inverted .top .where { color: rgba(255, 255, 255, .7); }
+body.inverted .top nav a:hover, body.inverted .top nav a[aria-current] { background: rgba(255, 255, 255, .1); }
+body.inverted .top .cta { background: var(--creme); color: var(--olive); }
+.menu-btn { display: none; }
+.m-menu { position: fixed; inset: 0; z-index: 45; background: var(--paper); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+  padding: calc(var(--head) + env(safe-area-inset-top, 0px) + 1.4rem) var(--gr) calc(1.6rem + env(safe-area-inset-bottom, 0px)) var(--gl); overflow-y: auto; }
+.m-menu[hidden] { display: none; }
+.m-menu nav { display: grid; border-top: 1px solid var(--line); }
+.m-menu nav a { display: flex; justify-content: space-between; align-items: baseline; padding: .5rem 0; border-bottom: 1px solid var(--line); text-decoration: none;
+  font: 400 clamp(2.4rem, 12vw, 3.4rem)/1.1 var(--f-big); text-transform: uppercase; color: var(--olive); }
+.m-menu nav a::after { content: none; font: 400 1.4rem/1 var(--f-sans); color: var(--rose-deep); }
+.m-foot { display: grid; gap: 1rem; }
+.m-foot p { color: var(--grey); font-size: .9rem; }
+.top.menu { background: var(--paper) !important; color: var(--ink) !important; }
+.m-foot .btn { display: inline-flex; justify-content: center; padding: .9rem 1.3rem; border-radius: 99px; background: #212121; color: #FFFFFF; text-decoration: none; font-weight: 500; }
+@media (max-width: 860px) {
+  :root { --head: 3.8rem; }
+  .top { grid-template-columns: 1fr auto; padding-inline: 0; padding-left: var(--gl); padding-right: var(--gr); }
+  .top nav, .top .where, .top .right .cta { display: none; }
+  .menu-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: .55rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1px currentColor; font: 500 .9rem/1 var(--f-sans); }
+}
+/*NAV-CSS*/
+/* ---------- Menu du haut, animations reprises de la page test :
+   « Pilule à surbrillance » (une pastille glisse sous le lien survolé), « Liens qui roulent » (le mot monte, son double arrive),
+   « Remplissage arrondi » sur le bouton (le rose monte du bas). La page où l'on est : pastille olive pleine et point rose. ---------- */
+html { scrollbar-gutter: stable; }
+.top nav { position: relative; gap: .2rem !important; }
+.top nav .hl { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background: rgba(33, 33, 33, .09); opacity: 0; pointer-events: none;
+  transition: transform .45s cubic-bezier(.2, .75, .2, 1), width .45s cubic-bezier(.2, .75, .2, 1), opacity .25s; }
+.top nav.hov .hl { opacity: 1; }
+.top nav a { position: relative; z-index: 1; background: none !important; box-shadow: none !important; border-radius: 99px !important; padding: .45rem .85rem !important; display: inline-flex; align-items: center; gap: .45rem; }
+.top nav a .rl { display: block; overflow: hidden; height: 1.25em; line-height: 1.25; }
+.top nav a .rl span { display: block; transition: transform .45s cubic-bezier(.7, 0, .3, 1); text-shadow: 0 1.25em 0 currentColor; }
+.top nav a:hover .rl span, .top nav a:focus-visible .rl span { transform: translateY(-1.25em); }
+.top nav a.here { background: rgba(33, 33, 33, .08) !important; box-shadow: inset 0 0 0 1px rgba(33, 33, 33, .28) !important; }
+body.inverted .top nav .hl { background: rgba(255, 255, 255, .12); }
+body.inverted .top nav a.here { background: rgba(255, 255, 255, .1) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35) !important; }
+.top .cta, .top .hbtn { position: relative; overflow: hidden; isolation: isolate; }
+.top .cta::before, .top .hbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #9C9C9C; transform: translateY(101%); border-radius: 50% 50% 0 0;
+  transition: transform .5s cubic-bezier(.2, .75, .2, 1), border-radius .5s; }
+.top .cta:hover::before, .top .hbtn:hover::before, .top .cta:focus-visible::before { transform: none; border-radius: 0; }
+.top .cta:hover, .top .hbtn:hover { color: #fff !important; }
+.top .cta:hover span, .top .hbtn:hover span { background: #212121 !important; color: #FFFFFF !important; transform: rotate(-45deg); }
+/* arrivée : le rideau couvre la page dès le tout premier affichage */
+html.arriving .wipe { transform: none !important; border-radius: 0 !important; transition: none !important; }
+/* rideau : à l'arrivée sur une page, il est déjà fermé avant le premier affichage */
+.wipe.hold { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .top nav .hl, .top nav a .rl span, .top .cta::before { transition: none; } }
+/*END-NAV-CSS*/
+.top .cta { font-size: .9rem; line-height: 1.55; }
+/*END-HEAD-SYNC*/
 /*MIN-CSS*/
 /* ---------- Version minimaliste (08/12/2026, demande de Gabriel) ----------
    On garde tous les grands effets (intro, carrousel, page qui défile vers la droite, tunnel, cartes de l'équipe,
@@ -274,10 +351,28 @@ h1 em, h2 em, .nf .big.a, #t-404 {
 <div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
 <script>(function(){try{var l=sessionStorage.getItem('obtura-wipe');if(l&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('obtura-wipe');window.__arrived=l;document.getElementById('wipe').className='wipe hold';document.getElementById('wipe-label').textContent=l;}}catch(e){}document.documentElement.classList.remove('arriving');})();</script>
 <header class="top" id="top">
-  <a class="home fade" href="./" data-label="Obtura" aria-label="Obtura Studio, accueil"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg><span>Obtura<b>Studio</b></span></a>
-  <nav class="side fade" aria-label="Navigation principale"><a href="projets.html" data-label="Projets">Projets</a><a href="services.html" data-label="Services">Services</a><a href="equipe.html" aria-current="page" data-label="Équipe">Équipe</a><a href="contact.html" data-label="Contact">Contact</a></nav>
-  <div class="right fade"><span class="where">Nantes, FR</span><a class="cta" href="contact.html" data-label="Contact">Démarrer un projet</a></div>
+  <a class="logo" href="./" data-label="Obtura" aria-label="Obtura Studio, accueil"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg><b>Obtura<span>Studio</span></b></a>
+  <nav aria-label="Navigation principale">
+    <a href="projets.html" data-label="Projets">Projets</a>
+    <a href="services.html" data-label="Services">Services</a>
+    <a href="equipe.html" data-label="Équipe" aria-current="page">Équipe</a>
+    <a href="contact.html" data-label="Contact">Contact</a>
+  </nav>
+  <div class="right"><span class="where">Nantes, FR</span><a class="cta" href="contact.html" data-label="Contact">Démarrer un projet</a><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button></div>
 </header>
+<div class="m-menu" id="m-menu" hidden>
+  <nav aria-label="Menu">
+    <a href="./" data-label="Accueil">Accueil</a>
+    <a href="projets.html" data-label="Projets">Projets</a>
+    <a href="services.html" data-label="Services">Services</a>
+    <a href="equipe.html" data-label="Équipe">Équipe</a>
+    <a href="contact.html" data-label="Contact">Contact</a>
+  </nav>
+  <div class="m-foot">
+    <a class="btn" href="contact.html" data-label="Contact">Démarrer un projet</a>
+    <p>Nantes, FR · contact@obturastudio.fr</p>
+  </div>
+</div>
 
 <main>
   <h1 class="sr">L'équipe d'Obtura Studio : Arthur Goubill, Gabriel Aillet et notre méthode</h1>
@@ -510,6 +605,41 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     s.replaceChild(w, s.firstChild); io.observe(s);
   }
 })();
+</script>
+<script>/*HEAD-JS*/
+(() => {
+const $ = id => document.getElementById(id);
+  /* menu du téléphone */
+  { const mb = $('menu-btn'), mm = $('m-menu'), bar = document.querySelector('.top');
+    const setM = o => { mm.hidden = !o; mb.setAttribute('aria-expanded', String(o)); mb.textContent = o ? 'Fermer' : 'Menu'; document.body.classList.toggle('menu-open', o); bar.classList.toggle('menu', o); if (o) mm.querySelector('a').focus({ preventScroll: true }); };
+    mb.addEventListener('click', () => setM(mm.hidden));
+    mm.addEventListener('click', e => { if (e.target.closest('a')) setM(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) { setM(false); mb.focus(); } });
+    addEventListener('resize', () => { if (innerWidth > 860 && !mm.hidden) setM(false); }); }
+})();
+/*NAV-JS*/
+/* Menu du haut : la pastille suit le lien survolé, chaque mot est doublé pour rouler, la page en cours est marquée. */
+(() => {
+  const nav = document.querySelector('.top nav');
+  if (!nav) return;
+  const here = location.pathname.split('/').pop() || 'index.html';
+  const links = [...nav.querySelectorAll('a')];
+  links.forEach(a => {
+    if (!a.querySelector('.rl')) { const t = a.textContent.trim(); a.innerHTML = `<span class="rl"><span>${t}</span></span>`; a.setAttribute('aria-label', t); }
+    const target = a.getAttribute('href').split('#')[0];
+    if (target && target === here) { a.classList.add('here'); a.setAttribute('aria-current', 'page'); }
+  });
+  document.querySelectorAll('.m-menu nav a').forEach(a => { if (a.getAttribute('href').split('#')[0] === here) a.setAttribute('aria-current', 'page'); });
+  const hl = document.createElement('span'); hl.className = 'hl'; hl.setAttribute('aria-hidden', 'true'); nav.prepend(hl);
+  const move = a => { hl.style.width = a.offsetWidth + 'px'; hl.style.transform = `translateX(${a.offsetLeft}px)`; };
+  links.forEach(a => {
+    a.addEventListener('pointerenter', () => { if (!nav.classList.contains('hov')) { hl.style.transition = 'none'; move(a); void hl.offsetWidth; hl.style.transition = ''; } move(a); nav.classList.add('hov'); });
+    a.addEventListener('focus', () => { move(a); nav.classList.add('hov'); });
+  });
+  nav.addEventListener('pointerleave', () => nav.classList.remove('hov'));
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) nav.classList.remove('hov'); });
+})();
+/*END-NAV-JS*/
 </script>
 </body>
 </html>

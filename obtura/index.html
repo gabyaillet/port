@@ -788,9 +788,9 @@ window.ObturaScreens = (() => {
   ];
 
   const IMAGES = {
-    boutique: 'images/nb/brut/projets/boutique.webp', 'ville-2cv': 'images/nb/brut/projets/ville-2cv.webp', vins: 'images/nb/brut/projets/vins.webp', particules: 'images/nb/brut/projets/particules.webp',
-    'concept-1': 'images/nb/brut/projets/concept-1.webp', 'concept-2': 'images/nb/brut/projets/concept-2.webp', 'concept-3': 'images/nb/brut/projets/concept-3.webp', 'concept-4': 'images/nb/brut/projets/concept-4.webp',
-    'concept-5': 'images/nb/brut/projets/concept-5.webp', 'concept-6': 'images/nb/brut/projets/concept-6.webp', sentier: 'images/nb/brut/sentier-xl.webp', gabriel: 'images/nb/brut/gabriel.webp'
+    boutique: 'images/hd/projets/boutique.webp', 'ville-2cv': 'images/hd/projets/ville-2cv.webp', vins: 'images/hd/projets/vins.webp', particules: 'images/hd/projets/particules.webp',
+    'concept-1': 'images/hd/projets/concept-1.webp', 'concept-2': 'images/hd/projets/concept-2.webp', 'concept-3': 'images/hd/projets/concept-3.webp', 'concept-4': 'images/hd/projets/concept-4.webp',
+    'concept-5': 'images/hd/projets/concept-5.webp', 'concept-6': 'images/hd/projets/concept-6.webp', sentier: 'images/hd/brut/sentier-xl.webp', gabriel: 'images/hd/brut/gabriel.webp'
   };
 
   /* ---------- petits outils de dessin ---------- */
@@ -937,7 +937,7 @@ window.ObturaScreens = (() => {
     const tone = (c, g) => { const d = g.getImageData(0, 0, W, H), a = d.data;
       for (let i = 0; i < a.length; i += 4) { const l = LUT[(a[i] * 77 + a[i + 1] * 151 + a[i + 2] * 28) >> 8]; a[i] = a[i + 1] = a[i + 2] = l; }
       g.putImageData(d, 0, 0); };
-    return views.map(v => { const [c, g] = canvas(); v.draw(g, im); tone(c, g); return c; });
+    return views.map(v => { const [c, g] = canvas(); v.draw(g, im); return c; /* vraies couleurs (demande de Gabriel, 11/12/2026) : plus de passage en gris */ });
   }
   return { views, build, W, H };
 })();
