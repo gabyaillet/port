@@ -585,14 +585,16 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     try { navigator.clipboard.writeText(t).then(() => { b.textContent = 'Adresse copiée'; back(); }, fb); } catch (e) { fb(); }
   }));
 
-  /* formulaire en une phrase : ouvre la messagerie avec le texte */
-  const f = $('brief');
-  if (f) f.addEventListener('submit', e => {
+  /* devis rapide (page Contact) : ouvre la messagerie avec la demande, rien n'est enregistré */
+  const q = $('qform');
+  if (q) q.addEventListener('submit', e => {
     e.preventDefault();
-    const t = $('brief-text').value.trim(), note = $('note');
-    if (!t) { note.textContent = 'Écrivez une phrase sur votre projet avant d’envoyer.'; $('brief-text').focus(); return; }
-    location.href = 'mailto:contact@obturastudio.fr?subject=' + encodeURIComponent('Projet de site') + '&body=' + encodeURIComponent(t);
-    note.textContent = 'Votre messagerie s’ouvre avec ce texte. Si rien ne s’ouvre, écrivez-nous à contact@obturastudio.fr.';
+    const v = n => { const x = q.querySelector(`input[name="${n}"]:checked`); return x ? x.value : ''; };
+    const ty = v('q-type'), pg = v('q-pages'), wh = v('q-when'), n = $('q-name').value.trim(), m = $('q-mail').value.trim(), t = $('q-text').value.trim(), note = $('q-note');
+    if (!ty && !t) { note.textContent = 'Choisissez votre projet ou décrivez votre activité en une phrase.'; q.querySelector('input[name="q-type"]').focus(); return; }
+    const body = ['Demande de devis rapide', '', ty && 'Projet : ' + ty, pg && 'Pages : ' + pg, wh && 'Pour quand : ' + wh, t && 'Activité : ' + t, (n || m) && '', [n, m].filter(Boolean).join(' · ')].filter(x => typeof x === 'string').join('\n').trim();
+    location.href = 'mailto:contact@obturastudio.fr?subject=' + encodeURIComponent('Devis rapide' + (ty ? ' · ' + ty : '') + (n ? ' · ' + n : '')) + '&body=' + encodeURIComponent(body);
+    note.textContent = 'Votre messagerie s’ouvre avec votre demande. Si rien ne s’ouvre, écrivez-nous à contact@obturastudio.fr.';
   });
 })();
 

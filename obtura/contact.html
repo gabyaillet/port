@@ -203,6 +203,51 @@ form { margin-top: 2.6rem; max-width: 36rem; display: grid; gap: .7rem; }
 .facts dd { margin: 0; }
 .facts a { text-decoration-color: var(--rose); text-underline-offset: 3px; }
 @media (max-width: 860px) { .ct { grid-template-columns: 1fr; } .facts div { grid-template-columns: 6rem minmax(0, 1fr); } }
+/* ---------- devis rapide + réseaux (12/2026) ---------- */
+.qz { padding-block: clamp(4rem, 12vh, 7rem) clamp(2rem, 6vh, 3rem); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem 5vw; align-items: start; color: #212121; }
+.qz-head { position: sticky; top: calc(var(--head, 4.4rem) + 2rem); }
+.qz-head h2 { font: 400 clamp(2.6rem, 5.2vw, 5rem)/.95 var(--f-mark, var(--f-big)); letter-spacing: 0; margin: 0 0 1.6rem; }
+.qz-head h2 em, .socials h2 em { font-style: normal; padding-right: .04em; }
+.qz-head p { max-width: 24rem; color: #6B6B6B; line-height: 1.5; margin: 0; }
+.qform { display: grid; min-width: 0; }
+.qform label { display: grid; gap: .4rem; font: 400 .62rem var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #6B6B6B; }
+.qform input[type="text"], .qform input[type="email"] { font: 400 1rem/1.4 var(--f-sans); color: #212121; background: transparent; border: 1px solid rgba(33, 33, 33, .3); border-radius: 8px; padding: .75rem .9rem; letter-spacing: 0; text-transform: none; min-width: 0; }
+.qform input::placeholder { color: #9C9C9C; }
+.qform input[type="text"]:focus-visible, .qform input[type="email"]:focus-visible { outline: 2px solid #7A3CFF; outline-offset: 1px; }
+@media (max-width: 860px) { .qz { grid-template-columns: minmax(0, 1fr); } .qz-head { position: static; } }
+.q-step { border: 0; margin: 0; padding: 1.3rem 0 1.5rem; border-top: 1px solid rgba(33, 33, 33, .14); min-width: 0; }
+.q-step legend, .q-leg { float: left; width: 100%; padding: 0; margin: 0 0 .9rem; font: 500 1.05rem/1.2 var(--f-sans); letter-spacing: -.01em; text-transform: none; opacity: 1; color: #212121; }
+.q-step legend + * { clear: both; }
+.q-n { font: 400 .68rem var(--f-mono); letter-spacing: .1em; color: #9C9C9C; margin-right: .8rem; vertical-align: .12em; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.qform .chip { position: relative; display: inline-flex; font: inherit; letter-spacing: 0; text-transform: none; opacity: 1; gap: 0; }
+.chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-block; padding: .62rem 1.05rem; border-radius: 99px; border: 1px solid rgba(33, 33, 33, .24); font: 400 .95rem/1.2 var(--f-sans); color: #212121; transition: background-color .45s cubic-bezier(.16, 1, .3, 1), color .45s cubic-bezier(.16, 1, .3, 1), border-color .45s cubic-bezier(.16, 1, .3, 1); }
+.chip:hover span { border-color: #212121; }
+.chip input:checked + span { background: #212121; border-color: #212121; color: #FFFFFF; }
+.chip input:focus-visible + span { outline: 2px solid #7A3CFF; outline-offset: 2px; }
+.q-who { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; }
+.q-who .q-leg, .q-who .q-wide { grid-column: 1 / -1; }
+.q-who .q-leg { margin-bottom: 0; }
+.q-end { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.4rem; padding-top: .6rem; }
+.qform .note { margin: 0; flex: 1 1 14rem; }
+
+.socials { color: #212121; padding-block: clamp(3rem, 9vh, 6rem) clamp(4rem, 12vh, 7rem); }
+.socials h2 { font: 400 clamp(2.2rem, 4.6vw, 4.2rem)/1 var(--f-mark); letter-spacing: 0; margin: 0 0 2rem; color: #212121; }
+.socials h2 em { font-style: normal; color: #9C9C9C; }
+.soc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; }
+@media (max-width: 1100px) { .soc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.soc li > * { position: relative; display: grid; gap: .5rem; padding: 1.3rem 2.2rem 1.4rem 0; border-top: 1px solid rgba(33, 33, 33, .18); color: #212121; text-decoration: none; }
+.soc a::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--fan, #212121); transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s cubic-bezier(.16, 1, .3, 1); }
+.soc a:hover::after, .soc a:focus-visible::after { transform: none; }
+.soc a:focus-visible { outline: 2px solid #7A3CFF; outline-offset: 4px; }
+.s-k { font: 400 .68rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #9C9C9C; }
+.s-v { font: 300 clamp(1.15rem, 1.55vw, 1.7rem)/1.2 var(--f-sans); letter-spacing: -.02em; overflow-wrap: break-word; }
+.soc i { position: absolute; right: .2rem; top: 1.25rem; font-style: normal; font-size: 1.1rem; transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+.soc a:hover i { transform: translate(3px, -3px); }
+@media (max-width: 860px) { .soc { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .q-who { grid-template-columns: minmax(0, 1fr); } .q-end .btn { width: 100%; text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .chip span, .soc a::after, .soc i { transition: none; } }
 
 /*NAV-CSS*/
 /* ---------- Menu du haut, animations reprises de la page test :
@@ -346,7 +391,7 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     <a href="equipe.html" data-label="Équipe">Équipe</a>
     <a href="contact.html" data-label="Contact" aria-current="page">Contact</a>
   </nav>
-  <div class="right"><span class="where">Nantes, FR</span><a class="cta" href="#brief">Nous écrire</a><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button></div>
+  <div class="right"><span class="where">Nantes, FR</span><a class="cta" href="#devis">Devis rapide</a><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button></div>
 </header>
 <div class="m-menu" id="m-menu" hidden>
   <nav aria-label="Menu">
@@ -378,31 +423,30 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   })();
   </script>
 
-  <section class="sec gut dark" aria-label="Nous écrire">
-    <div class="ct">
-      <div class="ct-main">
-        <p class="lab">Écrivez-nous</p>
-        <p class="mail" id="mail">contact@obturastudio.fr</p>
-        <div class="actions">
-          <button class="btn" type="button" data-copy="contact@obturastudio.fr" data-target="mail">Copier l'adresse</button>
-          <a class="btn line" href="mailto:contact@obturastudio.fr">Ouvrir la messagerie</a>
-        </div>
-        <form id="brief" novalidate>
-          <label class="lab" for="brief-text">Ou décrivez votre projet en une phrase</label>
-          <div class="field">
-            <input id="brief-text" type="text" placeholder="Un site pour ma boulangerie à Rezé" autocomplete="off">
-            <button class="btn" type="submit">Envoyer</button>
-          </div>
-          <p class="note muted" id="note" role="status"></p>
-        </form>
+  <section class="qz gut" id="devis" aria-labelledby="t-devis">
+    <div class="qz-head"><h2 id="t-devis">Un devis, <em>en deux minutes.</em></h2>
+      <p>Trois choix et deux lignes sur vous. On revient vers vous pour en parler, puis on établit votre devis.</p></div>
+    <form class="qform" id="qform" novalidate>
+      <fieldset class="q-step"><legend><span class="q-n">01</span>Votre projet</legend><div class="chips"><label class="chip"><input type="radio" name="q-type" value="Créer un site"><span>Créer un site</span></label><label class="chip"><input type="radio" name="q-type" value="Refaire mon site"><span>Refaire mon site</span></label><label class="chip"><input type="radio" name="q-type" value="Design et identité"><span>Design et identité</span></label><label class="chip"><input type="radio" name="q-type" value="Maintenance"><span>Maintenance</span></label></div></fieldset>
+      <fieldset class="q-step"><legend><span class="q-n">02</span>Combien de pages</legend><div class="chips"><label class="chip"><input type="radio" name="q-pages" value="Une seule"><span>Une seule</span></label><label class="chip"><input type="radio" name="q-pages" value="2 à 5"><span>2 à 5</span></label><label class="chip"><input type="radio" name="q-pages" value="6 et plus"><span>6 et plus</span></label><label class="chip"><input type="radio" name="q-pages" value="Je ne sais pas encore"><span>Je ne sais pas encore</span></label></div></fieldset>
+      <fieldset class="q-step"><legend><span class="q-n">03</span>Pour quand</legend><div class="chips"><label class="chip"><input type="radio" name="q-when" value="Dès que possible"><span>Dès que possible</span></label><label class="chip"><input type="radio" name="q-when" value="Dans 1 à 3 mois"><span>Dans 1 à 3 mois</span></label><label class="chip"><input type="radio" name="q-when" value="Pas pressé"><span>Pas pressé</span></label></div></fieldset>
+      <div class="q-step q-who"><p class="q-leg"><span class="q-n">04</span>Vous</p>
+        <label for="q-name">Nom<input id="q-name" type="text" autocomplete="name" placeholder="Votre nom"></label>
+        <label for="q-mail">E-mail<input id="q-mail" type="email" autocomplete="email" placeholder="vous@exemple.fr"></label>
+        <label class="q-wide" for="q-text">Votre activité, en une phrase<input id="q-text" type="text" placeholder="Une boulangerie à Rezé"></label>
       </div>
-      <dl class="facts">
-        <div><dt class="lab">Où</dt><dd>Nantes, et partout à distance</dd></div>
-        <div><dt class="lab">Qui</dt><dd><a href="equipe.html" data-label="Équipe">Gabriel Aillet et Arthur Goubill</a></dd></div>
-        <div><dt class="lab">Instagram</dt><dd><a href="https://www.instagram.com/obtura.web/" target="_blank" rel="noopener">@obtura.web ↗</a></dd></div>
-        <div><dt class="lab">TikTok</dt><dd>Obtura Web</dd></div>
-      </dl>
-    </div>
+      <div class="q-end"><button class="btn" type="submit">Recevoir mon devis</button><p class="note" id="q-note" role="status"></p></div>
+    </form>
+  </section>
+
+  <section class="socials gut" aria-labelledby="t-soc">
+    <h2 id="t-soc">Nous suivre, <em>nous écrire.</em></h2>
+    <ul class="soc">
+      <li><a href="https://www.instagram.com/obtura.web/" target="_blank" rel="noopener"><span class="s-k">Instagram</span><span class="s-v">@obtura.web</span><i aria-hidden="true">↗</i></a></li>
+      <li><div><span class="s-k">TikTok</span><span class="s-v">Obtura Web</span></div></li><!-- À COMPLÉTER : lien du compte TikTok -->
+      <li><a href="mailto:contact@obturastudio.fr"><span class="s-k">E-mail</span><span class="s-v">contact@obturastudio.fr</span><i aria-hidden="true">↗</i></a></li>
+      <li><a href="equipe.html" data-label="Équipe"><span class="s-k">Qui</span><span class="s-v">Gabriel et Arthur, à Nantes</span><i aria-hidden="true">→</i></a></li>
+    </ul>
   </section>
 
 </main>
@@ -545,14 +589,16 @@ h1 em, h2 em, .nf .big.a, #t-404 {
     try { navigator.clipboard.writeText(t).then(() => { b.textContent = 'Adresse copiée'; back(); }, fb); } catch (e) { fb(); }
   }));
 
-  /* formulaire en une phrase : ouvre la messagerie avec le texte */
-  const f = $('brief');
-  if (f) f.addEventListener('submit', e => {
+  /* devis rapide (page Contact) : ouvre la messagerie avec la demande, rien n'est enregistré */
+  const q = $('qform');
+  if (q) q.addEventListener('submit', e => {
     e.preventDefault();
-    const t = $('brief-text').value.trim(), note = $('note');
-    if (!t) { note.textContent = 'Écrivez une phrase sur votre projet avant d’envoyer.'; $('brief-text').focus(); return; }
-    location.href = 'mailto:contact@obturastudio.fr?subject=' + encodeURIComponent('Projet de site') + '&body=' + encodeURIComponent(t);
-    note.textContent = 'Votre messagerie s’ouvre avec ce texte. Si rien ne s’ouvre, écrivez-nous à contact@obturastudio.fr.';
+    const v = n => { const x = q.querySelector(`input[name="${n}"]:checked`); return x ? x.value : ''; };
+    const ty = v('q-type'), pg = v('q-pages'), wh = v('q-when'), n = $('q-name').value.trim(), m = $('q-mail').value.trim(), t = $('q-text').value.trim(), note = $('q-note');
+    if (!ty && !t) { note.textContent = 'Choisissez votre projet ou décrivez votre activité en une phrase.'; q.querySelector('input[name="q-type"]').focus(); return; }
+    const body = ['Demande de devis rapide', '', ty && 'Projet : ' + ty, pg && 'Pages : ' + pg, wh && 'Pour quand : ' + wh, t && 'Activité : ' + t, (n || m) && '', [n, m].filter(Boolean).join(' · ')].filter(x => typeof x === 'string').join('\n').trim();
+    location.href = 'mailto:contact@obturastudio.fr?subject=' + encodeURIComponent('Devis rapide' + (ty ? ' · ' + ty : '') + (n ? ' · ' + n : '')) + '&body=' + encodeURIComponent(body);
+    note.textContent = 'Votre messagerie s’ouvre avec votre demande. Si rien ne s’ouvre, écrivez-nous à contact@obturastudio.fr.';
   });
 })();
 
