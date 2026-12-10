@@ -8,8 +8,10 @@
 <meta property="og:title" content="Contact · Obtura Studio">
 <meta property="og:description" content="Écrire à Obtura Studio pour un projet de site web : contact@obturastudio.fr, à Nantes.">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>/*ARRIVE*/try{if(sessionStorage.getItem('obtura-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},3000)}}catch(e){}</script>
 <style>/* polices hébergées sur le site (licence SIL OFL, fichiers dans fonts/) : plus d'appel à Google Fonts */
@@ -69,7 +71,7 @@ main, footer { position: relative; z-index: 1; }
 .wipe p span { display: block; transform: translateY(110%); }
 .wipe.hold, .wipe.hold p span { transform: none; border-radius: 0; }
 .wipe.in { transform: none; border-radius: 0; transition: transform .8s var(--io), border-radius .8s var(--io); }
-.wipe.in p span { transform: none; transition: transform .7s var(--out) .25s; }
+.wipe.in p span { transform: none; transition: transform .55s var(--out) .18s; }
 .wipe.out { transform: translateY(-101%); border-radius: 0 0 50% 50% / 0 0 14% 14%; transition: transform .9s var(--io), border-radius .9s var(--io); }
 .wipe.out p span { transform: translateY(-110%); transition: transform .4s var(--io); }
 

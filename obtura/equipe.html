@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Équipe · Obtura Studio</title>
 <meta name="description" content="Arthur Goubill et Gabriel Aillet, cofondateurs d'Obtura Studio à Nantes, et notre méthode pour créer votre site.">
@@ -72,7 +72,7 @@ a { color: inherit; text-decoration: none; }
 .wipe p span { display: block; transform: translateY(110%); }
 .wipe.hold, .wipe.hold p span { transform: none; border-radius: 0; }
 .wipe.in { transform: none; border-radius: 0; transition: transform .8s var(--io), border-radius .8s var(--io); }
-.wipe.in p span { transform: none; transition: transform .7s var(--out) .25s; }
+.wipe.in p span { transform: none; transition: transform .55s var(--out) .18s; }
 .wipe.out { transform: translateY(-101%); border-radius: 0 0 50% 50% / 0 0 14% 14%; transition: transform .9s var(--io), border-radius .9s var(--io); }
 .wipe.out p span { transform: translateY(-110%); transition: transform .4s var(--io); }
 /* arrivée : le rideau couvre la page dès le tout premier affichage */
@@ -512,8 +512,9 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   if (!introDone) { html.classList.add('lock'); scrollTo(0, 0); }
   ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { if (!introDone) skip = true; }, { passive: true }));
   // en arrivant d'une autre page, l'apparition attend que le rideau se lève (elle démarre un peu avant la fin)
-  let waiting = !!window.__arrived && !reduce;
-  if (waiting) { addEventListener('obtura:open', () => { waiting = false; t0 = performance.now() - 250; }, { once: true }); setTimeout(() => { if (waiting) { waiting = false; t0 = performance.now(); } }, 2500); }
+  // arrivée par le rideau : les cartes sont déjà en place dessous, le rideau qui se lève suffit (pas de deuxième animation, pas de décalage)
+  let waiting = false;
+  if (window.__arrived && !reduce) t0 = performance.now() - T.end - 50;
   function intro(now) {
     if (waiting && !skip) { t0 = now; return; }
     let t = now - t0; if (skip) t = 1e5;

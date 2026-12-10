@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Obtura Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Obtura Studio crée et entretient des sites web sur mesure pour les entreprises, à Nantes. Design, développement et suivi.">
 <link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -292,7 +292,7 @@ label { display: block; margin-bottom: .6rem; }
 .wipe p span { display: block; transform: translateY(110%); }
 .wipe.hold, .wipe.hold p span { transform: none; border-radius: 0; }
 .wipe.in { transform: none; border-radius: 0; transition: transform .8s var(--io), border-radius .8s var(--io); }
-.wipe.in p span { transform: none; transition: transform .7s var(--out) .25s; }
+.wipe.in p span { transform: none; transition: transform .55s var(--out) .18s; }
 .wipe.out { transform: translateY(-101%); border-radius: 0 0 50% 50% / 0 0 14% 14%; transition: transform .9s var(--io), border-radius .9s var(--io); }
 .wipe.out p span { transform: translateY(-110%); transition: transform .4s var(--io); }
 /* arrivée : le rideau couvre la page dès le tout premier affichage */
@@ -1151,7 +1151,9 @@ window.ObturaCarousel = function (opts) {
   let arrived = null, wiping = false;
   arrived = window.__arrived || null;
   if (arrived && !reduce) {
-    Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { wipe.className = 'wipe out'; setTimeout(() => wipe.className = 'wipe', 900); })));
+    // le rideau attend que les écrans du carrousel soient dessinés (sinon on voit des rectangles noirs qui changent d'un coup)
+    const ring = new Promise(r => { const chk = () => window.__ringTex ? window.__ringTex.then(r, r) : setTimeout(chk, 30); chk(); });
+    Promise.race([Promise.all([document.fonts.ready, ring]), new Promise(r => setTimeout(r, 1600))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => { wipe.className = 'wipe out'; setTimeout(() => wipe.className = 'wipe', 900); }))));
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
@@ -1241,7 +1243,7 @@ window.ObturaCarousel = function (opts) {
   /* ---------- Le carrousel : les pages du studio sur un tambour (voir ObturaScreens et ObturaCarousel) ---------- */
   const views = ObturaScreens.views;
   ObturaCarousel({
-    el: $('ring'), canvas: $('ring-gl'), count: views.length, textures: ObturaScreens.build(), reduce,
+    el: $('ring'), canvas: $('ring-gl'), count: views.length, textures: (window.__ringTex = ObturaScreens.build()), reduce,
     active: () => html.classList.contains('ready'),
     share: () => innerWidth < 700 ? .9 : .66, maxH: .9, slow: 1.35,
     onChange: i => { $('p-name').textContent = views[i].name; $('p-type').textContent = views[i].sub; },

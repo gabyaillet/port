@@ -8,8 +8,10 @@
 <meta property="og:title" content="Projets · Obtura Studio">
 <meta property="og:description" content="Les projets d'Obtura Studio : sites, scènes 3D et concepts de sites pour des commerces de Nantes.">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>/*ARRIVE*/try{if(sessionStorage.getItem('obtura-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},3000)}}catch(e){}</script>
 <style>/* polices hébergées sur le site (licence SIL OFL, fichiers dans fonts/) : plus d'appel à Google Fonts */
@@ -69,7 +71,7 @@ main, footer { position: relative; z-index: 1; }
 .wipe p span { display: block; transform: translateY(110%); }
 .wipe.hold, .wipe.hold p span { transform: none; border-radius: 0; }
 .wipe.in { transform: none; border-radius: 0; transition: transform .8s var(--io), border-radius .8s var(--io); }
-.wipe.in p span { transform: none; transition: transform .7s var(--out) .25s; }
+.wipe.in p span { transform: none; transition: transform .55s var(--out) .18s; }
 .wipe.out { transform: translateY(-101%); border-radius: 0 0 50% 50% / 0 0 14% 14%; transition: transform .9s var(--io), border-radius .9s var(--io); }
 .wipe.out p span { transform: translateY(-110%); transition: transform .4s var(--io); }
 
@@ -701,36 +703,57 @@ h1 em, h2 em, .nf .big.a, #t-404 {
   /* ouverture « mouchoir » (demande de Gabriel) : l'image est une toile souple tirée depuis le point où l'on clique.
      Les zones proches du doigt partent tout de suite, le reste suit en retard et pend un peu, puis tout se pose à sa place. */
   const cloth = (() => {
+    /* Toile v2 (12/2026), d'après l'étude de 10+ sites (Codrops Grid-to-Fullscreen, Design Embraced, Bulge, Gooey, Framer WebGL Image FX…) :
+       - chaque point part avec un retard qui dépend de sa distance au doigt, et démarre/s'arrête en douceur (smoothstep) : jamais de pli retourné ;
+       - pendant le trajet la toile se soulève en vraie 3D (perspective), le côté opposé au doigt traîne et gonfle comme un mouchoir ;
+       - une onde part du doigt et traverse le tissu ; la lumière suit les plis (normales calculées) ;
+       - tout s'annule exactement au départ et à l'arrivée : la carte reste nette et plate. */
     if (reduce) return null;
     const cv = document.createElement('canvas'); cv.className = 'zoom-gl'; cv.setAttribute('aria-hidden', 'true');
     let gl = null; try { gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: true }); } catch (e) {}
     if (!gl) return null;
     zoomEl.insertBefore(cv, zCard);
-    const N = 36, uv = [], ix = [];
+    const N = 56, uv = [], ix = [];
     for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) uv.push(i / N, j / N);
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, b = a + 1, c = a + N + 1, d = c + 1; ix.push(a, b, c, b, d, c); }
     const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
     const pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, `attribute vec2 a; uniform vec4 F, T; uniform vec2 V, P; uniform float t, lag;
-      varying vec2 u; varying float s;
-      void main() { float d = distance(a, P) / 1.4142;
-        float k = clamp((t - d * lag) / (1.0 - lag), 0.0, 1.0); k = 1.0 - pow(1.0 - k, 3.0);
-        vec2 p = mix(F.xy + a * F.zw, T.xy + a * T.zw, k);
-        float w = sin(k * 3.14159); p.y += w * d * T.w * 0.07; p.x += w * d * (a.x - 0.5) * T.z * -0.04;
-        u = a; s = w * d; gl_Position = vec4(p.x / V.x * 2.0 - 1.0, 1.0 - p.y / V.y * 2.0, 0.0, 1.0); }`));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float; uniform sampler2D x; uniform vec4 C; uniform vec2 S; varying vec2 u; varying float s;
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, `attribute vec2 a; uniform vec4 F, T; uniform vec2 V, P, D; uniform float t, tm, amp;
+      varying vec2 u; varying float l;
+      vec3 pos(vec2 q) {
+        float d = clamp(distance(q, P) / 1.2, 0.0, 1.0);
+        float k = smoothstep(d * 0.34, 0.66 + d * 0.34, t);          /* retard selon la distance au doigt, départ et arrivée doux */
+        float b = sin(k * 3.14159) * amp;                              /* nul au départ et à l'arrivée ; amp : moins fort au retour */
+        vec2 p = mix(F.xy + q * F.zw, T.xy + q * T.zw, k);
+        float s = min(T.z, T.w);
+        float z = b * s * (0.035 + 0.17 * d * d);                           /* le tissu se soulève, la partie loin du doigt gonfle */
+        z += b * s * 0.03 * sin(d * 9.0 - tm * 9.0);                /* onde qui part du doigt */
+        p += D * b * d * s * 0.12; p.y += b * d * d * s * 0.07;          /* le bas pend comme un tissu */                                     /* la traîne suit le mouvement avec retard */
+        return vec3(p, z);
+      }
+      void main() {
+        vec3 p = pos(a), px = pos(a + vec2(0.01, 0.0)), py = pos(a + vec2(0.0, 0.01));
+        vec3 n = normalize(cross(px - p, py - p)); if (n.z < 0.0) n = -n;
+        vec3 L = normalize(vec3(-0.35, -0.55, 1.0));
+        float diff = dot(n, L), spec = pow(max(dot(reflect(-L, n), vec3(0.0, 0.0, 1.0)), 0.0), 24.0);
+        l = 0.72 + 0.28 * diff + 0.22 * spec;
+        vec2 c = V * 0.5; float f = 1300.0 / (1300.0 - p.z);          /* perspective */
+        vec2 sp = c + (p.xy - c) * f;
+        u = a; gl_Position = vec4(sp.x / V.x * 2.0 - 1.0, 1.0 - sp.y / V.y * 2.0, 0.0, 1.0); }`));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float; uniform sampler2D x; uniform vec4 C; uniform vec2 S; uniform float g; varying vec2 u; varying float l;
       void main() { vec2 q = abs(u * S - S * 0.5) - S * 0.5 + 12.0; float r = length(max(q, 0.0)) - 12.0;
-        vec4 c = texture2D(x, C.xy + u * C.zw); c.rgb *= 1.0 - s * 0.35 + (1.0 - u.y) * s * 0.12;
-        gl_FragColor = vec4(c.rgb, c.a * clamp(0.5 - r, 0.0, 1.0)); }`));
-    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+        vec4 c = texture2D(x, C.xy + u * C.zw); float m = sin(g * 3.14159);
+        c.rgb = c.rgb * mix(1.0, l, m);
+        gl_FragColor = vec4(c.rgb, clamp(0.5 - r, 0.0, 1.0)); }`));
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return null; }
     gl.useProgram(pr);
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uv), gl.STATIC_DRAW);
     const la = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
     const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
-    const U = n => gl.getUniformLocation(pr, n), uF = U('F'), uT = U('T'), uV = U('V'), uP = U('P'), ut = U('t'), ulag = U('lag'), uC = U('C'), uS = U('S');
+    const U = n => gl.getUniformLocation(pr, n), uF = U('F'), uT = U('T'), uV = U('V'), uP = U('P'), uD = U('D'), ut = U('t'), utm = U('tm'), uC = U('C'), uS = U('S'), uX = U('x'), ug = U('g'), uamp = U('amp');
     const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
     [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     let raf = 0;
     return (img, from, to, P, back, done) => {
@@ -741,14 +764,18 @@ h1 em, h2 em, .nf .big.a, #t-404 {
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); } catch (e) { return false; }
       const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight, ia = img.naturalWidth / img.naturalHeight;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
-      gl.uniform4f(uF, from.x, from.y, from.w, from.h); gl.uniform4f(uT, to.x, to.y, to.w, to.h); gl.uniform2f(uV, W, H);
-      gl.uniform2f(uP, P[0], P[1]); gl.uniform1f(ulag, .36);
-      const dur = back ? 850 : 1250, t0 = performance.now(); cv.style.opacity = '1'; cancelAnimationFrame(raf);
+      gl.uniform4f(uF, from.x, from.y, from.w, from.h); gl.uniform4f(uT, to.x, to.y, to.w, to.h); gl.uniform2f(uV, W, H); gl.uniform1i(uX, 0);
+      gl.uniform2f(uP, P[0], P[1]); gl.uniform1f(uamp, back ? .3 : 1);
+      // direction du trajet (de la petite carte vers la grande) : la traîne part dans l'autre sens
+      const dx = (from.x + from.w / 2) - (to.x + to.w / 2), dy = (from.y + from.h / 2) - (to.y + to.h / 2), dl = Math.hypot(dx, dy) || 1;
+      gl.uniform2f(uD, dx / dl, dy / dl);
+      const dur = back ? 950 : 1500, t0 = performance.now(); cv.style.opacity = '1'; cancelAnimationFrame(raf);
       const frame = now => {
-        const lin = Math.min(1, (now - t0) / dur), t = back ? 1 - lin : lin, e = 1 - Math.pow(1 - t, 3);
-        const w = lerp(from.w, to.w, e), h = lerp(from.h, to.h, e), ra = w / h;   // recadrage « cover » comme l'image
+        const lin = Math.min(1, (now - t0) / dur);
+        const e = back ? 1 - (lin * lin * (3 - 2 * lin)) : 1 - Math.pow(1 - lin, 1.7);   // ouverture : départ vif, pose lente ; fermeture : douce aux deux bouts
+        const ew = lerp(from.w, to.w, e), eh = lerp(from.h, to.h, e), ra = ew / eh;      // recadrage « cover » comme l'image
         if (ra > ia) { const ch = ia / ra; gl.uniform4f(uC, 0, (1 - ch) / 2, 1, ch); } else { const cw = ra / ia; gl.uniform4f(uC, (1 - cw) / 2, 0, cw, 1); }
-        gl.uniform2f(uS, w, h); gl.uniform1f(ut, t);
+        gl.uniform2f(uS, ew, eh); gl.uniform1f(ut, e); gl.uniform1f(ug, e); gl.uniform1f(utm, (now - t0) / 1000);
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0);
         if (lin < 1) raf = requestAnimationFrame(frame); else { done(); requestAnimationFrame(() => { cv.style.opacity = '0'; }); }
       };
