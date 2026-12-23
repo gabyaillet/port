@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Théo Marchandeau, architecte</title>
+<meta name="description" content="Portfolio de Théo Marchandeau, architecte à Nantes. Quatre projets à visiter en maquette.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 28V12l12-8 12 8v16z' fill='%23fff' stroke='%231d2b3a' stroke-width='2'/><path d='M13 28v-9h6v9' fill='%23ff5a1f'/></svg>">
+<link rel="preload" href="fonts/Megrim-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Megrim;src:url(fonts/Megrim-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Gidole;src:url(fonts/Gidole-400.woff2) format('woff2');font-display:swap}
+:root{--table:#dfe3e4;--encre:#1d2b3a;--carton:#fff;--orange:#ff5a1f;--trait:rgba(29,43,58,.45);--bloc:76px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--table);color:var(--encre);font:400 17px/1.45 Gidole,"DIN Alternate",sans-serif;-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#gl.tient{cursor:grabbing}
+header{position:fixed;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;padding:22px 28px;pointer-events:none}
+header a{pointer-events:auto;text-decoration:none;padding:6px 0}
+header nav{display:flex;gap:28px}
+header a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+main{position:relative;z-index:2;pointer-events:none}
+section{position:relative}
+.hero{height:130vh}
+.hero h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.hero p{position:absolute;left:28px;top:84px;max-width:21em;font-size:19px}
+.projet{height:190vh}
+.fiche{position:sticky;top:0;height:100vh;padding:0 28px calc(var(--bloc) + 30px);display:flex;flex-direction:column;justify-content:flex-end}
+.fiche h2{font:400 clamp(46px,6.6vw,116px)/.88 Megrim,sans-serif;-webkit-text-stroke:.018em currentColor;max-width:7.2em;margin-left:-.04em}
+.fiche p{max-width:27em;margin:14px -10px 0;padding:8px 10px;background:rgba(214,219,221,.82)}
+.droite .fiche{align-items:flex-end}
+.droite h2{text-align:right}
+.fin{height:100vh}
+.fin div{position:absolute;inset:34vh 0 0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 20px var(--bloc)}
+.fin h2{font:400 clamp(54px,10vw,170px)/.86 Megrim,sans-serif;-webkit-text-stroke:.018em currentColor}
+.fin a{pointer-events:auto;margin-top:26px;background:var(--orange);color:#1a0a02;text-decoration:none;font-size:21px;padding:14px 26px;transition:background .25s,color .25s}
+.fin a:hover{background:var(--encre);color:#fff}
+/* cartouche : le cadre de titre d'un plan d'architecte */
+#cartouche{position:fixed;z-index:3;inset:auto 0 0;height:var(--bloc);display:grid;grid-template-columns:1.5fr 1.2fr .6fr .8fr .7fr 1.9fr 1.25fr;background:rgba(236,239,239,.94);border-top:1px solid var(--encre)}
+#cartouche>*{border-left:1px solid var(--trait);padding:11px 14px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;font-size:17px;line-height:1.15}
+#cartouche>:first-child{border:0;padding-left:28px}
+#cartouche small{font-size:13px;opacity:.75}
+#cartouche span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#heure{width:100%;height:22px;margin:0;appearance:none;background:none;cursor:ew-resize}
+#heure::-webkit-slider-runnable-track{height:1px;background:var(--encre)}
+#heure::-moz-range-track{height:1px;background:var(--encre)}
+#heure::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--orange);margin-top:-9px}
+#heure::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--orange)}
+#ouvrir{font:inherit;color:inherit;background:none;border:0;border-left:1px solid var(--trait);cursor:pointer;text-align:left;transition:background .25s,color .25s}
+#ouvrir:hover,#ouvrir[aria-pressed=true]{background:var(--encre);color:#fff}
+@media(max-width:900px){
+ :root{--bloc:104px}
+ html{font-size:16px}
+ header{padding:14px 16px}header nav{gap:18px}
+ .hero p{left:16px;right:16px;font-size:17px;top:64px}
+ .fiche{padding:74px 16px calc(var(--bloc) + 16px);height:100svh;justify-content:space-between}
+ .fiche h2{font-size:clamp(44px,13.5vw,84px)}
+ .fiche p{background:rgba(223,227,228,.86);padding:10px 12px;margin:0 -4px;font-size:16px}
+ .droite .fiche{align-items:flex-start}.droite h2{text-align:left}
+ #cartouche{grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr}
+ #cartouche>*{padding:7px 12px;font-size:15px}#cartouche>:first-child{padding-left:16px}
+ #cartouche>.m{display:none}
+ #cartouche>.h{border-left:0;border-top:1px solid var(--trait);padding-left:16px}#ouvrir{border-top:1px solid var(--trait)}
+}
+</style>
+<script type="importmap">{"imports":{"three":"../_lib/three/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-label="Maquettes en carton des quatre projets, à faire tourner en glissant"></canvas>
+<header><a href="#haut">T. Marchandeau</a><nav><a href="#brume">Projets</a><a href="#ecrire">Écrire</a></nav></header>
+<main id="haut">
+  <section class="hero"><h1>Théo Marchandeau, architecte</h1><p>Architecte à Nantes. Je dessine peu et je découpe beaucoup : tout commence par du carton de deux millimètres.</p></section>
+  <section class="projet" id="brume"><div class="fiche"><h2>Médiathèque de la Brume</h2><p>Cinq plateaux de lecture, chacun tourné de neuf degrés pour suivre la lumière du fleuve. La cage orange porte tout le reste.</p></div></section>
+  <section class="projet droite" id="murs"><div class="fiche"><h2>Maison des sept murs</h2><p>Sept murs parallèles, pas une porte. On passe d'une pièce à l'autre par des arches de plus en plus basses.</p></div></section>
+  <section class="projet" id="thermes"><div class="fiche"><h2>Thermes du Grand Rang</h2><p>Trois anneaux d'arcades autour d'un seul bassin. Plus on avance vers l'eau, plus le bruit de la ville baisse.</p></div></section>
+  <section class="projet droite" id="tanneurs"><div class="fiche"><h2>Rue des Tanneurs</h2><p>Vingt-deux logements en gradins. Chaque voisin du dessus offre une terrasse à celui du dessous.</p></div></section>
+  <section class="fin" id="ecrire"><div><h2>Un terrain&nbsp;?</h2><a href="mailto:atelier@marchandeau.example">atelier@marchandeau.example</a></div></section>
+</main>
+<div id="cartouche">
+  <div><small>Projet</small><span id="c-nom"></span></div><div class="m"><small>Lieu</small><span id="c-lieu"></span></div>
+  <div class="m"><small>Année</small><span id="c-an"></span></div><div class="m"><small>Surface</small><span id="c-m2"></span></div>
+  <div><small>Échelle</small><span id="c-ech"></span></div>
+  <label class="h"><small>Soleil, <b id="c-h" style="font-weight:400"></b></small><input id="heure" type="range" min="7" max="20" step=".05" value="9"></label>
+  <button id="ouvrir" aria-pressed="false"><small>Maquette</small><span>Soulever</span></button>
+</div>
+<script type="module">
+import * as T from 'three';
+const $=s=>document.querySelector(s),reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mix=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),doux=t=>{t=clamp(t);return t*t*(3-2*t)},pose=t=>1-Math.pow(1-clamp(t),3);
+const FICHES=[
+ ['Tous les projets','Atelier, Nantes','2016 à 2026','22 380 m²','1:200'],
+ ['Médiathèque de la Brume','Saint-Nazaire','2024','4 100 m²','1:200'],
+ ['Maison des sept murs','Noirmoutier','2021','210 m²','1:50'],
+ ['Thermes du Grand Rang','Dax','2026','16 400 m²','1:500'],
+ ['Rue des Tanneurs','Nantes','2019','1 670 m²','1:100'],
+ ['Votre projet','À vous de dire','2027','À mesurer','1:1']];
+
+/* ---------- scène ---------- */
+const canvas=$('#gl'),rendu=new T.WebGLRenderer({canvas,antialias:true});
+const tel=innerWidth<700;let def=Math.min(devicePixelRatio,tel?1.5:1.75);
+rendu.setPixelRatio(def);rendu.shadowMap.enabled=true;rendu.shadowMap.type=T.PCFShadowMap;
+const scene=new T.Scene();scene.background=new T.Color('#dfe3e4');scene.fog=new T.Fog('#dfe3e4',150,420);
+const cam=new T.PerspectiveCamera(26,1,4,3000);
+const ciel=new T.HemisphereLight('#eaf2ff','#b9b2a6',1.55);scene.add(ciel);
+const soleil=new T.DirectionalLight('#fff',3);soleil.castShadow=true;soleil.shadow.mapSize.setScalar(tel?1024:2048);
+Object.assign(soleil.shadow.camera,{left:-38,right:38,top:38,bottom:-38,near:10,far:260});soleil.shadow.bias=-.0006;soleil.shadow.normalBias=.06;soleil.shadow.radius=3;
+scene.add(soleil,soleil.target);
+
+/* grain de papier */
+function grain(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),d=x.createImageData(256,256);let s=7;
+ for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=244+(s%12);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+ x.putImageData(d,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(.12,.12);t.colorSpace=T.SRGBColorSpace;return t}
+const g=grain(),M=(c,o)=>new T.MeshStandardMaterial({color:c,roughness:.96,map:g,side:T.DoubleSide,...o});
+const blanc=M('#eceae4'),tranche=M('#d3c5ab'),orange=M('#ff5a1f'),orangeT=M('#d9480f'),bleu=M('#2b4158');
+const table=new T.Mesh(new T.PlaneGeometry(1400,1400),new T.MeshStandardMaterial({color:'#c3cacd',roughness:1}));table.rotation.x=-Math.PI/2;table.receiveShadow=true;scene.add(table);
+
+/* ---------- outils de découpe ---------- */
+const E=.55; // épaisseur du carton
+function decoupe(forme,ep=E,m=[blanc,tranche]){const o=new T.Mesh(new T.ExtrudeGeometry(forme,{depth:ep,bevelEnabled:false,curveSegments:28}),m);o.castShadow=o.receiveShadow=true;return o}
+function rect(w,h,x=-w/2,y=0){const s=new T.Shape();s.moveTo(x,y);s.lineTo(x+w,y);s.lineTo(x+w,y+h);s.lineTo(x,y+h);s.closePath();return s}
+function trou(s,x,y,w,h,arche){const p=new T.Path();p.moveTo(x-w/2,y);p.lineTo(x+w/2,y);if(arche){p.lineTo(x+w/2,y+h-w/2);p.absarc(x,y+h-w/2,w/2,0,Math.PI,false)}else{p.lineTo(x+w/2,y+h);p.lineTo(x-w/2,y+h)}p.closePath();s.holes.push(p)}
+const plat=(forme,ep,m)=>{const o=decoupe(forme,ep,m);o.rotation.x=-Math.PI/2;return o};
+const disque=(r,r2)=>{const s=new T.Shape();s.absarc(0,0,r,0,Math.PI*2);if(r2){const h=new T.Path();h.absarc(0,0,r2,0,Math.PI*2);s.holes.push(h)}return s};
+const cyl=(r,h,m=blanc)=>{const o=new T.Mesh(new T.CylinderGeometry(r,r,h,18).translate(0,h/2,0),m);o.castShadow=o.receiveShadow=true;return o};
+
+/* une pièce : elle tombe (chute) ou se redresse (charniere) quand vient son tour */
+class Maquette{
+ constructor(x){this.g=new T.Group();this.g.position.x=x;scene.add(this.g);this.p=[];this.leve=0;const s=plat(rect(44,44,-22,-22),.7);s.position.y=0;this.g.add(s)}
+ pose(o,x,y,z,ordre,niveau,type='chute'){const n=new T.Group();n.position.set(x,y,z);n.add(o);this.g.add(n);this.p.push({n,y,ordre,niveau,type,rx:0});return n}
+ regle(b,l){for(const p of this.p){const t=clamp((b*1.28-p.ordre)/.28);p.n.visible=t>0;const e=pose(t);
+  if(p.type=='charniere'){p.n.rotation.x=(1-e)*Math.PI/2*.98;p.n.position.y=p.y+(1-e)*.35}else p.n.position.y=p.y+(1-e)*26;
+  p.n.position.y+=l*p.niveau*5.2}}
+}
+const S=.7,X=[0,82,164,246],mq=X.map(x=>new Maquette(x));
+
+/* 1. Médiathèque : cinq plateaux tournants */
+{const m=mq[0],H=4.6;for(let k=0;k<6;k++){const y=S+k*H,a=k*9*Math.PI/180,o=k/6*.95,G=new T.Group();
+  const f=rect(23-k*.6,23-k*.6,-(23-k*.6)/2,-(23-k*.6)/2);if(k)trou(f,0,-3.6,7.2,7.2);if(k>1&&k<5)trou(f,k%2?6.5:-6.5,-6,3,8);
+  const d=plat(f,.55);G.add(d);if(k<5){for(let i=0;i<20;i++){const c=Math.floor(i/5),u=(i%5)/5*2-1,R=10-k*.3,P=[[u*R,-R],[R,u*R],[-u*R,R],[-R,-u*R]][c],q=cyl(.2,H-.55);q.position.set(P[0],.55,P[1]);G.add(q)}
+   for(let i=0;i<9;i++){const w=decoupe(rect(.3,H-.55),1.5);w.position.set(-7+i*1.15,.55,7.2);if((k+i)%5)G.add(w)}
+   const e=decoupe(rect(6,2),.35,[k%2?bleu:blanc,tranche]);e.rotation.y=.8+k;e.position.set(k%2?5:-6,.55,2);G.add(e)}
+  G.rotation.y=a;m.pose(G,0,y,0,o,k);}
+ const c=new T.Group();[[0,-3.3,0],[0,3.3,0],[-3.3,0,1],[3.3,0,1]].forEach(([x,z,r],i)=>{const f=rect(6.6,27.5);for(let k=0;k<5;k++)if(i==0||i==3)trou(f,0,k*H+.4,1.8,2.9);const w=decoupe(f,.4,[orange,orangeT]);w.position.set(x,0,z);w.rotation.y=r*Math.PI/2;c.add(w)});m.pose(c,0,S,0,0,0)}
+
+/* 2. Maison des sept murs */
+{const m=mq[1];for(let i=0;i<7;i++){const h=9-Math.abs(i-2)*.7,f=rect(32,h,-16,0),n=[[-9,3.4],[-9,3.1],[-3,2.8],[4,3.6],[8,2.6],[3,2.3],[-6,2]][i];
+  trou(f,n[0],0,n[1],n[1]*1.9,1);if(i%2)trou(f,n[0]+9>13?-10:n[0]+9,3.4,4.4,1.7);if(i==3)trou(f,-8,2.6,3,3,0);
+  const w=decoupe(f,.6,i==4?[orange,orangeT]:undefined);w.position.z=-.3;m.pose(w,0,S,-15+i*5,i/7*.6,0,'charniere')}
+ for(let k=0;k<3;k++){const f=rect([15,13,21][k],[10.4,15.4,10.4][k],[-16,-3,-10][k],0);if(k==1)trou(f,3.4,5,4,4.4);const r=plat(f,.5);m.pose(r,0,S+[7.6,9,6.2][k],[-4.7,0,15.3][k],.68+k*.1,1+k*.45)}
+ const b=plat(rect(9,3.4,4,-1.7),.2,[bleu,bleu]);m.pose(b,0,S,17.4,.9,0)}
+
+/* 3. Thermes : trois anneaux d'arcades */
+{const m=mq[2];[[19,30,5],[13.4,22,7.6],[8,14,10.6]].forEach(([R,n,h],k)=>{const l=2*R*Math.tan(Math.PI/n)+.12;
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,f=rect(l,h);if(k||i%7!=3)trou(f,0,0,l*.6,h*.74,1);const w=decoupe(f,.5,k==2&&i%2?[orange,orangeT]:undefined);w.position.z=-.25;const n2=new T.Group();n2.rotation.y=a;const s=m.pose(w,0,0,0,k*.3+i/n*.16,0,'charniere');s.position.set(0,0,R);n2.position.y=S;m.g.add(n2);n2.add(s);m.p.at(-1).y=0}
+  if(k<2){const r=plat(disque(R+.6,[14.2,8.7][k]),.5);m.pose(r,0,S+h,0,k*.3+.24,.8+k*.7)}});
+ const r=plat(disque(8.8,3.2),.5);m.pose(r,0,S+10.6,0,.92,2.4);
+ const e=plat(disque(6.4),.25,[bleu,bleu]);m.pose(e,0,S,0,.55,0);for(let i=0;i<3;i++){const k=plat(disque(7.6-i*.01,6.5),.3+i*.0);if(!i)m.pose(k,0,S,0,.5,0)}}
+
+/* 4. Rue des Tanneurs : logements en gradins */
+{const m=mq[3],H=3.6;for(let k=0;k<7;k++){const w=26-k*2.4,p=17-k*1.5,G=new T.Group(),dx=(k%2?1:-1)*1.1-k*.5,z0=-k*1.1;
+  const d=plat(rect(w+2.6,p+3,-(w+2.6)/2,-(p+3)/2),.45);G.add(d);const n=Math.round(w/3.6);
+  for(const s of [1,-1]){const f=rect(w,H-.45);for(let i=0;i<n;i++){const x=-w/2+(i+.5)*w/n;(i+k)%3?trou(f,x,.9,1.7,1.7):trou(f,x,.02,1.7,2.6)}const q=decoupe(f,.4);q.position.set(0,.45,s*p/2-.2);G.add(q)}
+  for(const s of [1,-1]){const f=rect(p,H-.45);trou(f,0,.8,3.4,1.9);const q=decoupe(f,.4);q.rotation.y=Math.PI/2;q.position.set(s*w/2-.2,.45,0);G.add(q)}
+  for(let i=0;i<n;i++)if((i*3+k*5)%4==0){const a=plat(rect(2.3,1.6,-1.15,0),.12,[orange,orangeT]);a.rotation.x=-Math.PI/2+2.6;a.position.set(-w/2+(i+.5)*w/n,3.15,p/2+.2);G.add(a)}
+  const gc=decoupe(rect(w+2.6,.95),.2);gc.position.set(0,.45,p/2+1.25);G.add(gc);
+  m.pose(G,dx,S+k*H,z0,k/7*.9,k*.8)}
+ const t=plat(rect(9,6,-4.5,-3),.45);m.pose(t,-3.6,S+7*H,-7,.96,6.2)}
+
+/* arbres, passants */
+const alea=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(91);
+function arbre(m,x,z,r){const G=new T.Group();for(const a of [0,Math.PI/2]){const d=decoupe(disque(r),.12);d.position.y=r*2.1;d.rotation.y=a+x;G.add(d)}G.add(cyl(.12,r*2));m.pose(G,x,S,z,.1+alea()*.7,0)}
+function passant(m,x,z,ry,coul){const s=new T.Shape();s.moveTo(-.34,0);s.lineTo(-.1,0);s.lineTo(0,1.1);s.lineTo(.16,0);s.lineTo(.4,0);s.lineTo(.34,1.5);s.lineTo(.42,2.1);s.quadraticCurveTo(0,2.55,-.42,2.1);s.closePath();const G=new T.Group(),mt=coul?[orange,orangeT]:[bleu,bleu],b=decoupe(s,.1,mt),t=decoupe(disque(.3),.1,mt);t.position.y=2.72;G.add(b,t);G.rotation.y=ry;m.pose(G,x,S,z,.2+alea()*.7,0)}
+[[[-17,14,2.6],[-18,4,1.9],[17,-14,3],[13,-18,2]],[[18.6,-10,2.6],[19,2,1.8],[-19,16,2.2]],[[-18.6,-18.6,2],[18.8,18.6,2.3],[18.4,-18.8,1.7]],[[-18,13,2.4],[17,14,2],[18.6,4,2.8]]].forEach((l,i)=>l.forEach(a=>arbre(mq[i],...a)));
+[[[8,17],[10,16.4],[-9,18],[15,6]],[[14,19.6],[-12,19.8],[1,-1.6]],[[2,20.4],[-9,18.6],[0,10.6],[12,17]],[[4,13.6],[-10,15],[7,14.4],[13,17]]].forEach((l,i)=>l.forEach((a,j)=>passant(mq[i],...a,alea()*3,j==1)));
+
+/* encre imprimée sur la table */
+function encre(w,h,fn,px=22){const c=document.createElement('canvas');c.width=w*px;c.height=h*px;const x=c.getContext('2d');x.scale(px,px);x.fillStyle=x.strokeStyle='#1d2b3a';fn(x);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=rendu.capabilities.getMaxAnisotropy();
+ const o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:t,transparent:true,roughness:1,polygonOffset:true,polygonOffsetFactor:-2}));o.rotation.x=-Math.PI/2;o.position.y=.03;o.receiveShadow=true;scene.add(o);return o}
+let nom;
+function imprime(){const etroit=innerWidth<innerHeight;if(nom){nom.geometry.dispose();scene.remove(nom)}
+ nom=encre(etroit?46:84,etroit?26:13,x=>{x.textAlign='center';x.lineWidth=.12;x.lineJoin='round';const L=etroit?['Théo','Marchandeau']:['Théo Marchandeau'];let s=20;x.font=s+'px Megrim';const W=etroit?44:82;s=Math.min(12,s*W/Math.max(...L.map(l=>x.measureText(l).width)));if(etroit)s=Math.min(s,9);x.font=s+'px Megrim';L.forEach((l,i)=>{x.fillText(l,(etroit?46:84)/2,s*.86*(i+1)+.6);x.strokeText(l,(etroit?46:84)/2,s*.86*(i+1)+.6)})},etroit?30:24);
+ nom.position.set(0,.03,etroit?47:43)}
+/* traits de plan : axes, cotes, routes */
+X.forEach((x0,i)=>{const o=encre(80,80,x=>{x.lineWidth=.07;x.strokeRect(17,17,46,46);x.beginPath();for(const a of [24,40,56]){x.moveTo(a,10);x.lineTo(a,16);x.moveTo(a,64);x.lineTo(a,70);x.moveTo(10,a);x.lineTo(16,a);x.moveTo(64,a);x.lineTo(70,a)}x.moveTo(18,73);x.lineTo(62,73);x.stroke();for(const a of [18,40,62]){x.beginPath();x.moveTo(a-.7,73.7);x.lineTo(a+.7,72.3);x.stroke()}
+  x.globalAlpha=.6;x.font='1.7px Gidole';x.textAlign='center';['A','B','C'].forEach((t,k)=>{const a=24+k*16;x.beginPath();x.arc(a,8.4,1.5,0,7);x.stroke();x.fillText(t,a,9)});['1','2','3'].forEach((t,k)=>{const a=24+k*16;x.beginPath();x.arc(8.4,a,1.5,0,7);x.stroke();x.fillText(t,8.4,a+.6)});
+  x.fillText(['22,00 m','11,00 m','110,00 m','22,00 m'][i],51,72.3)},tel?12:18);o.position.x=x0;o.position.y=.02});
+document.fonts.load('40px Megrim','Théo').then(imprime).catch(imprime);
+
+/* ---------- réalisation ---------- */
+/* cadre = largeur de table à faire tenir (cm), haut = hauteur, az/po = angles */
+const vues=[
+ {x:0,y:3,z:17,w:98,h:70,az:.0,po:.9,b:1,H:9.7},
+ {x:0,y:11,z:0,w:86,h:50,az:.72,po:1.2,b:1,H:10.5,dx:-.2},
+ {x:X[1],y:4,z:0,w:84,h:50,az:-.62,po:1.0,b:1,H:12.6,dx:.2},
+ {x:X[2],y:4,z:0,w:88,h:54,az:.5,po:.86,b:1,H:15,dx:-.2},
+ {x:X[3],y:12,z:0,w:80,h:52,az:-.5,po:1.22,b:1,H:16.4,dx:.2},
+ {x:(X[0]+X[3])/2,y:0,z:58,w:345,h:120,az:0,po:.02,b:1,H:16.9}];
+const etat={v:0,az:0,l:0,h:9},but={v:0,l:0,h:null};let gliss=0,intro=reduit?1:0,sections,hauteurs;
+function mesure(){const w=innerWidth,h=innerHeight;rendu.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();hauteurs=[...document.querySelectorAll('main section')].map(s=>s.offsetTop);lire()}
+function lire(){const y=scrollY,n=hauteurs.length-1;let i=0;while(i<n-1&&y>=hauteurs[i+1])i++;
+ const L=hauteurs[i+1]-hauteurs[i],k=(y-hauteurs[i])/L;/* on reste posé sur le projet, puis on voyage */
+ const debut=i==0?.12:.5,fin=i==n-1?1:1;but.v=i+doux((k-debut)/(fin-debut));
+ document.querySelectorAll('.fiche').forEach((e,j)=>e.style.opacity=clamp(1-(y-hauteurs[j+1]-.5*(hauteurs[2]-hauteurs[1]))/(innerHeight*.22)));
+ const f=FICHES[Math.round(but.v)];if(lire.f!==f){lire.f=f;['nom','lieu','an','m2','ech'].forEach((c,j)=>$('#c-'+c).textContent=f[j])}}
+const heure=$('#heure');heure.oninput=()=>{but.h=+heure.value;but.hv=but.v};
+$('#ouvrir').onclick=e=>{but.l=but.l?0:1;e.currentTarget.setAttribute('aria-pressed',!!but.l);e.currentTarget.lastElementChild.textContent=but.l?'Reposer':'Soulever'};
+let px=null;canvas.onpointerdown=e=>{px=e.clientX;canvas.setPointerCapture(e.pointerId);canvas.classList.add('tient')};canvas.onpointermove=e=>{if(px!==null){gliss-=(e.clientX-px)*.006;px=e.clientX}};canvas.onpointerup=canvas.onpointercancel=()=>{px=null;canvas.classList.remove('tient')};
+const c1=new T.Color('#ffb36b'),c2=new T.Color('#fff6e8'),vt=new T.Vector3();
+let lents=0,tours=0;
+function image(dt){
+ const k=reduit?1:1-Math.exp(-dt*5);
+ etat.v=mix(etat.v,but.v,k);etat.l=mix(etat.l,but.l,reduit?1:1-Math.exp(-dt*3.4));if(px===null)gliss=mix(gliss,0,1-Math.exp(-dt*.9));etat.az=mix(etat.az,gliss,reduit?1:1-Math.exp(-dt*8));intro=Math.min(1,intro+dt/2.6);
+ const i=Math.min(vues.length-2,Math.floor(etat.v)),t=etat.v-i,A=vues[i],B=vues[i+1],m=c=>mix(A[c]||0,B[c]||0,t);
+ if(but.h!==null&&Math.abs(but.v-but.hv)>.25)but.h=null;etat.h=mix(etat.h,but.h??m('H'),reduit?1:1-Math.exp(-dt*6));
+ if(document.activeElement!==heure||but.h===null)heure.value=etat.h;const H=Math.floor(etat.h);$('#c-h').textContent=H+' h '+String(Math.floor((etat.h-H)*60)).padStart(2,'0');
+ /* caméra : cadrée par la taille */
+ const port=cam.aspect<1;let w=m('w'),h=m('h'),az=m('az')+etat.az,po=m('po');if(port){w=mix(w*.86,h*1.45,0);if(i==4){az+=t*Math.PI/2;w=mix(w,96,t);h=mix(h,470,t)}if(i==0){w=mix(56,w,t);h=mix(70,h,t)}}
+ const th=Math.tan(cam.fov/2*Math.PI/180),D=Math.max(h/2/th,w/2/th/cam.aspect)*(1+.12*Math.sin(Math.PI*t));
+ vt.set(m('x')+(port&&i==4?t*90:0),m('y')+etat.l*4,port&&i==4?0:m('z')+(port&&i==0?(1-t)*8:0));cam.position.set(vt.x+D*Math.sin(po)*Math.sin(az),vt.y+D*Math.cos(po),vt.z+D*Math.sin(po)*Math.cos(az));cam.up.set(-Math.sin(az)*Math.cos(po),Math.sin(po),-Math.cos(az)*Math.cos(po)).normalize();cam.lookAt(vt);
+ scene.fog.near=D*1.15;scene.fog.far=D*3;
+ const dx=port?0:m('dx')||0;if(dx)cam.setViewOffset(innerWidth,innerHeight,dx*innerWidth,0,innerWidth,innerHeight);else cam.clearViewOffset();
+ if(nom){nom.material.opacity=clamp(1-etat.v*2.4);nom.visible=etat.v<.42}
+ /* soleil */
+ const a=(etat.h-13.5)/7.4*1.75,el=Math.max(.16,Math.cos((etat.h-13.5)/7.6*1.45)*.98),bas=clamp((el-.16)/.6);soleil.color.lerpColors(c1,c2,bas);soleil.intensity=mix(1.9,2.55,bas);ciel.intensity=mix(1.2,1.35,bas);
+ const e=mix(1,3.4,doux(i==4?t:0));for(const c of ['left','bottom'])soleil.shadow.camera[c]=-40*e;for(const c of ['right','top'])soleil.shadow.camera[c]=40*e;soleil.shadow.camera.updateProjectionMatrix();
+ soleil.target.position.set(vt.x,0,0);soleil.position.set(vt.x+Math.sin(a)*130*Math.cos(el),130*Math.sin(el)+8,Math.cos(a)*-70*Math.cos(el)+46);
+ mq.forEach((q,j)=>{const b=j==0?intro:clamp((etat.v-j-.18)/.8);q.regle(etat.v>4.4?1:b,j==Math.max(0,Math.round(etat.v)-1)?etat.l:0);q.g.visible=j==0||etat.v>j-.02||etat.v>4});
+ rendu.render(scene,cam)}
+let av=0,marche=true;function boucle(n){if(!marche)return;requestAnimationFrame(boucle);const dt=Math.min(.1,(n-av)/1000||.016);av=n;image(dt);
+ if(++tours>30&&tours<400){if(dt>.026)lents++;if(tours%90==0){if(lents>45&&def>1){def-=.25;rendu.setPixelRatio(def);mesure()}lents=0}}}
+document.addEventListener('visibilitychange',()=>{marche=!document.hidden;if(marche){av=performance.now();requestAnimationFrame(boucle)}});
+let lg=innerWidth;addEventListener('resize',()=>{mesure();if(innerWidth!==lg){lg=innerWidth;imprime()}});addEventListener('scroll',lire,{passive:true});
+mesure();requestAnimationFrame(boucle);
+</script>
+</body>
+</html>

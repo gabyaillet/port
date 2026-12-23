@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malo Kervella, photographe</title>
+<meta name="description" content="Portfolio de Malo Kervella, photographe argentique à Douarnenez. Les images se révèlent dans le bain.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23160203'/><circle cx='16' cy='16' r='9' fill='%23e01e0c'/></svg>">
+<link rel="preload" href="fonts/Savate-200-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Savate;src:url(fonts/Savate-200-900.woff2) format('woff2');font-weight:200 900;font-display:block}
+:root{--noir:#160203;--lampe:#ff3a22;--jour:#dfe2dd;--encre:#181313;--m:clamp(16px,2.4vw,40px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--noir);color:var(--lampe);font:450 17px/1.45 Savate,sans-serif;-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#bain{position:relative;height:940vh}
+#cuve{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;user-select:none;-webkit-user-select:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair;-webkit-touch-callout:none}
+#cuve>div,#cuve>p,#cuve>h1{position:absolute;pointer-events:none}
+#cuve h1{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#series{left:var(--m);top:var(--m);bottom:var(--m);width:min(44vw,720px)}
+#series article{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#series .la{opacity:1;visibility:visible;transition:opacity .9s .15s}
+#series h2{font-size:clamp(54px,8.6vw,168px);line-height:.82;font-weight:900;letter-spacing:-.045em}
+#series p{max-width:22em;font-size:18px}
+#geste{right:var(--m);bottom:var(--m);display:flex;align-items:center;gap:14px;font-size:18px}
+#geste svg{width:46px;height:46px;transform:rotate(-90deg)}
+#geste circle{fill:none;stroke:currentColor;stroke-width:3}#geste circle:first-child{opacity:.25}
+#inter{position:fixed;z-index:5;top:var(--m);right:var(--m);display:flex;align-items:center;gap:12px;font-size:18px;padding:4px 0;min-height:44px;transition:color .6s}
+#inter i{width:30px;height:46px;border:2px solid;border-radius:5px;position:relative}
+#inter i::after{content:"";position:absolute;inset:4px 4px 50%;background:currentColor;border-radius:2px;transition:transform .16s}
+#inter[aria-pressed=true]{color:var(--encre);background:var(--jour);padding:4px 10px;margin:0 -10px}#inter[aria-pressed=true] i::after{transform:translateY(100%)}
+/* la lumière est allumée */
+#jour{position:relative;background:var(--jour);color:var(--encre);padding:0 0 var(--m);overflow:clip}
+#jour::before{content:"";position:absolute;inset:0;background:var(--noir);opacity:var(--nuit,0);pointer-events:none;z-index:3}
+#jour h2{font-size:clamp(56px,13vw,230px);line-height:.8;font-weight:900;letter-spacing:-.05em;padding:22vh var(--m) 8vh}
+.fil{position:relative;display:flex;justify-content:space-around;gap:1vw;padding:0 3vw;margin-bottom:9vh}
+.fil svg{position:absolute;left:0;top:-6px;width:100%;height:60px;overflow:visible;pointer-events:none}
+.fil path{fill:none;stroke:var(--encre);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.tirage{position:relative;flex:0 1 21vw;padding:0;transform-origin:50% -4px;margin-top:var(--h,20px);will-change:transform;text-align:left}
+.tirage img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:clamp(6px,.8vw,13px) solid #fbfaf7;box-shadow:0 1px 1px rgba(24,19,19,.3),0 22px 30px -16px rgba(24,19,19,.45);transition:box-shadow .4s}
+.tirage:hover img{box-shadow:0 1px 1px rgba(24,19,19,.3),0 40px 44px -18px rgba(24,19,19,.5)}
+.tirage::before{content:"";position:absolute;z-index:1;left:calc(50% - 6px);top:-17px;width:12px;height:38px;border-radius:2px;background:linear-gradient(90deg,#c99a5b 46%,#7d5a2e 46% 54%,#d8ab6c 54%)}
+.tirage span{display:block;padding:12px 2px;font-size:17px}
+#mot{display:grid;grid-template-columns:1.15fr 1fr;gap:6vw;align-items:end;padding:6vh var(--m) 5vh}
+#mot p{font-size:clamp(22px,2.2vw,36px);line-height:1.2;font-weight:500;letter-spacing:-.015em;max-width:21em}
+#mot div{text-align:right}
+#mot a{font-size:clamp(23px,3vw,52px);font-weight:900;letter-spacing:-.03em;text-decoration-thickness:.06em;text-underline-offset:.14em}
+#mot a:hover{color:#c4160a}
+#jour small{display:block;padding:0 var(--m);font-size:14px}
+dialog{border:0;padding:0;background:none;margin:auto;max-width:none;max-height:none}
+dialog img{display:block;max-height:90svh;max-width:92vw;border:14px solid #fbfaf7}
+dialog::backdrop{background:rgba(24,19,19,.86)}
+dialog[open]{animation:sort .7s cubic-bezier(.16,1,.3,1)}@keyframes sort{from{transform:translateY(60px) rotate(-3deg);opacity:0}}
+@media(max-width:760px){
+ #series{width:auto;right:var(--m)}#series h2{font-size:17vw;padding-top:54px}#series p{font-size:16px;padding-right:84px;min-height:6.2em}
+ #geste span{display:none}
+ .fil{flex-wrap:wrap;row-gap:46px;gap:5vw}.tirage{flex:0 0 41vw}.fil svg{display:none}.fil .tirage::after{content:"";position:absolute;top:0;left:-6vw;right:-6vw;border-top:1.5px solid}
+ #mot{grid-template-columns:1fr}#mot div{text-align:left}#jour h2{font-size:18vw}
+}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+</style>
+</head>
+<body>
+<button id="inter" aria-pressed="false"><span>Allumer</span><i></i></button>
+<main>
+<section id="bain"><div id="cuve">
+ <canvas id="gl"></canvas>
+ <h1>Malo Kervella, photographe</h1>
+ <div id="series">
+  <article class="la"><h2 aria-hidden="true">&nbsp;</h2><p>Photographe à Douarnenez. Tout est tiré à la main, sous une lampe rouge, un mardi sur deux.</p></article>
+  <article><h2>Lou, un an</h2><p>Un portrait par mois, toujours au même tabouret. Il en reste douze.</p></article>
+  <article><h2>Tout droit</h2><p>Neuf cents kilomètres sans tourner le volant, ou presque.</p></article>
+  <article><h2>Michel</h2><p>Le chat du laboratoire. Seul modèle qui ne demande jamais à voir l'image.</p></article>
+  <article><h2>Brume basse</h2><p>Trois hivers à attendre que le nuage descende au bon endroit.</p></article>
+  <article><h2>Nuit blanche</h2><p>Quarante secondes de pose, quatre heures de marche, une seule plaque.</p></article>
+ </div>
+ <div id="geste"><span>Gardez appuyé sur le papier</span><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="20"/><circle id="arc" cx="23" cy="23" r="20" pathLength="1" stroke-dasharray="0 1"/></svg></div>
+</div></section>
+<section id="jour"><h2>Au sec.</h2><div class="fil" id="f1"></div><div class="fil" id="f2"></div>
+<div id="mot"><p>Je réponds aux commandes de presse, de maisons d'édition et de gens qui veulent un vrai portrait. Comptez trois semaines, séchage compris.</p><div><a href="mailto:labo@kervella.example">labo@kervella.example</a></div></div>
+<small>Photographies d'illustration : Unsplash. Personnages et séries imaginaires.</small></section>
+</main>
+<dialog id="vue"><img alt=""></dialog>
+<script>
+const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,doux=t=>{t=clamp(t);return t*t*(3-2*t)},reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const BAINS=['nom','lou','route','chat','crete','voie'];
+const TIRAGES=[['lou','Lou, un an'],['avenue','Six heures du matin'],['chat','Michel'],['crete','Brume basse'],['sentier','Derrière la maison'],['route','Tout droit'],['arbre','Le seul arbre'],['voie','Nuit blanche']];
+/* ---------- fil de séchage ---------- */
+TIRAGES.forEach(([f,t],i)=>{const b=document.createElement('button');b.className='tirage';b.innerHTML=`<img src="img/${f}.webp" alt="" width="1200" height="1500" loading="lazy"><span>${t}</span>`;b.style.setProperty('--h',[14,34,36,16][i%4]+'px');b.setAttribute('aria-label','Agrandir : '+t);b.onclick=()=>{$('#vue img').src=`img/${f}.webp`;$('#vue img').alt=t;$('#vue').showModal()};$(i<4?'#f1':'#f2').append(b)});
+$('#vue').onclick=()=>$('#vue').close();
+document.querySelectorAll('.fil').forEach(f=>f.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 0Q50 84 102 0"/></svg>'));
+/* ---------- le bain ---------- */
+const cv=$('#gl'),gl=cv.getContext('webgl2',{antialias:false,alpha:false});
+const VS=`#version 300 es
+in vec2 p;out vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
+const FS_REV=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D m;uniform vec2 pt;uniform float force,dt,raz;
+void main(){float a=texture(m,v).r;vec2 d=(v-pt)*vec2(.8,1.);a+=dt*force*(1.1*exp(-dot(d,d)*16.)+.10);o=vec4(raz>.5?0.:min(a,1.4),0.,0.,1.);}`;
+const FS=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;
+uniform vec2 res;uniform float t,agite,base,lampe;uniform sampler2D ph,pp,rev;uniform vec4 f1,f2;uniform vec3 onde[6];uniform vec2 taille;
+float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float eau(vec2 p){float h=0.;vec2 q=p*2.1;
+ h+=no(q+vec2(t*.17,t*.11))*.55;h+=no(q*2.3-vec2(t*.21,-t*.13))*.24;h+=no(q*5.1+vec2(-t*.3,t*.26))*.07;
+ h+=sin(p.x*3.1+p.y*1.7+t*.9)*.035*(1.+agite);
+ for(int i=0;i<6;i++){float a=t-onde[i].z;if(a<0.||a>4.)continue;float d=length(p-onde[i].xy);h+=sin((d-a*.55)*46.)*exp(-pow((d-a*.55)*7.,2.))*exp(-a*1.5)*.11;}
+ return h;}
+/* feuille : xy centre, z angle, w profondeur (0 posée, >0 sortie de l'eau) */
+vec4 feuille(vec2 p,vec4 f,sampler2D im,float d,bool actif){vec2 q=p-f.xy;float c=cos(f.z),s=sin(f.z);q=mat2(c,s,-s,c)*q;vec2 u=q/taille+.5;
+ vec2 b=abs(q)-taille*.5;float ext=max(b.x,b.y);if(ext>.0)return vec4(0.,0.,0.,ext);
+ vec2 mg=vec2(.045,.036);vec2 w=(u-mg)/(1.-2.*mg);float papier=.93+.03*no(u*220.);
+ vec2 mb=min(w,1.-w);float dd=smoothstep(-.0015,.0035,min(mb.x,mb.y*1.25));if(dd>0.){float im1=texture(im,vec2(w.x,1.-w.y)).r;float D=1.-im1*im1*.85-im1*.15;
+  float e=d+(actif?texture(rev,u).r:0.);e-=(no(u*vec2(5.,6.)+3.)-.5)*.34*(1.-smoothstep(.75,1.15,e));
+  float seuil=(1.-D)*.62;float dens=D*smoothstep(seuil,seuil+.42,e)*mix(.55,1.,smoothstep(.2,1.,e));
+  dens*=dd;papier*=1.-dens*.97;papier+=(h2(floor(w*vec2(620.,775.)))-.5)*.07*dens;}
+ return vec4(vec3(papier),ext);}
+void main(){float as=res.x/res.y;vec2 p=(v-.5)*vec2(as,1.);
+ float e=.0035,h=eau(p);vec2 g=vec2(eau(p+vec2(e,0.))-h,eau(p+vec2(0.,e))-h)/e;
+ vec2 r=p+g*.0095;
+ /* fond de cuve émaillé, rainures */
+ float ra=abs(fract((r.x+r.y*.32)*7.)-.5);float fond=.105+.05*smoothstep(.36,.5,ra)-.055*smoothstep(.30,.36,ra)*(1.-smoothstep(.36,.42,ra));
+ fond*=.8+.35*no(r*3.);
+ vec3 L=vec3(fond);
+ vec4 A=feuille(r,f1,ph,base,true),B=feuille(r,f2,pp,0.,false);
+ float so=smoothstep(.085,0.,max(A.w,0.))*.62;L*=1.-so;L*=1.-smoothstep(.085,0.,max(B.w,0.))*.62;
+ float aa=1.2/res.y;L=mix(L,B.rgb,smoothstep(aa,-aa,B.w));L=mix(L,A.rgb,smoothstep(aa,-aa,A.w));
+ /* caustiques et reflets de la lampe */
+ float ca=pow(clamp(1.-abs(h-.46)*5.5,0.,1.),5.);L*=.86+ca*.42;
+ vec2 lp=vec2(as*.17,.78);float dl=length(p-lp);float ec=mix(1.25,.34,smoothstep(.1,1.35,dl));
+ vec3 n=normalize(vec3(-g*.17,1.));vec3 dir=normalize(vec3(lp-p,.55));float sp=pow(max(dot(n,normalize(dir+vec3(0.,0.,1.))),0.),150.);
+ float lum=L.r*ec;vec3 c=lum*vec3(1.,.085,.035)+vec3(.030,.002,.002);c+=vec3(1.,.42,.28)*sp*.5;c+=max(lum-.72,0.)*vec3(.0,.35,.2);
+ c=mix(c,vec3(.875,.886,.866)*(.62+.38*L)+sp*.3,lampe);
+ o=vec4(pow(c,vec3(.86)),1.);}`;
+function prog(f){const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name.replace('[0]','');u[a]=gl.getUniformLocation(p,a)}return{p,u}}
+let scene,revel,tex=[],cible=[],k=0,dpr=1;
+if(gl){gl.getExtension('EXT_color_buffer_float');gl.getExtension('EXT_color_buffer_half_float');scene=prog(FS);revel=prog(FS_REV);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ for(let i=0;i<2;i++){const t=gl.createTexture(),f=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,96,120,0,gl.RED,gl.HALF_FLOAT,null);regle();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);cible.push({t,f})}}
+function regle(){for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b)}
+function image(src,i){tex[i]??=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);regle()}
+/* la première feuille porte le nom, exposé comme une photo */
+function feuilleNom(){const c=document.createElement('canvas');c.width=1200;c.height=1500;const x=c.getContext('2d'),g=x.createRadialGradient(380,300,50,600,760,1150);g.addColorStop(0,'#8a8a8a');g.addColorStop(.45,'#2c2c2c');g.addColorStop(1,'#050505');x.fillStyle=g;x.fillRect(0,0,1200,1500);x.fillStyle='#fff';
+ const L=['Malo','Ker','vella'];let y=0;for(const l of L){x.font='900 400px Savate';x.letterSpacing='-14px';const s=Math.min(1090/x.measureText(l).width*400,650);x.font=`900 ${s}px Savate`;y+=s*.745;x.fillText(l,46,y+36)}return c}
+if(gl){BAINS.forEach((n,i)=>{tex[i]=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([120,120,120,255]));regle();if(i){const m=new Image;m.onload=()=>image(m,i);m.src=`img/${n}.webp`}});document.fonts.load('900 100px Savate','Malo').then(()=>image(feuilleNom(),0))}
+
+let W,H,as,tw,th,cxp;const ondes=new Float32Array(18).fill(-99);let no=0;
+function mesure(){W=cv.clientWidth;H=cv.clientHeight;dpr=Math.min(devicePixelRatio,W<760?1.25:1.5)*qual;cv.width=W*dpr;cv.height=H*dpr;as=W/H;const tel=W<760;th=tel?Math.min(.58,as*.84*1.25):Math.min(.82,as*.36*1.25);tw=th*.8;cxp=tel?[0,-.03]:[as*.5-tw/2-Math.max(.1,as*.12),0];}
+let qual=1,s=0,av=0,temps=0,tient=false,pt=[.5,.5],dern=-1,gagne=0,nom=0,lum=0,lumB=0,vs=0;
+const P=e=>{const r=cv.getBoundingClientRect();return[((e.clientX-r.left)/W-.5)*as,.5-(e.clientY-r.top)/H]};
+const jette=(x,y)=>{ondes[no*3]=x;ondes[no*3+1]=y;ondes[no*3+2]=temps;no=(no+1)%6};
+let dp=0;cv.onpointerdown=e=>{tient=true;const p=P(e);jette(...p);place(p)};addEventListener('pointerup',()=>tient=false);addEventListener('pointercancel',()=>tient=false);cv.oncontextmenu=e=>e.preventDefault();
+cv.onpointermove=e=>{const p=P(e);place(p);if(performance.now()-dp>260){dp=performance.now();jette(...p)}};
+function place(p){pt=[(p[0]-cxp[0])/tw+.5,(p[1]-cxp[1])/th+.5]}
+const ancres=()=>($('#bain').offsetHeight-innerHeight);
+const arts=[...document.querySelectorAll('#series article')],tir=[...document.querySelectorAll('.tirage')];
+const inter=$('#inter');inter.onclick=()=>{const j=inter.getAttribute('aria-pressed')=='true';scrollTo({top:j?0:$('#jour').offsetTop,behavior:'auto'});if(!j&&!reduit){$('#jour').animate([{filter:'brightness(.15)'},{filter:'brightness(1.25)',offset:.35},{filter:'brightness(1)'}],{duration:900,easing:'ease-out'})}};
+function boucle(n){requestAnimationFrame(boucle);if(document.hidden)return;const dt=Math.min(.1,(n-av)/1000||.016);av=n;temps+=reduit?0:dt;
+ const y=scrollY,A=ancres(),but=clamp(y/A)*BAINS.length;const s0=s;s=mix(s,but,reduit?1:1-Math.exp(-dt*7));vs=mix(vs,(s-s0)/dt,.1);
+ const dehors=y>A+innerHeight*.98;
+ const jour=y>A+innerHeight*.45;if(jour!==boucle.j){boucle.j=jour;inter.setAttribute('aria-pressed',jour);inter.firstChild.textContent=jour?'Éteindre':'Allumer'}
+ $('#jour').style.setProperty('--nuit',(1-doux((y-A-innerHeight*.12)/(innerHeight*.55))).toFixed(3));
+ /* tirages : balancement */
+ const bal=clamp((y-(boucle.y??y))/innerHeight*10,-1,1);boucle.y=y;boucle.b=(boucle.b||0)*.94+bal*.5;if(jour&&!reduit)tir.forEach((e,i)=>e.style.transform=`rotate(${(Math.sin(n/900+i*1.7)*.55+boucle.b*(i%2?1:.7)*1.6).toFixed(2)}deg)`);
+ if(dehors||!gl)return;
+ const i=Math.min(BAINS.length-1,Math.floor(s)),f=s-i;if(i!==dern){dern=i;gagne=0;raz();arts.forEach((a,j)=>a.classList.toggle('la',j==i))}
+ nom=Math.min(1.15,nom+(reduit?2:dt*.42));if(tient)gagne=Math.min(1.1,gagne+dt*.34);
+ let base=i==0?nom:clamp((f-.16)/.5)*1.12;const total=clamp(Math.max(base,0)+gagne*.9);$('#arc').setAttribute('stroke-dasharray',total.toFixed(3)+' 1');
+ if(tient)etape(dt,1.0);
+ const e=doux((f-.80)/.20),der=i==BAINS.length-1;const tel=W<760;
+ const f1=[cxp[0],cxp[1]+(der?0:e*(1.05+th*.2)),(i%2?-.035:.03)+e*.10+Math.sin(temps*.5)*.006,0],f2=[cxp[0],cxp[1]-(1-e)*(1.05+th*.2),(i%2?.03:-.035)-(1-e)*.12,0];if(der)f2[1]=-9;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(scene.p);const u=scene.u;
+ const T=(t,k,l)=>{gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(l,k)};T(tex[i],0,u.ph);T(tex[Math.min(i+1,BAINS.length-1)],1,u.pp);T(cible[k].t,2,u.rev);
+ gl.uniform2f(u.res,cv.width,cv.height);gl.uniform1f(u.t,temps+20);gl.uniform1f(u.agite,Math.min(3,Math.abs(vs)*3));gl.uniform1f(u.base,base);gl.uniform1f(u.lampe,0);gl.uniform4fv(u.f1,f1);gl.uniform4fv(u.f2,f2);gl.uniform2f(u.taille,tw,th);
+ const od=ondes.slice();for(let q=2;q<18;q+=3)od[q]+=20;gl.uniform3fv(u.onde,od);gl.drawArrays(gl.TRIANGLES,0,3);
+ if(dt>.028&&++boucle.l>50&&qual>.55){qual-=.15;boucle.l=0;mesure()}else if(dt<.02)boucle.l=Math.max(0,boucle.l-1)}
+boucle.l=0;
+function etape(dt,force,z=0){gl.useProgram(revel.p);gl.bindFramebuffer(gl.FRAMEBUFFER,cible[1-k].f);gl.viewport(0,0,96,120);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,cible[k].t);gl.uniform1i(revel.u.m,0);gl.uniform2fv(revel.u.pt,pt);gl.uniform1f(revel.u.dt,dt);gl.uniform1f(revel.u.force,force);gl.uniform1f(revel.u.raz,z);gl.drawArrays(gl.TRIANGLES,0,3);k=1-k}
+function raz(){etape(0,0,1);etape(0,0,1)}
+addEventListener('resize',mesure);mesure();requestAnimationFrame(boucle);
+</script>
+</body>
+</html>
