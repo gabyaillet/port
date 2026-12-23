@@ -17,7 +17,7 @@
       "3D",
       "Défilement"
     ],
-    "pret": false
+    "pret": true
   },
   {
     "slug": "plisse",
@@ -37,7 +37,7 @@
       "3D",
       "Mode"
     ],
-    "pret": false
+    "pret": true
   },
   {
     "slug": "chambre-noire",
@@ -57,7 +57,7 @@
       "WebGL",
       "Photo"
     ],
-    "pret": false
+    "pret": true
   },
   {
     "slug": "arrache",
@@ -77,7 +77,7 @@
       "3D",
       "Typographie"
     ],
-    "pret": false
+    "pret": true
   },
   {
     "slug": "capsule",
@@ -97,7 +97,7 @@
       "3D",
       "Jeu"
     ],
-    "pret": false
+    "pret": true
   },
   {
     "slug": "patch",

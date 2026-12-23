@@ -147,7 +147,7 @@ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);cv.classList.add('tient')
 cv.onpointermove=e=>{if(!g)return;if(g.t=='man'){let a=ang(e),d=a-g.a;if(d>PI)d-=2*PI;if(d<-PI)d+=2*PI;g.a=a;d=Math.min(d,.02);angle+=d;cible=angle;g.s-=d;agi=Math.min(1,agi+Math.abs(d)*1.2);if(g.s>PI*1.7){cible=Math.round((angle-1.2)/(2*PI))*2*PI;g=null;tombe()}}else{vry=(e.clientX-g.x)*.012;ry+=vry;rx=clamp(rx+(e.clientY-g.y)*.006,-.6,.6);g.x=e.clientX;g.y=e.clientY}};
 cv.onpointerup=cv.onpointercancel=()=>{if(g?.t=='man'){if(g.s<.12){envoi=null;lance(null)}else cible=Math.round(angle/(2*PI))*2*PI}g=null;cv.classList.remove('tient')};
 /* ---------- boucle ---------- */
-let W,H,D=1;function mesure(){W=innerWidth;H=innerHeight;R.setSize(W,H,false);cam.aspect=W/H;const th=Math.tan(12*PI/180);D=Math.max(8.4/2/th,(W<760?5.3:5)/2/th/cam.aspect);cam.updateProjectionMatrix()}
+let W,H,D=1;function mesure(){W=innerWidth;H=innerHeight;R.setSize(W,H,false);cam.aspect=W/H;const th=Math.tan(12*PI/180);D=Math.max(8.4/2/th,(W<760?5.9:5)/2/th/cam.aspect);cam.updateProjectionMatrix()}
 let av=0,cran=0,sm=0,cx=0,cy=0;addEventListener('pointermove',e=>{if(e.pointerType!='touch'){cx=e.clientX/innerWidth-.5;cy=e.clientY/innerHeight-.5}});let px=0,py=0;
 function boucle(t){requestAnimationFrame(boucle);if(document.hidden)return;const dt=Math.min(.05,(t-av)/1000||.016),dr=Math.min(.1,(t-av)/1000||.016);av=t;tps+=dr;const T0=t/1000;
  /* manivelle */
@@ -163,7 +163,7 @@ function boucle(t){requestAnimationFrame(boucle);if(document.hidden)return;const
  if(etat=='retour'&&(tps>.45||reduit)){jouets.forEach(g=>g.visible=false);etat='machine';bt.disabled=false;if(envoi!==null)lance(envoi)}
  if(cour>=0||etat=='retour'){const i=jouets.findIndex(g=>g.visible);if(i>=0){const G=jouets[i],s=reduit?1:etat=='retour'?1-doux(tps/.4):ressort(clamp(tps/1.25));if(g?.t!='jeu'){vry*=.94;ry+=vry;if(!reduit)ry+=dr*.35;rx*=.96}G.position.set(0,2.95+Math.sin(T0*1.6)*.07,5.2);G.scale.setScalar(Math.max(.001,s)*(W<760?.86:1.02));G.rotation.set(rx+.06,ry+(1-s)*4,Math.sin(T0*1.1)*.05);const an=G.getObjectByName('anneau');if(an)an.rotation.y=.28+Math.sin(T0*1.7)*.2;for(const [n,s2] of [['aileg',-1],['ailed',1]]){const w=G.getObjectByName(n);if(w)w.rotation.z=s2*(.35+Math.sin(T0*9)*.38)}}}
  plancher.material.opacity=.24*(1-sm);
- px=mix(px,cx,.06);py=mix(py,cy,.06);const zD=D+mix(1.4,5.2,sm),tl=W<760;cam.position.set(px*1.6,3.1+(tl?-.55:.0)+py*-.7+mix(.35,0,sm),zD);cam.lookAt(0,2.95+(tl?-.55+sm*.55:0)-.02,mix(0,5.2,sm)*.0);cam.setViewOffset(W,H,tl?0:-(1-sm)*W*.265,tl?-(1-sm)*H*.045:(1-sm)*H*.012,W,H);
+ px=mix(px,cx,.06);py=mix(py,cy,.06);const zD=D+mix(1.4,5.2,sm),tl=W<760;cam.position.set(px*1.6,3.1+(tl?-.55:.0)+py*-.7+mix(.35,0,sm),zD);cam.lookAt(0,2.95+(tl?-.55+sm*.55:0)-.02,mix(0,5.2,sm)*.0);cam.setViewOffset(W,H,tl?0:-(1-sm)*W*.265,tl?-(1-sm)*H*.012:(1-sm)*H*.012,W,H);
  R.render(scene,cam)}
 dit('Un tour, un projet','Six jouets cachés dans la machine. Attrapez la manivelle ou appuyez sur le bouton.');
 addEventListener('resize',mesure);mesure();maj();window.capsules={lance};requestAnimationFrame(boucle);
