@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Votre projet, devis rapide | Obtura Studio</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Demandez un devis rapide à Obtura Studio : trois choix et deux lignes sur vous.">
+<link rel="icon" href="../obtura/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bagel Fat One";font-display:swap;src:url(fonts/bagel.woff2) format("woff2")}
+@font-face{font-family:"Rethink Sans";font-weight:400 800;font-display:swap;src:url(fonts/rethink.woff2) format("woff2")}
+:root{--ink:#fffaf0;--soft:rgba(255,250,240,.82);--line:rgba(255,250,240,.26);--grad:linear-gradient(115deg,#2F45FF 0%,#7A3CFF 40%,#FF4F8B 75%,#FF8A3D 100%);--out:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,3.2vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#6b3d63;font-size:clamp(15px,.55vw + 9.5px,20px)}
+body{font-family:"Rethink Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip}
+a{color:inherit;text-decoration:none} button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+.sky{position:fixed;inset:-3%;z-index:0;background:url(img/soir.webp) 50% 40%/cover;animation:drift 40s ease-in-out infinite alternate}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,14,52,.62),rgba(38,14,52,.3) 60%,rgba(38,14,52,.4))}
+@keyframes drift{to{transform:scale(1.05) translateX(-1%)}}
+.top{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:clamp(14px,1.6vw,26px) var(--pad)}
+.brand{display:flex;align-items:center;gap:.5rem;font:400 1.35rem "Bagel Fat One",sans-serif}
+.brand svg{width:1.5em;height:1.5em;fill:currentColor}
+.back{font-weight:600;padding:.7em 1.25em;border:1px solid rgba(255,255,255,.45);border-radius:99px;transition:background-color .3s}
+.back:hover{background:rgba(255,250,240,.16)}
+main{position:relative;z-index:2;min-height:100vh;max-width:1500px;margin:0 auto;padding:clamp(100px,14vh,160px) var(--pad) 60px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,100px);align-items:center}
+h1{font:400 clamp(3.8rem,9vw,10rem)/.92 "Bagel Fat One",sans-serif;color:#FFF3DC;letter-spacing:-.01em}
+.lead{margin-top:1.6rem;max-width:25rem;font-size:1.2rem;line-height:1.45;color:var(--soft)}
+.mail{display:inline-block;margin-top:1.6rem;font-weight:500;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+form{border-radius:32px;padding:clamp(22px,2.8vw,44px);background:rgba(34,14,50,.66);animation:rise .9s var(--out) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+fieldset{border:0;margin:0 0 1.7rem} legend{font-weight:700;font-size:1.15rem;margin-bottom:.8rem} .n{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem} .chip{position:relative;cursor:pointer} .chip input{position:absolute;opacity:0}
+.chip span{display:inline-block;padding:.68rem 1.1rem;border-radius:99px;border:1px solid var(--line);font-weight:500;transition:background-color .25s,color .25s,border-color .25s}
+.chip:hover span{border-color:rgba(255,250,240,.7)} .chip input:checked+span{background:var(--ink);color:#2a1238;border-color:var(--ink)} .chip input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:.9rem} .who .wide{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:.4rem;font-weight:500}
+label.f input{width:100%;padding:.85rem 1.05rem;border-radius:16px;border:1px solid var(--line);background:rgba(255,250,240,.08);outline:none;transition:border-color .25s,background-color .25s}
+label.f input::placeholder{color:rgba(255,250,240,.62)} label.f input:focus{border-color:#fff;background:rgba(255,250,240,.14)}
+.end{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.btn{border:0;cursor:pointer;padding:1rem 1.7rem;border-radius:99px;background:var(--grad);color:#fff;font-weight:600;transition:transform .5s var(--out)} .btn:hover{transform:translateY(-2px)} .btn:active{transform:scale(.97)}
+.note{color:var(--soft);max-width:24rem;line-height:1.4} .small{margin-top:1.2rem;font-size:.92rem;color:var(--soft);line-height:1.4}
+.veil{position:fixed;inset:0;z-index:9;background:#f0a878;pointer-events:none;animation:veil .8s var(--out) forwards} @keyframes veil{to{opacity:0;visibility:hidden}}
+@media (max-width:860px){main{grid-template-columns:1fr;align-items:start}.who{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Obtura Studio, retour à la colline">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.910,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.540,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg>
+    Obtura
+  </a>
+  <a class="back" href="index.html">Retour au site</a>
+</header>
+
+<main>
+  <section>
+        <h1 style="margin-bottom:.22em">Votre projet</h1>
+    <p class="lead">Trois choix et deux lignes sur vous. On revient vers vous pour en parler, puis on établit votre devis. Deux minutes suffisent.</p>
+    <a class="mail" href="mailto:contact@obturastudio.fr">Ou écrivez-nous : contact@obturastudio.fr</a>
+  </section>
+
+  <form id="qform" novalidate>
+    <fieldset><legend><span class="n">01</span>Votre projet</legend><div class="chips">
+      <label class="chip"><input type="radio" name="q-type" value="Créer un site"><span>Créer un site</span></label>
+      <label class="chip"><input type="radio" name="q-type" value="Refaire mon site"><span>Refaire mon site</span></label>
+      <label class="chip"><input type="radio" name="q-type" value="Design et identité"><span>Design et identité</span></label>
+      <label class="chip"><input type="radio" name="q-type" value="Maintenance"><span>Maintenance</span></label>
+    </div></fieldset>
+    <fieldset><legend><span class="n">02</span>Combien de pages</legend><div class="chips">
+      <label class="chip"><input type="radio" name="q-pages" value="Une seule"><span>Une seule</span></label>
+      <label class="chip"><input type="radio" name="q-pages" value="2 à 5"><span>2 à 5</span></label>
+      <label class="chip"><input type="radio" name="q-pages" value="6 et plus"><span>6 et plus</span></label>
+      <label class="chip"><input type="radio" name="q-pages" value="Je ne sais pas encore"><span>Je ne sais pas encore</span></label>
+    </div></fieldset>
+    <fieldset><legend><span class="n">03</span>Pour quand</legend><div class="chips">
+      <label class="chip"><input type="radio" name="q-when" value="Dès que possible"><span>Dès que possible</span></label>
+      <label class="chip"><input type="radio" name="q-when" value="Dans 1 à 3 mois"><span>Dans 1 à 3 mois</span></label>
+      <label class="chip"><input type="radio" name="q-when" value="Pas pressé"><span>Pas pressé</span></label>
+    </div></fieldset>
+    <fieldset><legend><span class="n">04</span>Vous</legend><div class="who">
+      <label class="f">Nom<input id="q-name" type="text" autocomplete="name" placeholder="Votre nom"></label>
+      <label class="f">E-mail<input id="q-mail" type="email" autocomplete="email" placeholder="vous@exemple.fr"></label>
+      <label class="f wide">Votre activité, en une phrase<input id="q-text" type="text" placeholder="Une boulangerie à Rezé"></label>
+    </div></fieldset>
+    <div class="end"><button class="btn" type="submit">Recevoir mon devis</button><p class="note" id="q-note" role="status"></p></div>
+    <p class="small">Rien n'est enregistré sur ce site : votre messagerie s'ouvre avec la demande prête à envoyer.</p>
+  </form>
+</main>
+
+<script>
+/* même fonctionnement que le devis rapide de la page Contact d'Obtura : ouvre la messagerie avec la demande */
+const q = document.getElementById('qform'), $ = id => document.getElementById(id);
+q.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = n => { const x = q.querySelector(`input[name="${n}"]:checked`); return x ? x.value : ''; };
+  const ty = v('q-type'), pg = v('q-pages'), wh = v('q-when'), n = $('q-name').value.trim(), m = $('q-mail').value.trim(), t = $('q-text').value.trim(), note = $('q-note');
+  if (!ty && !t) { note.textContent = 'Choisissez votre projet ou décrivez votre activité en une phrase.'; q.querySelector('input[name="q-type"]').focus(); return; }
+  const body = ['Demande de devis rapide', '', ty && 'Projet : ' + ty, pg && 'Pages : ' + pg, wh && 'Pour quand : ' + wh, t && 'Activité : ' + t, (n || m) && '', [n, m].filter(Boolean).join(' · ')].filter(x => typeof x === 'string').join('\n').trim();
+  location.href = 'mailto:contact@obturastudio.fr?subject=' + encodeURIComponent('Devis rapide' + (ty ? ' · ' + ty : '') + (n ? ' · ' + n : '')) + '&body=' + encodeURIComponent(body);
+  note.textContent = 'Votre messagerie s’ouvre avec votre demande. Si rien ne s’ouvre, écrivez-nous à contact@obturastudio.fr.';
+});
+</script>
+</body>
+</html>

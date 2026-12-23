@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* téléphone : la version simple, sans 3D (?3d force la colline) */
+(function(){ var d = document.documentElement; d.className = 'js';
+  if (/[?&]3d\b/.test(location.search)) return;
+  if (matchMedia('(max-width: 700px)').matches || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 500)) location.replace('mobile.html' + location.hash); })();
+</script>
+<title>Obtura Studio, création de sites web à Nantes</title>
+<meta name="description" content="Obtura Studio crée et entretient des sites web sur mesure pour les entreprises, à Nantes. Design, développement et suivi, par Gabriel et Arthur.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f5cc0">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Obtura Studio, création de sites web à Nantes">
+<meta property="og:description" content="Des sites sur mesure pour les entreprises, dessinés et suivis à deux.">
+<meta property="og:image" content="https://gabyaillet.github.io/port/test8/img/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" media="only screen and (max-width: 700px)" href="mobile.html">
+<link rel="icon" href="../obtura/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../obtura/apple-touch-icon.png">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rethink.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=1">
+<link rel="modulepreload" href="js/main.js?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Obtura Studio","description":"Création, design, développement et maintenance de sites web sur mesure.","email":"contact@obturastudio.fr","address":{"@type":"PostalAddress","addressLocality":"Nantes","addressCountry":"FR"},"founder":[{"@type":"Person","name":"Gabriel Aillet"},{"@type":"Person","name":"Arthur Goubill"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contact">Aller au contact</a>
+
+<div id="loader" role="status" aria-label="Chargement">
+  <div class="lmark"><span class="back"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg></span><span class="front"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg></span></div>
+</div>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#accueil" data-go="accueil" aria-label="Obtura Studio, haut de la page"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg><span>Obtura</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="#projets" data-go="galerie">Projets</a>
+    <a href="#services" data-go="services">Services</a>
+    <a href="#studio" data-go="studio">Studio</a>
+    <a href="#contact" data-go="contact">Contact</a>
+    <a class="cta" href="devis.html" data-page>Votre projet</a>
+  </nav>
+</header>
+
+<main id="ui">
+  <div class="lines" aria-hidden="true"><i class="h a"></i><i class="h b"></i><i class="v a"></i><i class="v b"></i></div>
+
+  <section id="accueil" class="hero">
+    <h1 class="title" aria-label="Obtura"><span class="l"><i>O</i></span><span class="l"><i>b</i></span><span class="l"><i>t</i></span><span class="l"><i>u</i></span><span class="l"><i>r</i></span><span class="l"><i>a</i></span></h1>
+    <p class="sub">Studio web à Nantes. Des sites sur mesure pour les entreprises, dessinés et suivis à deux.</p>
+  </section>
+
+  <section class="bt" data-t="0"><p><span class="s">Grandissez <b>avec nous</b>, avec un studio web à Nantes. </span><span class="s">Des sites qui se voient <b>de loin</b>. </span><span class="s">Du premier croquis <b>à la mise en ligne</b>.</span></p></section>
+
+  <section id="projets">
+    <h2>Projets</h2>
+    <ul><li><a href="../point/" target="_blank" rel="noopener" data-name="Noa Ellsworth" data-cat="Portrait en points, portfolio" data-img="noa"><img src="img/noa.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Noa Ellsworth</b><span>Portrait en points, portfolio</span></a></li><li><a href="../smootie/" target="_blank" rel="noopener" data-name="Blendy" data-cat="Smoothies, site vitrine" data-img="blendy2"><img src="img/blendy2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Blendy</b><span>Smoothies, site vitrine</span></a></li><li><a href="../chocolat/" target="_blank" rel="noopener" data-name="Morello House" data-cat="Chocolatier, site vitrine" data-img="morello2"><img src="img/morello2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Morello House</b><span>Chocolatier, site vitrine</span></a></li><li><a href="../voiture/" target="_blank" rel="noopener" data-name="VANTA R" data-cat="Voiture de sport, configurateur" data-img="vantar2"><img src="img/vantar2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>VANTA R</b><span>Voiture de sport, configurateur</span></a></li><li><a href="../jeu/" target="_blank" rel="noopener" data-name="PHOSPHOR" data-cat="Outils créatifs, site vitrine" data-img="phosphor2"><img src="img/phosphor2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>PHOSPHOR</b><span>Outils créatifs, site vitrine</span></a></li></ul>
+    <div class="reel" aria-hidden="true"></div>
+    <div class="pinfo"><span class="cat"></span><a class="btn glass" id="plink" href="#" target="_blank" rel="noopener">Voir le site</a><button type="button" class="link" data-go="galerie">Tous les projets</button></div>
+  </section>
+
+  <section id="studio">
+    <h2>Studio</h2>
+    <article data-img="gabriel"><h3><button type="button">Gabriel<small>Voir sa présentation</small></button></h3>
+      <div class="more"><p class="role">Cofondateur</p><p class="name">Gabriel Aillet</p><p>Design, développement, démarchage et relation client. C’est lui qui a imaginé l’intro en 3D de la boutique Obtura.</p>
+      <dl><dt>Formation</dt><dd>BUT informatique intégré à Polytech Nantes</dd><dt>À côté</dt><dd>Triathlon et montagne</dd></dl>
+      <div class="act"><a class="btn grad" href="https://gabyaillet.github.io/port/" target="_blank" rel="noopener">Voir son portfolio</a><button type="button" class="btn line back">Retour</button></div></div></article>
+    <article data-img="arthur"><h3><button type="button">Arthur<small>Voir sa présentation</small></button></h3>
+      <div class="more"><p class="role">Cofondateur</p><p class="name">Arthur Goubill</p><p>Design, développement, démarchage et relation client. Avec Gabriel, il suit chaque projet du premier appel aux mises à jour.</p>
+      <dl><dt>Basé à</dt><dd>Nantes</dd><dt>Portfolio</dt><dd>En préparation</dd></dl>
+      <div class="act"><a class="btn grad" href="devis.html" data-page>Parlons de votre projet</a><button type="button" class="btn line back">Retour</button></div></div></article>
+  </section>
+
+  <section class="bt" data-t="1"><p><span class="s">Deux personnes, <b>un seul studio</b>. </span><span class="s">Gabriel et Arthur dessinent, codent et suivent <b>chaque site</b>.</span></p></section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <article><h3>Création</h3><p>On part de votre métier et de vos clients pour dessiner un site qui vous ressemble, du premier croquis à la mise en ligne.</p><ul><li>Atelier pour cadrer le projet</li><li>Maquettes sur mesure</li><li>Mise en ligne et nom de domaine</li></ul></article>
+    <article><h3>Design</h3><p>Une identité claire, des pages qui respirent et des détails soignés, pour qu’on ait envie de rester.</p><ul><li>Identité et charte</li><li>Pages et parcours</li><li>Animations légères</li></ul></article>
+    <article><h3>Développement</h3><p>Un site rapide, accessible et lisible sur tous les écrans, construit proprement pour durer.</p><ul><li>Code sur mesure</li><li>Rapide sur téléphone</li><li>Bases du référencement</li></ul></article>
+    <article><h3>Maintenance</h3><p>On reste là après la mise en ligne : mises à jour, sauvegardes, petites évolutions et conseils.</p><ul><li>Mises à jour et sauvegardes</li><li>Petites évolutions</li><li>Un contact direct</li></ul></article>
+    <aside class="panel" aria-live="polite" aria-hidden="true"><h3></h3><div class="body"></div><div class="act"><a class="btn grad" href="devis.html" data-page>Parlons de votre projet</a><button type="button" class="btn line back">Retour</button></div></aside>
+  </section>
+
+  <section class="bt" data-t="2"><p><span class="s">Retour <b>sur terre</b>. </span><span class="s">Parlons de votre projet, on en discute <b>ensemble</b>.</span></p></section>
+
+  <section id="contact" class="final">
+    <h2 class="title" aria-label="Votre projet"><span class="l"><i>V</i></span><span class="l"><i>o</i></span><span class="l"><i>t</i></span><span class="l"><i>r</i></span><span class="l"><i>e</i></span> <span class="l"><i>p</i></span><span class="l"><i>r</i></span><span class="l"><i>o</i></span><span class="l"><i>j</i></span><span class="l"><i>e</i></span><span class="l"><i>t</i></span></h2>
+    <div class="reach"><p>Un projet en tête ? Racontez-le nous en deux minutes.</p><a class="btn grad" href="devis.html" data-page>Devis rapide</a><a class="link" href="mailto:contact@obturastudio.fr">contact@obturastudio.fr</a></div>
+  </section>
+</main>
+
+<div class="track" aria-hidden="true"></div>
+
+<footer class="foot">
+  <div class="in">
+    <p class="big">On construit<br>le vôtre ?</p>
+    <div class="cols">
+      <div><h2>Écrire</h2><a href="mailto:contact@obturastudio.fr">contact@obturastudio.fr</a><a href="devis.html" data-page>Devis rapide</a></div>
+      <div><h2>Voir</h2><a href="#projets" data-go="galerie">Projets</a><a href="#services" data-go="services">Services</a><a href="#studio" data-go="studio">Studio</a></div>
+      <div><h2>Venir</h2><p>Nantes, Loire-Atlantique</p><p>En visio partout ailleurs</p></div>
+    </div>
+    <div class="legal"><span>© 2026 Obtura Studio</span><a href="../obtura/mentions-legales.html">Mentions légales</a><a href="#accueil" data-go="accueil">Haut de la page</a></div>
+    <p class="credits">Buste de Gabriel d’après LeePerrySmith, Infinite-Realities (CC BY 3.0). Buste d’Arthur : Poly Haven (CC0). Ce ne sont pas leurs vrais visages.</p>
+  </div>
+</footer>
+
+<div class="gal" role="dialog" aria-modal="true" aria-label="Tous les projets" aria-hidden="true">
+  <canvas aria-hidden="true"></canvas>
+  <div class="ghead"><h2>Projets</h2><div class="tabs" role="group" aria-label="Affichage"><button type="button" data-view="puits" aria-pressed="true">Galerie</button><button type="button" data-view="liste" aria-pressed="false">Liste</button></div><button type="button" class="btn glass gclose">Fermer</button></div>
+  <div class="ginfo" aria-live="polite"><h3></h3><p></p><a class="btn grad" target="_blank" rel="noopener">Ouvrir le site</a></div>
+  <p class="ghint">Faites défiler pour descendre</p>
+  <ul class="glist"><li><a href="../voyage/" target="_blank" rel="noopener" data-name="Ndoto" data-cat="Safari, site vitrine" data-img="ndoto"><img src="img/ndoto.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Ndoto</b><span>Safari, site vitrine</span></a></li><li><a href="../bijouterie/" target="_blank" rel="noopener" data-name="Grenat" data-cat="Joaillerie, site vitrine" data-img="grenat"><img src="img/grenat.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Grenat</b><span>Joaillerie, site vitrine</span></a></li><li><a href="../cookies/" target="_blank" rel="noopener" data-name="Miette" data-cat="Cookies, site vitrine" data-img="miette5"><img src="img/miette5.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Miette</b><span>Cookies, site vitrine</span></a></li><li><a href="../vitrine2/" target="_blank" rel="noopener" data-name="Boîte Noire" data-cat="Studio web, site vitrine" data-img="boitenoire"><img src="img/boitenoire.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Boîte Noire</b><span>Studio web, site vitrine</span></a></li><li><a href="../soleil/" target="_blank" rel="noopener" data-name="Midi" data-cat="Lunettes de soleil, site vitrine" data-img="midi2"><img src="img/midi2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Midi</b><span>Lunettes de soleil, site vitrine</span></a></li><li><a href="../smootie/" target="_blank" rel="noopener" data-name="Blendy" data-cat="Smoothies, site vitrine" data-img="blendy2"><img src="img/blendy2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Blendy</b><span>Smoothies, site vitrine</span></a></li><li><a href="../cartemonde/" target="_blank" rel="noopener" data-name="Ethan Vale" data-cat="Photographe animalier, portfolio" data-img="ethanvale2"><img src="img/ethanvale2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Ethan Vale</b><span>Photographe animalier, portfolio</span></a></li><li><a href="../chocolat/" target="_blank" rel="noopener" data-name="Morello House" data-cat="Chocolatier, site vitrine" data-img="morello2"><img src="img/morello2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Morello House</b><span>Chocolatier, site vitrine</span></a></li><li><a href="../levain/" target="_blank" rel="noopener" data-name="Maison Levain" data-cat="Boulangerie, site vitrine" data-img="levain2"><img src="img/levain2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Maison Levain</b><span>Boulangerie, site vitrine</span></a></li><li><a href="../voiture/" target="_blank" rel="noopener" data-name="VANTA R" data-cat="Voiture de sport, configurateur" data-img="vantar2"><img src="img/vantar2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>VANTA R</b><span>Voiture de sport, configurateur</span></a></li><li><a href="../jeu/" target="_blank" rel="noopener" data-name="PHOSPHOR" data-cat="Outils créatifs, site vitrine" data-img="phosphor2"><img src="img/phosphor2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>PHOSPHOR</b><span>Outils créatifs, site vitrine</span></a></li><li><a href="../point/" target="_blank" rel="noopener" data-name="Noa Ellsworth" data-cat="Portrait en points, portfolio" data-img="noa"><img src="img/noa.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Noa Ellsworth</b><span>Portrait en points, portfolio</span></a></li><li><a href="../portfolio2/" target="_blank" rel="noopener" data-name="Jack" data-cat="Créateur 3D, portfolio" data-img="jack"><img src="img/jack.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Jack</b><span>Créateur 3D, portfolio</span></a></li><li><a href="../carrousel/" target="_blank" rel="noopener" data-name="Carrousel souple" data-cat="Étude WebGL, carrousel" data-img="carrousel"><img src="img/carrousel.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Carrousel souple</b><span>Étude WebGL, carrousel</span></a></li><li><a href="../magasin/index.html" target="_blank" rel="noopener" data-name="La boutique Obtura" data-cat="Intro en 3D" data-img="boutique"><img src="img/boutique.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>La boutique Obtura</b><span>Intro en 3D</span></a></li><li><a href="../vitrine/" target="_blank" rel="noopener" data-name="La ville en 2CV" data-cat="Scène 3D" data-img="ville-2cv"><img src="img/ville-2cv.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>La ville en 2CV</b><span>Scène 3D</span></a></li></ul>
+</div>
+
+<script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>
