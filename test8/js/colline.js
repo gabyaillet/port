@@ -82,7 +82,7 @@ const U = {
   uLogo: { value: new THREE.Vector4(0, CREST.z, 50, 0) },
   uSun: { value: SUN },
   uHaze: { value: SKY.hor.clone().multiplyScalar(0.9) },
-  uSunC: { value: DAY.sunC.clone() }, uAmb: { value: DAY.amb.clone() }, uSet: { value: 0 }, uSnow: { value: 0 },
+  uSunC: { value: DAY.sunC.clone() }, uAmb: { value: DAY.amb.clone() }, uSet: { value: 0 }, uSnow: { value: 0 }, uCap: { value: 0 },
 };
 
 // bascule de chaque brin : vent (rafales qui voyagent), trace de la souris, onde d'atterrissage, place prise par le logo
@@ -472,9 +472,31 @@ function buildLogo() {
   // deux matières : les faces en laque blanche, les arêtes polies (la lumière vit sur les arêtes)
   const face = new THREE.MeshPhysicalMaterial({ color: 0xfbf9f5, roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.16, sheen: 0.4, sheenColor: new THREE.Color(0xdfe8ff), envMapIntensity: 1.65 });
   const edge = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.25 });
-  // au ras du contour, la normale reste tournée vers nous : pas de liseré sombre
-  for (const m of [face, edge]) m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
-    { vec3 vv = normalize(vViewPosition); float nv = dot(normal, vv); normal = normalize(normal + vv * max(0.12 - nv, 0.0)); }`).replace('#include <clearcoat_normal_fragment_begin>', 'vec3 clearcoatNormal = normal;'); };
+  // au ras du contour, la normale reste tournée vers nous : pas de liseré sombre.
+  // Et la neige (uCap 0..1) se dépose sur tout ce qui regarde le ciel : par plaques d'abord, puis en coussin qui s'épaissit.
+  for (const m of [face, edge]) m.onBeforeCompile = sh => {
+    sh.uniforms.uCap = U.uCap;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
+      uniform float uCap; varying vec3 vOP, vOW; varying float vLift; ${GLSL_NOISE}`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+      vOP = position; vOW = normalize(mat3(modelMatrix) * normal);
+      { float lump = vnoise(position.xz * vec2(3.2, 5.0) + 7.0) * 0.65 + vnoise(position.xz * 9.0) * 0.35;
+        vLift = smoothstep(0.0, 0.7, vOW.y + (lump - 0.5) * 0.25) * uCap;
+        transformed += normalize(inverse(mat3(modelMatrix)) * vec3(0.0, 1.0, 0.0)) * vLift * (0.12 + 0.15 * lump); }`);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+      uniform float uCap; varying vec3 vOP, vOW; varying float vLift; float capA; ${GLSL_NOISE}`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+      { vec2 q = vOP.xy * 5.0 + vOP.z * 3.0; float a = vnoise(q) * 0.6 + vnoise(q * 3.1) * 0.4;
+        capA = smoothstep(0.0, 0.14, vOW.y - 0.05 + (a - 0.5) * 0.30 - (1.0 - min(uCap * 2.6, 1.0)) * 1.05) * smoothstep(0.08, 0.17, vOW.y) * step(0.001, uCap); // jamais sur la face, seulement sur le dessus
+        roughnessFactor = mix(roughnessFactor, 0.95, capA); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97, 0.97, 1.0), capA); }`)
+      .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
+      { vec3 vv = normalize(vViewPosition); vec2 g = vOP.xy * 26.0 + vOP.z * 17.0;
+        normal = normalize(normal + capA * 0.38 * (vec3(vnoise(g), vnoise(g + 9.1), vnoise(g + 4.7)) - 0.5));
+        float nv = dot(normal, vv); normal = normalize(normal + vv * max(0.12 - nv, 0.0)); }`)
+      .replace('#include <clearcoat_normal_fragment_begin>', 'vec3 clearcoatNormal = normal;')
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n      material.clearcoat *= 1.0 - capA;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n      totalEmissiveRadiance += vec3(0.34, 0.32, 0.42) * capA;');
+  };
   const mesh = new THREE.Mesh(geo, [face, edge]);
   geo.computeBoundingBox();
   const pivot = new THREE.Group(); pivot.add(mesh);
@@ -1282,7 +1304,7 @@ function closeServ() { svz.who = -1; svaEl.classList.remove('on'); svaEl.setAttr
 svaEl.querySelector('.back').addEventListener('click', closeServ);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeServ(); });
 const _sm = new THREE.Matrix4(), _sq = new THREE.Quaternion(), _sw = new THREE.Vector3(), _sz = new THREE.Vector3(), _p = new THREE.Vector3();
-const lag = { form: 0, rel: 0, land: 0, cover: 0 };
+const lag = { form: 0, rel: 0, land: 0, cover: 0, cap: 0, wait: 0 };
 function snowFrame(s, dt) {
   if (svz.who >= 0 && (!servOpenable() || Math.abs(scrollY - svz.y0) > 60)) closeServ();
   // étapes lues sur le défilement, avec un léger retard : les flocons finissent leur course en douceur
@@ -1296,6 +1318,11 @@ function snowFrame(s, dt) {
   lag.land += (span(s, 0.93, 0.962) - lag.land) * kl;
   lag.cover += (span(s, 0.94, 0.975) - lag.cover) * (1 - Math.exp(-dt * 1.6)); // l'herbe blanchit après les premiers flocons
   snowU.uForm.value = lag.form; snowU.uRel.value = lag.rel; snowU.uLand.value = lag.land; U.uSnow.value = ease(lag.cover);
+  // le logo se couvre de neige pendant toute la descente sous la nappe, et ça continue doucement une fois posé
+  const falls = spT === 0 && s > 0.868;
+  lag.wait = s > 0.97 ? Math.min(1, lag.wait + dt / 25) : Math.max(0, lag.wait - dt / 2);
+  const cap = !falls ? 0 : 0.22 * span(s, 0.868, 0.9075) + 0.28 * (s > 0.9075 ? 1 : svT) + 0.25 * span(s, 0.9075, 0.97) + 0.25 * lag.wait;
+  lag.cap += (cap - lag.cap) * (1 - Math.exp(-dt * 1.8)); U.uCap.value = lag.cap < 0.002 ? 0 : lag.cap;
   words.visible = lag.form > 0.002;
   // repère de la caméra avant tout zoom
   camera.updateMatrixWorld();
