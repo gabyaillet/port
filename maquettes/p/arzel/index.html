@@ -193,7 +193,7 @@ const large=(s,t)=>largeurs[s]*t/100;let largeurs={},asc=.9;
 function compose(i){const E=ETATS[i],F=FILMS[E.f],r=F.r,L=tel||!E.l1?E.l:E.l1,B=W-2*m;let R,T=[],I;
  const cadreMax=(w,h)=>{const l=Math.min(w,h*r);return[l,l/r]},ligne=(s,w,hmax)=>Math.min(w/largeurs[s]*100,hmax);
  if(!tel){const y0=72,k=clamp(W*.0084,15,23)/15,bas=court=>H-m-(H<=520?78:court)*k;let w,h,s;
-  if(i==0){[w,h]=cadreMax(B*.66,H*.62);s=ligne(L[0],B,H*.98);const b=H*.5+s*.33;R=[(W-w)/2,H*.5-h/2,w,h];T=[[(W-large(L[0],s))/2,b,s]];I=[m,H<=520?H-m-14:bas(134)]}
+  if(i==0){[w,h]=cadreMax(B*.66,H*.62);s=ligne(L[0],B,H*.98);const b=H*.5+s*.33;R=[(W-w)/2,H*.5-h/2,w,h];T=[[(W-large(L[0],s))/2,b,s]];I=[m,H<=520?H-m-14:bas(156),bas(156)<H*.5+h/2+10&&H>520?R[0]-m-14:1e3]}
   if(i==1){s=ligne('Marée basse',B*.74,H*.62);[w,h]=cadreMax(W-m-270,H-m-6-s*.36-y0);R=[W-w,y0,w,h];const t2=large('Marée',s),y=Math.min(H-m-6,y0+h+s*.36);T=[[m,y,s],[m+t2+s*.2,y,s]];I=[m,y0+10]}
   if(i==2){[w,h]=cadreMax(W*.40,H-y0-m);R=[W*.60-w*.38,y0,w,h];s=ligne('Givre',R[0]-m+w*.44,H*1.02);T=[[m,H*.54+s*.36,s]];I=[R[0]+w+26,y0+4]}
   if(i==3){[w,h]=cadreMax(W*.58,H-y0-m);R=[0,H-m-h,w,h];s=Math.min(ligne('Dernier',W-m-w*.80,H*.50),ligne('étage',W-m-w*.80,H*.5),(bas(156)-y0-8)/1.54);const y=Math.max(y0+s*.74,H*.41);T=[[W-m-large('Dernier',s),y,s],[W-m-large('étage',s),y+s*.80,s]];I=[w+26,bas(150)]}
@@ -266,7 +266,7 @@ function par(k){for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTUR
 /* vidéos : seulement le film à l'écran et son voisin */
 const vids=FILMS.map(()=>null),affiches=FILMS.map(()=>null);
 function affiche(i){if(affiches[i])return;const im=affiches[i]=new Image();im.decoding='async';im.onload=()=>{im.pret=1};im.src=`plans/${FILMS[i].k}-0.webp`}
-function video(i){if(vids[i]||reduit)return vids[i];const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=`films/${FILMS[i].k}${tel?'-tel':''}.mp4`;v.nouvelle=0;if(v.requestVideoFrameCallback){const f=()=>{v.nouvelle=1;v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}return vids[i]=v}
+function video(i){if(vids[i]||reduit)return vids[i];const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=`films/${FILMS[i].k}${tel?'-tel':''}.mp4?v=2`;v.nouvelle=0;if(v.requestVideoFrameCallback){const f=()=>{v.nouvelle=1;v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}return vids[i]=v}
 function charge(S,src){gl.bindTexture(gl.TEXTURE_2D,S.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src)}
 function garde(S){S.tete=(S.tete+1)%NM;S.n=Math.min(NM,S.n+1);gl.useProgram(P2);gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,S.mem,0,S.tete);gl.viewport(0,0,mw,mh);gl.disable(gl.SCISSOR_TEST);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,S.tex);gl.uniform1i(U2.S,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
 function alimente(f,lit){const S=fentes[f%2];if(S.film!=f){S.film=f;S.n=0;S.temps=-1;S.aff=0;affiche(f)}
