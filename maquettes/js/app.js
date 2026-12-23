@@ -1,4 +1,4 @@
-import { Scene, T, ss, clamp, INK, RED } from './scene.js?v=3';
+import { Scene, T, ss, clamp, INK, RED } from './scene.js?v=4';
 const $ = i => document.getElementById(i), html = document.documentElement, body = document.body;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mob = () => innerWidth < 760 || innerWidth / innerHeight < .8;
 const ici = u => { const i = (u || '').indexOf('/maquettes/'); return i < 0 ? u : u.slice(i + 11); }; // mêmes fichiers, chemin relatif
@@ -95,37 +95,38 @@ function poser() { $('convoyeur').style.height = arrets() * pas() + 'px'; }
 function suivre() {
   const H = innerHeight, y = scrollY, st = S.st, n = arrets(); const top = e => e.getBoundingClientRect().top;
   const h = clamp(y / (H * 1.0)), f = clamp(-top($('convoyeur')) / pas(), 0, n - .0001), q = -top($('toile')) / ($('toile').offsetHeight - H), fin = ss(H * 1.0, H * .15, top($('mesure')));
-  html.classList.toggle('entre', y > H * .03 && y < H * .62); html.classList.toggle('passe', y >= H * .62);
+  $('mesure').classList.toggle('la', top($('mesure')) < H * .22); html.classList.toggle('entre', y > H * .03 && y < H * .62); html.classList.toggle('passe', y >= H * .62);
   // chaque pièce prend le temps de se montrer au centre
   const i = Math.floor(f), g = f - i; let k = i + (g < .5 ? 0 : 1) * 0 + (ss(.68, 1.32, g) + ss(-.32, .32, g) - 1); k = clamp(k, 0, n - 1);
   if (h < 1 && f <= 0) k = -1.3 + 1.3 * ss(.1, 1, h); const parti = ss(-.02, .2, q); if (q > -.02) k = n - 1 + parti * 3; if (fin > 0) k += S.time * .25;
   if (kFige == null) st.kT = k; else st.kT = kFige;
-  if (cur < 0) { if (fin > 0) S.setView('liste', 'fin', fin); else if (q > 1) S.setView('toile', 'liste', ss(H * .95, H * .3, top($('vestiaire')))); else if (q > -.02) S.setView('rail', 'toile', parti); else S.setView('hero', 'rail', ss(.05, 1, h)); }
+  if (cur < 0) { if (fin > 0) S.setView(items.length < 2 ? 'toile' : 'liste', 'fin', fin); else if (q > 1 && items.length > 1) S.setView('toile', 'liste', ss(H * .95, H * .3, top($('vestiaire')))); else if (q > -.02) S.setView('rail', 'toile', parti); else S.setView('hero', 'rail', ss(.05, 1, h)); }
   const c = S.seq[clamp(Math.round(k), 0, n - 1)].item, la = cur < 0 && h > .82 && q < -.01; $('legende').classList.toggle('la', la);
   if (c !== lgi) { lgi = c; const L = $('legende'), w = items[c]; L.classList.add('saute'); clearTimeout(L.t); L.t = setTimeout(() => { $('lgNom').textContent = w.nom; $('lgStyle').textContent = w.style; L.classList.remove('saute'); }, 170); }
   // la toile : écrire, puis tisser
   const E = document.querySelectorAll('.etape'), A = [[.12, .4], [.41, .63], [.64, .97]]; E.forEach((e, j) => { const [a, b] = A[j], o = Math.min(ss(a, a + .05, q), 1 - ss(b - .03, b + .01, q)); e.style.opacity = o; e.style.visibility = o > .01 && cur < 0 ? 'visible' : 'hidden'; if (!mob()) e.style.transform = `translateY(calc(-50% + ${(1 - ss(a, a + .06, q)) * 50 - ss(b - .03, b + .01, q) * 40}px))`; });
   if (q < 1.02 || (file < 0 && tisse === V)) { st.textT = st.text = clamp((q - .14) / .26); st.weaveT = st.weave = clamp((q - .47) / .38); if (q < 1.02) lien(-1); }
-  html.classList.toggle('dansliste', top($('vestiaire')) < 60 && top($('mesure')) > 0);
+  html.classList.toggle('dansliste', items.length > 1 && top($('vestiaire')) < 60 && top($('mesure')) > 0);
   const s = document.querySelector('.enseigne span'); s.style.transform = `translate3d(0,${-Math.min(1.2, y / H) * 95}vh,0)`; s.style.visibility = y > H * 1.4 ? 'hidden' : 'visible';
 }
 /* survol de la liste : la toile se retisse avec la pièce choisie */
 let tisse = 0, file = -1;
 function lien(i) { file = i; }
 function retisser(dt) {
-  if (!S) return; const st = S.st, u = S.tu; if (file < 0) { if (tisse !== V && scrollY < $('vestiaire').offsetTop - innerHeight * 1.2) { tisse = V; u.uB.value = items[V].tex2 || items[V].tex; u.uText.value = S.feuille; } return; }
+  if (!S) return; const st = S.st, u = S.tu; if (file < 0) { if (tisse !== V && scrollY < $('toile').offsetTop + $('toile').offsetHeight - innerHeight * 1.2) { tisse = V; u.uB.value = items[V].tex2 || items[V].tex; u.uText.value = S.feuille; } return; }
   if (st.weave >= 1 && file !== tisse) { u.uA.value = u.uB.value; u.uB.value = items[file].tex2 || items[file].tex; tisse = file; st.text = 2; st.weave = 0; }
   if (st.weave < 1) st.weave = Math.min(1, st.weave + dt / (calm ? .01 : .95));
 }
 
 /* ---------- lancement ---------- */
 function liste() {
-  $('liste').innerHTML = ''; $('liste').classList.toggle('peu', items.length < 5); items.forEach((p, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; const s = document.createElement('strong'), t = document.createElement('span'); s.textContent = p.nom; t.textContent = p.pret ? p.style : `${p.style} (en confection)`; b.append(s, t); b.onclick = () => ouvrir(i); b.onpointerenter = b.onfocus = () => lien(i); li.append(b); $('liste').append(li); });
+  $('liste').innerHTML = ''; $('vestiaire').hidden = items.length < 2; items.forEach((p, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; const s = document.createElement('strong'), t = document.createElement('span'); s.textContent = p.nom; t.textContent = p.pret ? p.style : `${p.style} (en confection)`; b.append(s, t); b.onclick = () => ouvrir(i); b.onpointerenter = b.onfocus = () => lien(i); li.append(b); $('liste').append(li); });
 }
 function enseigne() { const s = document.querySelector('.enseigne span'); s.style.setProperty('--t', '100px'); const w = s.getBoundingClientRect().width; s.style.setProperty('--t', 100 * (innerWidth - 2 * parseFloat(getComputedStyle(document.querySelector('.haut')).paddingLeft)) / w + 'px'); }
 function evenements() {
   $('fEssayer').onclick = essayer; $('fRetourner').onclick = () => { tourner(true); $('fCopier').focus({ preventScroll: true }); }; $('fEndroit').onclick = () => { tourner(false); $('fRetourner').focus({ preventScroll: true }); };
   $('fCopier').onclick = () => copier(items[cur]); $('fFermer').onclick = fermer; const n = d => () => ouvrir((cur + d + items.length) % items.length, true); $('fPrec').onclick = n(-1); $('fSuiv').onclick = n(1);
+  if (items.length < 2) { $('fPrec').hidden = $('fSuiv').hidden = true; document.querySelector('.haut nav a').href = '#convoyeur'; }
   $('lgOuvrir').onclick = () => ouvrir(lgi); $('cSortir').onclick = sortir; $('cOrdi').onclick = () => taille(false); $('cTel').onclick = () => taille(true); $('cCopier').onclick = () => copier(items[cur]);
   addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('cabine').hidden) sortir(); else if (envers) tourner(false); else fermer(); } if (cur >= 0 && $('cabine').hidden && document.activeElement !== $('fPrompt')) { if (e.key === 'ArrowRight') $('fSuiv').click(); if (e.key === 'ArrowLeft') $('fPrec').click(); }
     if (e.key === 'Tab' && cur >= 0) { const box = $('cabine').hidden ? $('fiche') : $('cabine'), F = [...box.querySelectorAll('button,a[href],pre')].filter(x => !x.disabled && x.offsetParent), a = F[0], z = F[F.length - 1]; if (e.shiftKey && (document.activeElement === a || document.activeElement === $('fNom'))) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });

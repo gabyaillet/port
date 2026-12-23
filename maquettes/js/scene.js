@@ -101,7 +101,7 @@ export class Scene {
   }
   buildGarments() {
     // la suite du convoyeur : chaque pièce, puis ses autres tissus (écrans, téléphone)
-    const L = this.rail.L, seq = this.seq = this.items.flatMap((it, item) => (it.vues || []).slice(0, 4).map((v, vue) => ({ it, item, v, vue }))), M = seq.length;
+    const L = this.rail.L, seq = this.seq = this.items.flatMap((it, item) => (it.vues || []).slice(0, 8).map((v, vue) => ({ it, item, v, vue }))), M = seq.length;
     this.slots = Math.max(1, Math.round(L / PITCH / M)) * M; if (L / this.slots < 1.45) this.slots = M; this.pitch = L / this.slots;
     for (const q of seq) q.mat = clothMaterial(q.v.w, q.v.h, q.v.tex, q.it.lining); this.mats = this.items.map((_, i) => seq.find(q => q.item === i).mat);
     this.stops = seq.map((q, i) => i);
@@ -236,7 +236,7 @@ export class Scene {
       const I = Math.max(dt, 1 / 120);
       if (g.first) { g.px = x; g.pz = z; g.ry = ry; g.first = false; }
       const vx = (x - g.px) / I, vz = (z - g.pz) / I; let dr = ry - g.ry; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); const om = dr / I;
-      const wx = clamp((vx - g.vx) / I, -26, 26), wz = clamp((vz - g.vz) / I, -26, 26), al = clamp((om - g.om) / I, -30, 30);
+      const wx = clamp((vx - g.vx) / I, -12, 12), wz = clamp((vz - g.vz) / I, -12, 12), al = clamp((om - g.om) / I, -30, 30);
       const cy = Math.cos(ry), sy = Math.sin(ry), e = 1 - Math.exp(-I * 14);
       g.ax += (-(wx * cy - wz * sy) - g.ax) * e; g.az += (-(wx * sy + wz * cy) - g.az) * e; g.al += (al - g.al) * e;
       g.px = x; g.pz = z; g.vx = vx; g.vz = vz; g.ry = ry; g.om = om; g.speed = Math.hypot(vx, vz);
