@@ -103,7 +103,7 @@ ul,dl,dd{padding:0;list-style:none}
 #cadre:focus-visible{outline-offset:-6px;outline-color:#fff}
 .info{position:absolute;z-index:6;width:236px;visibility:hidden;opacity:0}
 .info h2{font:inherit;font-weight:700}
-.info p{margin-top:8px}@media (hover:none){.aide{display:none}}
+.info p{margin-top:8px}@media (hover:none),(max-width:1240px),(max-height:740px){.aide{display:none}}
 .voir{display:inline-block;margin-top:14px;padding:11px 18px 12px;min-height:44px;font-weight:700;background:var(--encre);color:var(--fond);transition:background-size .5s var(--ease),color .3s;background-image:linear-gradient(var(--fond),var(--fond));background-repeat:no-repeat;background-size:100% 0;background-position:0 100%;box-shadow:inset 0 0 0 1.5px var(--encre)}
 @media (hover:hover){.voir:hover{background-size:100% 100%;color:var(--encre)}}
 .voir:active{transform:translateY(1px)}
