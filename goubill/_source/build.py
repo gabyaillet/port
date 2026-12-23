@@ -2,7 +2,7 @@
 """Génère les pages du site Maison Goubill (port/goubill), version classique de grande maison.  Usage : python3 _source/build.py
 Textes et pièces : ici. Mise en page : css/site.css. Menu et mouvements : js/site.js. Changer V à chaque modification."""
 import json,os,html
-ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));V=1;esc=html.escape
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));V=2;esc=html.escape
 TEL,TELH,MAIL='09 50 40 54 07','+33950405407','bho-goubill@outlook.fr'
 MAP='https://www.google.com/maps/search/?api=1&amp;query=Bijouterie+Goubill+10+rue+Nationale+35150+Janz%C3%A9'
 FB='https://www.facebook.com/maisongoubill'
@@ -84,7 +84,7 @@ def page(fn,titre,desc,corps):
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
-<header class="tete">
+<header class="tete{' accueil sur' if fn=='index.html' else ''}">
   <div class="barre">
     <button class="bmenu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="g" aria-label="Bijoux et services"><button type="button" class="nl{ici('bijoux.html')}" aria-expanded="false" aria-controls="p-bijoux">Bijoux</button><a class="nl" href="montres.html"{cur('montres.html')}>Montres</a><a class="nl" href="sur-mesure.html"{cur('sur-mesure.html')}>Sur mesure</a></nav>
