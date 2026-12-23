@@ -68,7 +68,7 @@ g=>{const v=vinyle('#ff2e63',{roughness:.2,clearcoat:1}),h=new T.Shape();h.moveT
 - Physics: 2 substeps, gravity 11, 4 relaxation passes sphere against sphere and against the box, restitution about .1; turning the crank adds a swirl and random kicks; capsules roll according to their speed. It sleeps 1.6 s after the last turn.
 - Crank: dragging follows the angle around the dial, clockwise only; after .85 of a turn a capsule falls. A simple click plays the full turn. When idle the crank shivers every few seconds.
 - Drop: flap opens, capsule falls to the floor (.5 s, two bounces), rolls forward (.55 s), flies to the centre growing ×2.3 (.75 s). The machine leaves through the bottom, tilting. The two halves fly off up and down in .7 s, the toy scales up with an overshoot spring (1.25 s) while spinning.
-- Toy: turns slowly by itself, floats ±.07, can be dragged on two axes with inertia. Wings flap, the ring wobbles.
+- Toy: sways slowly around its front view (±.6 rad), floats ±.07, can be dragged on two axes with inertia. Wings flap, the ring wobbles.
 - "Encore une": toy shrinks in .4 s, machine comes back. The next toy is the first one not collected yet.
 - Sound off by default. "Son coupé" switches to "Son allumé" and starts the AudioContext: ratchet clicks, a thud, four rising notes when it opens. All synthesised.
 - "Écrire": native `dialog`, cream #fff6df, radius 36px. Title "Bonjour, bonjour". Text: "Je modèle, j'anime et je mets en couleur des personnages pour des jeux, des pubs et des génériques. Avant, je fabriquais de vrais jouets en résine : ça se voit encore." / "Libre à partir de mars, à Lyon ou à distance." / `zoe@tamba.example`.

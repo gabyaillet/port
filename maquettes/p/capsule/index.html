@@ -47,7 +47,7 @@ dialog[open]{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{tra
 @media(max-width:760px){#mot{font-size:39vw;line-height:.8;place-content:start center;padding-top:15vh}#mot.nom{font-size:19.5vw;padding:68px 0 0;justify-content:center;display:flex;gap:.2em}#mot.nom span{display:inline-block}#fiche{width:auto;right:var(--m);bottom:156px;font-size:19px}#fiche h2{font-size:26px}#tourne{left:var(--m);bottom:66px;font-size:24px;padding:17px}#collec{bottom:10px;gap:4px}header div{gap:18px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 </style>
-<script type="importmap">{"imports":{"three":"../_lib/three/three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"../lib/three/three.module.min.js"}}</script>
 </head>
 <body>
 <h1 id="mot" class="nom"><span>Zoé</span><span>Tamba</span></h1>
@@ -59,7 +59,7 @@ dialog[open]{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{tra
 <dialog id="bio"><button aria-label="Fermer">×</button><h2>Bonjour, bonjour</h2><p>Je modèle, j'anime et je mets en couleur des personnages pour des jeux, des pubs et des génériques. Avant, je fabriquais de vrais jouets en résine : ça se voit encore.</p><p>Libre à partir de mars, à Lyon ou à distance.</p><a href="mailto:zoe@tamba.example">zoe@tamba.example</a></dialog>
 <script type="module">
 import * as T from 'three';
-import {RoundedBoxGeometry as Boite} from '../_lib/three/addons/geometries/RoundedBoxGeometry.js';
+import {RoundedBoxGeometry as Boite} from '../lib/three/addons/geometries/RoundedBoxGeometry.js';
 const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,doux=t=>{t=clamp(t);return t*t*(3-2*t)},PI=Math.PI,reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ressort=t=>t<=0?0:t>=1?1:1-Math.pow(2,-9*t)*Math.cos(t*13);
 const JEU=[
@@ -161,7 +161,7 @@ function boucle(t){requestAnimationFrame(boucle);if(document.hidden)return;const
  sm=mix(sm,(etat=='ouvert'||(etat=='tombe'&&(reduit||tps>1.5)))?1:0,reduit?1:1-Math.exp(-dr*4.4));mac.position.y=-sm*9;mac.rotation.z=sm*.12;mac.visible=sm<.99;
  if(etat=='ouvert'){const u=jeton.userData,o=reduit?1:clamp(tps/.7),e=1-Math.pow(1-o,3);jeton.visible=o<1;jeton.rotation.set(0,0,.2);u.h.position.y=e*3.2;u.b.position.y=-e*3.2;u.h.rotation.z=e*1.6;u.b.rotation.z=-e*1.4;u.b.children[1].visible=false}
  if(etat=='retour'&&(tps>.45||reduit)){jouets.forEach(g=>g.visible=false);etat='machine';bt.disabled=false;if(envoi!==null)lance(envoi)}
- if(cour>=0||etat=='retour'){const i=jouets.findIndex(g=>g.visible);if(i>=0){const G=jouets[i],s=reduit?1:etat=='retour'?1-doux(tps/.4):ressort(clamp(tps/1.25));if(g?.t!='jeu'){vry*=.94;ry+=vry;if(!reduit)ry+=dr*.35;rx*=.96}G.position.set(0,2.95+Math.sin(T0*1.6)*.07,5.2);G.scale.setScalar(Math.max(.001,s)*(W<760?.86:1.02));G.rotation.set(rx+.06,ry+(1-s)*4,Math.sin(T0*1.1)*.05);const an=G.getObjectByName('anneau');if(an)an.rotation.y=.28+Math.sin(T0*1.7)*.2;for(const [n,s2] of [['aileg',-1],['ailed',1]]){const w=G.getObjectByName(n);if(w)w.rotation.z=s2*(.35+Math.sin(T0*9)*.38)}}}
+ if(cour>=0||etat=='retour'){const i=jouets.findIndex(g=>g.visible);if(i>=0){const G=jouets[i],s=reduit?1:etat=='retour'?1-doux(tps/.4):ressort(clamp(tps/1.25));if(g?.t!='jeu'){vry*=.94;ry+=vry;if(!reduit&&Math.abs(vry)<.01){const c=Math.round(ry/(2*PI))*2*PI+Math.sin(T0*.9)*.6;ry=mix(ry,c,1-Math.exp(-dr*1.4))}rx*=.96}G.position.set(0,2.95+Math.sin(T0*1.6)*.07,5.2);G.scale.setScalar(Math.max(.001,s)*(W<760?.86:1.02));G.rotation.set(rx+.06,ry+(1-s)*4,Math.sin(T0*1.1)*.05);const an=G.getObjectByName('anneau');if(an)an.rotation.y=.28+Math.sin(T0*1.7)*.2;for(const [n,s2] of [['aileg',-1],['ailed',1]]){const w=G.getObjectByName(n);if(w)w.rotation.z=s2*(.35+Math.sin(T0*9)*.38)}}}
  plancher.material.opacity=.24*(1-sm);
  px=mix(px,cx,.06);py=mix(py,cy,.06);const zD=D+mix(1.4,5.2,sm),tl=W<760;cam.position.set(px*1.6,3.1+(tl?-.55:.0)+py*-.7+mix(.35,0,sm),zD);cam.lookAt(0,2.95+(tl?-.55+sm*.55:0)-.02,mix(0,5.2,sm)*.0);cam.setViewOffset(W,H,tl?0:-(1-sm)*W*.265,tl?-(1-sm)*H*.012:(1-sm)*H*.012,W,H);
  R.render(scene,cam)}
