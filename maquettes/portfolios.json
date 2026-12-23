@@ -1,201 +1,25 @@
 [
-  {
-    "slug": "carton",
-    "nom": "Marchandeau",
-    "style": "Maquette d'architecte en 3D",
-    "metier": "Architecte",
-    "description": "Une maquette en carton blanc se monte étage par étage pendant qu'on défile, et le soleil tourne autour avec l'heure.",
-    "url": "https://gabyaillet.github.io/port/maquettes/p/carton/",
-    "prompt": "https://gabyaillet.github.io/port/maquettes/p/carton/prompt.md",
-    "apercu": "https://gabyaillet.github.io/port/maquettes/p/carton/apercu.jpg",
-    "couleurs": [
-      "#e9ebea",
-      "#1d2b3a",
-      "#ff5a1f"
-    ],
-    "tags": [
-      "3D",
-      "Défilement"
-    ],
-    "pret": true
-  },
-  {
-    "slug": "plisse",
-    "nom": "Vauclair",
-    "style": "Images plissées",
-    "metier": "Directrice artistique mode",
-    "description": "Les photos sont imprimées sur un vrai pliage en 3D : selon l'angle, le pli montre une image ou l'autre.",
-    "url": "https://gabyaillet.github.io/port/maquettes/p/plisse/",
-    "prompt": "https://gabyaillet.github.io/port/maquettes/p/plisse/prompt.md",
-    "apercu": "https://gabyaillet.github.io/port/maquettes/p/plisse/apercu.jpg",
-    "couleurs": [
-      "#d9d2dc",
-      "#2a1220",
-      "#8f1d3f"
-    ],
-    "tags": [
-      "3D",
-      "Mode"
-    ],
-    "pret": true
-  },
-  {
-    "slug": "chambre-noire",
-    "nom": "Kervella",
-    "style": "Chambre noire",
-    "metier": "Photographe",
-    "description": "On développe soi-même les photos dans le bain, sous la lampe rouge, en gardant le doigt appuyé.",
-    "url": "https://gabyaillet.github.io/port/maquettes/p/chambre-noire/",
-    "prompt": "https://gabyaillet.github.io/port/maquettes/p/chambre-noire/prompt.md",
-    "apercu": "https://gabyaillet.github.io/port/maquettes/p/chambre-noire/apercu.jpg",
-    "couleurs": [
-      "#160203",
-      "#e01e0c",
-      "#f3ded2"
-    ],
-    "tags": [
-      "WebGL",
-      "Photo"
-    ],
-    "pret": true
-  },
-  {
-    "slug": "arrache",
-    "nom": "Rita Sauvage",
-    "style": "Affiches à arracher",
-    "metier": "Affichiste",
-    "description": "Un mur d'affiches collées les unes sur les autres : on attrape un coin, le papier s'enroule et le projet suivant apparaît.",
-    "url": "https://gabyaillet.github.io/port/maquettes/p/arrache/",
-    "prompt": "https://gabyaillet.github.io/port/maquettes/p/arrache/prompt.md",
-    "apercu": "https://gabyaillet.github.io/port/maquettes/p/arrache/apercu.jpg",
-    "couleurs": [
-      "#f5c400",
-      "#1b45d8",
-      "#e8372a"
-    ],
-    "tags": [
-      "3D",
-      "Typographie"
-    ],
-    "pret": true
-  },
-  {
-    "slug": "capsule",
-    "nom": "Zoé Tamba",
-    "style": "Machine à capsules",
-    "metier": "Artiste 3D",
-    "description": "Un distributeur de jouets : on tourne la manivelle, une capsule tombe, s'ouvre et livre un projet.",
-    "url": "https://gabyaillet.github.io/port/maquettes/p/capsule/",
-    "prompt": "https://gabyaillet.github.io/port/maquettes/p/capsule/prompt.md",
-    "apercu": "https://gabyaillet.github.io/port/maquettes/p/capsule/apercu.jpg",
-    "couleurs": [
-      "#ff9ec4",
-      "#e6331f",
-      "#1c4fd6"
-    ],
-    "tags": [
-      "3D",
-      "Jeu"
-    ],
-    "pret": true
-  },
-  {
-    "slug": "patch",
-    "nom": "Oskar Lind",
-    "style": "Synthétiseur à câbler",
-    "metier": "Designer sonore",
-    "description": "Le site est un synthétiseur modulaire : on branche les câbles et chaque projet se met à jouer.",
-    "url": "https://gabyaillet.github.io/port/maquettes/p/patch/",
-    "prompt": "https://gabyaillet.github.io/port/maquettes/p/patch/prompt.md",
-    "apercu": "https://gabyaillet.github.io/port/maquettes/p/patch/apercu.jpg",
-    "couleurs": [
-      "#c9cbc4",
-      "#1a1b1a",
-      "#f2541b"
-    ],
-    "tags": [
-      "Son",
-      "Interactif"
-    ],
-    "pret": false
-  },
-  {
-    "slug": "departs",
-    "nom": "Nina Ferrand",
-    "style": "Tableau de gare",
-    "metier": "Réalisatrice",
-    "description": "Tout le site tient sur un tableau à palettes qui claque, y compris les images des films.",
-    "url": "https://gabyaillet.github.io/port/maquettes/p/departs/",
-    "prompt": "https://gabyaillet.github.io/port/maquettes/p/departs/prompt.md",
-    "apercu": "https://gabyaillet.github.io/port/maquettes/p/departs/apercu.jpg",
-    "couleurs": [
-      "#101213",
-      "#f4f1e6",
-      "#ffc21a"
-    ],
-    "tags": [
-      "Animation"
-    ],
-    "pret": false
-  },
-  {
-    "slug": "elastique",
-    "nom": "Ugo Barat",
-    "style": "Lettres élastiques",
-    "metier": "Dessinateur de caractères",
-    "description": "Aucune image : des lettres géantes qui se poussent, s'écrasent et s'étirent sous la main.",
-    "url": "https://gabyaillet.github.io/port/maquettes/p/elastique/",
-    "prompt": "https://gabyaillet.github.io/port/maquettes/p/elastique/prompt.md",
-    "apercu": "https://gabyaillet.github.io/port/maquettes/p/elastique/apercu.jpg",
-    "couleurs": [
-      "#00a35c",
-      "#0b0b0b",
-      "#f1efe9"
-    ],
-    "tags": [
-      "Typographie",
-      "Animation"
-    ],
-    "pret": false
-  },
-  {
-    "slug": "jacquard",
-    "nom": "Leïla Benhamou",
-    "style": "Site tissé",
-    "metier": "Designer textile",
-    "description": "Chaque écran est tissé fil par fil sous les yeux, puis se défait pour laisser place au motif suivant.",
-    "url": "https://gabyaillet.github.io/port/maquettes/p/jacquard/",
-    "prompt": "https://gabyaillet.github.io/port/maquettes/p/jacquard/prompt.md",
-    "apercu": "https://gabyaillet.github.io/port/maquettes/p/jacquard/apercu.jpg",
-    "couleurs": [
-      "#efe7d6",
-      "#b3202a",
-      "#20305e"
-    ],
-    "tags": [
-      "WebGL",
-      "Textile"
-    ],
-    "pret": false
-  },
-  {
-    "slug": "ticket",
-    "nom": "Sam Delorme",
-    "style": "Ticket de caisse",
-    "metier": "Développeur",
-    "description": "Le portfolio s'imprime sur un ticket de caisse sans fin : on choisit ses projets, on additionne, on arrache.",
-    "url": "https://gabyaillet.github.io/port/maquettes/p/ticket/",
-    "prompt": "https://gabyaillet.github.io/port/maquettes/p/ticket/prompt.md",
-    "apercu": "https://gabyaillet.github.io/port/maquettes/p/ticket/apercu.jpg",
-    "couleurs": [
-      "#2340ff",
-      "#fbfaf6",
-      "#111111"
-    ],
-    "tags": [
-      "Animation",
-      "Minimal"
-    ],
-    "pret": false
-  }
+ {
+  "slug": "arzel",
+  "nom": "Solène Arzel",
+  "style": "Six films, six formats",
+  "metier": "Réalisatrice",
+  "description": "La page prend la forme de chaque film. Le cadre change de format au défilement, le titre géant est coupé par le bord de l'image, et le film garde une seconde de mémoire sous la souris.",
+  "url": "/port/maquettes/p/arzel/",
+  "prompt": "/port/maquettes/p/arzel/prompt.md",
+  "apercu": "/port/maquettes/p/arzel/apercu.jpg",
+  "couleurs": [
+   "#c9b5cf",
+   "#26163a",
+   "#9c0f33",
+   "#dfa25f",
+   "#a6d9e3"
+  ],
+  "tags": [
+   "vidéo",
+   "WebGL",
+   "typographie"
+  ],
+  "pret": true
+ }
 ]
