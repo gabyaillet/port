@@ -162,7 +162,7 @@ p{text-wrap:pretty}
   .vol-fil{display:none}
   .maison{display:block}.maison figure{margin-left:calc(var(--marge)*-1)}.maison .txt{margin-top:44px}.maison h2{font-size:clamp(36px,10.4vw,60px)}
   .faire{display:block;padding-top:0;min-height:0;overflow:clip;padding-bottom:80px}.faire .vue{position:sticky;top:0;right:auto;width:auto;height:58vh;margin:0 -20px}.faire .vue img{padding:80px 20px 10px}
-  .faire ul{width:auto}.faire li:not(.on) h2{opacity:0}.faire li{min-height:40vh;margin:0!important}.faire h2{font-size:clamp(38px,11.4vw,64px)}
+  .faire ul{width:auto}.faire li:not(.on) h2{opacity:0}.faire li{min-height:40vh;margin:0!important}.faire h2{font-size:clamp(32px,10.2vw,64px)}
   .visite{display:block;padding-top:0}.visite figure{margin-right:calc(var(--marge)*-1)}.visite .txt{margin-top:56px}
   .crea-h{bottom:84px}.modes{bottom:18px;right:auto;left:var(--marge)}.liste .modes{left:0;right:0;bottom:0;padding:6px var(--marge) 10px}
   .liste .table{grid-template-columns:1fr 1fr}
