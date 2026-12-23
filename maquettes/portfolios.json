@@ -1,5 +1,28 @@
 [
  {
+  "slug": "corvane",
+  "nom": "Ysé Corvane",
+  "style": "Un million de grains qui dansent",
+  "metier": "Chorégraphe",
+  "description": "De vraies danseuses filmées deviennent des hologrammes d'un million de grains. On tourne autour, on arrête le temps, et à la fin la caméra transforme le visiteur lui-même.",
+  "url": "/port/maquettes/p/corvane/",
+  "prompt": "/port/maquettes/p/corvane/prompt.md",
+  "apercu": "/port/maquettes/p/corvane/apercu.jpg",
+  "couleurs": [
+   "#f7a8cf",
+   "#ff5a00",
+   "#03303d",
+   "#a44be0",
+   "#c6ee00"
+  ],
+  "tags": [
+   "3D",
+   "WebGL",
+   "intelligence artificielle"
+  ],
+  "pret": true
+ },
+ {
   "slug": "arzel",
   "nom": "Solène Arzel",
   "style": "Six films, six formats",
