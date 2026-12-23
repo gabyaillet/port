@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { SVGLoader } from '../../obtura/vendor/three/SVGLoader.js';
 import { openGallery, galState } from './galerie.js?v=1';
-import { createClouds, SEA } from './nuages.js?v=1';
+import { createClouds, SEA } from './nuages.js?v=2';
 
 const canvas = document.getElementById('gl');
 const MOBILE = matchMedia('(pointer:coarse)').matches || Math.min(innerWidth, innerHeight) < 600;
@@ -55,12 +55,12 @@ function groundY(x, z) {
 }
 const CREST = new THREE.Vector3(0, groundY(0, HILL.cz), HILL.cz);
 // coucher de soleil pendant la redescente : tout passe du jour à ces valeurs selon le défilement
-const DAY = { top: SKY.top.clone(), mid: SKY.mid.clone(), hor: SKY.hor.clone(), sun: SUN.clone(), sunC: new THREE.Color(1.0, 0.93, 0.78).multiplyScalar(2.6), amb: new THREE.Color(0.22, 0.36, 0.70).multiplyScalar(0.5), cloud: new THREE.Color(1, 1, 1) };
+const DAY = { top: SKY.top.clone(), mid: SKY.mid.clone(), hor: SKY.hor.clone(), sun: SUN.clone(), sunC: new THREE.Color(1.0, 0.93, 0.78).multiplyScalar(2.6), amb: new THREE.Color(0.22, 0.36, 0.70).multiplyScalar(0.5), cloud: new THREE.Color(0.98, 0.955, 0.92), shade: new THREE.Color(0.30, 0.46, 0.86) };
 const SET = { top: new THREE.Color('#15133f'), mid: new THREE.Color('#6c2a4e'), hor: new THREE.Color('#c85f2a'), sun: new THREE.Vector3(-0.8, 0.12, 0.55).normalize(),
-  sunC: new THREE.Color(1.0, 0.5, 0.24).multiplyScalar(2.3), amb: new THREE.Color(0.40, 0.24, 0.42).multiplyScalar(0.45), cloud: new THREE.Color(0.9, 0.6, 0.55) };
+  sunC: new THREE.Color(1.0, 0.5, 0.24).multiplyScalar(2.3), amb: new THREE.Color(0.40, 0.24, 0.42).multiplyScalar(0.45), cloud: new THREE.Color(0.9, 0.6, 0.55), shade: new THREE.Color(0.42, 0.27, 0.50) };
 // étape « heure dorée » entre les deux : le haut reste bleu, l'horizon se réchauffe (pas de passage par le gris)
 const GOLD = { top: new THREE.Color('#0d2a78'), mid: new THREE.Color('#4559a8'), hor: new THREE.Color('#f0a86c'), sun: new THREE.Vector3(-0.7, 0.35, 0.6).normalize(),
-  sunC: new THREE.Color(1.0, 0.75, 0.5).multiplyScalar(2.5), amb: new THREE.Color(0.32, 0.32, 0.56).multiplyScalar(0.48), cloud: new THREE.Color(1.0, 0.9, 0.8) };
+  sunC: new THREE.Color(1.0, 0.75, 0.5).multiplyScalar(2.5), amb: new THREE.Color(0.32, 0.32, 0.56).multiplyScalar(0.48), cloud: new THREE.Color(1.0, 0.9, 0.8), shade: new THREE.Color(0.56, 0.50, 0.80) };
 
 const GLSL_NOISE = /* glsl */`
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -369,7 +369,7 @@ for (let k = 1; k <= 4; k++) { await nextFrame(); cloudTex.push(vapeur.puff(k));
 const clouds = [];
 let zone = 'hero';
 function cloud(x, y, z, w, k, fade = 6) {
-  const m = new THREE.SpriteMaterial({ map: cloudTex[k % 4], transparent: true, depthWrite: false, toneMapped: false, fog: false });
+  const m = vapeur.dress(new THREE.SpriteMaterial({ map: cloudTex[k % 4], transparent: true, depthWrite: false, toneMapped: false, fog: false }));
   const s = new THREE.Sprite(m); s.position.set(x, y, z); s.scale.set(w * 0.84, w * 0.42, 1); s.userData.fade = fade; s.userData.zone = zone;
   scene.add(s); clouds.push(s); return s;
 }
@@ -400,7 +400,7 @@ const HEMI_DAY = new THREE.Color(0x9cc7ff), HEMI_SET = new THREE.Color(0xd89ab8)
 const LOOK = {};
 function look(k) { // jour → heure dorée → coucher
   const [A, B, t] = k < 0.5 ? [DAY, GOLD, k * 2] : [GOLD, SET, k * 2 - 1];
-  for (const key of ['top', 'mid', 'hor', 'sunC', 'amb', 'cloud']) (LOOK[key] ||= new THREE.Color()).lerpColors(A[key], B[key], t);
+  for (const key of ['top', 'mid', 'hor', 'sunC', 'amb', 'cloud', 'shade']) (LOOK[key] ||= new THREE.Color()).lerpColors(A[key], B[key], t);
   (LOOK.sun ||= new THREE.Vector3()).lerpVectors(A.sun, B.sun, t).normalize();
   return LOOK;
 }
@@ -1719,13 +1719,12 @@ function tick(now) {
   if (svT > 0 && !busts.visible) updateTrail(dt);
   // la mer de nuages : pas de plafond au-dessus de la colline au début, rien dans l'espace
   const seaA = (1 - clamp01(spc0 * 2.2)) * (descending ? 1 : clamp01((cy - 8) / 8)); vapeur.uniforms.uA.value = seaA;
-  vapeur.uniforms.uLit.value.copy(LOOK.cloud).multiplyScalar(1 - 0.72 * spc0);
+  vapeur.uniforms.uLit.value.copy(LOOK.cloud).multiplyScalar(1 - 0.72 * spc0); vapeur.uniforms.uShade.value.copy(LOOK.shade).multiplyScalar(1 - 0.72 * spc0); // plus sombres sous le ciel noir
   zoneVis.hero *= 1 - clamp01((cy - SEA.lo + 2) / 5); zoneVis.ascent *= 1 - clamp01((cy - SEA.lo + 2) / 5); // vus d'en haut, ils sont sous la nappe
   for (const s of clouds) {
     const d = s.position.distanceTo(camera.position);
     const o = clamp01((d - s.userData.fade * 0.4) / s.userData.fade) * zoneVis[s.userData.zone] * (1 - clamp01(spc0 * 2.2)); // pas de nuage dans l'espace
     s.visible = o > 0.005; s.material.opacity = o;
-    if (s.visible) s.material.color.copy(LOOK.cloud).multiplyScalar(1 - 0.72 * spc0); // plus sombres sous le ciel noir
   }
   sky.position.copy(camera.position);
   // l'espace : le ciel s'assombrit avec l'altitude, les étoiles apparaissent
