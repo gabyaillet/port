@@ -1,9 +1,9 @@
-import { Scene, T, ss, clamp, INK, RED } from './scene.js?v=1';
+import { Scene, T, ss, clamp, INK, RED } from './scene.js?v=2';
 const $ = i => document.getElementById(i), html = document.documentElement, body = document.body;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mob = () => innerWidth < 760 || innerWidth / innerHeight < .8;
 const ici = u => { const i = (u || '').indexOf('/maquettes/'); return i < 0 ? u : u.slice(i + 11); }; // mêmes fichiers, chemin relatif
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-let items = [], S = null, cur = -1, envers = false, dernier = null;
+let V = 0, items = [], S = null, cur = -1, envers = false, dernier = null;
 
 /* ---------- données ---------- */
 async function lire() {
@@ -26,7 +26,7 @@ function ticket(i) {
   const [c, x] = canvas(100, 170); x.fillStyle = RED; x.fillRect(0, 0, 100, 170); x.fillStyle = '#7d1c06'; x.beginPath(); x.arc(50, 18, 7, 0, 7); x.fill();
   x.fillStyle = '#fff3e6'; x.font = '62px Kumar'; x.textAlign = 'center'; x.fillText(i + 1, 50, 118); return c;
 }
-function lignes(x, txt, w, max) { const out = []; for (const par of txt.split('\n')) { let l = ''; for (const m of par.split(/\s+/)) { const t = l ? l + ' ' + m : m; if (x.measureText(t).width > w && l) { out.push(l); l = m; } else l = t; if (out.length >= max) return out; } if (l) out.push(l); } return out; }
+function lignes(x, txt, w, max) { const out = []; for (const par of txt.split('\n')) { let l = ''; for (const m of par.replace(/(\S{44})(?=\S)/g, '$1 ').split(/\s+/)) { const t = l ? l + ' ' + m : m; if (x.measureText(t).width > w && l) { out.push(l); l = m; } else l = t; if (out.length >= max) return out; } if (l) out.push(l); } return out; }
 const net = t => t.replace(/^#+\s*/gm, '').replace(/[*`>_]/g, '').replace(/\n{2,}/g, '\n');
 function dos(p, txt) { // l'envers : le patron tracé à la craie et le prompt écrit dessus
   const W = 1024, H = Math.round(W * p.h / p.w), [c, x] = canvas(W, H); x.fillStyle = '#e9e4d8'; x.fillRect(0, 0, W, H);
@@ -102,8 +102,8 @@ function suivre() {
   const c = clamp(Math.round(k), 0, n - 1), la = cur < 0 && h > .82 && q < -.01; $('legende').classList.toggle('la', la);
   if (c !== lgi) { lgi = c; const L = $('legende'), w = items[c]; L.classList.add('saute'); clearTimeout(L.t); L.t = setTimeout(() => { $('lgNom').textContent = w.nom; $('lgStyle').textContent = w.style; L.classList.remove('saute'); }, 170); }
   // la toile : écrire, puis tisser
-  const E = document.querySelectorAll('.etape'), A = [[.12, .4], [.42, .6], [.64, .97]]; E.forEach((e, j) => { const [a, b] = A[j], o = Math.min(ss(a, a + .05, q), 1 - ss(b - .03, b + .01, q)); e.style.opacity = o; e.style.visibility = o > .01 && cur < 0 ? 'visible' : 'hidden'; if (!mob()) e.style.transform = `translateY(calc(-50% + ${(1 - ss(a, a + .06, q)) * 50 - ss(b - .03, b + .01, q) * 40}px))`; });
-  if (q < 1.02 || (file < 0 && !tisse)) { st.textT = st.text = clamp((q - .14) / .26); st.weaveT = st.weave = clamp((q - .47) / .38); if (q < 1.02) lien(-1); }
+  const E = document.querySelectorAll('.etape'), A = [[.12, .4], [.41, .63], [.64, .97]]; E.forEach((e, j) => { const [a, b] = A[j], o = Math.min(ss(a, a + .05, q), 1 - ss(b - .03, b + .01, q)); e.style.opacity = o; e.style.visibility = o > .01 && cur < 0 ? 'visible' : 'hidden'; if (!mob()) e.style.transform = `translateY(calc(-50% + ${(1 - ss(a, a + .06, q)) * 50 - ss(b - .03, b + .01, q) * 40}px))`; });
+  if (q < 1.02 || (file < 0 && tisse === V)) { st.textT = st.text = clamp((q - .14) / .26); st.weaveT = st.weave = clamp((q - .47) / .38); if (q < 1.02) lien(-1); }
   html.classList.toggle('dansliste', top($('vestiaire')) < 60 && top($('mesure')) > 0);
   const s = document.querySelector('.enseigne span'); s.style.transform = `translate3d(0,${-Math.min(1.2, y / H) * 95}vh,0)`; s.style.visibility = y > H * 1.4 ? 'hidden' : 'visible';
 }
@@ -111,7 +111,7 @@ function suivre() {
 let tisse = 0, file = -1;
 function lien(i) { file = i; }
 function retisser(dt) {
-  if (!S) return; const st = S.st, u = S.tu; if (file < 0) { if (tisse !== 0 && scrollY < $('vestiaire').offsetTop - innerHeight * 1.2) { tisse = 0; u.uB.value = items[0].tex2 || items[0].tex; u.uText.value = S.feuille; } return; }
+  if (!S) return; const st = S.st, u = S.tu; if (file < 0) { if (tisse !== V && scrollY < $('vestiaire').offsetTop - innerHeight * 1.2) { tisse = V; u.uB.value = items[V].tex2 || items[V].tex; u.uText.value = S.feuille; } return; }
   if (st.weave >= 1 && file !== tisse) { u.uA.value = u.uB.value; u.uB.value = items[file].tex2 || items[file].tex; tisse = file; st.text = 2; st.weave = 0; }
   if (st.weave < 1) st.weave = Math.min(1, st.weave + dt / (calm ? .01 : .95));
 }
@@ -137,9 +137,9 @@ async function demarrer() {
   await Promise.all(items.map(async (p, i) => { let c = null; if (p.pret) c = await image(p.tissu ? p.tissu.f : p.apercu); p.img = c; if (!c) c = ecru(p); p.tex = tex(c); p.tag = tex(ticket(i)); }));
   try {
     S = new Scene($('gl'), items); S.calm = calm; window.__S = S; S.setView('hero', 'hero', 0);
-    const p0 = items.find(p => p.pret) || items[0], t0 = p0.pret ? await promptDe(p0) : ''; S.feuille = tex(feuille(t0 || 'Crée un portfolio sur une seule page. ' + items.map(p => p.nom + '. ' + p.description).join(' '))); S.tu.uText.value = S.feuille;
+    V = Math.max(0, items.findIndex(p => p.slug === 'arrache' && p.pret)); if (!items[V].pret) V = Math.max(0, items.findIndex(p => p.pret)); tisse = V; const p0 = items[V], t0 = p0.pret ? await promptDe(p0) : ''; S.feuille = tex(feuille(t0 || 'Crée un portfolio sur une seule page. ' + items.map(p => p.nom + '. ' + p.description).join(' '))); S.tu.uText.value = S.feuille;
     // la grande toile est au format écran : on y met l'aperçu entier
-    Promise.all(items.map(async p => { if (!p.pret) return; const im = await image(p.apercu); if (im) { p.tex2 = tex(im); if (p === items[0]) S.tu.uB.value = p.tex2; } })); S.tu.uA.value = S.tu.uB.value = items[0].tex;
+    Promise.all(items.map(async p => { if (!p.pret) return; const im = await image(p.apercu); if (im) { p.tex2 = tex(im); if (p === items[V]) S.tu.uB.value = p.tex2; } })); S.tu.uA.value = S.tu.uB.value = items[V].tex;
     S.updateCamera(.016); S.place(.016); await S.r.compileAsync(S.sc, S.cam);
   } catch (e) { console.warn('Pas de 3D :', e); S = null; html.classList.add('plat'); }
   evenements(); body.classList.remove('charge');
