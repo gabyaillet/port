@@ -1,0 +1,37 @@
+# Licences
+
+- Photos : Unsplash (licence Unsplash, usage commercial permis, sans obligation de crédit). Ce sont des exemples : chaque client met ses propres photos. Identifiants des images :
+  - citadelle-1 : photo-1705651460515-40fd99cf8f59
+  - citadelle-2 : photo-1705651460796-f4b4d74c9fea
+  - citadelle-3 : photo-1705651460859-97819339f8a7
+  - citadelle-4 : photo-1705651461311-48104a14357c
+  - citadelle-5 : photo-1705651460189-cc7180ad8709
+  - citadelle-6 : photo-1705651460053-f53f9c0bf6d6
+  - citadelle-7 : photo-1705651460817-ebfa8c213979
+  - couloir-1 : photo-1652911367290-8de9c7764437
+  - couloir-2 : photo-1649668735915-932dd4857c41
+  - couloir-3 : photo-1691040276996-0f70353a52e3
+  - couloir-4 : photo-1530549387789-4c1017266635
+  - couloir-5 : photo-1652911366928-55177cc649d4
+  - couloir-6 : photo-1600965962361-9035dbfd1c50
+  - dessert-1 : photo-1559181567-c3190ca9959b
+  - dessert-2 : photo-1605116817845-efa88545b509
+  - dessert-3 : photo-1557800636-894a64c1696f
+  - dessert-4 : photo-1637715924886-cbe4485f90b9
+  - dessert-6 : photo-1421167418805-7f170a738eb4
+  - visages-1 : photo-1662532577856-e8ee8b138a8b
+  - visages-2 : photo-1509679708047-e0e562d21e44
+  - visages-3 : photo-1557053910-d9eadeed1c58
+  - visages-4 : photo-1653152707179-125e4e184a0b
+  - visages-5 : photo-1646198037117-10070247a9a2
+  - visages-6 : photo-1557022971-b3b7462cd090
+  - visages-7 : photo-1595550891383-152fbed0f9bc
+  - sel-1 : photo-1791480897759-ab8bd94e8da9
+  - sel-2 : photo-1667759316511-a10a2b59cbc8
+  - sel-3 : photo-1764831096557-7f897b1aef3f
+  - sel-4 : photo-1764396645230-f79a32c41ca4
+  - sel-5 : photo-1783228527616-b009b5fa2f00
+  - sel-6 : photo-1773001837614-4b1fd503491e
+- Polices : Diplomata et Hanken Grotesk, SIL Open Font License.
+- 3D : Three.js 0.188, licence MIT. Le reste du code est écrit pour ce site.
+- Le photographe, l'adresse, les légendes et les prénoms sont inventés. Les personnes photographiées n'ont aucun lien avec eux.

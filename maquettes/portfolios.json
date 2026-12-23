@@ -21,5 +21,28 @@
    "typographie"
   ],
   "pret": true
+ },
+ {
+  "slug": "elio",
+  "nom": "Elio Sandre",
+  "style": "Un prénom écrit avec une seule bande de papier",
+  "metier": "Photographe",
+  "description": "Toutes les photos tiennent sur une bande de papier en 3D qui écrit son prénom. On descend se promener entre les lettres, puis un bouton déroule tout le papier.",
+  "url": "/port/maquettes/p/elio/",
+  "prompt": "/port/maquettes/p/elio/prompt.md",
+  "apercu": "/port/maquettes/p/elio/apercu.jpg",
+  "couleurs": [
+   "#ffc917",
+   "#d8dbd9",
+   "#fbfaf5",
+   "#141311",
+   "#c9544c"
+  ],
+  "tags": [
+   "3D",
+   "Three.js",
+   "photo"
+  ],
+  "pret": true
  }
 ]
