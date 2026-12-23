@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Portant, des portfolios prêts à porter</title>
+<meta name="description" content="Dix maquettes de portfolio à essayer en vrai. Chacune a un envers : le prompt complet qui permet de la refaire d'un coup.">
+<meta name="theme-color" content="#b9cdb4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 13V9a3 3 0 1 1 3-3M5 13h22v14H5z' fill='none' stroke='%23f0441c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/kumar-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body class="charge">
+<a class="saut" href="#vestiaire">Aller à la liste des portfolios</a>
+<h1 class="enseigne" aria-label="Portant"><span>Portant</span></h1>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="voile" aria-hidden="true"></canvas>
+
+<header class="haut">
+  <a class="marque" href="#ouverture">Portant</a>
+  <nav aria-label="Principal"><a href="#vestiaire">Tout le vestiaire</a><a href="#mesure">Sur mesure</a></nav>
+</header>
+
+<main>
+  <section id="ouverture">
+    <p class="accroche">Des portfolios prêts à porter. Essayez-les en vrai, retournez-les&nbsp;: le prompt qui les refait est à l'envers.</p>
+  </section>
+  <section id="convoyeur" aria-label="Le convoyeur"></section>
+  <section id="toile" aria-label="Comment ça marche">
+    <div class="etape"><h2>Chaque pièce a un envers.</h2><p>C'est son prompt&nbsp;: toute la recette du site, des couleurs aux animations.</p></div>
+    <div class="etape"><h2>Copiez, collez.</h2><p>Donnez-le à une IA qui code, Claude Code par exemple.</p></div>
+    <div class="etape"><h2>Le site se retisse.</h2><p>Changez le nom, les images et les textes. Il est à vous.</p></div>
+  </section>
+  <section id="vestiaire"><h2 class="vh">Tout le vestiaire</h2><ol id="liste"></ol></section>
+  <section id="mesure">
+    <h2>Rien à votre taille&nbsp;?</h2>
+    <p>Obtura Studio dessine aussi des sites sur mesure.</p>
+    <a class="btn plein" href="../obtura/contact.html">Parler de votre site</a>
+    <footer><span>Portant, une collection d'<a href="../obtura/">Obtura Studio</a></span><span>Noms et projets présentés dans les maquettes&nbsp;: fictifs</span></footer>
+  </section>
+</main>
+
+<div class="legende" id="legende" aria-live="polite">
+  <div class="lg-t"><strong id="lgNom"></strong><span id="lgStyle"></span></div>
+  <button class="btn plein" id="lgOuvrir" type="button">Décrocher</button>
+</div>
+
+<aside class="fiche" id="fiche" role="dialog" aria-modal="true" aria-labelledby="fNom" hidden>
+  <div class="recto">
+    <h2 id="fNom" tabindex="-1"></h2>
+    <p class="f-style" id="fStyle"></p>
+    <p class="f-desc" id="fDesc"></p>
+    <div class="actes">
+      <button class="btn plein" id="fEssayer" type="button">Essayer</button>
+      <button class="btn" id="fRetourner" type="button">Voir l'envers</button>
+    </div>
+    <p class="f-etat" id="fEtat" hidden>Encore en confection. Cette pièce sera bientôt décrochable.</p>
+  </div>
+  <div class="verso" id="verso" hidden>
+    <pre id="fPrompt" tabindex="0" aria-label="Prompt complet"></pre>
+    <div class="actes">
+      <button class="btn plein" id="fCopier" type="button">Copier le prompt</button>
+      <button class="btn" id="fEndroit" type="button">Voir l'endroit</button>
+    </div>
+  </div>
+  <nav class="f-nav" aria-label="Autres pièces"><button type="button" id="fPrec">Précédent</button><button type="button" id="fSuiv">Suivant</button><button type="button" id="fFermer">Raccrocher</button></nav>
+</aside>
+
+<div class="cabine" id="cabine" role="dialog" aria-modal="true" aria-label="Cabine d'essayage" hidden>
+  <div class="glace" id="glace"></div>
+  <div class="c-barre"><button type="button" id="cSortir">Sortir de la cabine</button><span id="cNom"></span>
+    <span class="c-mode"><button type="button" id="cOrdi" aria-pressed="true">Ordinateur</button><button type="button" id="cTel" aria-pressed="false">Téléphone</button></span>
+    <a id="cLien" target="_blank" rel="noopener">Ouvrir seul</a><button type="button" id="cCopier">Copier le prompt</button></div>
+</div>
+<p class="avis" id="avis" role="status"></p>
+<script type="module" src="js/app.js?v=1"></script>
+<noscript><style>.enseigne,.accroche{opacity:1!important;transform:none!important}</style></noscript>
+</body>
+</html>
