@@ -100,8 +100,11 @@ export class Scene {
     for (const x of [-1.5, 1.5]) { const p = new T.Mesh(new T.CylinderGeometry(.009, .009, 5, 8), this.chrome); p.position.set(TOILE.x + x, RY + 2.5, TOILE.z); this.sc.add(p); }
   }
   buildGarments() {
-    const n = this.n, L = this.rail.L; this.slots = Math.max(n, Math.round(L / PITCH / n) * n); this.pitch = L / this.slots;
-    this.mats = this.items.map(it => clothMaterial(it.w, it.h, it.tex, it.lining));
+    // la suite du convoyeur : chaque pièce, puis ses autres tissus (écrans, téléphone)
+    const L = this.rail.L, seq = this.seq = this.items.flatMap((it, item) => (it.vues || []).slice(0, 4).map((v, vue) => ({ it, item, v, vue }))), M = seq.length;
+    this.slots = Math.max(1, Math.round(L / PITCH / M)) * M; if (L / this.slots < 1.45) this.slots = M; this.pitch = L / this.slots;
+    for (const q of seq) q.mat = clothMaterial(q.v.w, q.v.h, q.v.tex, q.it.lining); this.mats = this.items.map((_, i) => seq.find(q => q.item === i).mat);
+    this.stops = seq.map((q, i) => i);
     this.g = [];
     const S = this.slots, G = a => new T.InstancedMesh(...a, S);
     this.iBar = G([new T.CylinderGeometry(.011, .011, 1, 12).rotateZ(Math.PI / 2), this.chrome]);
@@ -111,12 +114,12 @@ export class Scene {
     for (const m of [this.iBar, this.iStem, this.iHook, this.iClip]) { m.frustumCulled = false; m.castShadow = m !== this.iStem; this.sc.add(m); }
     const nx = this.mob ? 12 : 16, ny = this.mob ? 16 : 22;
     for (let i = 0; i < S; i++) {
-      const it = this.items[i % n], grp = new T.Group(), seed = (i * 2.399) % 6.28;
-      const c = new Cloth(it.w, it.h, nx, ny, seed, .955, .026, it.w > 1 ? 2.5 : 1.5), mesh = new T.Mesh(c.geo, this.mats[i % n]);
+      const { it, item, v, vue, mat } = seq[i % M], grp = new T.Group(), seed = (i * 2.399) % 6.28;
+      const c = new Cloth(v.w, v.h, nx, ny, seed, .955, .026, v.w > 1 ? 2.5 : 1.5), mesh = new T.Mesh(c.geo, mat);
       mesh.castShadow = mesh.receiveShadow = true; mesh.position.y = -.215; grp.add(mesh);
-      const tag = new T.Mesh(new T.PlaneGeometry(.1, .17).translate(0, -.1, 0), new T.MeshStandardMaterial({ map: it.tag, roughness: .8, side: T.DoubleSide, toneMapped: false })); tag.position.set(it.w / 2 + .012, -.2, .035); tag.castShadow = true; grp.add(tag);
+      const tag = new T.Mesh(new T.PlaneGeometry(.1, .17).translate(0, -.1, 0), new T.MeshStandardMaterial({ map: it.tag, roughness: .8, side: T.DoubleSide, toneMapped: false })); tag.position.set(v.w / 2 + .012, -.2, .035); tag.castShadow = true; grp.add(tag);
       grp.rotation.order = 'YXZ'; this.sc.add(grp);
-      this.g.push({ i, item: i % n, grp, mesh, tag, c, it, th: 0, vth: 0, px: 0, pz: 0, vx: 0, vz: 0, ry: 0, om: 0, ax: 0, az: 0, al: 0, first: true, calm: 0 });
+      this.g.push({ i, item, vue, grp, mesh, tag, c, it: v, th: 0, vth: 0, px: 0, pz: 0, vx: 0, vz: 0, ry: 0, om: 0, ax: 0, az: 0, al: 0, first: true, calm: 0 });
       for (let q = 0; q < 90; q++) c.step({ ax: 0, az: 0, alpha: 0, om: 0, wind: .25, t: q / 60 }); c.normals();
     }
   }
@@ -221,7 +224,7 @@ export class Scene {
     const lx = c.x; this.sun.position.set(lx - 3.4, 9, 6.5); this.sun.target.position.set(lx, 1, -.8);
   }
   slotS(g) { const S = this.slots; let d = g.i - this.st.k; d = ((d + S / 2) % S + S) % S - S / 2; return d; }
-  frontSlot(item) { let best = null, bd = 1e9; for (const g of this.g) if (g.item === item) { const d = Math.abs(this.slotS(g)); if (d < bd) bd = d, best = g; } return best; }
+  frontSlot(item) { let best = null, bd = 1e9; for (const g of this.g) if (g.item === item && !g.vue) { const d = Math.abs(this.slotS(g)); if (d < bd) bd = d, best = g; } return best; }
   place(dt) {
     const o = {}, a = {}, st = this.st, op = ss(0, 1, st.open), R = this.rail, m = this.tm, M = new T.Matrix4();
     for (const g of this.g) {

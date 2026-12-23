@@ -1,4 +1,4 @@
-import { Scene, T, ss, clamp, INK, RED } from './scene.js?v=2';
+import { Scene, T, ss, clamp, INK, RED } from './scene.js?v=3';
 const $ = i => document.getElementById(i), html = document.documentElement, body = document.body;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mob = () => innerWidth < 760 || innerWidth / innerHeight < .8;
 const ici = u => { const i = (u || '').indexOf('/maquettes/'); return i < 0 ? u : u.slice(i + 11); }; // mêmes fichiers, chemin relatif
@@ -7,7 +7,8 @@ let V = 0, items = [], S = null, cur = -1, envers = false, dernier = null;
 
 /* ---------- données ---------- */
 async function lire() {
-  const [L, M] = await Promise.all([fetch('portfolios.json', { cache: 'no-cache' }).then(r => r.json()), fetch('tissus/tissus.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))]);
+  const J = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error(u); return r.json(); }), L = await J('portfolios.json'), M = {};
+  await Promise.all(L.map(p => p.pret === false ? 0 : J(`tissus/${p.slug}.json`).then(m => M[p.slug] = m).catch(() => 0)));
   items = L.map((p, i) => ({ ...p, i, url: ici(p.url), prompt: ici(p.prompt), apercu: ici(p.apercu), pret: p.pret !== false, tissu: M[p.slug], w: M[p.slug]?.l || 1.25, h: M[p.slug]?.h || 1.5, lining: doublure(p.couleurs) }));
 }
 // la doublure : la couleur la plus vive de la pièce
@@ -22,6 +23,7 @@ function ecru(p) { // pièce pas encore prête : une toile unie bâtie à la cra
   x.strokeRect(56, 56, 688, H - 112); x.beginPath(); x.moveTo(56, H * .62); x.lineTo(744, H * .62); x.moveTo(400, H * .62); x.lineTo(400, H - 56); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
   let s = 150; do x.font = `${s -= 4}px Kumar`; while (x.measureText(p.nom).width > 620); x.fillText(p.nom, 86, H * .44); x.font = '500 34px Familjen'; x.fillText('En confection', 90, H * .44 + 62); return c;
 }
+function uni(c) { const [k, x] = canvas(64, 64); x.fillStyle = c; x.fillRect(0, 0, 64, 64); return k; }
 function ticket(i) {
   const [c, x] = canvas(100, 170); x.fillStyle = RED; x.fillRect(0, 0, 100, 170); x.fillStyle = '#7d1c06'; x.beginPath(); x.arc(50, 18, 7, 0, 7); x.fill();
   x.fillStyle = '#fff3e6'; x.font = '62px Kumar'; x.textAlign = 'center'; x.fillText(i + 1, 50, 118); return c;
@@ -69,7 +71,7 @@ async function ouvrir(i, garde) {
 let kFige = null;
 function fermer() {
   if (cur < 0) return; tourner(false); const i = cur; cur = -1; $('fiche').classList.remove('la'); setTimeout(() => { if (cur < 0) $('fiche').hidden = true; }, 350); html.classList.remove('fige'); history.replaceState(null, '', location.pathname + location.search);
-  if (S) { S.st.openT = 0; kFige = null; const c = $('convoyeur'), r = c.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > innerHeight * .5) scrollTo(0, scrollY + r.top + (i + .5) * pas()); }
+  if (S) { S.st.openT = 0; kFige = null; const c = $('convoyeur'), r = c.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > innerHeight * .5) scrollTo(0, scrollY + r.top + (rang(i) + .5) * pas()); }
   dernier?.focus?.({ preventScroll: true });
 }
 function tourner(v) { envers = v; $('verso').hidden = !v; $('fiche').classList.toggle('envers', v); ecrireNom($('fNom')); if (S) S.st.flipT = v ? 1 : 0; if (v) $('fPrompt').scrollTop = 0; }
@@ -88,10 +90,10 @@ async function sortir() {
 function taille(tel) { $('cabine').classList.toggle('tel', tel); $('cTel').setAttribute('aria-pressed', tel); $('cOrdi').setAttribute('aria-pressed', !tel); }
 
 /* ---------- défilement ---------- */
-const pas = () => innerHeight * .72; let lgi = -1, vise = 0;
-function poser() { $('convoyeur').style.height = items.length * pas() + 'px'; }
+const pas = () => innerHeight * (items.length < 7 ? .55 : .72), arrets = () => items.reduce((s, p) => s + (p.vues?.length || 1), 0), rang = i => items.slice(0, i).reduce((s, p) => s + (p.vues?.length || 1), 0); let lgi = -1, vise = 0;
+function poser() { $('convoyeur').style.height = arrets() * pas() + 'px'; }
 function suivre() {
-  const H = innerHeight, y = scrollY, st = S.st, n = items.length; const top = e => e.getBoundingClientRect().top;
+  const H = innerHeight, y = scrollY, st = S.st, n = arrets(); const top = e => e.getBoundingClientRect().top;
   const h = clamp(y / (H * 1.0)), f = clamp(-top($('convoyeur')) / pas(), 0, n - .0001), q = -top($('toile')) / ($('toile').offsetHeight - H), fin = ss(H * 1.0, H * .15, top($('mesure')));
   html.classList.toggle('entre', y > H * .03 && y < H * .62); html.classList.toggle('passe', y >= H * .62);
   // chaque pièce prend le temps de se montrer au centre
@@ -99,7 +101,7 @@ function suivre() {
   if (h < 1 && f <= 0) k = -1.3 + 1.3 * ss(.1, 1, h); const parti = ss(-.02, .2, q); if (q > -.02) k = n - 1 + parti * 3; if (fin > 0) k += S.time * .25;
   if (kFige == null) st.kT = k; else st.kT = kFige;
   if (cur < 0) { if (fin > 0) S.setView('liste', 'fin', fin); else if (q > 1) S.setView('toile', 'liste', ss(H * .95, H * .3, top($('vestiaire')))); else if (q > -.02) S.setView('rail', 'toile', parti); else S.setView('hero', 'rail', ss(.05, 1, h)); }
-  const c = clamp(Math.round(k), 0, n - 1), la = cur < 0 && h > .82 && q < -.01; $('legende').classList.toggle('la', la);
+  const c = S.seq[clamp(Math.round(k), 0, n - 1)].item, la = cur < 0 && h > .82 && q < -.01; $('legende').classList.toggle('la', la);
   if (c !== lgi) { lgi = c; const L = $('legende'), w = items[c]; L.classList.add('saute'); clearTimeout(L.t); L.t = setTimeout(() => { $('lgNom').textContent = w.nom; $('lgStyle').textContent = w.style; L.classList.remove('saute'); }, 170); }
   // la toile : écrire, puis tisser
   const E = document.querySelectorAll('.etape'), A = [[.12, .4], [.41, .63], [.64, .97]]; E.forEach((e, j) => { const [a, b] = A[j], o = Math.min(ss(a, a + .05, q), 1 - ss(b - .03, b + .01, q)); e.style.opacity = o; e.style.visibility = o > .01 && cur < 0 ? 'visible' : 'hidden'; if (!mob()) e.style.transform = `translateY(calc(-50% + ${(1 - ss(a, a + .06, q)) * 50 - ss(b - .03, b + .01, q) * 40}px))`; });
@@ -118,7 +120,7 @@ function retisser(dt) {
 
 /* ---------- lancement ---------- */
 function liste() {
-  $('liste').innerHTML = ''; items.forEach((p, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; const s = document.createElement('strong'), t = document.createElement('span'); s.textContent = p.nom; t.textContent = p.pret ? p.style : `${p.style} (en confection)`; b.append(s, t); b.onclick = () => ouvrir(i); b.onpointerenter = b.onfocus = () => lien(i); li.append(b); $('liste').append(li); });
+  $('liste').innerHTML = ''; $('liste').classList.toggle('peu', items.length < 5); items.forEach((p, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; const s = document.createElement('strong'), t = document.createElement('span'); s.textContent = p.nom; t.textContent = p.pret ? p.style : `${p.style} (en confection)`; b.append(s, t); b.onclick = () => ouvrir(i); b.onpointerenter = b.onfocus = () => lien(i); li.append(b); $('liste').append(li); });
 }
 function enseigne() { const s = document.querySelector('.enseigne span'); s.style.setProperty('--t', '100px'); const w = s.getBoundingClientRect().width; s.style.setProperty('--t', 100 * (innerWidth - 2 * parseFloat(getComputedStyle(document.querySelector('.haut')).paddingLeft)) / w + 'px'); }
 function evenements() {
@@ -134,7 +136,11 @@ function evenements() {
 async function demarrer() {
   try { await lire(); } catch { $('liste').innerHTML = '<li>La liste n’a pas pu être chargée. Rechargez la page.</li>'; body.classList.remove('charge'); return; }
   liste(); await Promise.all([document.fonts.load('60px Kumar'), document.fonts.load('500 30px Familjen')]); enseigne(); poser();
-  await Promise.all(items.map(async (p, i) => { let c = null; if (p.pret) c = await image(p.tissu ? p.tissu.f : p.apercu); p.img = c; if (!c) c = ecru(p); p.tex = tex(c); p.tag = tex(ticket(i)); }));
+  await Promise.all(items.map(async (p, i) => { let c = null; if (p.pret) c = await image(p.tissu ? p.tissu.f : p.apercu); p.img = c; if (!c) c = ecru(p); p.tex = tex(c); p.tag = tex(ticket(i)); p.vues = [{ w: p.w, h: p.h, tex: p.tex }];
+    if (c === p.img && items.length < 7) for (const [v, im] of await Promise.all((p.tissu?.vues || []).map(async v => [v, await image(v.f)]))) if (im) p.vues.push({ w: v.l, h: v.h, tex: tex(im) }); }));
+  // peu de pièces : des coupons unis, teints à leurs couleurs, remplissent le portant
+  if (items.reduce((s, p) => s + p.vues.length, 0) < 5) for (const p of items) for (const [j, c] of (p.couleurs || ['#ede9de', INK, RED]).slice(0, 2).entries()) p.vues.push({ w: j ? 1.1 : .9, h: j ? 1.2 : 1.5, tex: tex(uni(c)) });
+  poser();
   try {
     S = new Scene($('gl'), items); S.calm = calm; window.__S = S; S.setView('hero', 'hero', 0);
     V = Math.max(0, items.findIndex(p => p.slug === 'arrache' && p.pret)); if (!items[V].pret) V = Math.max(0, items.findIndex(p => p.pret)); tisse = V; const p0 = items[V], t0 = p0.pret ? await promptDe(p0) : ''; S.feuille = tex(feuille(t0 || 'Crée un portfolio sur une seule page. ' + items.map(p => p.nom + '. ' + p.description).join(' '))); S.tu.uText.value = S.feuille;
