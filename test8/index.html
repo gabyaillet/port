@@ -4,122 +4,306 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-/* téléphone : la version simple, sans 3D (?3d force la colline) */
-(function(){ var d = document.documentElement; d.className = 'js';
-  if (/[?&]3d\b/.test(location.search)) return;
-  if (matchMedia('(max-width: 700px)').matches || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 500)) location.replace('mobile.html' + location.hash); })();
+// sur téléphone : la version simple (mobile.html), sans la 3D ; ?3d force la colline
+(function(){ var q = location.search; if (/[?&]3d\b/.test(q)) return;
+  var phone = matchMedia('(max-width: 700px)').matches || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 500);
+  if (phone) location.replace('mobile.html' + location.hash); })();
 </script>
-<title>Obtura Studio, création de sites web à Nantes</title>
-<meta name="description" content="Obtura Studio crée et entretient des sites web sur mesure pour les entreprises, à Nantes. Design, développement et suivi, par Gabriel et Arthur.">
+<title>Obtura — la colline</title>
+<meta name="description" content="Obtura Studio crée et entretient des sites web sur mesure pour les entreprises, à Nantes. Design, développement et suivi.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1f5cc0">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Obtura Studio, création de sites web à Nantes">
-<meta property="og:description" content="Des sites sur mesure pour les entreprises, dessinés et suivis à deux.">
-<meta property="og:image" content="https://gabyaillet.github.io/port/test8/img/partage.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" media="only screen and (max-width: 700px)" href="mobile.html">
 <link rel="icon" href="../obtura/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../obtura/apple-touch-icon.png">
-<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/rethink.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=1">
-<link rel="modulepreload" href="js/main.js?v=1">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Obtura Studio","description":"Création, design, développement et maintenance de sites web sur mesure.","email":"contact@obturastudio.fr","address":{"@type":"PostalAddress","addressLocality":"Nantes","addressCountry":"FR"},"founder":[{"@type":"Person","name":"Gabriel Aillet"},{"@type":"Person","name":"Arthur Goubill"}]}</script>
+<link rel="preload" href="../obtura/fonts/inter-tight-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../obtura/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bagel Fat One";font-weight:400;font-display:swap;src:url(fonts/bagel-fat-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:300;font-display:swap;src:url(../obtura/fonts/inter-tight-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url(../obtura/fonts/inter-tight-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(../obtura/fonts/inter-tight-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:600;font-display:swap;src:url(../obtura/fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Anton";font-weight:400;font-display:swap;src:url(../obtura/fonts/anton-latin-400-normal.woff2) format("woff2")}
+
+:root{--ink:#fffaf0;--soft:rgba(255,250,240,.78);--grad:linear-gradient(115deg,#2F45FF 0%,#7A3CFF 40%,#FF4F8B 75%,#FF8A3D 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#2a6fe0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* le ciel en CSS sert d'affiche tant que la 3D n'est pas prête, et de version simple sans WebGL */
+.poster{position:fixed;inset:0;z-index:0;background:linear-gradient(#0f45c9 0%,#2f80ea 55%,#9fd0f5 78%,#5d9b2a 78.1%,#2f6a17 100%)}
+#gl{position:fixed;background:#2a6fe0;inset:0;width:100%;height:100%;z-index:1;opacity:0;display:block}
+#gl.on{opacity:1}
+#gl.hover{cursor:pointer}
+
+/* la page ne sert qu'à donner de la longueur au défilement : tout est piloté par sa position */
+.track{position:relative;z-index:2;height:2200vh;pointer-events:none}
+
+.ui{position:fixed;inset:0;z-index:3;pointer-events:none}
+.ui::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(5,25,70,.22));pointer-events:none}
+.ui a,.ui button{pointer-events:auto}
+
+.top{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:clamp(16px,2.2vw,30px) clamp(18px,3vw,44px)}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:500;font-size:1rem;letter-spacing:-.01em}
+.brand svg{width:22px;height:22px;fill:currentColor}
+.brand span{font-weight:400;opacity:.8}
+.top nav{display:flex;gap:clamp(14px,2.2vw,34px);font-size:.92rem;font-weight:500}
+.top nav a{position:relative;padding:.3rem 0}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.top nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.top nav{align-items:center}
+.top nav a.cta{padding:.62rem 1.15rem;border-radius:99px;background:var(--grad);color:#fff;font-weight:600;box-shadow:0 8px 24px rgba(40,30,120,.3);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.top nav a.cta::after{display:none}
+.top nav a.cta:hover{transform:translateY(-2px)}
+
+/* titre : les lettres tombent à leur place juste après l'atterrissage du logo */
+.title{position:absolute;left:0;right:0;top:clamp(86px,14vh,150px);text-align:center;font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#FFF3DC;
+  font-size:clamp(4.2rem,13.5vw,13rem);line-height:1;letter-spacing:.015em;text-shadow:0 .03em .12em rgba(8,30,100,.28)}
+.title .l{display:inline-block;overflow:hidden;padding:.04em .01em 0;vertical-align:top}
+.title .l i{display:inline-block;font-style:inherit;transform:translateY(-115%);will-change:transform}
+.title.t2{font-size:clamp(3.4rem,9.6vw,10rem)}
+.title .sp{width:.22em}
+.kicker{position:absolute;left:0;right:0;top:calc(clamp(86px,14vh,150px) - 1.4rem);text-align:center;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;opacity:0}
+
+.foot{text-shadow:0 1px 12px rgba(0,30,0,.55),0 0 2px rgba(0,20,0,.4);position:absolute;bottom:clamp(18px,3vh,34px);font-size:.95rem;line-height:1.4;max-width:22rem;opacity:0}
+.foot.l{left:clamp(18px,3vw,44px)}
+.foot.r{right:clamp(18px,3vw,44px);text-align:right}
+.foot small{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:.35rem}
+
+/* projets */
+.proj{position:absolute;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);bottom:clamp(22px,5vh,56px);display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;opacity:0;visibility:hidden}
+.proj .label{position:fixed;top:clamp(76px,11vh,120px);left:clamp(18px,3vw,44px);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.proj .label b{font-weight:500;opacity:.7;margin-right:.6em}
+.reel{height:clamp(3rem,6.4vw,6.2rem);overflow:hidden;position:relative;flex:1}
+.reel div{text-shadow:0 2px 24px rgba(15,50,130,.35);position:absolute;left:0;top:0;white-space:nowrap;font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;font-size:clamp(2.4rem,4.4vw,4.6rem);line-height:1;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s}
+.meta{text-shadow:0 1px 10px rgba(15,50,130,.45);text-align:right;font-size:.95rem;line-height:1.5;min-width:12rem}
+.meta .n{font-variant-numeric:tabular-nums;opacity:.75}
+.meta a{display:inline-block;margin-top:.5rem;padding:.65rem 1.1rem;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-weight:500;border:1px solid rgba(255,255,255,.35)}
+
+/* un fond bleu très doux sous les textes des projets : ils restent lisibles sur le blanc des nuages */
+.proj::before{content:"";position:fixed;left:0;right:0;bottom:0;height:46vh;z-index:-1;background:radial-gradient(60% 90% at 0 100%,rgba(24,72,176,.62),transparent),radial-gradient(42% 90% at 100% 100%,rgba(24,72,176,.62),transparent)}
+/* fin */
+.end{position:absolute;right:clamp(18px,4.5vw,72px);bottom:clamp(28px,7vh,72px);max-width:22rem;text-align:right;opacity:0;visibility:hidden}
+.end{text-shadow:0 1px 14px rgba(0,30,0,.6)}
+.end p{font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:500;letter-spacing:-.02em;margin-bottom:1rem}
+.end a{display:inline-block;padding:.95rem 1.6rem;border-radius:99px;background:var(--grad);color:#fff;font-weight:600;letter-spacing:-.01em;box-shadow:0 10px 30px rgba(40,30,120,.3)}
+.end a.em{display:block;margin-top:.9rem;padding:0;background:none;box-shadow:none;font-size:.9rem;opacity:.8;font-weight:500}
+.devveil{position:fixed;inset:0;z-index:99;background:#ffa75e;opacity:0;pointer-events:none;transition:opacity .55s cubic-bezier(.16,1,.3,1)}
+.devveil.on{opacity:1;pointer-events:auto}
+
+
+/* l'espace : prénoms sous les bustes, et la présentation quand on zoome sur l'un d'eux */
+.bn{position:absolute;left:0;top:0;transform:translate(-50%,0);visibility:hidden;text-align:center}
+.bn button{font:inherit;color:#fff;background:none;border:0;cursor:pointer;padding:.4rem .8rem;text-shadow:0 1px 16px rgba(10,10,40,.6)}
+.bn b{display:block;font-weight:600;font-size:clamp(1.3rem,1.9vw,1.8rem);letter-spacing:-.03em;line-height:1}
+.bn small{display:block;margin-top:.45rem;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+.bn button::after{content:"";display:block;height:1px;margin:.55rem auto 0;width:0;background:currentColor;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.bn button:hover::after,.bn button:focus-visible::after{width:100%}
+.bio{position:absolute;top:50%;width:min(27rem,34vw);visibility:hidden;opacity:0;color:#fff;text-shadow:0 1px 18px rgba(10,10,40,.5)}
+.bio.r{right:clamp(18px,5vw,84px)} .bio.l{left:clamp(18px,5vw,84px)}
+.bio .k{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;opacity:.8;margin-bottom:1rem}
+.bio h2{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.8rem,5vw,5rem);line-height:.95;letter-spacing:.005em}
+.bio .role{margin-top:.8rem;font-size:.95rem;opacity:.75}
+.bio .d{margin-top:1.3rem;font-size:clamp(.98rem,1.15vw,1.1rem);line-height:1.55}
+.bio .act{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.8rem}
+.bio .pf{display:inline-block;padding:.9rem 1.5rem;border-radius:99px;background:var(--grad);color:#fff;font-weight:600;box-shadow:0 10px 30px rgba(40,30,120,.35)}
+.bio .pf[aria-disabled="true"]{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);box-shadow:none;pointer-events:none}
+.bio .back{font:inherit;color:#fff;background:none;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:.85rem 1.3rem;cursor:pointer}
+@media (max-width:700px){
+  .bio{top:auto;bottom:0;left:0!important;right:0!important;width:auto;padding:4rem 18px clamp(18px,4vh,40px);background:linear-gradient(transparent,rgba(8,8,30,.75) 45%)}
+  .bio h2{font-size:2.6rem}
+  .bn b{font-size:1.1rem}
+  .bn small{display:none}
+}
+
+/* galerie de tous les projets (bouton Projets) : un champ d'images qu'on traverse */
+.gal{position:fixed;inset:0;z-index:30;visibility:hidden;opacity:0;background:radial-gradient(120% 90% at 50% 50%,#1a1630 0%,#0b0a14 70%);transition:opacity .7s cubic-bezier(.65,0,.35,1),visibility 0s .7s;color:#fff}
+.gal-open .gal{visibility:visible;opacity:1;transition:opacity .7s cubic-bezier(.65,0,.35,1)}
+.gal canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.gal .ghead{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:clamp(16px,2.2vw,30px) clamp(18px,3vw,44px);pointer-events:none}
+.gal .ghead p{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.gal .ghead p b{font-weight:500;opacity:.6;margin-right:.7em}
+.gal .gclose{pointer-events:auto;font:inherit;font-weight:500;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:.6rem 1.1rem;cursor:pointer}
+.gal .ghint{position:absolute;left:0;right:0;bottom:clamp(18px,3vh,34px);text-align:center;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.55;pointer-events:none}
+.gal .gtitle{position:absolute;left:clamp(18px,3vw,44px);bottom:clamp(18px,3vh,34px);font-weight:600;font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.045em;line-height:1;pointer-events:none}
+.gtip{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .25s;padding:.6rem .9rem;border-radius:12px;background:rgba(15,12,30,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18)}
+.gtip.on{opacity:1}
+.gtip b{display:block;font-weight:500;font-size:1.05rem;letter-spacing:-.02em}
+.gtip small{display:block;font-size:.75rem;opacity:.7;margin-top:.15rem}
+html.gal-open,html.gal-open body{overflow:hidden}
+.gal .ginfo{position:absolute;left:clamp(18px,3vw,44px);bottom:clamp(54px,8vh,90px);opacity:0;transform:translateY(16px);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.gal .ginfo.on{opacity:1;transform:none}
+.gal .ginfo.on a{pointer-events:auto}
+.gal .ginfo .n{font-size:.78rem;letter-spacing:.2em;opacity:.6;font-variant-numeric:tabular-nums}
+.gal .ginfo h3{margin-top:.5rem;font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;font-size:clamp(2.4rem,4.6vw,4.6rem);line-height:1}
+.gal .ginfo .c{margin-top:.5rem;font-size:.95rem;opacity:.7}
+.gal .ginfo a{display:inline-block;margin-top:1.1rem;padding:.8rem 1.3rem;border-radius:99px;background:var(--grad);color:#fff;font-weight:600}
+.gal .ginfo.swap h3,.gal .ginfo.swap .c{animation:gswap .7s cubic-bezier(.16,1,.3,1)}
+@keyframes gswap{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
+@media (max-width:700px){.gal .ginfo{bottom:4.6rem}.gal .ghint{font-size:.6rem;letter-spacing:.14em;padding:0 1rem}.gal .ginfo h3{font-size:2.2rem}}
+.credit{position:fixed;z-index:3;right:12px;bottom:6px;font-size:.62rem;opacity:0}
+
+
+
+
+/* détails : repères de cadrage aux coins, coordonnées et nom de l'étape en bas, légende du logo au départ */
+.hud{position:absolute;inset:0;pointer-events:none;z-index:2;transition:opacity .5s}
+.hud .cm{position:absolute;width:14px;height:14px;opacity:.55}
+.hud .cm.tl{left:14px;top:14px;border-left:1px solid;border-top:1px solid}
+.hud .cm.tr{right:14px;top:14px;border-right:1px solid;border-top:1px solid}
+.hud .cm.bl{left:14px;bottom:14px;border-left:1px solid;border-bottom:1px solid}
+.hud .cm.br{right:14px;bottom:14px;border-right:1px solid;border-bottom:1px solid}
+.hud .hl{position:absolute;display:flex;gap:1.6em;bottom:clamp(18px,3vh,34px);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;opacity:.8;text-shadow:0 1px 10px rgba(0,20,60,.35);transition:opacity .5s}
+.hud .hl{left:clamp(18px,3vw,44px);align-items:flex-start}
+.hud .hr{position:relative;display:inline-block;overflow:hidden;height:1.25em;min-width:16em}
+.hud .hr span{position:absolute;left:0;top:0;white-space:nowrap}
+.hud .hr span{display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.hud .hr span.out{transform:translateY(-110%)}
+.hud .hr span.in{transform:translateY(110%)}
+.hud .hr b{font-weight:500;opacity:.6;margin-right:.8em}
+.gal-open .hud{opacity:0}
+@media (max-width:700px){.hud .co{display:none}}
+.scrim{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(12,28,80,.32) 0%,rgba(12,28,80,.14) 38%,rgba(12,28,80,0) 58%)}
+.svk{position:absolute;left:clamp(18px,4.5vw,72px);right:0;top:clamp(84px,12vh,120px);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;opacity:0;text-shadow:0 1px 14px rgba(40,10,40,.45)}
+.svk span{opacity:.7}
+.sva{position:absolute;top:50%;width:min(27rem,34vw);color:#fff;text-shadow:0 1px 18px rgba(30,8,40,.5);opacity:0;visibility:hidden;transform:translateY(calc(-50% + 18px));transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1),visibility 0s .8s}
+.sva.on{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .7s .35s,transform .9s .35s cubic-bezier(.16,1,.3,1),visibility 0s}
+.sva.r{right:clamp(18px,5vw,84px)} .sva.l{left:clamp(18px,5vw,84px)}
+.sva .k{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;opacity:.8;margin-bottom:1rem}
+.sva h2{font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:clamp(2.5rem,4vw,4.4rem);line-height:.95;letter-spacing:.005em}
+.svl{position:absolute;inset:0;pointer-events:none;opacity:0;text-shadow:0 1px 14px rgba(40,10,40,.45)}
+.svl>*{position:absolute;left:0;top:0;white-space:nowrap}
+.svl .n{font-size:.72rem;letter-spacing:.22em;font-weight:500;opacity:.85}
+.svl .r{width:1px;height:1px;background:rgba(255,255,255,.55);transform-origin:0 0}
+.svl .d{font-size:clamp(.9rem,1.05vw,1.05rem);letter-spacing:-.01em;opacity:.92}
+@media (max-width:700px){.svl{display:none}}
+.svbs button{position:absolute;left:0;top:0;background:none;border:0;cursor:pointer;visibility:hidden;border-radius:14px}
+.svbs button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.sva .d{margin-top:1.2rem;font-size:clamp(.98rem,1.15vw,1.1rem);line-height:1.55}
+.sva ul{list-style:none;margin-top:1.1rem;border-top:1px solid rgba(255,255,255,.35)}
+.sva li{padding:.65rem 0;border-bottom:1px solid rgba(255,255,255,.35);font-size:.95rem}
+.sva .act{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.6rem}
+.sva .pf{display:inline-block;padding:.9rem 1.5rem;border-radius:99px;background:var(--grad);color:#fff;font-weight:600;box-shadow:0 10px 30px rgba(40,30,120,.35)}
+.sva .back{font:inherit;color:#fff;background:none;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:.85rem 1.3rem;cursor:pointer}
+.sva:not(.on) a,.sva:not(.on) button{pointer-events:none}
+@media (max-width:700px){.sva{top:auto;bottom:0;left:0!important;right:0!important;width:auto;transform:none;padding:4rem 18px 24px;background:linear-gradient(transparent,rgba(30,8,40,.75) 45%)}.sva.on{transform:none}}
+
+/* au sol : fins traits blancs qui s'effacent un à un quand on monte (les carrés de verre sont en 3D dans la scène) */
+.glass{position:absolute;inset:0;pointer-events:none;z-index:1;--gt:calc(clamp(86px,14vh,150px) + 3px);--gb:78vh}
+.glass .ln{position:absolute;background:rgba(255,255,255,.5)}
+.glass .ln.h{height:1px}
+.glass .ln.v{width:1px}
+/* grands textes : tout le texte est là, le défilement change la phrase mise en valeur ;
+   chaque bloc arrive par le bas et repart vers le haut, plus vite que le logo */
+.bt{position:absolute;left:clamp(20px,4.5vw,72px);top:50%;width:min(44rem,42vw);visibility:hidden;will-change:transform;text-shadow:0 1px 22px rgba(10,30,90,.38),0 0 2px rgba(10,30,90,.25)}
+.bt p{font-weight:400;font-size:clamp(2.2rem,3.4vw,4.1rem);line-height:1.04;letter-spacing:-.035em}
+.bt p em{font-style:normal;font-weight:600}
+.bt .s{transition:opacity .35s}
+.bt sup{display:inline-block;vertical-align:top;margin:.55em .5em 0 0;font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;line-height:1}
+.bt .rule{display:block;height:1px;background:currentColor;opacity:.45;margin:0 0 1.1rem;transform-origin:left}
+.bt .meta{display:flex;justify-content:space-between;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.8;margin-bottom:.8rem}
+
+
+/* chargement : tout est préparé derrière ce rideau, puis il se lève et le logo tombe */
+#loader{position:fixed;inset:0;z-index:20;background:#F4F3F2;color:#212121;display:grid;place-items:center;
+  transition:transform 1.15s cubic-bezier(.76,0,.24,1),border-radius 1.15s cubic-bezier(.76,0,.24,1);border-radius:0 0 0 0/0 0 0 0;--p:0}
+.loaded #loader{transform:translateY(-105%);border-radius:0 0 50% 50%/0 0 14vh 14vh;pointer-events:none}
+.no-gl #loader{display:none}
+.lbox{display:flex;flex-direction:column;align-items:center}
+.lmark{position:relative;width:clamp(104px,10vw,148px);aspect-ratio:1;margin:0 auto}
+.lmark svg{position:absolute;inset:0;width:100%;height:100%}
+.lmark .back{fill:#E6E4E2}
+.lmark .front{fill:#212121;clip-path:inset(calc((1 - var(--p)) * 100%) 0 0 0);transition:clip-path .35s ease}
+.lname{margin-top:1.4rem;text-align:center;font-size:clamp(1.05rem,1.4vw,1.3rem);font-weight:500;letter-spacing:-.01em}
+.lname span{font-weight:300}
+.lfoot{position:absolute;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);bottom:clamp(18px,3vh,34px);display:flex;justify-content:space-between;align-items:flex-end;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#434343}
+#lpct{font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.04em;font-weight:500;color:#212121;font-variant-numeric:tabular-nums;line-height:1}
+html:not(.loaded) body{overflow:hidden}
+
+@media (max-width:700px){
+  .foot{max-width:15rem;font-size:.85rem}
+  .foot.r{display:none}
+  .bt{top:clamp(70px,11vh,100px);width:auto;left:18px;right:18px}
+  .bt p{font-size:1.65rem}
+  .end{top:auto;bottom:22px;left:18px;right:18px;text-align:left}
+  .proj{flex-direction:column;align-items:flex-start}
+  .meta{text-align:left}
+  .reel{flex:none;width:100%}
+}
+@media (prefers-reduced-motion:reduce){.title .l i{transform:none}.title.t2{display:none}}
+</style>
 </head>
 <body>
-<a class="skip" href="#contact">Aller au contact</a>
-
 <div id="loader" role="status" aria-label="Chargement">
-  <div class="lmark"><span class="back"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg></span><span class="front"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg></span></div>
+  <div class="lbox"><div class="lmark"><svg class="back" viewBox="0 0 64 64" aria-hidden="true"><path d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.760,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.310 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.630,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.620C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg><svg class="front" viewBox="0 0 64 64" aria-hidden="true"><path d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.760,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.310 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.630,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.620C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg></div>
+  <p class="lname">Obtura <span>Studio</span></p></div>
+  <div class="lfoot"><span>La colline se prépare</span><span id="lpct">00</span></div>
 </div>
-<div class="sky" aria-hidden="true"></div>
+<div class="gal" aria-hidden="true" role="dialog" aria-label="Tous les projets">
+  <canvas aria-hidden="true"></canvas>
+  <div class="ghead"><p><b>(01)</b>Tous les projets · 16</p><button type="button" class="gclose">Fermer</button></div>
+  <div class="ginfo"><p class="n"></p><h3></h3><p class="c"></p><a target="_blank" rel="noopener">Ouvrir le site</a></div>
+  <p class="ghint">Défilez pour descendre</p>
+  <div class="gtip"><b></b><small></small></div>
+</div>
+<div class="poster" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
-<div class="veil" aria-hidden="true"></div>
 
-<header class="top">
-  <a class="brand" href="#accueil" data-go="accueil" aria-label="Obtura Studio, haut de la page"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg><span>Obtura</span></a>
-  <nav aria-label="Navigation principale">
-    <a href="#projets" data-go="galerie">Projets</a>
-    <a href="#services" data-go="services">Services</a>
-    <a href="#studio" data-go="studio">Studio</a>
-    <a href="#contact" data-go="contact">Contact</a>
-    <a class="cta" href="devis.html" data-page>Votre projet</a>
-  </nav>
-</header>
+<div class="ui">
+  <header class="top">
+    <a class="brand" href="../obtura/index.html" aria-label="Obtura Studio, accueil">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.760,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.310 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.630,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.620C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg>
+      Obtura <span>Studio</span>
+    </a>
+    <nav>
+      <a href="#projets" data-go="projets">Projets</a>
+      <a href="devis.html" class="cta" data-devis>Votre projet</a>
+    </nav>
+  </header>
 
-<main id="ui">
-  <div class="lines" aria-hidden="true"><i class="h a"></i><i class="h b"></i><i class="v a"></i><i class="v b"></i></div>
+  <p class="kicker">Studio web, Nantes</p>
+  <h1 class="title" aria-label="Obtura"><span class="l"><i>O</i></span><span class="l"><i>B</i></span><span class="l"><i>T</i></span><span class="l"><i>U</i></span><span class="l"><i>R</i></span><span class="l"><i>A</i></span></h1>
+  <h1 class="title t2" aria-label="Votre projet"><span class="l"><i>V</i></span><span class="l"><i>O</i></span><span class="l"><i>T</i></span><span class="l"><i>R</i></span><span class="l"><i>E</i></span><span class="l sp"> </span><span class="l"><i>P</i></span><span class="l"><i>R</i></span><span class="l"><i>O</i></span><span class="l"><i>J</i></span><span class="l"><i>E</i></span><span class="l"><i>T</i></span></h1>
 
-  <section id="accueil" class="hero">
-    <h1 class="title" aria-label="Obtura"><span class="l"><i>O</i></span><span class="l"><i>b</i></span><span class="l"><i>t</i></span><span class="l"><i>u</i></span><span class="l"><i>r</i></span><span class="l"><i>a</i></span></h1>
-    <p class="sub">Studio web à Nantes. Des sites sur mesure pour les entreprises, dessinés et suivis à deux.</p>
+  <p class="foot l"><small>Obtura Studio</small>Des sites sur mesure pour les entreprises, dessinés et suivis à deux.</p>
+
+  <div class="glass" aria-hidden="true">
+    <i class="ln h" style="top:var(--gt);left:0;width:100%"></i><i class="ln h" style="top:var(--gb);left:0;width:100%"></i>
+    <i class="ln v" style="left:9vw;top:0;height:100%"></i><i class="ln v" style="left:91vw;top:0;height:100%"></i>
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="hud" aria-hidden="true"><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i><p class="hl"><span class="co">Nantes · 47°13′N 1°33′O</span><span class="hr"></span></p></div>
+  <section class="bt" data-cut="0.1025,0.1625"><div class="meta"><span>Obtura Studio</span><span>Nantes</span></div><i class="rule"></i><p><span class="s">Grandissez <em>avec nous</em>, avec un studio web à Nantes. </span><span class="s">Des sites qui se voient <em>de loin</em>. </span><span class="s">Du premier croquis <em>à la mise en ligne</em>.</span></p></section>
+  <section class="bt" data-cut="0.893"><div class="meta"><span>Qui sommes-nous</span><span>Gabriel &amp; Arthur</span></div><i class="rule"></i><p><span class="s">Deux personnes, <em>un seul studio</em>. </span><span class="s">Gabriel et Arthur dessinent, codent et suivent chaque site.</span></p></section>
+  <section class="bt" data-cut="0.94"><div class="meta"><span>Travaillez avec nous</span><span>Nantes</span></div><i class="rule"></i><p><span class="s">Retour <em>sur terre</em> : </span><span class="s">parlons de votre projet, on en discute ensemble.</span></p></section>
+
+
+  <div class="bn" data-who="0"><button type="button"><b>Gabriel</b><small>Voir sa présentation</small></button></div>
+  <div class="bn" data-who="1"><button type="button"><b>Arthur</b><small>Voir sa présentation</small></button></div>
+  <aside class="bio r" aria-hidden="true"><p class="k">(03) Qui sommes-nous</p><h2></h2><p class="role"></p><p class="d"></p>
+    <div class="act"><a class="pf" target="_blank" rel="noopener">Voir son portfolio</a><button type="button" class="back">Retour</button></div></aside>
+
+  <section class="proj" aria-live="polite">
+    <p class="label"><b>(01)</b>Projets</p>
+    <div class="reel" id="reel"></div>
+    <div class="meta"><span class="n" id="pnum">01 / 09</span><br><span id="pcat"></span><br><a id="plink" href="#" target="_blank" rel="noopener">Voir le site ↗</a></div>
   </section>
 
-  <section class="bt" data-t="0"><p><span class="s">Grandissez <b>avec nous</b>, avec un studio web à Nantes. </span><span class="s">Des sites qui se voient <b>de loin</b>. </span><span class="s">Du premier croquis <b>à la mise en ligne</b>.</span></p></section>
+  <p class="svk" aria-hidden="true">(02) Services <span>· cliquez sur un mot</span></p>
+  <div class="svbs"></div>
+  <aside class="sva r" aria-hidden="true" aria-live="polite"><p class="k"></p><h2></h2><p class="d"></p><ul></ul><div class="act"><a href="devis.html" class="pf" data-devis>Parlons de votre projet</a><button type="button" class="back">Retour</button></div></aside>
 
-  <section id="projets">
-    <h2>Projets</h2>
-    <ul><li><a href="../point/" target="_blank" rel="noopener" data-name="Noa Ellsworth" data-cat="Portrait en points, portfolio" data-img="noa"><img src="img/noa.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Noa Ellsworth</b><span>Portrait en points, portfolio</span></a></li><li><a href="../smootie/" target="_blank" rel="noopener" data-name="Blendy" data-cat="Smoothies, site vitrine" data-img="blendy2"><img src="img/blendy2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Blendy</b><span>Smoothies, site vitrine</span></a></li><li><a href="../chocolat/" target="_blank" rel="noopener" data-name="Morello House" data-cat="Chocolatier, site vitrine" data-img="morello2"><img src="img/morello2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Morello House</b><span>Chocolatier, site vitrine</span></a></li><li><a href="../voiture/" target="_blank" rel="noopener" data-name="VANTA R" data-cat="Voiture de sport, configurateur" data-img="vantar2"><img src="img/vantar2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>VANTA R</b><span>Voiture de sport, configurateur</span></a></li><li><a href="../jeu/" target="_blank" rel="noopener" data-name="PHOSPHOR" data-cat="Outils créatifs, site vitrine" data-img="phosphor2"><img src="img/phosphor2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>PHOSPHOR</b><span>Outils créatifs, site vitrine</span></a></li></ul>
-    <div class="reel" aria-hidden="true"></div>
-    <div class="pinfo"><span class="cat"></span><a class="btn glass" id="plink" href="#" target="_blank" rel="noopener">Voir le site</a><button type="button" class="link" data-go="galerie">Tous les projets</button></div>
+  <section class="end" id="contact">
+    <p>Un projet en tête ? Parlons de votre site.</p>
+    <a href="devis.html" data-devis>Devis rapide</a>
+    <a class="em" href="mailto:contact@obturastudio.fr">contact@obturastudio.fr</a>
   </section>
-
-  <section id="studio">
-    <h2>Studio</h2>
-    <article data-img="gabriel"><h3><button type="button">Gabriel<small>Voir sa présentation</small></button></h3>
-      <div class="more"><p class="role">Cofondateur</p><p class="name">Gabriel Aillet</p><p>Design, développement, démarchage et relation client. C’est lui qui a imaginé l’intro en 3D de la boutique Obtura.</p>
-      <dl><dt>Formation</dt><dd>BUT informatique intégré à Polytech Nantes</dd><dt>À côté</dt><dd>Triathlon et montagne</dd></dl>
-      <div class="act"><a class="btn grad" href="https://gabyaillet.github.io/port/" target="_blank" rel="noopener">Voir son portfolio</a><button type="button" class="btn line back">Retour</button></div></div></article>
-    <article data-img="arthur"><h3><button type="button">Arthur<small>Voir sa présentation</small></button></h3>
-      <div class="more"><p class="role">Cofondateur</p><p class="name">Arthur Goubill</p><p>Design, développement, démarchage et relation client. Avec Gabriel, il suit chaque projet du premier appel aux mises à jour.</p>
-      <dl><dt>Basé à</dt><dd>Nantes</dd><dt>Portfolio</dt><dd>En préparation</dd></dl>
-      <div class="act"><a class="btn grad" href="devis.html" data-page>Parlons de votre projet</a><button type="button" class="btn line back">Retour</button></div></div></article>
-  </section>
-
-  <section class="bt" data-t="1"><p><span class="s">Deux personnes, <b>un seul studio</b>. </span><span class="s">Gabriel et Arthur dessinent, codent et suivent <b>chaque site</b>.</span></p></section>
-
-  <section id="services">
-    <h2>Services</h2>
-    <article><h3>Création</h3><p>On part de votre métier et de vos clients pour dessiner un site qui vous ressemble, du premier croquis à la mise en ligne.</p><ul><li>Atelier pour cadrer le projet</li><li>Maquettes sur mesure</li><li>Mise en ligne et nom de domaine</li></ul></article>
-    <article><h3>Design</h3><p>Une identité claire, des pages qui respirent et des détails soignés, pour qu’on ait envie de rester.</p><ul><li>Identité et charte</li><li>Pages et parcours</li><li>Animations légères</li></ul></article>
-    <article><h3>Développement</h3><p>Un site rapide, accessible et lisible sur tous les écrans, construit proprement pour durer.</p><ul><li>Code sur mesure</li><li>Rapide sur téléphone</li><li>Bases du référencement</li></ul></article>
-    <article><h3>Maintenance</h3><p>On reste là après la mise en ligne : mises à jour, sauvegardes, petites évolutions et conseils.</p><ul><li>Mises à jour et sauvegardes</li><li>Petites évolutions</li><li>Un contact direct</li></ul></article>
-    <aside class="panel" aria-live="polite" aria-hidden="true"><h3></h3><div class="body"></div><div class="act"><a class="btn grad" href="devis.html" data-page>Parlons de votre projet</a><button type="button" class="btn line back">Retour</button></div></aside>
-  </section>
-
-  <section class="bt" data-t="2"><p><span class="s">Retour <b>sur terre</b>. </span><span class="s">Parlons de votre projet, on en discute <b>ensemble</b>.</span></p></section>
-
-  <section id="contact" class="final">
-    <h2 class="title" aria-label="Votre projet"><span class="l"><i>V</i></span><span class="l"><i>o</i></span><span class="l"><i>t</i></span><span class="l"><i>r</i></span><span class="l"><i>e</i></span> <span class="l"><i>p</i></span><span class="l"><i>r</i></span><span class="l"><i>o</i></span><span class="l"><i>j</i></span><span class="l"><i>e</i></span><span class="l"><i>t</i></span></h2>
-    <div class="reach"><p>Un projet en tête ? Racontez-le nous en deux minutes.</p><a class="btn grad" href="devis.html" data-page>Devis rapide</a><a class="link" href="mailto:contact@obturastudio.fr">contact@obturastudio.fr</a></div>
-  </section>
-</main>
+</div>
 
 <div class="track" aria-hidden="true"></div>
 
-<footer class="foot">
-  <div class="in">
-    <p class="big">On construit<br>le vôtre ?</p>
-    <div class="cols">
-      <div><h2>Écrire</h2><a href="mailto:contact@obturastudio.fr">contact@obturastudio.fr</a><a href="devis.html" data-page>Devis rapide</a></div>
-      <div><h2>Voir</h2><a href="#projets" data-go="galerie">Projets</a><a href="#services" data-go="services">Services</a><a href="#studio" data-go="studio">Studio</a></div>
-      <div><h2>Venir</h2><p>Nantes, Loire-Atlantique</p><p>En visio partout ailleurs</p></div>
-    </div>
-    <div class="legal"><span>© 2026 Obtura Studio</span><a href="../obtura/mentions-legales.html">Mentions légales</a><a href="#accueil" data-go="accueil">Haut de la page</a></div>
-    <p class="credits">Buste de Gabriel d’après LeePerrySmith, Infinite-Realities (CC BY 3.0). Buste d’Arthur : Poly Haven (CC0). Ce ne sont pas leurs vrais visages.</p>
-  </div>
-</footer>
-
-<div class="gal" role="dialog" aria-modal="true" aria-label="Tous les projets" aria-hidden="true">
-  <canvas aria-hidden="true"></canvas>
-  <div class="ghead"><h2>Projets</h2><div class="tabs" role="group" aria-label="Affichage"><button type="button" data-view="puits" aria-pressed="true">Galerie</button><button type="button" data-view="liste" aria-pressed="false">Liste</button></div><button type="button" class="btn glass gclose">Fermer</button></div>
-  <div class="ginfo" aria-live="polite"><h3></h3><p></p><a class="btn grad" target="_blank" rel="noopener">Ouvrir le site</a></div>
-  <p class="ghint">Faites défiler pour descendre</p>
-  <ul class="glist"><li><a href="../voyage/" target="_blank" rel="noopener" data-name="Ndoto" data-cat="Safari, site vitrine" data-img="ndoto"><img src="img/ndoto.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Ndoto</b><span>Safari, site vitrine</span></a></li><li><a href="../bijouterie/" target="_blank" rel="noopener" data-name="Grenat" data-cat="Joaillerie, site vitrine" data-img="grenat"><img src="img/grenat.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Grenat</b><span>Joaillerie, site vitrine</span></a></li><li><a href="../cookies/" target="_blank" rel="noopener" data-name="Miette" data-cat="Cookies, site vitrine" data-img="miette5"><img src="img/miette5.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Miette</b><span>Cookies, site vitrine</span></a></li><li><a href="../vitrine2/" target="_blank" rel="noopener" data-name="Boîte Noire" data-cat="Studio web, site vitrine" data-img="boitenoire"><img src="img/boitenoire.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Boîte Noire</b><span>Studio web, site vitrine</span></a></li><li><a href="../soleil/" target="_blank" rel="noopener" data-name="Midi" data-cat="Lunettes de soleil, site vitrine" data-img="midi2"><img src="img/midi2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Midi</b><span>Lunettes de soleil, site vitrine</span></a></li><li><a href="../smootie/" target="_blank" rel="noopener" data-name="Blendy" data-cat="Smoothies, site vitrine" data-img="blendy2"><img src="img/blendy2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Blendy</b><span>Smoothies, site vitrine</span></a></li><li><a href="../cartemonde/" target="_blank" rel="noopener" data-name="Ethan Vale" data-cat="Photographe animalier, portfolio" data-img="ethanvale2"><img src="img/ethanvale2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Ethan Vale</b><span>Photographe animalier, portfolio</span></a></li><li><a href="../chocolat/" target="_blank" rel="noopener" data-name="Morello House" data-cat="Chocolatier, site vitrine" data-img="morello2"><img src="img/morello2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Morello House</b><span>Chocolatier, site vitrine</span></a></li><li><a href="../levain/" target="_blank" rel="noopener" data-name="Maison Levain" data-cat="Boulangerie, site vitrine" data-img="levain2"><img src="img/levain2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Maison Levain</b><span>Boulangerie, site vitrine</span></a></li><li><a href="../voiture/" target="_blank" rel="noopener" data-name="VANTA R" data-cat="Voiture de sport, configurateur" data-img="vantar2"><img src="img/vantar2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>VANTA R</b><span>Voiture de sport, configurateur</span></a></li><li><a href="../jeu/" target="_blank" rel="noopener" data-name="PHOSPHOR" data-cat="Outils créatifs, site vitrine" data-img="phosphor2"><img src="img/phosphor2.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>PHOSPHOR</b><span>Outils créatifs, site vitrine</span></a></li><li><a href="../point/" target="_blank" rel="noopener" data-name="Noa Ellsworth" data-cat="Portrait en points, portfolio" data-img="noa"><img src="img/noa.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Noa Ellsworth</b><span>Portrait en points, portfolio</span></a></li><li><a href="../portfolio2/" target="_blank" rel="noopener" data-name="Jack" data-cat="Créateur 3D, portfolio" data-img="jack"><img src="img/jack.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Jack</b><span>Créateur 3D, portfolio</span></a></li><li><a href="../carrousel/" target="_blank" rel="noopener" data-name="Carrousel souple" data-cat="Étude WebGL, carrousel" data-img="carrousel"><img src="img/carrousel.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>Carrousel souple</b><span>Étude WebGL, carrousel</span></a></li><li><a href="../magasin/index.html" target="_blank" rel="noopener" data-name="La boutique Obtura" data-cat="Intro en 3D" data-img="boutique"><img src="img/boutique.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>La boutique Obtura</b><span>Intro en 3D</span></a></li><li><a href="../vitrine/" target="_blank" rel="noopener" data-name="La ville en 2CV" data-cat="Scène 3D" data-img="ville-2cv"><img src="img/ville-2cv.webp" alt="" width="1024" height="538" loading="lazy" decoding="async"><b>La ville en 2CV</b><span>Scène 3D</span></a></li></ul>
-</div>
-
-<script type="module" src="js/main.js?v=1"></script>
+<script type="importmap">{"imports":{"three":"../obtura/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="js/colline.js?v=1"></script>
 </body>
 </html>

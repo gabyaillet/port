@@ -3,18 +3,37 @@
 // puis les projets défilent un par un derrière elle, devant la caméra. Clic sur une carte = ouvrir le site.
 // Écrit pour Obtura avec Three.js seul ; deuxième petit moteur créé à la première ouverture.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { GLTFLoader } from '../vendor/loaders/GLTFLoader.js';
+import { mergeGeometries } from '../vendor/utils/BufferGeometryUtils.js';
 
-const ALL = [...document.querySelectorAll('.glist a')].map(a => [a.dataset.name, a.dataset.cat, a.dataset.img, a.href]);
+export const ALL = [
+  ['Ndoto', 'Safari, site vitrine', 'ndoto', 'https://gabyaillet.github.io/port/voyage/'],
+  ['Grenat', 'Joaillerie, site vitrine', 'grenat', 'https://gabyaillet.github.io/port/bijouterie/'],
+  ['Miette', 'Cookies, site vitrine', 'miette5', 'https://gabyaillet.github.io/port/cookies/'],
+  ['Boîte Noire', 'Studio web, site vitrine', 'boitenoire', 'https://gabyaillet.github.io/port/vitrine2/'],
+  ['Midi', 'Lunettes de soleil, site vitrine', 'midi2', 'https://gabyaillet.github.io/port/soleil/'],
+  ['Blendy', 'Smoothies, site vitrine', 'blendy2', 'https://gabyaillet.github.io/port/smootie/'],
+  ['Ethan Vale', 'Photographe animalier, portfolio', 'ethanvale2', 'https://gabyaillet.github.io/port/cartemonde/'],
+  ['Morello House', 'Chocolatier, site vitrine', 'morello2', 'https://gabyaillet.github.io/port/chocolat/'],
+  ['Maison Levain', 'Boulangerie, site vitrine', 'levain2', 'https://gabyaillet.github.io/port/levain/'],
+  ['VANTA R', 'Voiture de sport, configurateur', 'vantar2', 'https://gabyaillet.github.io/port/voiture/'],
+  ['PHOSPHOR', 'Outils créatifs, site vitrine', 'phosphor2', 'https://gabyaillet.github.io/port/jeu/'],
+  ['Noa Ellsworth', 'Portrait en points, portfolio', 'noa', 'https://gabyaillet.github.io/port/point/'],
+  ['Jack', 'Créateur 3D, portfolio', 'jack', 'https://gabyaillet.github.io/port/portfolio2/'],
+  ['Carrousel souple', 'Étude WebGL, carrousel', 'carrousel', 'https://gabyaillet.github.io/port/carrousel/'],
+  ['La boutique Obtura', 'Intro en 3D', 'boutique', 'https://gabyaillet.github.io/port/magasin/index.html'],
+  ['La ville en 2CV', 'Scène 3D', 'ville-2cv', 'https://gabyaillet.github.io/port/vitrine/'],
+];
 const NA = ALL.length;
 
-const galState = { open: false, full: false };
+export const galState = { open: false, full: false };
 const MOBILE = matchMedia('(pointer:coarse)').matches || Math.min(innerWidth, innerHeight) < 600;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.querySelector('.gal'), cv = root.querySelector('canvas');
-const info = root.querySelector('.ginfo'), infoName = info.querySelector('h3'), infoCat = info.querySelector('p'), infoA = info.querySelector('a');
+const tip = root.querySelector('.gtip'), tipName = tip.querySelector('b'), tipCat = tip.querySelector('small');
+const info = root.querySelector('.ginfo'), infoN = info.querySelector('.n'), infoName = info.querySelector('h3'), infoCat = info.querySelector('.c'), infoA = info.querySelector('a');
 const hint = root.querySelector('.ghint');
+const PERSON_YAW = Math.PI;
 const clamp01 = t => Math.min(1, Math.max(0, t));
 const ease = t => t * t * (3 - 2 * t);
 const smooth = (a, b, t) => ease(clamp01((t - a) / (b - a)));
@@ -23,7 +42,7 @@ const smooth = (a, b, t) => ease(clamp01((t - a) / (b - a)));
 const SCREENS = 3 + NA * 0.45;        // longueur, en hauteurs d'écran
 const FALL = 3 / SCREENS;
 const VMAX = 1.5;                     // écrans par seconde, comme la page
-let R = null, back = null, view = 'puits';
+let R = null;
 
 function build() {
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: !MOBILE, alpha: false, powerPreference: 'high-performance' });
@@ -100,17 +119,59 @@ function build() {
   sgr.addColorStop(0, 'rgba(0,0,10,.85)'); sgr.addColorStop(1, 'rgba(0,0,10,0)'); sg.fillStyle = sgr; sg.fillRect(0, 0, 128, 128);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shc), transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.scale.set(0.8, 1.9, 1); shadow.position.set(0, 0.005, PZ + 0.7); scene.add(shadow);
-  // la personne : Michelle (Mixamo, exemples de Three.js), pose et matières préparées à l'avance (290 ko au lieu de 3,2 Mo)
-  let person = null;
-  new GLTFLoader().loadAsync('models/personne.glb').then(({ scene: p }) => {
+  // la personne : un vrai modèle humain (Michelle, Mixamo, des exemples de Three.js), debout, de dos.
+  // Le modèle est livré bras en croix : on baisse les bras une fois au chargement, puis elle respire doucement.
+  let breathe = null;
+  const _q = new THREE.Quaternion(), _pq = new THREE.Quaternion(), _wq = new THREE.Quaternion(), _ax = new THREE.Vector3();
+  function turnWorld(bone, ax, ang) { // tourne un os autour d'un axe du monde
+    bone.updateWorldMatrix(true, false);
+    bone.parent.getWorldQuaternion(_pq); bone.getWorldQuaternion(_wq);
+    _q.setFromAxisAngle(_ax.copy(ax).normalize(), ang);
+    bone.quaternion.copy(_pq.invert().multiply(_q).multiply(_wq));
+    bone.updateWorldMatrix(false, true);
+  }
+  const choix = ['personne.glb', null, Math.PI]; // Michelle, choisie par gab
+  let mixer = null;
+  new GLTFLoader().loadAsync('models/' + choix[0]).then(g => {
+    const p = g.scene;
+    // ses vraies matières, passées en sombre (couleurs ternies et assombries) + léger contour bleu-violet
     const dark = m => { m.envMapIntensity = 0.25; m.onBeforeCompile = sh => {
       sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
-        float lum = dot(diffuseColor.rgb, vec3(.299, .587, .114)); diffuseColor.rgb = mix(vec3(lum), diffuseColor.rgb, .55) * .42 * vec3(.9, .93, 1.1);`)
+        float lum = dot(diffuseColor.rgb, vec3(.299, .587, .114));
+        diffuseColor.rgb = mix(vec3(lum), diffuseColor.rgb, .55) * .42 * vec3(.9, .93, 1.1);`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        float fr = pow(1. - abs(dot(normalize(vViewPosition), normal)), 3.); totalEmissiveRadiance += mix(vec3(.22, .42, 1.), vec3(.72, .32, 1.), normal.x * .5 + .5) * fr * .6;`); }; };
-    p.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(dark); });
-    const box = new THREE.Box3().setFromObject(p), h = box.max.y - box.min.y; person = new THREE.Group(); person.add(p);
-    p.scale.multiplyScalar(1.7 / h); p.position.y = -box.min.y * 1.7 / h; person.position.z = PZ; person.rotation.y = Math.PI; scene.add(person);
+        float fr = pow(1. - abs(dot(normalize(vViewPosition), normal)), 3.);
+        totalEmissiveRadiance += mix(vec3(.22, .42, 1.), vec3(.72, .32, 1.), normal.x * .5 + .5) * fr * .6;`);
+    }; m.needsUpdate = true; };
+    p.traverse(o => { if (o.isMesh) { o.frustumCulled = false; [].concat(o.material).forEach(dark); } });
+    const bone = n => p.getObjectByName('mixamorig' + n) || p.getObjectByName(n);
+    const clip = choix[1] && g.animations.find(c => c.name === choix[1]);
+    if (clip) { mixer = new THREE.AnimationMixer(p); mixer.clipAction(clip).play(); mixer.update(0); }
+    const L = bone('LeftArm'), Rr = bone('RightArm');
+    if (!clip && L && Rr) {
+      // bras le long du corps, quelle que soit la pose livrée (croix ou A)
+      p.updateMatrixWorld(true);
+      const a = new THREE.Vector3(), b = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1);
+      for (const [up, fo] of [[L, bone('LeftForeArm')], [Rr, bone('RightForeArm')]]) {
+        up.getWorldPosition(a); fo.getWorldPosition(b); b.sub(a);
+        const out = Math.sign(b.x) || 1;
+        const cur = Math.atan2(b.y, b.x), want = Math.atan2(-1, out * 0.22);
+        turnWorld(up, Z, want - cur);
+        turnWorld(fo, new THREE.Vector3(1, 0, 0), -0.25);
+      }
+    }
+    p.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(p), h = box.max.y - box.min.y;
+    p.scale.setScalar(1.7 / h); p.position.y = -box.min.y * 1.7 / h; p.position.z = PZ;
+    p.rotation.y = choix[2]; // regarde les projets, dos à nous
+    scene.add(p);
+    const sp = bone('Spine1'), hd = bone('Head');
+    const q0 = sp ? sp.quaternion.clone() : null, h0 = hd ? hd.quaternion.clone() : null;
+    breathe = (t, dt) => {
+      if (mixer) { mixer.update(dt); return; }
+      if (sp) { sp.quaternion.copy(q0); sp.rotateX(Math.sin(t * 1.6) * 0.015); }
+      if (hd) { hd.quaternion.copy(h0); hd.rotateY(Math.sin(t * 0.37) * 0.06); hd.rotateX(-0.12); }
+    };
   }).catch(() => {});
   const spot = new THREE.SpotLight(0x7aa4ff, 60, 22, 0.42, 0.85, 1.2); spot.position.set(0, 10, PZ + 0.6); spot.target.position.set(0, 0, PZ); scene.add(spot, spot.target);
   const rim = new THREE.DirectionalLight(0x9db8ff, 0.9); rim.position.set(0, 3, -5); scene.add(rim); // liseré : la lumière des cartes devant lui
@@ -122,16 +183,17 @@ function build() {
   function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 0.8 ? 68 : 55; camera.updateProjectionMatrix(); }
   addEventListener('resize', () => { if (galState.open) resize(); });
   const push = dy => { st.target = Math.max(0, Math.min(lenPx(), st.target + dy)); st.idle = 0; };
-  root.addEventListener('wheel', e => { if (view === 'liste') return; e.preventDefault(); push(Math.max(-240, Math.min(240, e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1)))); }, { passive: false });
+  root.addEventListener('wheel', e => { e.preventDefault(); push(Math.max(-240, Math.min(240, e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1)))); }, { passive: false });
   root.addEventListener('pointermove', e => {
     ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    tip.style.transform = `translate(${e.clientX + 18}px, ${e.clientY + 18}px)`;
     if (st.drag) { const d = st.drag.y - e.clientY + (st.drag.x - e.clientX) * 0.6; push(d * 2); st.drag.y = e.clientY; st.drag.x = e.clientX; if (Math.abs(e.clientY - st.drag.y0) + Math.abs(e.clientX - st.drag.x0) > 8) st.drag.moved = true; }
   });
   root.addEventListener('pointerdown', e => { if (e.target === cv) st.drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, moved: false }; });
   addEventListener('pointerup', () => { setTimeout(() => { st.drag = null; }, 0); });
   cv.addEventListener('click', () => { if (st.drag && st.drag.moved) return; if (st.hover) open(ALL[st.hover.userData.i][3], '_blank', 'noopener'); });
   addEventListener('keydown', e => {
-    if (!galState.open || view === 'liste') return;
+    if (!galState.open) return;
     const one = lenPx() * (1 - FALL) / (NA - 1);
     if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); push(one); }
     if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); push(-one); }
@@ -161,7 +223,7 @@ function build() {
     camera.rotation.set((pitch + st.py * 3 * land) * Math.PI / 180, yaw - st.px * 0.06 * land, 0);
     camera.updateMatrixWorld();
     upper.rotation.y += 0.025 * dt; // le puits tourne lentement
-    if (person) { person.scale.y = 1 + Math.sin(st.t * 1.6) * 0.0025; person.rotation.z = Math.sin(st.t * 0.5) * 0.004; }
+    if (breathe) breathe(st.t, dt);
     // les projets passent un par un derrière la personne
     const q = clamp01((s - FALL) / (1 - FALL)), pos = q * (NA - 1);
     bottom.rotation.y = -pos * STEP; // l'anneau du bas : la carte du projet « pos » passe devant nous
@@ -181,11 +243,11 @@ function build() {
     for (const m of shared) { m.uniforms.uA.value = m.uniforms.uMap.value.userData.ok ? 1 : 0; m.uniforms.uLit.value = 0.7 - 0.38 * land; } // le reste s'assombrit au fond
     // infos du projet en face
     const shown = land > 0.9;
-    info.classList.toggle('show', shown);
-    hint.textContent = shown ? 'Faites défiler les projets' : 'Faites défiler pour descendre';
+    info.classList.toggle('on', shown);
+    hint.textContent = shown ? 'Défilez pour voir les projets · cliquez pour ouvrir' : 'Défilez pour descendre';
     if (shown && act !== st.active) {
       st.active = act; const p = ALL[act];
-      infoName.textContent = p[0]; infoCat.textContent = p[1]; infoA.href = p[3];
+      infoN.textContent = `${String(act + 1).padStart(2, '0')} / ${NA}`; infoName.textContent = p[0]; infoCat.textContent = p[1]; infoA.href = p[3];
       info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
     }
     // survol
@@ -193,36 +255,34 @@ function build() {
     const hit = shown ? ray.intersectObjects(bcards, false)[0] : null;
     st.hover = hit ? hit.object : null;
     cv.style.cursor = st.hover ? 'pointer' : st.drag ? 'grabbing' : 'grab';
+    if (st.hover) { const p = ALL[st.hover.userData.i]; if (tipName.textContent !== p[0]) { tipName.textContent = p[0]; tipCat.textContent = p[1]; } }
+    tip.classList.toggle('on', !!st.hover && !MOBILE);
     renderer.render(scene, camera);
   }
   return { renderer, resize, frame, st };
 }
 
-const run = () => { if (!R) return; if (galState.open && view === 'puits') { R.resize(); R.renderer.setAnimationLoop(R.frame); } else R.renderer.setAnimationLoop(null); };
-function setView(v) { // la galerie ou la liste simple : même contenu
-  if (!R && v === 'puits') return; view = v; root.classList.toggle('liste', v === 'liste'); tabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v))); run();
-}
-const tabs = [...root.querySelectorAll('.tabs button')]; tabs.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
-root.addEventListener('keydown', e => { if (e.key !== 'Tab') return; const f = [...root.querySelectorAll('button, a')].filter(x => x.offsetParent && getComputedStyle(x).visibility !== 'hidden'), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } });
-
 export function openGallery() {
   if (galState.open) return;
-  if (!R && !REDUCED) { try { R = build(); } catch (e) { R = null; } }
-  if (!R) setView('liste');
-  galState.open = true; back = document.activeElement;
-  if (R) { R.st.target = R.st.cur = 0; R.st.active = -1; } // on retombe à chaque ouverture
+  if (!R) R = build();
+  galState.open = true;
+  R.st.target = R.st.cur = 0; R.st.active = -1; // on retombe à chaque ouverture
   document.documentElement.classList.add('gal-open');
   root.setAttribute('aria-hidden', 'false');
-  run();
-  setTimeout(() => { if (galState.open) galState.full = window.__galFull = true; }, 700); // le fond est couvert : la colline peut se reposer
+  R.resize();
+  R.renderer.setAnimationLoop(R.frame);
+  setTimeout(() => { if (galState.open) galState.full = true; }, 700); // le fond est couvert : la colline peut se reposer
   root.querySelector('.gclose').focus({ preventScroll: true });
 }
 export function closeGallery() {
   if (!galState.open) return;
-  galState.open = false; galState.full = window.__galFull = false; if (back) back.focus({ preventScroll: true });
+  galState.open = false; galState.full = false;
   document.documentElement.classList.remove('gal-open');
   root.setAttribute('aria-hidden', 'true');
+  tip.classList.remove('on');
   setTimeout(() => { if (!galState.open && R) R.renderer.setAnimationLoop(null); }, 800);
 }
 root.querySelector('.gclose').addEventListener('click', closeGallery);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeGallery(); });
+if (new URLSearchParams(location.search).has('galerie')) addEventListener('load', () => setTimeout(openGallery, 50));
+window.__gal = { openGallery, closeGallery, get R() { return R; } };
