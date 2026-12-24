@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Un instant…</title>
+<script>
+  /* Rangement du 24/12/2026 : les sites ont changé de dossier.
+     GitHub Pages affiche ce fichier pour toute adresse introuvable ; il envoie
+     les anciennes adresses vers les nouvelles. Ne pas le supprimer : des liens
+     déjà partagés en dépendent. Dossier déplacé = une ligne de plus ici. */
+  (function () {
+    var base = '/port/';
+    var deplaces = {
+      "jenze": "clients/goubill/v1-claire",
+      "test6": "clients/goubill/v2-film",
+      "goubill": "clients/goubill/v3-maison",
+      "bijouterie-3d": "clients/goubill/visite-3d",
+      "voyage": "projets/voyage",
+      "bijouterie": "projets/bijouterie",
+      "cookies": "projets/cookies",
+      "vitrine2": "projets/vitrine2",
+      "soleil": "projets/soleil",
+      "smootie": "projets/smootie",
+      "cartemonde": "projets/cartemonde",
+      "chocolat": "projets/chocolat",
+      "levain": "projets/levain",
+      "voiture": "projets/voiture",
+      "jeu": "projets/jeu",
+      "point": "projets/point",
+      "portfolio2": "projets/portfolio2",
+      "carrousel": "projets/carrousel",
+      "magasin": "projets/magasin",
+      "vitrine": "projets/vitrine",
+      "cafe": "projets/cafe",
+      "patisserie": "projets/patisserie",
+      "sillon": "projets/sillon",
+      "montagne": "projets/montagne",
+      "meleze": "projets/meleze",
+      "test3": "projets/lucent",
+      "testcookie": "projets/swirl",
+      "animationMaison": "visites-3d/maison-temoin",
+      "maison": "visites-3d/maison",
+      "maison-patio": "visites-3d/maison-patio",
+      "test5": "essais-obtura/colline",
+      "test8": "essais-obtura/colline-v2",
+      "test7": "essais-obtura/neige",
+      "vol-colline": "essais-obtura/vol-colline",
+      "test4": "essais-obtura/histoire",
+      "particule": "essais-obtura/particule",
+      "experience": "essais-obtura/experience",
+      "test": "essais-obtura/site-182-animations",
+      "testthrea": "essais-obtura/telephone",
+      "testordi": "essais-obtura/ordinateur",
+      "skills": "essais-obtura/catalogue-de-sites",
+      "client": "essais-obtura/espace-client",
+      "portfolio": "portfolios/court",
+      "accueil": "portfolios/intro-video",
+      "css": "portfolios/ancien/css",
+      "image": "portfolios/ancien/image",
+      "img": "assets/img",
+      "intro": "assets/intro",
+      "notes": "ressources/notes",
+      "comp.html": "portfolios/ancien/comp.html",
+      "experiance.html": "portfolios/ancien/experiance.html",
+      "motivation.html": "portfolios/ancien/motivation.html",
+      "p1.html": "portfolios/ancien/p1.html",
+      "p2.html": "portfolios/ancien/p2.html",
+      "p3.html": "portfolios/ancien/p3.html",
+      "parcours.html": "portfolios/ancien/parcours.html",
+      "passions.html": "portfolios/ancien/passions.html",
+      "projet.html": "portfolios/ancien/projet.html",
+      "Aillet gabriel.pdf": "portfolios/ancien/Aillet gabriel.pdf"
+    };
+    var chemin = location.pathname;
+    try { chemin = decodeURIComponent(chemin); } catch (e) {}
+    var reste = chemin.indexOf(base) === 0 ? chemin.slice(base.length) : '';
+    var debut = reste.split('/')[0];
+    var suite = reste.slice(debut.length);
+    var cible = Object.prototype.hasOwnProperty.call(deplaces, debut) ? deplaces[debut] : null;
+    if (cible) {
+      if (!suite && !/\.\w+$/.test(debut)) suite = '/';
+      location.replace(encodeURI(base + cible + suite) + location.search + location.hash);
+    } else {
+      location.replace(base + 'obtura/404.html');
+    }
+  })();
+</script>
+</head>
+<body>
+<noscript><p>Cette page a changé d’adresse. <a href="/port/">Retour à l’accueil</a></p></noscript>
+</body>
+</html>

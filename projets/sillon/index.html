@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sillon, une seule montre</title>
+<meta name="description" content="Le portrait filmé d'une montre automatique à phase de lune : son cadran, sa date, son mouvement.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050607">
+<meta property="og:title" content="Sillon, une seule montre"><meta property="og:image" content="https://gabyaillet.github.io/port/projets/sillon/img/partage.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050607'/%3E%3Cpath d='M16 5a11 11 0 0 1 0 22a7 11 0 0 0 0-22z' fill='%23efece3'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/basteleur-moonlight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<main id="page">
+  <div class="scene">
+    <section class="plan" id="ecrin" data-film="ecrin">
+      <header class="tete"><a class="marque" href="#ecrin">Sillon</a><a class="voir" href="#lune">La voir</a></header>
+      <h1>Une seule montre.</h1>
+    </section>
+    <section class="plan" id="cadran" data-film="cadran"><h2><span class="large">La lune est à six heures.</span><span class="haut">La pointe rouge donne la date.</span></h2></section>
+    <section class="plan clair" id="date" data-film="date"><h2><span class="large">La pointe rouge donne la date.</span><span class="haut">La lune est à six heures.</span></h2></section>
+    <section class="plan" id="rotor" data-film="rotor"><h2>Elle se remonte quand vous bougez.</h2></section>
+    <section class="plan" id="rubis" data-film="rubis"><h2>Un rubis tient le balancier.</h2></section>
+    <section class="plan" id="lune">
+      <canvas id="disque" width="1000" height="1000" role="img" aria-label="La lune telle qu'elle est ce soir"></canvas>
+      <div class="fin">
+        <h2 id="phase">Ce soir, la lune en est là.</h2>
+        <p id="part"></p>
+        <a class="bouton" href="mailto:contact@obturastudio.fr?subject=Voir%20la%20montre">Demander à la voir</a>
+      </div>
+      <p class="credits">La montre filmée est une Frederique Constant. Site de démonstration d'<a href="../../obtura/">Obtura Studio</a>, sans lien avec la marque. Films : Mixkit. Lune : Gregory H. Revera, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a>, ombre ajoutée.</p>
+    </section>
+  </div>
+</main>
+<script type="module" src="js/app.js?v=2"></script>
+</body>
+</html>
