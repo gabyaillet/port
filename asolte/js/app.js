@@ -5,7 +5,7 @@ import{creeRendu,mul,vue,persp}from'./rendu.js?v=2';
 const $=s=>document.querySelector(s),racine=document.documentElement;
 const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mele=(a,b,t)=>a+(b-a)*t,doux=t=>{t=borne(t);return t*t*(3-2*t)};
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,estTel=()=>innerWidth<=760||innerWidth/innerHeight<.8,tel=estTel();
-const V='?v=2';
+const V='?v=3';
 const sites=await fetch('portfolios.json'+V,{cache:'no-cache'}).then(r=>r.json()).catch(()=>[]),N=sites.length;
 
 /* ---------- textes ---------- */

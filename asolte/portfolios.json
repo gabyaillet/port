@@ -1,13 +1,13 @@
 [
  {"slug":"corvane","nom":"Ysé Corvane","metier":"Chorégraphe","url":"../maquettes/p/corvane/","prompt":"../maquettes/p/corvane/prompt.md","film":true},
- {"slug":"ethan","nom":"Ethan Vale","metier":"Photographe animalier","url":"../projets/cartemonde/","prompt":"prompts/ethan.md"},
+ {"slug":"ethan","nom":"Ethan Vale","metier":"Photographe animalier","url":"../projets/cartemonde/","prompt":"prompts/ethan.txt"},
  {"slug":"arzel","nom":"Solène Arzel","metier":"Réalisatrice","url":"../maquettes/p/arzel/","prompt":"../maquettes/p/arzel/prompt.md","film":true},
- {"slug":"boite","nom":"Boîte Noire","metier":"Studio web","url":"../projets/vitrine2/","prompt":"prompts/boite.md","film":true},
- {"slug":"folio","nom":"Atelier Folio","metier":"Studio, en 2CV","url":"../projets/vitrine/","prompt":"prompts/folio.md","film":true},
- {"slug":"noa","nom":"Noa Ellsworth","metier":"Artiste, en 66 000 points","url":"../projets/point/","prompt":"prompts/noa.md"},
+ {"slug":"boite","nom":"Boîte Noire","metier":"Studio web","url":"../projets/vitrine2/","prompt":"prompts/boite.txt","film":true},
+ {"slug":"folio","nom":"Atelier Folio","metier":"Studio, en 2CV","url":"../projets/vitrine/","prompt":"prompts/folio.txt","film":true},
+ {"slug":"noa","nom":"Noa Ellsworth","metier":"Artiste, en 66 000 points","url":"../projets/point/","prompt":"prompts/noa.txt"},
  {"slug":"elio","nom":"Elio Sandre","metier":"Photographe","url":"../maquettes/p/elio/","prompt":"../maquettes/p/elio/prompt.md","film":true},
- {"slug":"jack","nom":"Jack","metier":"Créateur 3D","url":"../projets/portfolio2/","prompt":"prompts/jack.md"},
- {"slug":"court","nom":"Gabriel Aillet","metier":"Développeur, en une page","url":"../portfolios/court/","prompt":"prompts/court.md","film":true},
- {"slug":"intro","nom":"Gabriel, salut","metier":"Développeur, avec son personnage","url":"../portfolios/intro-video/","prompt":"prompts/intro.md","film":true},
- {"slug":"racine","nom":"Gabriel, en grand","metier":"Développeur, version complète","url":"../","prompt":"prompts/racine.md","film":true}
+ {"slug":"jack","nom":"Jack","metier":"Créateur 3D","url":"../projets/portfolio2/","prompt":"prompts/jack.txt"},
+ {"slug":"court","nom":"Gabriel Aillet","metier":"Développeur, en une page","url":"../portfolios/court/","prompt":"prompts/court.txt","film":true},
+ {"slug":"intro","nom":"Gabriel, salut","metier":"Développeur, avec son personnage","url":"../portfolios/intro-video/","prompt":"prompts/intro.txt","film":true},
+ {"slug":"racine","nom":"Gabriel, en grand","metier":"Développeur, version complète","url":"../","prompt":"prompts/racine.txt","film":true}
 ]
