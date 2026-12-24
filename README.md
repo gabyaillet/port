@@ -91,6 +91,7 @@ port/
 | Projet | Ce que c’est | Dossier | Ancien dossier |
 |---|---|---|---|
 | [Les neurones](https://gabyaillet.github.io/port/essais-obtura/neurones/) | Le logo bat au cœur d’un réseau de neurones, on suit un fil de page en page | [`neurones`](essais-obtura/neurones) | nouveau |
+| [Les fibres](https://gabyaillet.github.io/port/essais-obtura/fibres/) | Tout est tissé en fils de soie : on suit un fil du logo aux projets, aux services et aux visages (images partagées avec « neurones ») | [`fibres`](essais-obtura/fibres) | nouveau |
 | [La colline](https://gabyaillet.github.io/port/essais-obtura/colline/) | Le logo tombe dans l’herbe, projets dans les nuages | [`colline`](essais-obtura/colline) | `test5` |
 | [La colline, version 2](https://gabyaillet.github.io/port/essais-obtura/colline-v2/) | La même, avec une mer de nuages et de meilleures textures | [`colline-v2`](essais-obtura/colline-v2) | `test8` |
 | [La descente sous la neige](https://gabyaillet.github.io/port/essais-obtura/neige/) | Les flocons écrivent les services | [`neige`](essais-obtura/neige) | `test7` |
