@@ -125,7 +125,7 @@ void main(){
 
  vL=L;vk=kk;vu=u;vg=k;va=vis;vc=teinte;
  if(teinte.x>=0.&&page<=0.&&partMer<1.){vc=mix(max(mix(ca,cb,mel),.05),teinte,partMer);}
- gl_Position=vis<.004?vec4(9.,9.,9.,1.):vec4(n,0.,1.);
+ gl_Position=vec4(n,0.,1.);
 }`;
 
 const COULEUR=COMMUN+`

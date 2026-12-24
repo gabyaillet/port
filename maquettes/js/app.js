@@ -1,4 +1,4 @@
-import{creeLettres}from'./lettres.js?v=16';
+import{creeLettres}from'./lettres.js?v=18';
 
 const $=s=>document.querySelector(s),racine=document.documentElement;
 const borne=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mele=(a,b,t)=>a+(b-a)*t,doux=t=>t*t*(3-2*t),va=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
