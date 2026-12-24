@@ -81,11 +81,11 @@ let anim = null;
 function rideau(to, ms) { if (!S || calm) { if (S) S.curtain = to; return Promise.resolve(); } return new Promise(res => { anim = { a: S.curtain, b: to, t: 0, d: ms / 1000, res }; }); }
 async function essayer() {
   const p = items[cur]; if (!p?.pret) return; body.classList.add('rideau'); await rideau(1, 1150);
-  const fr = document.createElement('iframe'); fr.title = `Maquette ${p.nom}`; fr.allow = 'autoplay; fullscreen; gyroscope; accelerometer'; const pret = new Promise(r => { fr.onload = r; }); fr.src = p.url; $('glace').replaceChildren(fr); $('cNom').textContent = p.nom; $('cLien').href = p.url; $('cabine').hidden = false;
+  const fr = document.createElement('iframe'); fr.title = `Maquette ${p.nom}`; fr.allow = 'autoplay; fullscreen; gyroscope; accelerometer'; const pret = new Promise(r => { fr.onload = r; }); fr.src = p.url; $('glace').replaceChildren(fr); $('cNom').textContent = p.nom; $('cLien').href = p.url; $('cabine').hidden = false; html.classList.add('essai');
   if (S) S.pause = true; await Promise.race([Promise.all([pret, sleep(500)]), sleep(5000)]); await rideau(0, 1300); body.classList.remove('rideau'); $('cSortir').focus();
 }
 async function sortir() {
-  if ($('cabine').hidden) return; body.classList.add('rideau'); await rideau(1, 900); $('cabine').hidden = true; $('glace').replaceChildren(); if (S) S.pause = false; await rideau(0, 1000); body.classList.remove('rideau'); $('fEssayer').focus();
+  if ($('cabine').hidden) return; body.classList.add('rideau'); await rideau(1, 900); $('cabine').hidden = true; html.classList.remove('essai'); $('glace').replaceChildren(); if (S) S.pause = false; await rideau(0, 1000); body.classList.remove('rideau'); $('fEssayer').focus();
 }
 function taille(tel) { $('cabine').classList.toggle('tel', tel); $('cTel').setAttribute('aria-pressed', tel); $('cOrdi').setAttribute('aria-pressed', !tel); }
 
