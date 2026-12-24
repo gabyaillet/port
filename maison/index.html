@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le 12, une maison à visiter</title>
+<meta name="description" content="Une maison entière à visiter au défilement : dix pièces meublées, du portail jusqu’au bureau.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1c3f94">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c3f94'/%3E%3Cpath d='M7 16 16 8l9 8v9h-6v-6h-6v6H7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="f/corben.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="maison.css?v=1">
+</head>
+<body class="debut">
+<picture id="affiche"><source media="(max-aspect-ratio:4/5)" srcset="i/facade-t.webp?v=1"><img src="i/facade.webp?v=1" alt="La façade de la maison au soleil du soir" fetchpriority="high"></picture>
+<canvas id="vue" aria-label="Visite de la maison en trois dimensions"></canvas>
+<div id="noir" aria-hidden="true"></div>
+
+<header>
+  <a class="plaque n" href="#" id="haut" aria-label="Revenir devant la maison"><b>12</b></a>
+  <nav>
+    <button id="lampes" class="bt" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l3.5 9h-13z"/><path d="M12 12v8M8 20.5h8"/></svg><span>Allumer les lampes</span></button>
+    <button id="panier" class="bt" aria-expanded="false" aria-controls="liste"><span>Ma sélection</span><i id="nb">0</i></button>
+  </nav>
+</header>
+
+<main id="course">
+  <section id="accueil">
+    <h1>Entrez,<br>c’est ouvert.</h1>
+    <p>Dix pièces, toutes meublées. Descendez dans la page pour avancer, glissez de côté pour regarder autour.</p>
+    <p id="charge" role="status"><span id="barre"><i></i></span><span id="phrase">On ouvre les volets</span></p>
+  </section>
+</main>
+
+<div id="titre" class="plaque" aria-live="polite" hidden><b></b><div><h2></h2><p></p></div></div>
+<div id="points"></div>
+<div id="pieces" hidden></div>
+
+<aside id="fiche" class="feuille" hidden aria-live="polite">
+  <button class="x" aria-label="Fermer">×</button>
+  <h3></h3><p></p>
+  <div class="bas"><strong></strong><button class="plein"></button></div>
+</aside>
+
+<aside id="liste" class="feuille" hidden>
+  <button class="x" aria-label="Fermer">×</button>
+  <h3>Ma sélection</h3>
+  <ul></ul>
+  <p class="vide">Rien pour l’instant. Touchez un point blanc sur un meuble pour l’ajouter ici.</p>
+  <div class="bas"><strong></strong><small>Prix imaginés pour la visite, rien n’est à vendre.</small></div>
+</aside>
+
+<div id="plan"><button id="ouvre-plan" class="bt" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 11h8M11 4v10M11 18v2M15 11h6"/></svg><span>Plan</span></button><div id="etages"></div></div>
+
+<div id="fin" hidden>
+  <h2>Toute<br>la maison.</h2>
+  <p>Faites-la tourner, touchez un numéro pour retourner dans une pièce.</p>
+  <button class="plein" id="refaire">Refaire la visite</button>
+  <small>Modèles et matières : <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> (CC0). Site : Obtura Studio.</small>
+</div>
+
+<section id="simple" hidden></section>
+<noscript><style>#charge{display:none}</style></noscript>
+<script type="module" src="maison.js?v=1"></script>
+</body>
+</html>
