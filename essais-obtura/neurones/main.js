@@ -1,7 +1,7 @@
 /* Neurones Obtura : le défilement devient un voyage le long de l'axone. */
-import * as G from './geo.js';
-import { createScene } from './scene.js';
-import { build, cv, A, PROJETS } from './monde.js';
+import * as G from './geo.js?v=4';
+import { createScene } from './scene.js?v=4';
+import { build, cv, A, PROJETS } from './monde.js?v=4';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const { add, sub, mix, len, norm } = G, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ss = t => { t = clamp(t); return t * t * (3 - 2 * t); };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
@@ -26,14 +26,14 @@ function plan(W) {
   st('projets', 1.2, { a: A.intro, pos: P(A.intro - 12.5 * k, 2.8, -1), look: W.nProj });
   for (let i = 0; i < PROJETS; i++) { const m = W.images[i]; st('p' + i, i === PROJETS - 1 ? 1 : .72, { a: A.p(i) - 4, img: i, pos: add(m.c, m.z, 6.1 * (vert ? 1.08 : 1)), look: m.c, sy: vert ? .3 : .12 }); }
   st('services', 1.1, { a: A.svc, pos: P(A.svc - 12 * k, 2.4, .5), look: W.nSvc });
-  let s = A.s(0), f = cv.frame(s); st('s0', 1.1, { a: s, pos: P(s - 13.5 * k, 4.2, 0), look: add(add(W.g0, f.u, 4.3), f.s, -3.2) });
+  let s = A.s(0), f = cv.frame(s); st('s0', 1.1, { a: s, pos: P(s - (vert ? 9.8 : 13.5), 4.6, 0), look: add(add(W.g0, f.u, 4.3), f.s, -3.2) });
   s = A.s(1); f = cv.frame(s); st('s1', 1.1, { a: s, pos: add(add(W.d0, f.t, -14.5 * k), f.u, 3.6), look: add(W.d0, f.u, 3.6) });
   s = A.s(2); st('s2', 1.1, { a: s, pos: P(s - 8.5, 1.9, 3.3), look: P(s + 1, 0, 0), focus: 9 });
   s = A.s(3); st('s3', 1, { a: s, pos: P(s - 11.5 * k, 3.6, 0), look: W.astro });
   s = A.team; f = W.teamF; const side = (c, d, u, t = 0) => add(add(add(c, f.s, d), f.u, u), f.t, t);
-  st('equipe', 1, { a: s, pos: side(W.syn, vert ? 19 : 17, 1), look: W.syn });
-  st('gabriel', .9, { a: s - 6, pos: side(W.gab, 8.6 * k, .6, 1.4), look: W.gab });
-  st('arthur', .9, { a: s + 6, pos: side(W.art, 8.6 * k, .6, -1.4), look: W.art });
+  st('equipe', 1, { a: s, sy: vert ? .34 : .16, sx: vert ? 0 : -.24, pos: side(W.syn, vert ? 21 : 18.5, .6), look: side(W.syn, 0, .35) });
+  st('gabriel', .9, { a: s - 6, sy: vert ? .34 : .14, pos: side(W.gab, 7.6 * k, .35, 6.4 * k), look: side(W.gab, 0, .1) });
+  st('arthur', .9, { a: s + 6, sy: vert ? .34 : .14, sx: vert ? 0 : -.24, pos: side(W.art, 7.6 * k, .35, -6.4 * k), look: side(W.art, 0, .1) });
   const a0 = s + 24, a1 = cv.L - 22; fly(a0, .8); fly((a0 + a1) / 2, .8, 1.4, -.7); fly(a1, .9, 1.6, .8);
   st('contact', .35, { a: cv.L - 4, pos: vert ? [-2.6, .6, 16.5] : [-4.4, 1, 11.6], look: [0, 0, 0], sx: vert ? 0 : -.36, sy: vert ? .6 : .04, sig: cv.L + 14 });
   starts = []; total = 0; for (const x of ST) { starts.push(total); total += x.L; } run.style.height = (total * vh + 0) + 'px';
@@ -48,7 +48,7 @@ const lin = (k, i, t) => ST[i][k] + (ST[Math.min(ST.length - 1, i + 1)][k] - ST[
 let S, W, cur = 0, goal = 0, active = null, hov = -1, waveT = -1, waveP = [0, 0, 0], t = 0, born = 0, mouse = [0, 0], mt = [0, 0], mOn = 0, mSeen = false, sect = '', par = [0, 0], frozen = null;
 function view(p) {
   const i = Math.min(ST.length - 2, Math.floor(p)), u = p - i, e = u * .22 + ss(u) * .78;
-  const v = { pos: her('pos', i, e), look: her('look', i, e), sx: lin('sx', i, e), sy: lin('sy', i, e), text: lin('text', i, e), tall: 1 + .55 * ss((p - names.contact + .7) / .7), focus: Math.max(3, lin('focus', i, e)), sig: lin('sig', i, e) };
+  const v = { pos: her('pos', i, e), look: her('look', i, e), sx: lin('sx', i, e), sy: lin('sy', i, e), text: lin('text', i, e), tall: 1 + .3 * ss(1 - Math.abs(p - names.equipe - 1) / 1.8) + .55 * ss((p - names.contact + .7) / .7), focus: Math.max(3, lin('focus', i, e)), sig: lin('sig', i, e) };
   const near = Math.round(p), n = ST[near], d = Math.abs(p - near);
   /* la caméra respire et suit à peine la souris */
   const f = norm(sub(v.look, v.pos)), r = norm(G.cross(f, [0, 1, 0])), up = G.cross(r, f), D = Math.min(1, v.focus / 10);
@@ -76,7 +76,7 @@ let last = 0, acc = 0, cnt = 0, slow = 0, minS = .62;
 function frame(now) {
   requestAnimationFrame(frame); if (frozen !== null || document.hidden) { last = now; return; }
   const raw = now - last, dt = Math.min(.05, raw / 1000); last = now; step(dt);
-  if (raw < 200 && born > 4) { cnt++; if (raw > 21) slow++; if (cnt >= 70) { if (slow > 35 && S.scale > minS) S.resize(Math.max(minS, S.scale * .85)); cnt = slow = 0; } }
+  if (raw < 200 && born > 4) { cnt++; if (raw > 21) slow++; if (cnt >= 70) { if (slow > 35 && S.scale > minS) S.resize(Math.max(minS, S.scale * .85)); else if (slow > 35 && S.reach > 30) S.reach *= .8; cnt = slow = 0; } }
 }
 function step(dt) {
   t += dt; born += dt; goal = pOf(scrollY); if (calm) goal = Math.round(goal);

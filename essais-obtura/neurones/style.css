@@ -59,3 +59,5 @@ button { font: inherit; font-weight: 500; color: #000; background: #fff; border:
 
 /* sans WebGL 2 : une page simple et complète */
 .plain #c, .plain #veil, .plain nav { display: none; } .plain header { position: static; } .plain .p { position: static; opacity: 1; pointer-events: auto; width: auto; max-width: 640px; margin: 0 auto; padding: 48px var(--m); } .plain .x, .plain .z { opacity: 1; }
+
+.p .cred { font-size: .78rem; margin-top: .7rem; max-width: 52ch; line-height: 1.4; color: rgba(255,255,255,.6); }
