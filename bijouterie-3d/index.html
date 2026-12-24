@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Goubill, visite de la bijouterie en 3D</title>
+<meta name="description" content="Entrez dans une bijouterie Goubill imaginée en trois dimensions : cinq pièces, seize bijoux à prendre en main, des pierres à choisir.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#4f1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234f1220'/%3E%3Cpath d='M5 9h15v15H5z' fill='none' stroke='%23e0962c' stroke-width='2'/%3E%3Cpath d='M9 6h18v18H9z' fill='none' stroke='%23f7f3ee' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="f/federo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="visite.css?v=1">
+</head>
+<body class="debut">
+<picture id="affiche"><source media="(max-aspect-ratio:4/5)" srcset="i/facade-t.webp?v=1"><img src="i/facade.webp?v=1" alt="La façade bordeaux de la bijouterie, ses deux vitrines éclairées" fetchpriority="high"></picture>
+<canvas id="vue" aria-label="Visite de la bijouterie en trois dimensions"></canvas>
+<div id="noir" aria-hidden="true"></div>
+
+<header>
+  <button id="lampes" class="bt" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg><span>Passer au soir</span></button>
+  <a href="#" id="haut" aria-label="Goubill, revenir devant la boutique"><svg viewBox="0 0 702 352" aria-hidden="true"><use href="i/logo.svg#court"/></svg></a>
+  <button id="panier" class="bt" aria-expanded="false" aria-controls="liste"><span>Ma sélection</span><i id="nb">0</i></button>
+</header>
+
+<main id="course">
+  <section id="accueil">
+    <h1>Poussez<br>la porte.</h1>
+    <p>Descendez dans la page pour entrer. Touchez un bijou pour le prendre en main et changer sa pierre.</p>
+    <p id="charge" role="status"><span id="barre"><i></i></span><span id="phrase">On lève le rideau</span></p>
+  </section>
+</main>
+
+<div id="titre" class="carte" aria-live="polite" hidden><h2></h2><p></p><button id="prendre" class="plein" hidden>Prendre en main</button></div>
+<div id="points"></div>
+<div id="pieces" hidden></div>
+
+<aside id="fiche" class="carte feuille" hidden aria-live="polite">
+  <button class="x" aria-label="Fermer">×</button>
+  <figure id="photo" hidden><img src="data:," alt="" width="420" height="420"><figcaption>L’original,<br>photographié par la maison</figcaption></figure>
+  <h3></h3><p id="texte"></p>
+  <div id="options"></div>
+  <div id="suite" hidden><button class="plein" id="ajouter">Ajouter à ma sélection</button><small>Prix sur demande</small></div>
+</aside>
+
+<aside id="liste" class="carte feuille" hidden>
+  <button class="x" aria-label="Fermer">×</button>
+  <h3>Ma sélection</h3>
+  <ul></ul>
+  <p class="vide">Rien pour l’instant. Prenez un bijou en main, choisissez son métal et sa pierre, puis ajoutez-le ici.</p>
+  <div class="bas"><a class="plein" href="mailto:bho-goubill@outlook.fr">Demander un rendez-vous</a><small>Un e-mail tout prêt s’ouvre avec vos choix.<br>Ou par téléphone : <a href="tel:+33950405407">09 50 40 54 07</a></small></div>
+</aside>
+
+<div id="plan"><button id="ouvre-plan" class="bt" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18v7H3zM3 3h5v11M21 3h-5v11"/><circle cx="12" cy="8.6" r="3.6"/></svg><span>Plan</span></button><div id="etages"></div></div>
+
+<div id="fin" hidden>
+  <h2>À bientôt<br>à Janzé.</h2>
+  <p>10 rue Nationale, 35150 Janzé.<br>Ouvert du mardi au samedi. <a href="tel:+33950405407">09 50 40 54 07</a></p>
+  <button class="plein" id="refaire">Refaire la visite</button>
+  <small>Boutique imaginée pour cette visite, bijoux modelés d’après les photos de la maison. Une partie du mobilier : <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> (CC0). Site : Obtura Studio.</small>
+</div>
+
+<section id="simple" hidden></section>
+<noscript><style>#charge{display:none}</style></noscript>
+<script type="module" src="visite.js?v=1"></script>
+</body>
+</html>
