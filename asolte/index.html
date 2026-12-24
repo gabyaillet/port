@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ASOLTE, portfolios à emporter</title>
+<meta name="description" content="Des portfolios à visiter en vrai, posés dans six lettres géantes. Prenez le prompt, refaites le vôtre.">
+<meta name="theme-color" content="#e6e6e3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z' fill='%230b0b0b'/%3E%3Cpath d='M4 32V12q0-8 11-8v28zM17 32V4q11 0 11 11v17z' fill='%23fff'/%3E%3Ccircle cx='16' cy='23' r='5' fill='%23f11b0d'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/plaster.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<i id="charge" aria-hidden="true"></i>
+<header>
+  <nav id="mot" aria-label="ASOLTE, aller à une lettre"></nav>
+  <a id="tous" href="#index">Tous les portfolios</a>
+</header>
+<main>
+  <section id="debut" class="la"><h1>ASOLTE</h1><p>Des portfolios à emporter.</p></section>
+  <div id="stops"></div>
+  <section id="fin" aria-labelledby="t-fin">
+    <h2 id="t-fin"><span>ASOLTE</span></h2>
+    <ol id="liste"></ol>
+    <footer><a href="../obtura/contact.html">Un site rien qu'à vous&nbsp;? Obtura Studio</a><span>Personnes et projets fictifs, sauf Gabriel.</span></footer>
+  </section>
+</main>
+<div id="piste" aria-hidden="true"></div>
+
+<div id="iris" aria-hidden="true"></div>
+<div id="visite" hidden><iframe title=""></iframe><div class="barre"><button data-ferme>Revenir</button><span></span><button data-prompt>Prendre le prompt</button><a target="_blank" rel="noopener">Plein écran</a></div></div>
+<div id="feuille" role="dialog" aria-modal="true" aria-labelledby="t-feuille" hidden>
+  <div class="tete"><h2 id="t-feuille"></h2><p>À coller dans Claude Code, ou dans une autre IA qui code.</p><div><button class="b rouge" data-copie>Copier le prompt</button><button class="b" data-ferme>Fermer</button></div></div>
+  <div class="texte" tabindex="0" aria-label="Le prompt"><pre></pre></div>
+</div>
+<p id="annonce" role="status"></p>
+<script type="module" src="js/app.js?v=2"></script>
+</body>
+</html>
