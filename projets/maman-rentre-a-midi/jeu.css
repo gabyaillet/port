@@ -37,3 +37,4 @@ h1{font-size:clamp(46px,9.4vw,142px);line-height:.92;font-weight:800;letter-spac
 body:not(.range) :is(#min,#droite,#obj,#pt,#haut,#bAct){visibility:hidden}
 .finale :is(#obj,#droite,#haut,#pt,#bAct,#sacn){visibility:hidden}
 #noms div{position:absolute;left:0;top:0;font-size:18px;font-weight:600;opacity:0;white-space:nowrap}
+.cause :is(#bAct,#bLan,#joy,#pt){visibility:hidden}
