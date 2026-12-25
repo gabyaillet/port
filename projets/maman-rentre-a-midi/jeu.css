@@ -38,3 +38,7 @@ body:not(.range) :is(#min,#droite,#obj,#pt,#haut,#bAct){visibility:hidden}
 .finale :is(#obj,#droite,#haut,#pt,#bAct,#sacn){visibility:hidden}
 #noms div{position:absolute;left:0;top:0;font-size:18px;font-weight:600;opacity:0;white-space:nowrap}
 .cause :is(#bAct,#bLan,#joy,#pt){visibility:hidden}
+/* l'écran de l'appel ne prend que ses deux boutons : les réponses et le texte passent devant */
+#tel{pointer-events:none}#tel.on .bt button{pointer-events:auto}#tel.pris .bt button{pointer-events:none}
+#dia,#suite,#choix{z-index:2}#noir,#paup{z-index:3;pointer-events:none}#pause,#fin,#titre{z-index:4}
+body:has(#tel.on.pris) #choix button{background:#f1f1ee;color:#151615}body:has(#tel.on.pris) #choix button:hover{background:#ffd76a}
