@@ -1,0 +1,6 @@
+Maman rentre à midi
+Personnages, histoire, décor, sons et code : faits pour ce jeu.
+Meubles, objets et matières de départ : Poly Haven (polyhaven.com), CC0, retravaillés.
+Mouvements : captures de Carnegie Mellon University, mocap.cs.cmu.edu (financé par la NSF, EIA-0196217).
+Police : Gabarito, SIL Open Font License 1.1.
+Bibliothèques : three.js (MIT), Rapier (Apache 2.0), meshoptimizer (MIT).
