@@ -76,6 +76,7 @@ port/
 
 | Projet | Ce que c’est | Dossier | Ancien dossier |
 |---|---|---|---|
+| [Haute Saison](https://gabyaillet.github.io/port/projets/haute-saison/) | Jeu vidéo : maire d’un village de montagne, faire fortune sans abîmer la vallée | [`haute-saison`](projets/haute-saison) | nouveau |
 | [Lampée](https://gabyaillet.github.io/port/projets/lampee/) | Gourde connectée : une journée au défilement, lumière calculée à travers l’eau | [`lampee`](projets/lampee) | nouveau |
 | [Rimaye](https://gabyaillet.github.io/port/projets/rimaye/) | Trois vêtements de laine pour la montagne (marque fictive) : on s’approche du manteau, la laine devient un massif | [`rimaye`](projets/rimaye) | nouveau |
 | [Sillon](https://gabyaillet.github.io/port/projets/sillon/) | Montre de luxe, en films | [`sillon`](projets/sillon) | même nom |
