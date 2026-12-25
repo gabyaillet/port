@@ -73,6 +73,7 @@ port/
 | Projet | Ce que c’est | Dossier | Ancien dossier |
 |---|---|---|---|
 | [Lampée](https://gabyaillet.github.io/port/projets/lampee/) | Gourde connectée : une journée au défilement, lumière calculée à travers l’eau | [`lampee`](projets/lampee) | nouveau |
+| [Rimaye](https://gabyaillet.github.io/port/projets/rimaye/) | Trois vêtements de laine pour la montagne (marque fictive) : on s’approche du manteau, la laine devient un massif | [`rimaye`](projets/rimaye) | nouveau |
 | [Sillon](https://gabyaillet.github.io/port/projets/sillon/) | Montre de luxe, en films | [`sillon`](projets/sillon) | même nom |
 | [Mélèze](https://gabyaillet.github.io/port/projets/meleze/) | Missions à Pralognan, nouveau design. **Relié à la vraie base de données** | [`meleze`](projets/meleze) | même nom |
 | [Mouture](https://gabyaillet.github.io/port/projets/cafe/) | Torréfacteur à Paris | [`cafe`](projets/cafe) | même nom |

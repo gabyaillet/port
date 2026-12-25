@@ -1,0 +1,6 @@
+- `pages.py` : écrit `index.html` et les trois fiches (textes, tailles, mesures). À lancer depuis `projets/rimaye`. Changer `V` à chaque modification du CSS ou du JS.
+- `hero.py`, `neige.py` : photo d’ouverture, éclaircie et prolongée dans la neige.
+- `relief.py` : relief de la Vanoise (altitudes ouvertes) changé en plis de laine, avec ombres et normales.
+- `images.py` : toutes les autres images. Les originaux se retéléchargent avec les adresses de `LICENCES.md`.
+- Prix : dans `prix.json`, un nombre en euros par pièce (`null` affiche « Prix à venir »).
+- Voir un instant précis de l’approche : ajouter `?p=0.66` à l’adresse (de 0 à 1).

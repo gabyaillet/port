@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le col roulé, Rimaye</title>
+<meta name="description" content="Un col haut et côtelé, qu’on remonte jusqu’au nez.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fafafa">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css?v=2">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete pose">
+<a class="marque" href="../">Rimaye</a>
+<a href="../#pieces">Les pièces</a>
+<a href="../#laine">La laine</a>
+<button type="button" data-compte>Panier</button>
+</header>
+<main id="contenu">
+<div class="fiche">
+<div class="photos"><img src="../img/col.webp" srcset="../img/col-m.webp 900w, ../img/col.webp 1800w" sizes="(max-width:820px) 100vw, 58vw" alt="Une femme remonte le col de son pull écru sur son menton." class="large" style="--op:50% 40%" fetchpriority="high"><img src="../img/col-2.webp" srcset="../img/col-2-m.webp 900w, ../img/col-2.webp 1800w" sizes="(max-width:820px) 100vw, 58vw" alt="Le même col sous le manteau, dans la neige qui vole." class="" style="--op:" loading="lazy"><img src="../img/col-matiere.webp" srcset="../img/col-matiere-m.webp 900w, ../img/col-matiere.webp 1800w" sizes="(max-width:820px) 100vw, 58vw" alt="La maille côtelée du col de près." class="" style="--op:" loading="lazy"></div>
+<form class="infos" id="achat" data-id="col" data-nom="Le col roulé">
+<h1>Le col roulé</h1>
+<p class="prix" data-prix="col">Prix à venir</p>
+<div><p>Un col haut et côtelé, qu’on remonte jusqu’au nez.</p><p>La maille est ajourée sous le col : elle garde l’air, donc la chaleur.</p></div>
+<fieldset class="tailles"><legend>Taille</legend><label><input type="radio" name="taille" value="XS"><span>XS</span></label><label><input type="radio" name="taille" value="S"><span>S</span></label><label><input type="radio" name="taille" value="M"><span>M</span></label><label><input type="radio" name="taille" value="L"><span>L</span></label><label><input type="radio" name="taille" value="XL"><span>XL</span></label></fieldset>
+<table><caption>Mesures du vêtement, en cm</caption><thead><tr><th scope="col">Taille</th><th scope="col">Poitrine</th><th scope="col">Longueur</th><th scope="col">Manche</th></tr></thead><tbody><tr data-t="XS"><th scope="row">XS</th><td>80</td><td>60</td><td>58</td></tr><tr data-t="S"><th scope="row">S</th><td>86</td><td>61,5</td><td>59</td></tr><tr data-t="M"><th scope="row">M</th><td>92</td><td>63</td><td>60</td></tr><tr data-t="L"><th scope="row">L</th><td>98</td><td>64,5</td><td>61</td></tr><tr data-t="XL"><th scope="row">XL</th><td>104</td><td>66</td><td>62</td></tr></tbody></table>
+<div><p>Laine, écru, jamais teinte.</p><p>420 g en taille M.</p><p>Brosser, aérer. Laver rarement, à froid, à la main.</p></div>
+</form>
+</div>
+<section class="autres"><h2>Avec</h2><a class="piece " href="../manteau-croise/" style="--op:52% 40%">
+<span class="vue"><img src="../img/croise.webp" srcset="../img/croise-m.webp 900w, ../img/croise.webp 1800w" sizes="(max-width:560px) 100vw, 50vw" alt="Une femme debout dans la neige, en manteau brun croisé." ><img src="../img/croise-profil.webp" srcset="../img/croise-profil-m.webp 900w, ../img/croise-profil.webp 1800w" sizes="(max-width:560px) 100vw, 50vw" alt="" loading="lazy"></span>
+<span class="legende"><strong>Le manteau croisé</strong><span data-prix="croise">Prix à venir</span><span class="petit">Brun, du 34 au 44</span></span>
+</a><a class="piece " href="../manteau-ceinture/" style="--op:50% 50%">
+<span class="vue"><img src="../img/ceinture.webp" srcset="../img/ceinture-m.webp 900w, ../img/ceinture.webp 1800w" sizes="(max-width:560px) 100vw, 50vw" alt="Une femme de dos face aux montagnes, en manteau clair ceinturé." ><img src="../img/ceinture-3.webp" srcset="../img/ceinture-3-m.webp 900w, ../img/ceinture-3.webp 1800w" sizes="(max-width:560px) 100vw, 50vw" alt="" loading="lazy"></span>
+<span class="legende"><strong>Le manteau ceinturé</strong><span data-prix="ceinture">Prix à venir</span><span class="petit">Écru, du 34 au 44</span></span>
+</a></section>
+<div class="barre"><p class="nom">Le col roulé<br><span class="petit"><span data-taille role="status">Taille à choisir</span></span></p><p class="prixb" data-prix="col">Prix à venir</p><button class="plein" form="achat">Ajouter au panier</button></div>
+</main>
+<footer class="pied petit">
+<p>Rimaye est une marque inventée par Obtura Studio pour montrer son travail. Mesures et poids donnés en exemple, rien n’est en vente.</p>
+<p><a href="../LICENCES.md">Photos et licences</a></p>
+</footer>
+<dialog id="panier" aria-labelledby="titre-panier"><div class="pan">
+<header><h2 id="titre-panier" tabindex="-1">Panier</h2><button type="button" class="lien" data-fermer>Fermer</button></header>
+<div><p data-vide>Rien pour l’instant.</p><ul></ul></div>
+<footer hidden><p data-total></p><a class="plein" data-envoi href="mailto:contact@obturastudio.fr">Envoyer la demande</a><p class="petit">Un courriel déjà rempli s’ouvre. Vous ne payez rien ici.</p></footer>
+</div></dialog>
+<script type="module" src="../js/panier.js?v=2"></script>
+</body>
+</html>
