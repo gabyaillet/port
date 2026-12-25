@@ -1,7 +1,7 @@
-@font-face{font-family:Overpass;src:url(a/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(a/sofia-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--encre:#16261f;--doux:#5b6a62;--papier:#f7f8f4;--trait:#dfe3da;--jaune:#ffc51f;--rouille:#b5411c;--sapin:#1f6b4a;--lac:#1d6f86;--r:14px}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:#9db3c4;color:var(--encre);font:500 15px/1.35 Overpass,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#9db3c4;color:var(--encre);font:500 15px/1.35 "Sofia Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;text-align:left}
 button:focus-visible,input:focus-visible,label:has(input:focus-visible){outline:3px solid var(--jaune);outline-offset:2px}
 b{font-weight:800}i,em{font-style:normal}u,s{text-decoration:none}

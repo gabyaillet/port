@@ -3,7 +3,7 @@ import { ACHATS, PAR_ID, REGLES, PROJETS, PROJET_ID, SAISONS, LIEUX, NOMS_LIEUX,
 import { calc, coutDe, conditions, bati, FORTUNE, BATI } from './jeu/moteur.js';
 import { BUTS } from './jeu/buts.js';
 export const $ = s => document.querySelector(s);
-const nb = (x, d = 0) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/\s/g, '\u202f');
+const nb = (x, d = 0) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/\s/g, '\u00a0');
 export const ent = x => nb(Math.round(x));
 export function eur(x) { const a = Math.abs(x); return (a >= 1e9 ? nb(x / 1e9, a < 1e11 ? 2 : 1) + ' Md' : a >= 1e6 ? nb(x / 1e6, a < 1e8 ? 2 : a < 1e9 ? 1 : 0) + ' M' : a < 10 && a % 1 ? nb(x, 1) + ' ' : nb(Math.floor(x)) + ' ').replace(' ', '\u00a0') + '€'; }
 const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
