@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lampée, la gourde qui compte</title>
+<meta name="description" content="Une gourde en verre dont le bouchon affiche ce que vous avez bu dans la journée.">
+<meta name="theme-color" content="#c2ceed">
+<meta property="og:title" content="Lampée, la gourde qui compte">
+<meta property="og:description" content="Une gourde en verre dont le bouchon affiche ce que vous avez bu dans la journée.">
+<meta property="og:image" content="https://gabyaillet.github.io/port/projets/lampee/img/lampee.jpg">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/livvic-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<a class="saut" href="#commander">Aller à la commande</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header>
+  <a class="marque" href="#matin" aria-label="Lampée, retour en haut">
+    <svg viewBox="0 0 20 28" aria-hidden="true"><path d="M1 13 19 1v26H1z"/></svg>Lampée</a>
+  <nav aria-label="Navigation">
+    <a href="#boire">Essayer</a>
+    <a href="#commander">Commander</a>
+    <button id="ouvre-panier" type="button">Panier <span id="nb">0</span></button>
+  </nav>
+</header>
+
+<p class="heure" aria-hidden="true"><span id="h">7 h 00</span><span id="l">0,00 L</span></p>
+
+<main>
+  <section id="matin" class="acte g">
+    <div class="texte">
+      <h1>Chaque gorgée compte.</h1>
+      <p>Une gourde en verre. Son bouchon affiche ce que vous avez bu depuis ce matin.</p>
+      <a class="bouton" href="#commander">Commander, 69 €</a>
+    </div>
+  </section>
+
+  <section id="bouchon" class="acte g">
+    <div class="texte">
+      <h2>Un coup d’œil suffit.</h2>
+      <p>Le bouchon est coupé en biais : l’écran vous regarde, même posé sur la table. Le disque se remplit à mesure que la gourde se vide.</p>
+    </div>
+  </section>
+
+  <section id="boire" class="acte g">
+    <div class="texte">
+      <h2>À vous de boire.</h2>
+      <p>Gardez le bouton appuyé. Le bouchon compte jusqu’à ce que vous reposiez la gourde.</p>
+      <button id="tenir" class="bouton" type="button">Maintenir pour boire</button>
+      <p class="mesure" id="mesure" role="status"></p>
+    </div>
+  </section>
+
+  <section id="dedans" class="acte g">
+    <div class="texte">
+      <h2>Quatre pièces, rien de plus.</h2>
+      <p>Le bouchon se démonte à la main, et l’eau n’y touche que du verre, de l’acier et du silicone.</p>
+    </div>
+    <ol id="pieces" class="pieces">
+      <li><b>L’écran</b><span>56 mm, lisible en plein soleil</span></li>
+      <li><b>Le corps</b><span>Coupé à 35°, le bec tout en haut</span></li>
+      <li><b>La turbine</b><span>L’eau la fait tourner, elle compte</span></li>
+      <li><b>Le joint</b><span>Se retire pour le lavage</span></li>
+    </ol>
+  </section>
+
+  <section id="objectif" class="acte d">
+    <div class="texte">
+      <h2>Votre journée, votre mesure.</h2>
+      <p>Réglez l’objectif, l’écran se met à son échelle. Vous pourrez le changer quand vous voulez.</p>
+      <label class="regle"><span>Objectif du jour</span><output id="vbut">2,00 L</output>
+        <input id="but" type="range" min="1" max="3" step="0.05" value="2" aria-label="Objectif du jour, en litres"></label>
+    </div>
+  </section>
+
+  <section id="semaine" class="acte g">
+    <div class="texte">
+      <h2>Le soir, il fait les comptes.</h2>
+      <p>Appuyez sur l’écran, la semaine s’affiche. Touchez un jour pour le lire sur le bouchon.</p>
+      <div class="jours" id="jours" role="group" aria-label="Jours de la semaine"></div>
+    </div>
+  </section>
+
+  <section id="commander" class="acte d">
+    <form class="texte" id="forme">
+      <h2>Lampée <span id="nomc">Capucine</span></h2>
+      <p class="prix">69 €</p>
+      <fieldset class="couleurs"><legend>Bouchon</legend><div id="couleurs"></div></fieldset>
+      <label class="champ"><span>Un prénom sur l’écran, offert</span>
+        <input id="prenom" type="text" maxlength="9" autocomplete="off" placeholder="Votre prénom" spellcheck="false"></label>
+      <button class="bouton" type="submit">Ajouter au panier</button>
+    </form>
+  </section>
+</main>
+
+<div class="fin">
+  <section class="fiche" aria-labelledby="tf">
+    <h2 id="tf">Tout ce qu’il faut savoir.</h2>
+    <dl>
+      <div><dt>Contenance</dt><dd>600 ml</dd></div>
+      <div><dt>Taille</dt><dd>24,5 cm de haut, 7,2 cm de large</dd></div>
+      <div><dt>Matières</dt><dd>Verre borosilicate, acier, silicone</dd></div>
+      <div><dt>Batterie</dt><dd>Trois semaines, recharge par USB-C</dd></div>
+      <div><dt>Lavage</dt><dd>Le verre au lave-vaisselle, le bouchon à l’eau claire</dd></div>
+      <div><dt>Téléphone</dt><dd>Bluetooth, si vous voulez garder l’historique. Jamais obligatoire.</dd></div>
+    </dl>
+    <div class="questions">
+      <details><summary>Et si je remplis la gourde à moitié ?</summary><p>Rien ne change. La turbine mesure l’eau qui sort, pas celle qui reste.</p></details>
+      <details><summary>Et si je renverse ?</summary><p>Un appui long sur l’écran retire la dernière gorgée.</p></details>
+      <details><summary>Ça marche avec une boisson chaude ?</summary><p>Oui, jusqu’à 60 °C. Pas de boisson gazeuse, le bouchon est étanche.</p></details>
+      <details><summary>Et sans batterie ?</summary><p>C’est toujours une gourde.</p></details>
+    </div>
+  </section>
+  <footer>
+    <p class="geant" aria-hidden="true">Lampée</p>
+    <p>Marque imaginée pour une démonstration, rien n’est réellement en vente. Site créé par <a href="../../obtura/">Obtura Studio</a>.</p>
+  </footer>
+</div>
+
+<dialog id="panier" aria-labelledby="tp">
+  <div class="tete"><h2 id="tp">Panier</h2><button type="button" id="ferme">Fermer</button></div>
+  <ul id="lignes"></ul>
+  <p id="vide">Rien pour l’instant.</p>
+  <div class="total" id="bas"><p><span>Total</span><b id="total"></b></p><button class="bouton" type="button" id="payer">Passer commande</button><p id="note" role="status"></p></div>
+</dialog>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
