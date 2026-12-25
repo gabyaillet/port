@@ -1,0 +1,3 @@
+Six heures du mat : jeu, maison, personnages, textures, sons et vidéos fabriqués pour ce projet.
+Bibliothèques : Three.js (MIT), Rapier (Apache 2.0).
+Typographie : Open Sans (SIL Open Font License 1.1).
