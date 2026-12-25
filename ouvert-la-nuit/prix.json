@@ -1,0 +1,6 @@
+{
+  "_aide": "Écrire le prix en euros TTC, en nombre : 1200. null affiche « Prix à venir ».",
+  "devise": "EUR",
+  "sites": { "mouture": null, "grenat": null, "midi": null, "ndoto": null, "miette": null },
+  "services": { "adresse": null, "hebergement": null, "modifications": null }
+}

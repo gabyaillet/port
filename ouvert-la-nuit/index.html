@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ouvert la nuit, des sites internet pour les commerces</title>
+<meta name="description" content="Votre boutique ferme à 19 h. Votre site, non. Des sites internet déjà dessinés pour les commerçants et les artisans.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2312181f' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ffd49a' d='M7 8h12v11H7zM21 8h5v14h-5z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="saut" href="#sites">Aller aux sites</a>
+
+<header class="tete">
+  <a class="nom" href="#debut">Ouvert la nuit</a>
+  <nav aria-label="Menu">
+    <a href="#sites">Les sites</a>
+    <a href="#prix">Les prix</a>
+    <a href="#ecrire">Nous écrire</a>
+  </nav>
+</header>
+
+<main>
+<section class="nuit" id="debut" aria-label="Une nuit, de 19 h à 8 h">
+  <div class="scene">
+    <canvas class="rue-nuit" aria-hidden="true"></canvas>
+    <div class="sol" aria-hidden="true"><span class="heure">19:00</span></div>
+    <div class="facade" aria-hidden="true">
+      <div class="vitrine"><img class="la" src="films/mouture-ordi.jpg?v=1" alt=""></div>
+      <div class="porte"><img class="la" src="films/mouture-tel.jpg?v=1" alt=""></div>
+    </div>
+    <div class="mots">
+      <div class="mot la" data-de="0">
+        <h1>Vous fermez.</h1>
+        <p>Votre site reste allumé. Nous en faisons pour les commerces et les artisans.</p>
+      </div>
+      <div class="mot" data-site="mouture"><h2>Une table pour demain.</h2></div>
+      <div class="mot" data-site="grenat"><h2>Une bague regardée trois fois.</h2></div>
+      <div class="mot" data-site="midi"><h2>Une commande depuis un canapé.</h2></div>
+      <div class="mot" data-site="ndoto"><h2>Quelqu’un ne dort pas et réserve.</h2></div>
+      <div class="mot" data-site="miette"><h2>La première commande du jour.</h2></div>
+      <div class="mot" data-de="1">
+        <h2>Vous ouvrez.</h2>
+        <p>Il n’a jamais fermé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sites" id="sites" aria-labelledby="t-sites">
+  <h2 id="t-sites">Les sites</h2>
+  <p class="metiers">Vous tenez <span></span></p>
+  <ol class="rue" tabindex="0" aria-label="La rue, toutes les vitrines"></ol>
+  <noscript><p class="metiers" style="display:block"><a href="../projets/cafe/">Mouture, café</a></p> <p class="metiers" style="display:block"><a href="../projets/bijouterie/">Grenat, bijouterie</a></p> <p class="metiers" style="display:block"><a href="../projets/soleil/">Midi, lunettes</a></p> <p class="metiers" style="display:block"><a href="../projets/voyage/">Ndoto, voyage</a></p> <p class="metiers" style="display:block"><a href="../projets/cookies/">Miette, biscuiterie</a></p></noscript>
+</section>
+
+<section class="prix" id="prix" aria-labelledby="t-prix">
+  <h2 id="t-prix">Les prix</h2>
+  <table>
+    <caption>On choisit une vitrine, on y met votre commerce, elle ouvre.</caption>
+    <thead><tr><th scope="col">Pour ouvrir</th><th scope="col">Une seule fois</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Le site <small>Celui de la rue que vous avez choisi, à votre nom.</small></th><td data-prix="site"></td></tr>
+      <tr><th scope="row">Vos textes et vos photos <small>Vous les envoyez, on les met en place.</small></th><td>Compris</td></tr>
+      <tr><th scope="row">La version téléphone <small>Dessinée à part, pas rétrécie.</small></th><td>Compris</td></tr>
+      <tr><th scope="row">L’ouverture <small>On met le site en ligne et on vérifie que tout marche.</small></th><td>Compris</td></tr>
+    </tbody>
+    <thead><tr><th scope="col">Pour rester ouvert</th><th scope="col">Chaque année</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">L’adresse <small>Le nom que l’on tape, comme votreboutique.fr. Elle se loue à l’année.</small></th><td data-prix="adresse"></td></tr>
+      <tr><th scope="row">L’hébergement <small>L’ordinateur qui garde le site allumé, jour et nuit.</small></th><td data-prix="hebergement"></td></tr>
+    </tbody>
+    <thead><tr><th scope="col">Quand ça change</th><th scope="col">À la demande</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Les modifications <small>Un horaire, un prix, une photo : vous écrivez, on change.</small></th><td data-prix="modifications"></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="ecrire" id="ecrire" aria-labelledby="t-ecrire">
+  <div>
+    <h2 id="t-ecrire">Nous écrire</h2>
+    <p>On vous répond en journée. Nous, on dort.</p>
+  </div>
+  <form novalidate>
+    <p class="choix" hidden>Vous avez choisi <strong></strong>. <button type="button">Enlever</button></p>
+    <label>Votre métier <input name="metier" autocomplete="organization-title" required aria-describedby="e-metier"><span class="erreur" id="e-metier"></span></label>
+    <label>Votre ville <input name="ville" autocomplete="address-level2" required aria-describedby="e-ville"><span class="erreur" id="e-ville"></span></label>
+    <label>Votre courriel <input name="courriel" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-courriel"><span class="erreur" id="e-courriel"></span></label>
+    <button class="bouton" type="submit">Préparer le courriel</button>
+    <p class="suite" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p>Ouvert la nuit, par <a href="../obtura/">Obtura Studio</a></p>
+  <p>Les commerces montrés sont inventés.</p>
+  <p><a href="mailto:contact@obturastudio.fr">contact@obturastudio.fr</a></p>
+</footer>
+
+<dialog class="fiche" aria-labelledby="f-nom">
+  <button class="fermer" type="button">Fermer</button>
+  <div class="f-images"><div class="f-vitrine"></div><div class="f-porte"></div></div>
+  <div class="f-texte">
+    <h2 id="f-nom"></h2>
+    <p class="f-dit"></p>
+    <dl></dl>
+    <p class="f-gestes"><a class="bouton f-choisir" href="#ecrire">Choisir ce site</a><a class="f-voir" target="_blank" rel="noopener">Le visiter en vrai</a></p>
+  </div>
+</dialog>
+
+<noscript><style>.nuit{height:auto}.metiers{display:none}</style></noscript>
+<script src="vendor/lenis.min.js" defer></script>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
