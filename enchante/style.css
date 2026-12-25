@@ -1,0 +1,108 @@
+@font-face{font-family:Host;src:url(fonts/host400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Host;src:url(fonts/host500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:E-arzel;src:url(fonts/arzel.woff2) format('woff2')}
+@font-face{font-family:E-corvane;src:url(fonts/corvane.woff2) format('woff2')}
+@font-face{font-family:E-boite;src:url(fonts/boite.woff2) format('woff2')}
+@font-face{font-family:E-elio;src:url(fonts/elio.woff2) format('woff2')}
+@font-face{font-family:E-folio;src:url(fonts/folio.woff2) format('woff2')}
+@font-face{font-family:E-ethan;src:url(fonts/ethan.woff2) format('woff2')}
+@font-face{font-family:E-noa;src:url(fonts/noa.woff2) format('woff2')}
+@font-face{font-family:E-court;src:url(fonts/court.woff2) format('woff2')}
+@font-face{font-family:E-jack;src:url(fonts/jack.woff2) format('woff2')}
+@font-face{font-family:E-racine;src:url(fonts/racine.woff2) format('woff2')}
+:root{--m:40px;--f:#fff;--e:#111;--menu:64px;--ease:cubic-bezier(.2,0,0,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#fff;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.4 Host,system-ui,sans-serif;color:#111;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;font:inherit}button{background:none;border:0;cursor:pointer;text-align:left}ul{list-style:none}h2,h3{font:500 18px/1.4 Host,system-ui,sans-serif}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saut{position:fixed;z-index:30;left:var(--m);top:0;background:#111;color:#fff;padding:12px 16px;transform:translateY(-110%)}.saut:focus{transform:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.lien,#menu a,footer a,.visiter{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.28em;text-decoration-thickness:1.5px;transition:text-decoration-color .2s}
+.lien,.visiter{text-decoration-color:currentColor}
+@media(hover:hover){#menu a:hover,footer a:hover{text-decoration-color:currentColor}.lien:hover,.visiter:hover{text-decoration-color:transparent}}
+.plein{background:var(--e);color:var(--f);padding:0 22px;min-height:48px;font-weight:500;border:1.5px solid var(--e);transition:background-color .2s,color .2s;white-space:nowrap}
+@media(hover:hover){.plein:hover{background:var(--f);color:var(--e)}}
+
+#menu{position:fixed;z-index:10;inset:0 0 auto;height:var(--menu);padding:0 var(--m);display:flex;align-items:center;justify-content:space-between;background:var(--f);color:var(--e);font-weight:500}
+#menu a{padding:12px 0}#menu nav{display:flex;gap:32px}#menu [aria-current]{text-decoration-color:currentColor}
+
+#haut{position:relative}
+#scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--f);color:var(--e)}
+#vues button{position:absolute;overflow:hidden;visibility:hidden;cursor:pointer}
+#vues img{width:100%;height:100%;object-fit:cover;display:block}
+#nom{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
+#nom span,#nom-fin span{position:absolute;left:0;top:0;line-height:0;white-space:pre;transform-origin:0 0;opacity:0;transition:transform .18s var(--ease),opacity .09s linear}
+#nom.net span,.net span{transition:none}
+.debut #nom.vide [data-k="0"]{color:#767676}
+#ecrire{position:absolute;z-index:3;left:0;right:0}
+#champ{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:none;outline:0;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent;font-family:Host,system-ui,sans-serif;font-weight:500;letter-spacing:-.03em;cursor:text;border-radius:0}
+#champ::placeholder{color:transparent;-webkit-text-fill-color:transparent}
+#champ::selection{background:#1111112b}
+#curseur{position:absolute;left:0;top:0;background:#111;pointer-events:none;animation:bat 1.06s steps(1) infinite}
+@keyframes bat{50%{opacity:0}}
+.bas{position:absolute;left:var(--m);right:var(--m);bottom:28px;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+#aide p+p{font-size:14px;color:#595959}
+#scene:not(.debut) #ecrire,#scene:not(.debut) #aide{visibility:hidden}
+#fiches li{visibility:hidden;opacity:0;z-index:4}
+#fiches li.la{opacity:1;visibility:visible}
+#fiches h2{font-weight:500}#fiches .infos p{font-size:14px}
+.actes{display:flex;align-items:center;gap:32px}.actes .lien,.visiter{padding:11px 0}
+.nonvendu{font-size:14px}
+
+#tous{padding-top:calc(var(--menu) + 48px);background:#fff;position:relative}
+#tous>h2,#comment>h2{padding:0 var(--m) 28px}
+#liste button{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;height:clamp(92px,9.4vw,190px);padding:0 var(--m);overflow:hidden;background:var(--f);color:var(--e)}
+#liste button:focus-visible{outline-offset:-6px;outline-width:3px}
+#liste .n{white-space:pre;line-height:1;position:relative;z-index:1}
+#liste .q{font-size:18px;text-align:right;transition:opacity .15s}
+#liste img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:34%;object-fit:cover;clip-path:inset(0 0 0 100%);transition:clip-path .28s var(--ease)}
+@media(hover:hover){#liste button:hover img{clip-path:inset(0)}#liste button:hover .q{opacity:0}}
+#liste button:focus-visible img{clip-path:inset(0)}#liste button:focus-visible .q{opacity:0}
+
+#comment{padding:calc(var(--menu) + 96px) 0 160px;background:#fff}
+.phrases{padding:0 var(--m);font-size:clamp(28px,3.6vw,64px);line-height:1.16;letter-spacing:-.025em;font-weight:500}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding:112px var(--m) 0}.trois p{max-width:27em;margin-top:8px}
+#fin{background:#fff;padding:0 var(--m)}
+#nom-fin{position:relative;margin:0 calc(-1*var(--m))}
+.adieu{display:flex;justify-content:space-between;align-items:baseline;gap:32px;padding:28px 0 140px}
+#salut{font-size:clamp(28px,3.6vw,64px);line-height:1.16;letter-spacing:-.025em;font-weight:500;min-width:0;overflow-wrap:anywhere}
+footer{display:flex;gap:32px;padding:20px 0 28px;font-size:14px}footer a{padding:10px 0}footer a:first-child{margin-right:auto}
+
+dialog{border:0;max-width:none;max-height:none;width:100%;height:100%;inset:0;position:fixed;background:var(--f);color:var(--e);overscroll-behavior:contain}
+dialog::backdrop{background:none}
+html.pris{overflow:hidden}
+.r{min-height:100%;display:flex;flex-direction:column;padding:0 var(--m) 28px}
+.r>.lien{align-self:flex-end;margin-top:10px;padding:10px 0}
+#r-nom{white-space:pre;margin:auto 0 0;line-height:1.3}
+.r-bas{display:grid;grid-template-columns:1fr minmax(0,1.3fr) auto;gap:40px;align-items:end;padding-top:56px}
+#r-texte{max-width:32em}
+.v{height:100%;display:flex;flex-direction:column}
+.v-haut{display:flex;align-items:center;gap:32px;padding:8px var(--m);min-height:64px;flex:none}.v-haut p{font-size:14px;flex:1}.v-haut .lien{padding:10px 0}
+.v iframe{flex:1;width:100%;border:0;background:var(--f)}
+
+@media(max-width:760px){
+ :root{--m:24px;--menu:56px}
+ body{font-size:17px}
+ #menu,#menu nav{font-size:14px}#menu nav{gap:20px}#menu nav span{display:none}
+ #champ::selection{background:none}
+ .bas{bottom:12px;min-height:0;display:block}
+ #aide{bottom:auto}#aide p+p{margin-top:6px}
+ #fiches .infos{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px}
+ #fiches .infos h2{font-size:14px;line-height:1.3}
+ #fiches .actes{justify-content:space-between;min-height:48px;gap:20px}
+ .infos .prix{display:none}.actes .prix{font-size:14px;white-space:nowrap}.visiter{white-space:nowrap}
+ .nonvendu{max-width:none}
+ #liste button{height:88px;padding-right:112px}#liste .q{display:none}
+ #liste img{width:88px;max-width:none;clip-path:none}
+ #comment{padding:120px 0 104px}
+ .trois{grid-template-columns:1fr;gap:32px;padding-top:64px}
+ .adieu{display:block;padding:20px 0 96px}.adieu p+p{margin-top:16px}
+ footer{flex-wrap:wrap;gap:0 24px}footer a:first-child{width:100%}
+ .r-bas{grid-template-columns:1fr;gap:24px;padding-top:32px}.r-bas .actes{flex-wrap:wrap;gap:16px 24px}
+ .v-haut{gap:14px;padding:6px 16px}.v-haut p{font-size:12px;line-height:1.3}.v-haut .plein{padding:0 12px;min-height:44px;font-size:14px}
+}
+@media(min-width:761px){.infos .prix{display:block}.actes .prix{display:none}}
+@media(max-height:480px) and (min-width:761px){.bas{bottom:8px}:root{--menu:48px}}
+@media(prefers-reduced-motion:reduce){*,#nom span{transition:none!important}#curseur{animation:none}}
+@media(max-width:380px){#fiches .actes{gap:12px}#fiches .plein{padding:0 14px}}

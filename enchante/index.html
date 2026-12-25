@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Enchanté, des portfolios à votre nom</title>
+<meta name="description" content="Écrivez votre nom. Voyez-le dans onze portfolios, puis prenez celui qui vous va.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Crect x='14' y='4' width='4' height='24' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/host500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="saut" href="#tous">Aller à la liste des portfolios</a>
+<header id="menu">
+ <a href="#haut" data-vers="haut">Enchanté</a>
+ <nav aria-label="Principal"><a href="#tous" data-vers="tous">Tous<span> les portfolios</span></a><a href="#comment" data-vers="comment">Comment ça marche</a></nav>
+</header>
+<main>
+<h1 class="vh">Enchanté, des portfolios à votre nom</h1>
+<section id="haut" aria-label="Votre nom dans onze portfolios">
+ <div id="scene">
+  <div id="vues"></div>
+  <div id="nom" aria-hidden="true"></div>
+  <form id="ecrire" autocomplete="off">
+   <label class="vh" for="champ">Votre nom</label>
+   <input id="champ" name="nom" type="text" maxlength="40" placeholder="Votre nom" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="aide">
+   <i id="curseur" aria-hidden="true"></i>
+  </form>
+  <div id="aide" class="bas"><p>Écrivez-le. Voyez-le dans onze portfolios.</p><p>Votre nom reste dans votre navigateur.</p></div>
+  <ul id="fiches"></ul>
+ </div>
+</section>
+<section id="tous" aria-labelledby="t-tous">
+ <h2 id="t-tous">Tous les portfolios</h2>
+ <ul id="liste"></ul>
+</section>
+<section id="comment" aria-labelledby="t-comment">
+ <h2 id="t-comment">Comment ça marche</h2>
+ <div class="phrases"><p>Vous choisissez un portfolio.</p><p>Vous copiez son prompt, déjà à votre nom.</p><p>Vous remplacez les images par les vôtres.</p></div>
+ <div class="trois">
+  <div><h3>Ce qui est compris</h3><p>Le prompt complet : textes, couleurs, polices, mouvements et code. Collez-le dans votre outil d’IA, il refait le site.</p></div>
+  <div><h3>Ce qui ne l’est pas</h3><p>L’outil d’IA, le nom de domaine, l’hébergement et vos propres images.</p></div>
+  <div><h3>La licence</h3><p>Les conditions et les prix seront écrits ici avant la première vente. En attendant, les prompts se copient librement.</p></div>
+ </div>
+</section>
+<section id="fin" aria-label="Fin">
+ <div id="nom-fin"></div>
+ <div class="adieu"><p id="salut">Enchanté.</p><p id="choix"></p></div>
+ <footer><a href="mailto:contact@obturastudio.fr">contact@obturastudio.fr</a><a href="../obtura/">Un site d’Obtura Studio</a><a href="LICENCES.md">Licences</a></footer>
+</section>
+</main>
+<dialog id="recap" aria-labelledby="r-quoi"><div class="r">
+ <button class="lien" data-ferme>Fermer</button>
+ <div id="r-nom" aria-hidden="true"></div>
+ <div class="r-bas">
+  <div><h2 id="r-quoi"></h2><p id="r-prix"></p></div>
+  <p id="r-texte"></p>
+  <div class="actes"><button class="plein" id="copier">Copier le prompt</button><a class="lien" id="reserver">Réserver par courriel</a></div>
+ </div>
+ <p id="dit" role="status" class="vh"></p>
+</div></dialog>
+<dialog id="visite" aria-label="Le portfolio en vrai"><div class="v">
+ <div class="v-haut"><button class="lien" data-ferme>Retour</button><p id="v-note"></p><button class="plein" id="v-prendre">Prendre celui-ci</button></div>
+ <iframe title="Le portfolio" src="about:blank"></iframe>
+</div></dialog>
+<noscript><p style="padding:24px">Ce site a besoin de JavaScript pour écrire votre nom. <a href="../asolte/">Voir les portfolios autrement</a></p></noscript>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
