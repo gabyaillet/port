@@ -77,6 +77,7 @@ port/
 | Projet | Ce que c’est | Dossier | Ancien dossier |
 |---|---|---|---|
 | [Haute Saison](https://gabyaillet.github.io/port/projets/haute-saison/) | Jeu vidéo : maire d’un village de montagne, faire fortune sans abîmer la vallée | [`haute-saison`](projets/haute-saison) | nouveau |
+| [Air Zinc](https://gabyaillet.github.io/port/projets/air-zinc/) | Jeu 3D de 1 à 4 joueurs : un équipage d’avion complètement bourré contrôle, installe, décolle, nourrit et atterrit | [`air-zinc`](projets/air-zinc) | nouveau |
 | [Six heures du mat](https://gabyaillet.github.io/port/projets/six-heures/) | Jeu 3D : réveiller ses potes, les faire ranger et retrouver la soirée en vidéo avant le retour de maman | [`six-heures`](projets/six-heures) | nouveau |
 | [Maman rentre à midi](https://gabyaillet.github.io/port/projets/maman-rentre-a-midi/) | Jeu 3D : lendemain de soirée, tout ranger et se souvenir de la nuit avant le retour de maman | [`maman-rentre-a-midi`](projets/maman-rentre-a-midi) | nouveau |
 | [Lampée](https://gabyaillet.github.io/port/projets/lampee/) | Gourde connectée : une journée au défilement, lumière calculée à travers l’eau | [`lampee`](projets/lampee) | nouveau |
