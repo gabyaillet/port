@@ -1,3 +1,4 @@
 Six heures du mat : jeu, maison, personnages, textures, sons et vidéos fabriqués pour ce projet.
 Bibliothèques : Three.js (MIT), Rapier (Apache 2.0).
 Typographie : Open Sans (SIL Open Font License 1.1).
+Voix : voix de synthèse, aucune personne réelle imitée, produites avec Supertonic 3 (Supertone Inc., licence MIT).
