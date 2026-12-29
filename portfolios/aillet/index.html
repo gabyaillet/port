@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aillet, montage vidéo et photo de sport</title>
+<meta name="description" content="Gabriel Aillet monte des vidéos et retouche des photos de sport : athlétisme, triathlon, football.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Aillet, montage vidéo et photo de sport">
+<meta property="og:image" content="https://gabyaillet.github.io/port/portfolios/aillet/img/apercu.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13 -20 140 140'%3E%3Crect x='-13' y='-20' width='140' height='140' fill='%23000'/%3E%3Cpath fill='%23fff' d='M0 100 50 0h32L32 100zM62 100V40l52 30z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/ouverture.webp" as="image">
+<link rel="preload" href="img/athlete.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.film-texte,#cadre,.entete{opacity:1!important;visibility:visible!important}</style></noscript>
+</head>
+<body class="film-en-cours">
+<a class="evitement" href="#terrains">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sigle" viewBox="0 0 114 100"><path d="M0 100 50 0h32L32 100zM62 100V40l52 30z"/></symbol></svg>
+
+<header class="entete">
+  <a class="marque" href="#haut" aria-label="Aillet, retour en haut"><svg aria-hidden="true"><use href="#sigle"/></svg><span>Aillet</span></a>
+  <nav aria-label="Principale">
+    <a href="#montage">Vidéo</a><a href="#photos">Photo</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="haut">
+  <section class="scene ouverture" data-scene="ouverture">
+    <div class="plateau">
+      <canvas id="film" role="img" aria-label="Film d’ouverture : le sigle et le nom Aillet se construisent, puis un athlète apparaît sur la ligne de départ."></canvas>
+      <div id="cadre"><div class="cadre-int"><video id="bande" muted loop playsinline preload="auto" poster="film/bande.jpg" src="film/bande.mp4"></video></div></div>
+      <div class="hero film-texte">
+        <h1>Montage vidéo<br>et photo de sport</h1>
+        <button type="button" class="discret" data-revoir>Revoir l’ouverture</button>
+      </div>
+      <p class="plein" aria-hidden="true"><span>Vous l’avez vécu.</span><span>Je le fais revivre.</span></p>
+      <button type="button" class="discret passer" data-passer>Passer</button>
+    </div>
+  </section>
+
+  <section class="scene dit" data-scene="dit">
+    <div class="plateau"><p class="phrase">Je monte vos vidéos et je retouche vos photos de sport. Du premier appui au dernier mètre, je garde ce qui fait monter le cœur.</p></div>
+  </section>
+
+  <section class="scene terrains" id="terrains" data-scene="terrains" aria-label="Les sports">
+    <div class="plateau">
+      <canvas id="lame" aria-hidden="true"></canvas>
+      <article><h2>Athlétisme</h2><p>Tout se joue en quelques secondes. Le montage leur donne le temps d’exister.</p></article>
+      <article><h2>Triathlon</h2><p>Trois sports, une seule journée, un seul film.</p></article>
+      <article><h2>Football</h2><p>Quatre-vingt-dix minutes de match, racontées en une.</p></article>
+    </div>
+  </section>
+
+  <section class="scene montage" id="montage" data-scene="montage" aria-label="Le montage vidéo">
+    <div class="plateau">
+      <div class="moniteur"><canvas id="ecran" width="1120" height="630" role="img" aria-label="Un film de sport en noir et blanc, lu au rythme du défilement"></canvas></div>
+      <div class="legende"><h2>Douze plans, un film.</h2><p>Faites défiler, vous tenez la tête de lecture.</p><output id="temps" aria-hidden="true">00:00:00</output></div>
+      <div class="table" aria-hidden="true"><div class="regle"></div><div class="piste"></div><i class="tete"></i></div>
+    </div>
+  </section>
+
+  <section class="scene compare" data-scene="compare" aria-label="La retouche photo">
+    <div class="plateau">
+      <figure id="compare">
+        <img src="img/sprint-brut.webp" alt="Un sprinteur quitte les blocs, photo telle que sortie de l’appareil" loading="lazy" width="1700" height="1133">
+        <div class="fini"><img src="img/sprint.webp" alt="La même photo terminée, en noir et blanc contrasté" loading="lazy" width="1700" height="1133"></div>
+        <i class="fil"></i>
+        <input type="range" min="0" max="100" value="12" step="1" aria-label="Comparer la photo brute et la photo terminée">
+      </figure>
+      <div class="cartouche"><h2>Du fichier brut à l’image finie.</h2><p>Faites glisser la lame pour comparer.</p></div>
+    </div>
+  </section>
+
+  <section class="scene nuancier" id="methode" data-scene="nuancier" aria-label="La méthode">
+    <h2 class="cache">Comment on travaille</h2>
+    <div class="plateau"><ol>
+      <li style="--b:#000;--t:#fff"><h3>Noir</h3><div><strong>Vous envoyez</strong><p>Vos rushes et vos photos, comme ils sortent de l’appareil.</p></div><small>RGB 0, 0, 0<br>#000000</small></li>
+      <li style="--b:#545454;--t:#fff"><h3>Cendrée</h3><div><strong>Je trie</strong><p>Les bons plans restent, le reste s’en va.</p></div><small>RGB 84, 84, 84<br>#545454</small></li>
+      <li style="--b:#F7F7EB;--t:#000"><h3>Craie</h3><div><strong>Je monte</strong><p>Le rythme, le son, la lumière, la retouche.</p></div><small>RGB 247, 247, 235<br>#F7F7EB</small></li>
+      <li style="--b:#fff;--t:#000"><h3>Blanc</h3><div><strong>Vous publiez</strong><p>Un film et des photos prêts à partager.</p></div><small>RGB 255, 255, 255<br>#FFFFFF</small></li>
+    </ol></div>
+  </section>
+
+  <section class="clair" id="photos" aria-label="Les photos">
+    <div class="offre">
+      <div><h2>Vidéo</h2><ul><li>Film d’événement</li><li>Résumé de match ou de course</li><li>Portrait d’athlète</li><li>Formats verticaux pour les réseaux</li><li>Étalonnage</li></ul></div>
+      <div><h2>Photo</h2><ul><li>Tri de reportage</li><li>Retouche</li><li>Noir et blanc</li><li>Séries pour clubs et athlètes</li></ul></div>
+    </div>
+    <div class="filtres" role="group" aria-label="Choisir un sport"><button aria-pressed="true" data-f="">Tout</button><button aria-pressed="false" data-f="a">Athlétisme</button><button aria-pressed="false" data-f="t">Triathlon</button><button aria-pressed="false" data-f="f">Football</button></div>
+    <div class="mur"></div>
+  </section>
+
+  <section class="fin" id="contact" aria-label="Contact">
+    <h2>Montrez-moi<br>vos images.</h2>
+    <a class="ecrire" href="mailto:contact@obturastudio.fr?subject=Montage%20vid%C3%A9o%20et%20photo">contact@obturastudio.fr</a>
+    <div class="signature">
+      <svg id="grand" viewBox="0 -2 420 104" role="img" aria-label="Aillet"></svg>
+      <button type="button" data-revoir aria-label="Revoir le film d’ouverture"></button>
+    </div>
+    <footer><p>Gabriel Aillet, avec Obtura Studio</p><p>Les images montrées ici sont libres de droits (Unsplash et Mixkit), en attendant mes propres montages. <a href="CREDITS.md">Crédits</a></p></footer>
+  </section>
+</main>
+
+<dialog id="visionneuse" aria-label="Photo en grand"><img alt=""><p></p>
+  <button type="button" data-d="-1" aria-label="Photo précédente">Précédente</button><button type="button" data-d="1" aria-label="Photo suivante">Suivante</button><button type="button" data-fermer>Fermer</button></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

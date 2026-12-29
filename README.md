@@ -138,6 +138,7 @@ Les dossiers `departs`, `elastique`, `jacquard`, `patch` et `ticket` n’ont pas
 
 | Projet | Ce que c’est | Dossier | Ancien dossier |
 |---|---|---|---|
+| [Aillet](https://gabyaillet.github.io/port/portfolios/aillet/) | Vitrine montage vidéo et photo de sport : un film d’ouverture, puis tout au défilement | [`aillet`](portfolios/aillet) | nouveau |
 | [Portfolio court](https://gabyaillet.github.io/port/portfolios/court/) | Une page, six sites récents | [`court`](portfolios/court) | `portfolio` |
 | [Portfolio avec intro vidéo](https://gabyaillet.github.io/port/portfolios/intro-video/) | Arrivée filmée, puis menu | [`intro-video`](portfolios/intro-video) | `accueil` |
 | [Ancien portfolio](https://gabyaillet.github.io/port/portfolios/ancien/projet.html) | Les premières pages : compétences, parcours, projets d’IUT | [`ancien`](portfolios/ancien) | à la racine |
