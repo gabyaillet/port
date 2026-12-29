@@ -15,7 +15,7 @@ p{text-wrap:pretty}ul,ol{list-style:none;padding:0}canvas,img,video{display:bloc
 .entete{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px var(--marge);color:#fff;transition:opacity .8s var(--sortie);pointer-events:none}
 .entete>*{transition:color .4s}.logo-noir .marque,.nav-noir .entete nav{color:#000}
 .entete a{pointer-events:auto;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.marque{gap:9px;font-weight:600;font-size:22px;letter-spacing:-.035em}.marque svg{width:23px;height:20px;fill:currentColor}
+.marque{gap:9px;font-weight:600;font-size:22px;letter-spacing:-.035em}.marque svg{width:24px;height:20px;fill:currentColor}
 .entete nav{display:flex;gap:clamp(16px,2.4vw,36px)}
 .entete nav a{background:linear-gradient(currentColor,currentColor) 0 calc(50% + 13px)/0 1px no-repeat;transition:background-size .5s var(--sortie)}
 .entete nav a:hover{background-size:100% 1px}
