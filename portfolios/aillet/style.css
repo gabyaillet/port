@@ -32,9 +32,6 @@ p{text-wrap:pretty}ul,ol{list-style:none;padding:0}canvas,img,video{display:bloc
 .hero{position:absolute;left:var(--marge);right:var(--marge);bottom:calc(var(--marge) + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:24px;transition:opacity .9s var(--sortie),transform .9s var(--sortie)}
 .hero h1{font-size:clamp(38px,4.7vw,84px)}
 .film-en-cours .hero{opacity:0;transform:translateY(16px);pointer-events:none}
-.discret{min-height:44px;padding:0 2px;white-space:nowrap;border-bottom:1px solid #ffffff80;transition:border-color .4s}.discret:hover{border-color:#fff}
-.passer{position:absolute;right:var(--marge);bottom:calc(var(--marge) + env(safe-area-inset-bottom));opacity:0;visibility:hidden;border:0;color:#b5b5b5}.passer.sur-blanc{color:#444}
-.film-en-cours .passer{opacity:1;visibility:visible}
 .plein{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:300;font-size:clamp(38px,8vw,150px);letter-spacing:-.05em;line-height:1.04;pointer-events:none;text-align:center;text-shadow:0 0 40px #0008}
 .plein span{opacity:0;will-change:transform,opacity}
 
@@ -97,8 +94,6 @@ p{text-wrap:pretty}ul,ol{list-style:none;padding:0}canvas,img,video{display:bloc
 .ecrire:hover{text-decoration-thickness:3px}
 .signature{position:relative;margin:clamp(90px,18vh,200px) 0 40px}
 .signature svg{width:100%;height:auto;fill:#fff;overflow:visible}
-.signature button{position:absolute;left:14.7%;top:38%;width:13%;height:62%}
-.signature:has(button:hover) .jouer{opacity:.6}.jouer{transition:opacity .3s}
 footer{display:flex;justify-content:space-between;gap:12px 40px;color:var(--text-secondary);font-size:15px}footer p:last-child{max-width:34em;text-align:right}
 
 @media (max-width:760px){
